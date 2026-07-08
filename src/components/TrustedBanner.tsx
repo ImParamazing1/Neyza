@@ -1,248 +1,132 @@
-import { useEffect, useState, useRef } from 'react';
-import { motion } from 'motion/react';
-import { Users, Award, BarChart3, Sparkles } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { motion, useInView } from 'motion/react';
+import { Target, Zap, TrendingUp, Sparkles } from 'lucide-react';
 
-// CountUp component to animate stats numbers beautifully on viewport entry
-function CountUp({ value, duration = 2.5 }: { value: string; duration?: number }) {
+const CountUp = ({ value, duration = 2000 }: { value: string; duration?: number }) => {
   const [count, setCount] = useState(0);
-  const numericValue = parseInt(value.replace(/\D/g, ''), 10) || 0;
-  const suffix = value.replace(/\d/g, '');
-  const elementRef = useRef<HTMLSpanElement>(null);
-  const [hasStarted, setHasStarted] = useState(false);
+  const numericValue = parseInt(value.replace(/[^0-9]/g, ''));
+  const suffix = value.replace(/[0-9]/g, '');
+  
+  const ref = React.useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasStarted) {
-          setHasStarted(true);
-        }
-      },
-      { threshold: 0.1 }
-    );
-    if (elementRef.current) {
-      observer.observe(elementRef.current);
-    }
-    return () => observer.disconnect();
-  }, [hasStarted]);
-
-  useEffect(() => {
-    if (!hasStarted) return;
-    let start = 0;
-    const end = numericValue;
-    if (start === end) return;
-
-    const totalMiliseconds = duration * 1000;
-    const incrementTime = 30; // ms per tick
-    const totalSteps = totalMiliseconds / incrementTime;
-    const stepIncrement = end / totalSteps;
-
-    const timer = setInterval(() => {
-      start += stepIncrement;
-      if (start >= end) {
-        clearInterval(timer);
-        setCount(end);
-      } else {
-        setCount(Math.floor(start));
+    if (!isInView) return;
+    
+    let startTime: number | null = null;
+    const animate = (currentTime: number) => {
+      if (!startTime) startTime = currentTime;
+      const progress = Math.min((currentTime - startTime) / duration, 1);
+      
+      const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+      setCount(Math.floor(easeOutQuart * numericValue));
+      
+      if (progress < 1) {
+        requestAnimationFrame(animate);
       }
-    }, incrementTime);
+    };
+    
+    requestAnimationFrame(animate);
+  }, [numericValue, duration, isInView]);
 
-    return () => clearInterval(timer);
-  }, [numericValue, duration, hasStarted]);
-
-  return (
-    <span ref={elementRef}>
-      {count}
-      {suffix}
-    </span>
-  );
-}
+  return <span ref={ref}>{count}{suffix}</span>;
+};
 
 export default function TrustedBanner() {
   const highlights = [
-    {
-      value: '50+',
-      label: 'Expert Minds',
-      icon: <Users className="w-5 h-5 text-[#2563FF] group-hover:text-white transition-colors duration-300" />,
-      color: '#2563FF',
-      glowClass: 'from-[#2563FF]/20 to-[#2563FF]/0'
-    },
-    {
-      value: '200+',
-      label: 'Projects Delivered',
-      icon: <Award className="w-5 h-5 text-[#A855F7] group-hover:text-white transition-colors duration-300" />,
-      color: '#A855F7',
-      glowClass: 'from-[#A855F7]/20 to-[#A855F7]/0'
-    },
-    {
-      value: '98%',
-      label: 'Client Satisfaction',
-      icon: <BarChart3 className="w-5 h-5 text-[#00D9FF] group-hover:text-white transition-colors duration-300" />,
-      color: '#00D9FF',
-      glowClass: 'from-[#00D9FF]/20 to-[#00D9FF]/0'
-    }
+    { value: "250+", label: "Projects Delivered", icon: <Target className="w-5 h-5 text-[#2563FF]" />, bg: "bg-[#2563FF]/10" },
+    { value: "98%", label: "Client Success", icon: <TrendingUp className="w-5 h-5 text-[#A855F7]" />, bg: "bg-[#A855F7]/10" },
+    { value: "50M+", label: "Revenue Generated", icon: <Zap className="w-5 h-5 text-[#FF2D8D]" />, bg: "bg-[#FF2D8D]/10" },
+  ];
+
+  const brands = [
+    { name: "Manila.", icon: null, highlight: "hover:text-[#F59E0B] hover:shadow-[0_0_25px_rgba(245,158,11,0.2)] hover:border-[#F59E0B]/30 hover:bg-[#F59E0B]/5", textClass: "font-black" },
+    { name: "Nairobi", icon: <path d="M4 20V4h5.5l5 7V4h5.5v16h-5.5l-5-7v7H4z"/>, highlight: "hover:text-[#10B981] hover:shadow-[0_0_25px_rgba(16,185,129,0.2)] hover:border-[#10B981]/30 hover:bg-[#10B981]/5", textClass: "font-bold" },
+    { name: "monaco", icon: <><rect x="2" y="6" width="20" height="12" rx="3" fill="currentColor" /><circle cx="7" cy="12" r="1.5" fill="#050505" className="transition-colors duration-300" /><circle cx="12" cy="12" r="1.5" fill="#050505" className="transition-colors duration-300" /><circle cx="17" cy="12" r="1.5" fill="#050505" className="transition-colors duration-300" /></>, highlight: "hover:text-[#3B82F6] hover:shadow-[0_0_25px_rgba(59,130,246,0.2)] hover:border-[#3B82F6]/30 hover:bg-[#3B82F6]/5 group-hover:[&>circle]:fill-[#3B82F6]", textClass: "font-bold" },
+    { name: "Bristol", icon: <path d="M4 3v18h2.5V3H4zm6 0v8h5.5a4 4 0 000-8H10zm0 10v8h6.5a4 4 0 000-8H10z" />, highlight: "hover:text-[#8B5CF6] hover:shadow-[0_0_25px_rgba(139,92,246,0.2)] hover:border-[#8B5CF6]/30 hover:bg-[#8B5CF6]/5", textClass: "font-bold" },
+    { name: "mumbai", icon: <><path d="M3 19V8h2.5v1.5c1-1.2 2.5-1.8 4-1.8 1.8 0 3.2.7 4 2 1-1.3 2.5-2 4.2-2 3.2 0 4.8 2.2 4.8 5.5V19h-3v-6.5c0-1.8-.8-2.8-2.2-2.8-1.5 0-2.5 1-2.5 2.8V19h-3v-6.5c0-1.8-.8-2.8-2.2-2.8-1.5 0-2.5 1-2.5 2.8V19H3z"/><circle cx="7" cy="4" r="2.5"/></>, highlight: "hover:text-[#EC4899] hover:shadow-[0_0_25px_rgba(236,72,153,0.2)] hover:border-[#EC4899]/30 hover:bg-[#EC4899]/5", textClass: "font-bold" },
+    { name: "vision", icon: <><path fillRule="evenodd" clipRule="evenodd" d="M12 2a10 10 0 100 20 10 10 0 000-20zM4.5 12a7.5 7.5 0 1115 0 7.5 7.5 0 01-15 0z" fill="currentColor" /><circle cx="9" cy="12" r="3.5" fill="currentColor" /></>, highlight: "hover:text-[#06B6D4] hover:shadow-[0_0_25px_rgba(6,182,212,0.2)] hover:border-[#06B6D4]/30 hover:bg-[#06B6D4]/5", textClass: "font-bold" }
   ];
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-      className="w-full mt-16 lg:mt-24 bg-[#030303]/40 backdrop-blur-2xl border border-white/[0.06] rounded-[24px] p-6 lg:p-8 flex flex-col xl:flex-row items-center gap-10 justify-between relative overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.8),inset_0_1px_1px_rgba(255,255,255,0.05)]"
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8, delay: 0.6 }}
+      className="mt-16 lg:mt-24 w-full"
     >
-      {/* 1. Subtle moving laser border sheen */}
-      <div className="absolute inset-0 rounded-[24px] pointer-events-none overflow-hidden">
-        <motion.div
-          className="absolute top-0 left-0 w-32 h-[1px] bg-gradient-to-r from-transparent via-[#8B5CF6]/45 to-transparent"
-          animate={{
-            x: ['-100%', '800%']
-          }}
-          transition={{
-            duration: 9,
-            repeat: Infinity,
-            ease: "linear",
-            delay: 1
-          }}
-        />
-        <motion.div
-          className="absolute bottom-0 right-0 w-32 h-[1px] bg-gradient-to-r from-transparent via-[#22D3EE]/45 to-transparent"
-          animate={{
-            x: ['100%', '-800%']
-          }}
-          transition={{
-            duration: 9,
-            repeat: Infinity,
-            ease: "linear",
-            delay: 3
-          }}
-        />
-      </div>
-
-      {/* 2. Abstract Luxury Grid Overlay inside the Banner */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.002)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.002)_1px,transparent_1px)] bg-[size:12px_12px] pointer-events-none rounded-[24px]" />
-
-      {/* Left side: Brand Logos with modern capsules */}
-      <div className="flex flex-col gap-6 w-full xl:w-auto flex-1">
-        <div className="flex items-center gap-2">
-          <Sparkles className="w-3.5 h-3.5 text-[#A855F7] animate-pulse" />
-          <span className="text-[10px] sm:text-[11px] font-black tracking-[0.25em] text-transparent bg-clip-text bg-gradient-to-r from-[#2563FF] via-[#8B5CF6] to-[#A855F7] select-none uppercase">
-            Trusted by Growing Brands Worldwide
-          </span>
-        </div>
+      <div className="relative rounded-[2.5rem] bg-[#050505] border border-white/[0.08] p-1.5 overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.8)] group">
+        {/* Animated gradient border effect sweeping across */}
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#A855F7]/30 to-transparent translate-x-[-150%] group-hover:translate-x-[150%] transition-transform duration-[1.5s] ease-in-out pointer-events-none" />
         
-        {/* Logos container */}
-        <div className="flex flex-wrap items-center gap-4 mt-1">
+        <div className="relative rounded-[2.25rem] bg-gradient-to-b from-white/[0.04] to-transparent border border-white/[0.03] p-8 lg:p-12 flex flex-col xl:flex-row items-center justify-between gap-12 overflow-hidden backdrop-blur-2xl">
           
-          {/* HubSpot Logo Capsule */}
-          <motion.div 
-            whileHover={{ y: -3, scale: 1.02, borderColor: 'rgba(255, 122, 89, 0.3)' }}
-            className="group relative flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.01] border border-white/[0.04] hover:bg-[#FF7A59]/[0.02] transition-all duration-300 cursor-pointer overflow-hidden"
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-[#FF7A59]/0 via-[#FF7A59]/[0.03] to-[#FF7A59]/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <svg className="w-4.5 h-4.5 text-zinc-500 group-hover:text-[#FF7A59] transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm4.5-9.5a1.5 1.5 0 1 1-1.5-1.5 1.5 1.5 0 0 1 1.5 1.5zM12 8a1.5 1.5 0 1 1-1.5-1.5A1.5 1.5 0 0 1 12 8zm-3.5 3.5a1.5 1.5 0 1 1-1.5-1.5 1.5 1.5 0 0 1 1.5 1.5zm3.5 3.5a1.5 1.5 0 1 1-1.5-1.5 1.5 1.5 0 0 1 1.5 1.5zm3.5-3.5a1.5 1.5 0 1 1-1.5-1.5 1.5 1.5 0 0 1 1.5 1.5z" />
-            </svg>
-            <span className="font-sans font-bold text-[13px] tracking-tight text-zinc-500 group-hover:text-white transition-colors duration-300">HubSpot</span>
-          </motion.div>
+          {/* Ambient Background Glows */}
+          <div className="absolute top-0 left-1/4 -translate-y-1/2 w-96 h-96 bg-[#A855F7]/10 rounded-full blur-[100px] pointer-events-none" />
+          <div className="absolute bottom-0 right-1/4 translate-y-1/2 w-96 h-96 bg-[#2563FF]/10 rounded-full blur-[100px] pointer-events-none" />
 
-          {/* Google Logo Capsule */}
-          <motion.div 
-            whileHover={{ y: -3, scale: 1.02, borderColor: 'rgba(66, 133, 244, 0.3)' }}
-            className="group relative flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.01] border border-white/[0.04] hover:bg-[#4285F4]/[0.02] transition-all duration-300 cursor-pointer overflow-hidden"
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-[#4285F4]/0 via-[#4285F4]/[0.03] to-[#4285F4]/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <svg className="w-4.5 h-4.5 text-zinc-500 group-hover:text-[#4285F4] transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12.24 10.285V13.4h6.887c-.275 1.565-1.88 4.604-6.887 4.604-4.33 0-7.859-3.579-7.859-8s3.53-8 7.859-8c2.46 0 4.105 1.025 5.047 1.926l2.427-2.334C18.155 2.502 15.39 1 12.24 1c-6.076 0-11 4.924-11 11s4.924 11 11 11c6.34 0 10.55-4.455 10.55-10.745 0-.724-.078-1.277-.173-1.825H12.24z" />
-            </svg>
-            <span className="font-sans font-semibold text-[13px] tracking-tight text-zinc-500 group-hover:text-white transition-colors duration-300">Google</span>
-          </motion.div>
+          {/* Left side: Trusted Brands */}
+          <div className="flex flex-col gap-8 w-full xl:w-7/12 relative z-10">
+            <div className="flex items-center gap-3">
+              <div className="relative flex items-center justify-center w-8 h-8 rounded-full bg-white/5 border border-white/10">
+                 <div className="absolute inset-0 rounded-full animate-ping bg-[#A855F7]/20 opacity-75 duration-1000" />
+                 <Sparkles className="w-4 h-4 text-[#A855F7]" />
+              </div>
+              <h3 className="text-[13px] font-bold text-white tracking-[0.2em] uppercase bg-gradient-to-r from-white to-white/40 bg-clip-text text-transparent">
+                Trusted by Visionaries
+              </h3>
+            </div>
+            
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+              {/* Premium Logo Pills */}
+              {brands.map((brand) => (
+                <motion.div
+                  key={brand.name}
+                  whileHover={{ y: -3, scale: 1.03 }}
+                  className={`group/brand flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/[0.02] border border-white/[0.06] text-zinc-500 cursor-pointer transition-all duration-300 ${brand.highlight}`}
+                >
+                  {brand.icon && (
+                    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                      {brand.icon}
+                    </svg>
+                  )}
+                  <span className={`font-sans text-[15px] tracking-tight ${brand.textClass}`}>{brand.name}</span>
+                </motion.div>
+              ))}
+            </div>
+          </div>
 
-          {/* Meta Logo Capsule */}
-          <motion.div 
-            whileHover={{ y: -3, scale: 1.02, borderColor: 'rgba(24, 119, 242, 0.3)' }}
-            className="group relative flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.01] border border-white/[0.04] hover:bg-[#1877F2]/[0.02] transition-all duration-300 cursor-pointer overflow-hidden"
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-[#1877F2]/0 via-[#1877F2]/[0.03] to-[#1877F2]/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <svg className="w-5 h-4.5 text-zinc-500 group-hover:text-[#1877F2] transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M16.143 4C13.844 4 12 5.922 12 8.3c0 .878.267 1.693.722 2.378a5.274 5.274 0 0 1-2.444-2.378C10.278 8.3 8.434 4 6.136 4 2.748 4 0 6.828 0 10.315c0 4.298 4.12 7.685 12 10.685 7.88-3 12-6.387 12-10.685C24 6.828 21.252 4 17.864 4h-1.721zm-1.721 2.3c1.332 0 2.41 1.085 2.41 2.422 0 .546-.176 1.05-.475 1.464-.539-.813-1.341-1.428-2.285-1.73-.205-.065-.417-.118-.636-.156.402-1.218.6-2 .986-2zM6.136 6.3c1.332 0 2.41 1.085 2.41 2.422 0 .546-.176 1.05-.475 1.464-.539-.813-1.341-1.428-2.285-1.73a5.55 5.55 0 0 0-.636-.156c.402-1.218.6-2 .986-2z" />
-            </svg>
-            <span className="font-sans font-bold text-[13px] tracking-tight text-zinc-500 group-hover:text-white transition-colors duration-300">Meta</span>
-          </motion.div>
+          {/* Divider */}
+          <div className="hidden xl:block w-px h-32 bg-gradient-to-b from-white/0 via-white/10 to-white/0" />
+          <div className="block xl:hidden w-full h-px bg-gradient-to-r from-white/0 via-white/10 to-white/0" />
 
-          {/* Slack Logo Capsule */}
-          <motion.div 
-            whileHover={{ y: -3, scale: 1.02, borderColor: 'rgba(224, 30, 90, 0.3)' }}
-            className="group relative flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.01] border border-white/[0.04] hover:bg-[#E01E5A]/[0.02] transition-all duration-300 cursor-pointer overflow-hidden"
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-[#E01E5A]/0 via-[#E01E5A]/[0.03] to-[#E01E5A]/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <svg className="w-4.5 h-4.5 text-zinc-500 group-hover:text-[#E01E5A] transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523 2.528 2.528 0 0 1-2.522-2.523 2.528 2.528 0 0 1 2.522-2.52h2.52v2.52zm1.261 0a2.528 2.528 0 0 1 2.52-2.52h5.043a2.528 2.528 0 0 1 2.522 2.52v5.043a2.528 2.528 0 0 1-2.522 2.52H8.823a2.528 2.528 0 0 1-2.52-2.52v-5.043zm2.52-10.123a2.528 2.528 0 0 1 2.52-2.522 2.528 2.528 0 0 1 2.522 2.522v2.52h-2.522a2.528 2.528 0 0 1-2.52-2.52zm0 1.261a2.528 2.528 0 0 1 2.52 2.52v5.043a2.528 2.528 0 0 1-2.522 2.52H3.782a2.528 2.528 0 0 1-2.52-2.52V8.823a2.528 2.528 0 0 1 2.52-2.52h5.043zm10.123 2.52a2.528 2.528 0 0 1 2.522-2.52 2.528 2.528 0 0 1 2.52 2.52v2.52h-2.52v-2.52zm-1.261 0a2.528 2.528 0 0 1-2.52 2.52H10.14a2.528 2.528 0 0 1-2.52-2.52V3.782a2.528 2.528 0 0 1 2.52-2.52h5.043a2.528 2.528 0 0 1 2.52 2.52v5.043zm-2.52 10.123a2.528 2.528 0 0 1-2.52 2.522 2.528 2.528 0 0 1-2.522-2.522v-2.52h2.522a2.528 2.528 0 0 1 2.52 2.52zm0-1.261a2.528 2.528 0 0 1-2.52-2.52V10.14a2.528 2.528 0 0 1 2.522-2.52h5.041a2.528 2.528 0 0 1 2.52 2.52v5.043a2.528 2.528 0 0 1-2.52 2.52H15.18z" />
-            </svg>
-            <span className="font-sans font-bold text-[13px] tracking-tight text-zinc-500 group-hover:text-white transition-colors duration-300">Slack</span>
-          </motion.div>
+          {/* Right side: Key highlights */}
+          <div className="flex flex-col sm:flex-row gap-8 sm:gap-10 xl:gap-14 w-full xl:w-auto relative z-10 justify-center xl:justify-end">
+            {highlights.map((item) => (
+              <div key={item.label} className="flex flex-col sm:flex-row items-center sm:items-start gap-4 relative group cursor-default text-center sm:text-left">
+                 {/* Icon container */}
+                 <div className={`w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 border border-white/10 relative overflow-hidden transition-colors duration-500 ${item.bg}`}>
+                    <div className="absolute inset-0 opacity-50 bg-gradient-to-br from-white/20 to-transparent pointer-events-none" />
+                    <div className="relative z-10 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-500 ease-out">
+                      {item.icon}
+                    </div>
+                 </div>
 
-          {/* Notion Logo Capsule */}
-          <motion.div 
-            whileHover={{ y: -3, scale: 1.02, borderColor: 'rgba(255, 255, 255, 0.3)' }}
-            className="group relative flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.01] border border-white/[0.04] hover:bg-white/[0.02] transition-all duration-300 cursor-pointer overflow-hidden"
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/[0.03] to-white/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <svg className="w-4.5 h-4.5 text-zinc-500 group-hover:text-white transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M4.148 2h15.704a2.15 2.15 0 0 1 2.148 2.148v15.704a2.15 2.15 0 0 1-2.148 2.148H4.148A2.15 2.15 0 0 1 2 19.852V4.148A2.15 2.15 0 0 1 4.148 2zm2.148 3.222V18.78a1.074 1.074 0 0 0 1.074 1.074h8.592a1.074 1.074 0 0 0 1.074-1.074V5.222A1.074 1.074 0 0 0 16.216 4.15H7.37a1.074 1.074 0 0 0-1.074 1.074zM9.517 7.37a.537.537 0 0 1 .537-.537h3.222a.537.537 0 0 1 .537.537v1.074a.537.537 0 0 1-.537.537h-.537v3.222h1.074a.537.537 0 0 1 .537.537v1.074a.537.537 0 0 1-.537-.537h-3.222a.537.537 0 0 1-.537-.537v-1.074a.537.537 0 0 1 .537-.537h.537V9.517h-1.074a.537.537 0 0 1-.537-.537V7.37z" />
-            </svg>
-            <span className="font-sans font-bold text-[13px] tracking-tight text-zinc-500 group-hover:text-white transition-colors duration-300">Notion</span>
-          </motion.div>
+                 {/* Text Content */}
+                 <div className="flex flex-col pt-1">
+                    <span className="font-display font-black text-3xl text-white tracking-tight leading-none drop-shadow-md">
+                      <CountUp value={item.value} />
+                    </span>
+                    <span className="text-[11px] text-zinc-400 font-bold tracking-wider mt-2 uppercase">
+                      {item.label}
+                    </span>
+                 </div>
+              </div>
+            ))}
+          </div>
 
         </div>
       </div>
-
-      {/* Decorative premium vertical divider for large screens */}
-      <div className="hidden xl:block w-px h-14 bg-gradient-to-b from-transparent via-white/10 to-transparent" />
-
-      {/* Right side: Key highlights with interactive glowing pods */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-10 w-full xl:w-auto">
-        {highlights.map((item) => (
-          <motion.div 
-            key={item.label} 
-            whileHover={{ y: -4 }}
-            className="flex items-center gap-4 group cursor-pointer"
-          >
-            {/* Animated Interactive Pod */}
-            <div className="relative flex items-center justify-center w-12 h-12 rounded-xl bg-zinc-950 border border-white/[0.08] shadow-[0_10px_20px_rgba(0,0,0,0.5)] group-hover:border-white/20 transition-all duration-300 overflow-hidden">
-              
-              {/* Spinning/pulsing inner gradient mask */}
-              <div 
-                className={`absolute inset-0 bg-gradient-to-br ${item.glowClass} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} 
-              />
-
-              {/* Orbital guide ring */}
-              <motion.div
-                className="absolute inset-[2px] rounded-[10px] border border-dashed border-white/[0.03] group-hover:border-white/[0.12] pointer-events-none"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-              />
-
-              {/* Main premium icon */}
-              <div className="relative z-10 scale-100 group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
-                {item.icon}
-              </div>
-
-              {/* Ambient flash glare sweep */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/[0.08] to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 ease-out pointer-events-none" />
-            </div>
-
-            <div className="flex flex-col">
-              <span className="font-display font-black text-white text-lg sm:text-xl tracking-tight leading-none">
-                <CountUp value={item.value} />
-              </span>
-              <span className="text-[11px] text-zinc-500 font-bold tracking-wide mt-1 group-hover:text-zinc-300 transition-colors duration-200 uppercase">
-                {item.label}
-              </span>
-            </div>
-          </motion.div>
-        ))}
-      </div>
-
     </motion.div>
   );
 }
