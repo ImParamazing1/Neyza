@@ -4,6 +4,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import HomePage from './pages/HomePage';
 
 const ServicePage = React.lazy(() => import('./pages/ServicePage'));
+const BlogDetailPage = React.lazy(() => import('./pages/BlogDetailPage'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -24,6 +25,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/services/:slug" element={<ServicePage />} />
+            <Route path="/blog/:slug" element={<BlogDetailPage />} />
           </Routes>
         </Suspense>
       </Router>
