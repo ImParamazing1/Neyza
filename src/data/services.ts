@@ -1,7 +1,5 @@
 import { PenTool, Instagram, Target, Monitor, Video, Store, LucideIcon } from 'lucide-react';
-import generatedImage1 from '../assets/images/regenerated_image_1783462868567.jpg';
-import brandHeroImage from '../assets/images/regenerated_image_1783493103238.webp';
-import brandPortfolioImage1 from '../assets/images/regenerated_image_1783493106899.png';
+
 
 export interface ServiceData {
   slug: string;
@@ -33,7 +31,7 @@ export const servicesData: Record<string, ServiceData> = {
     category: 'Design',
     icon: PenTool,
     color: '#2563FF',
-    heroImage: brandHeroImage,
+    heroImage: "https://images.unsplash.com/photo-1634942537034-2531766767d1?q=80&w=1200&auto=format&fit=crop",
     overview: 'A strong brand identity is more than just a logo. We create comprehensive visual systems that communicate your values, resonate with your target audience, and differentiate you from the competition.',
     benefits: [
       'Establish trust and credibility instantly.',
@@ -49,8 +47,8 @@ export const servicesData: Record<string, ServiceData> = {
       'Stationery & Business Cards'
     ],
     portfolio: [
-      { title: 'TechNova Identity', image: brandPortfolioImage1, category: 'Tech' },
-      { title: 'Lumina Skincare', image: generatedImage1, category: 'Beauty' }
+      { title: "TechNova Identity", image: "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?q=80&w=1200&auto=format&fit=crop", category: "Tech" },
+      { title: "Lumina Skincare", image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=1200&auto=format&fit=crop", category: "Beauty" }
     ],
     process: [
       { step: '01', title: 'Discovery & Strategy', description: 'Understanding your business, target audience, and market positioning.' },
@@ -93,8 +91,8 @@ export const servicesData: Record<string, ServiceData> = {
       'Monthly Analytics Reports'
     ],
     portfolio: [
-      { title: 'Fitness App Launch', image: 'https://images.unsplash.com/photo-1558507652-2d9626c4e67a?w=600&q=80', category: 'Health' },
-      { title: 'Cafe Organic Growth', image: generatedImage1, category: 'Food & Beverage' }
+      { title: "Fitness App Launch", image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop", category: "Health" },
+      { title: "Cafe Organic Growth", image: "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=1200&auto=format&fit=crop", category: "Food & Beverage" }
     ],
     process: [
       { step: '01', title: 'Audit & Strategy', description: 'Reviewing current presence and developing a tailored strategy.' },
@@ -137,8 +135,8 @@ export const servicesData: Record<string, ServiceData> = {
       'Custom Dashboard & Reporting'
     ],
     portfolio: [
-      { title: 'E-commerce Scaling', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80', category: 'Retail' },
-      { title: 'B2B Lead Gen', image: generatedImage1, category: 'SaaS' }
+      { title: "E-commerce Scaling", image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=1200&auto=format&fit=crop", category: "Retail" },
+      { title: "B2B Lead Gen", image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop", category: "SaaS" }
     ],
     process: [
       { step: '01', title: 'Research & Strategy', description: 'Analyzing competitors and defining the target audience.' },
@@ -181,8 +179,8 @@ export const servicesData: Record<string, ServiceData> = {
       'Basic On-Page SEO'
     ],
     portfolio: [
-      { title: 'Fintech Platform', image: 'https://images.unsplash.com/photo-1555421689-491a97ff2040?w=600&q=80', category: 'Finance' },
-      { title: 'Luxury Real Estate', image: generatedImage1, category: 'Real Estate' }
+      { title: "Fintech Platform", image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop", category: "Finance" },
+      { title: "Luxury Real Estate", image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1200&auto=format&fit=crop", category: "Real Estate" }
     ],
     process: [
       { step: '01', title: 'Wireframing', description: 'Mapping out the user journey and site structure.' },
@@ -225,8 +223,8 @@ export const servicesData: Record<string, ServiceData> = {
       'Infographics & Pitch Decks'
     ],
     portfolio: [
-      { title: 'App Promo Video', image: 'https://images.unsplash.com/photo-1574717024453-354056fad6b0?w=600&q=80', category: 'Tech' },
-      { title: 'Product Launch Graphics', image: generatedImage1, category: 'E-commerce' }
+      { title: "App Promo Video", image: "https://images.unsplash.com/photo-1574717024453-354056fad6b0?q=80&w=1200&auto=format&fit=crop", category: "Tech" },
+      { title: "Product Launch Graphics", image: "https://images.unsplash.com/photo-1542204165-65bf26472b9b?q=80&w=1200&auto=format&fit=crop", category: "E-commerce" }
     ],
     process: [
       { step: '01', title: 'Creative Brief', description: 'Defining the goals, tone, and format of the content.' },
@@ -269,8 +267,8 @@ export const servicesData: Record<string, ServiceData> = {
       'Local Citations Building'
     ],
     portfolio: [
-      { title: 'Local Dental Clinic', image: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&q=80', category: 'Healthcare' },
-      { title: 'Boutique Restaurant', image: generatedImage1, category: 'Hospitality' }
+      { title: "Local Dental Clinic", image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=1200&auto=format&fit=crop", category: "Healthcare" },
+      { title: "Boutique Restaurant", image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop", category: "Hospitality" }
     ],
     process: [
       { step: '01', title: 'Audit', description: 'Evaluating your current local presence and competitors.' },

@@ -261,6 +261,7 @@ export default function PricingSection() {
                 {/* CTA Button */}
                 <button
                   id={`btn-pricing-${plan.id}`}
+                  onClick={() => { document.getElementById("cta-section")?.scrollIntoView({ behavior: "smooth" }); }}
                   className={`w-full group/btn py-4 rounded-[18px] text-sm font-semibold flex items-center justify-center gap-2 transition-all duration-300 relative overflow-hidden ${
                     plan.isPopular
                       ? 'bg-gradient-to-r from-[#2563FF] to-[#A855F7] text-white shadow-[0_10px_25px_-5px_rgba(109,40,255,0.4)] hover:shadow-[0_15px_30px_rgba(109,40,255,0.6)]'
