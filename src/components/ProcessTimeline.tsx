@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { ServiceData } from '../data/services';
+import { MobileHorizontalScroller } from './MobileHorizontalScroller';
 
 export default function ProcessTimeline({ service }: { service: ServiceData }) {
   return (
@@ -11,7 +12,23 @@ export default function ProcessTimeline({ service }: { service: ServiceData }) {
             Our Process
           </h2>
         </div>
-        <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-white/20 before:to-transparent">
+        {/* Mobile Process Scroller */}
+        <div className="md:hidden mt-8">
+          <MobileHorizontalScroller mobileItemWidth="w-[85vw] sm:w-[60vw]" mobileGap="gap-4">
+            {service.process.map((step, idx) => (
+              <div key={idx} className="flex flex-col bg-white/5 border border-white/10 rounded-2xl p-6 min-h-[200px]">
+                <div className="w-10 h-10 rounded-full border border-[#A855F7]/30 bg-black text-[#A855F7] font-bold flex items-center justify-center mb-4 shadow-[0_0_15px_rgba(168,85,247,0.4)]">
+                  {step.step}
+                </div>
+                <h3 className="text-xl font-bold text-white mb-2">{step.title}</h3>
+                <p className="text-zinc-400 text-sm leading-relaxed">{step.description}</p>
+              </div>
+            ))}
+          </MobileHorizontalScroller>
+        </div>
+
+        {/* Desktop Vertical Timeline */}
+        <div className="hidden md:block space-y-8 relative before:absolute before:inset-0 md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-white/20 before:to-transparent">
           {service.process.map((step, idx) => (
             <motion.div
               key={idx}

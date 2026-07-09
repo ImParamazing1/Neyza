@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Check } from 'lucide-react';
 import { ServiceData } from '../data/services';
+import { MobileHorizontalScroller } from './MobileHorizontalScroller';
 
 export default function Benefits({ service }: { service: ServiceData }) {
   return (
@@ -12,7 +13,22 @@ export default function Benefits({ service }: { service: ServiceData }) {
             Key Benefits
           </h2>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {/* Mobile Swipeable Benefits */}
+        <div className="md:hidden">
+          <MobileHorizontalScroller mobileItemWidth="w-[85vw] sm:w-[60vw]" mobileGap="gap-4">
+            {service.benefits.map((benefit, idx) => (
+              <div key={idx} className="flex flex-col items-start gap-4 bg-white/5 border border-white/10 rounded-2xl p-6 min-h-[160px]">
+                <div className="w-10 h-10 rounded-full bg-[#A855F7]/20 border border-[#A855F7]/30 flex items-center justify-center flex-shrink-0">
+                  <Check className="w-5 h-5 text-[#A855F7]" />
+                </div>
+                <p className="text-zinc-300 pt-1 leading-relaxed">{benefit}</p>
+              </div>
+            ))}
+          </MobileHorizontalScroller>
+        </div>
+
+        {/* Desktop Grid */}
+        <div className="hidden md:grid md:grid-cols-2 gap-8">
           {service.benefits.map((benefit, idx) => (
             <motion.div
               key={idx}

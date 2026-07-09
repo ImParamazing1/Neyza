@@ -48,7 +48,7 @@ export default function StatsColumn() {
       initial={{ opacity: 0, x: 40 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.8, ease: "easeOut" }}
-      className="w-full max-w-[345px] ml-auto relative rounded-[28px] border border-white/[0.06] bg-[#07070F]/20 backdrop-blur-[28px] p-6 sm:p-7 shadow-[0_30px_70px_rgba(0,0,0,0.9)] overflow-hidden group/card"
+      className="w-full max-w-full md:max-w-[345px] ml-auto relative rounded-[28px] border border-white/[0.06] bg-[#07070F]/20 backdrop-blur-[28px] p-6 sm:p-7 shadow-[0_30px_70px_rgba(0,0,0,0.9)] overflow-hidden group/card"
     >
       {/* Subtle grid pattern for texture */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.002)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.002)_1px,transparent_1px)] bg-[size:16px_16px] opacity-45 pointer-events-none rounded-[28px]" />
@@ -97,14 +97,14 @@ export default function StatsColumn() {
       ))}
 
       {/* Metrics container */}
-      <div className="flex flex-col gap-5 relative z-10">
+      <div className="flex flex-row overflow-x-auto snap-x snap-mandatory gap-6 hide-scrollbar md:flex-col md:gap-5 relative z-10 pb-4 md:pb-0" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
         {blocks.map((block, idx) => {
           const IconComponent = block.icon;
           return (
             <React.Fragment key={block.id}>
               {/* Metric Block with soft hover glow appearance */}
               <motion.div 
-                className="group/block flex flex-col items-start rounded-2xl p-3 sm:p-4 -m-3 sm:-m-4 border border-transparent hover:border-white/[0.04] hover:bg-white/[0.025] transition-all duration-300 cursor-pointer"
+                className="group/block flex flex-col items-start shrink-0 snap-center w-[250px] md:w-auto rounded-2xl p-3 sm:p-4 border border-transparent hover:border-white/[0.04] hover:bg-white/[0.025] transition-all duration-300 cursor-pointer"
                 whileHover={{ y: -3, scale: 1.01 }}
               >
                 {/* Header Row: Icon and Subtitle */}
@@ -154,7 +154,7 @@ export default function StatsColumn() {
 
               {/* Glowing Gradient Separator (only between blocks) */}
               {idx < blocks.length - 1 && (
-                <div className="relative h-[1px] w-full my-1.5 overflow-visible opacity-50">
+                <div className="hidden md:block relative h-[1px] w-full my-1.5 overflow-visible opacity-50">
                   <div className="absolute inset-0 h-[1px] w-full bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
                 </div>
               )}

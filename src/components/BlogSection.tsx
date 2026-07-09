@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { MobileHorizontalScroller } from './MobileHorizontalScroller';
 import { blogPosts } from '../data/blogs';
 
 export default function BlogSection() {
@@ -66,7 +67,7 @@ export default function BlogSection() {
         </div>
 
         {/* ================= BLOG ARTICLES GRID ================= */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+        <MobileHorizontalScroller className="md:grid md:grid-cols-3 md:gap-10" mobileGap="gap-6" mobileItemWidth="w-[85vw] sm:w-[60vw]">
           {blogPosts.map((article, index) => (
             <Link key={article.id} to={`/blog/${article.slug}`} className="block" aria-label={`Read article: ${article.title}`}>
               <motion.article
@@ -128,7 +129,7 @@ export default function BlogSection() {
               </motion.article>
             </Link>
           ))}
-        </div>
+        </MobileHorizontalScroller>
 
         {/* ================= BOTTOM CTA BUTTON ================= */}
         <div className="mt-16 sm:mt-20 flex justify-center">

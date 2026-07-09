@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { PenTool, Instagram, Target, Monitor, Video, Store, ArrowUpRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { MobileHorizontalScroller } from './MobileHorizontalScroller';
 
 export default function ServicesSection() {
   const navigate = useNavigate();
@@ -148,7 +149,7 @@ export default function ServicesSection() {
         </div>
 
         {/* ================= SERVICES GRID ================= */}
-        <div className="mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <MobileHorizontalScroller className="mt-12 md:mt-20 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 lg:gap-8">
           {services.map((svc, idx) => {
             const Icon = svc.icon;
             
@@ -317,7 +318,7 @@ export default function ServicesSection() {
               </motion.div>
             );
           })}
-        </div>
+        </MobileHorizontalScroller>
 
         {/* ================= BOTTOM CTA ================= */}
         <div className="mt-24 sm:mt-28 flex flex-col items-center justify-center text-center">
@@ -337,7 +338,7 @@ export default function ServicesSection() {
             </span>
 
             {/* Premium rounded gradient button */}
-            <a href="#cta-section" className="group mt-8 relative px-8 py-4 rounded-full bg-gradient-to-r from-[#2563FF] to-[#A855F7] text-white text-[15px] font-bold flex items-center gap-2.5 overflow-hidden shadow-[0_10px_30px_rgba(109,40,255,0.3)] hover:shadow-[0_15px_40px_rgba(168,85,247,0.5)] transition-all duration-300">
+            <a href="#cta-section" className="group mt-8 relative px-5 sm:px-8 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-[#2563FF] to-[#A855F7] text-white text-[13px] sm:text-[15px] font-bold flex justify-center items-center gap-2 sm:gap-2.5 overflow-hidden shadow-[0_10px_30px_rgba(109,40,255,0.3)] hover:shadow-[0_15px_40px_rgba(168,85,247,0.5)] transition-all duration-300 w-[90vw] sm:w-auto max-w-[300px] sm:max-w-none">
               <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <span>Let's Build Your Brand</span>
               <ArrowUpRight className="w-4.5 h-4.5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-200" />

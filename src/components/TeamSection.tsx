@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { MobileHorizontalScroller } from './MobileHorizontalScroller';
 import { ChevronLeft, ChevronRight, Linkedin, Instagram, Twitter, Users, Award, Rocket, Heart } from 'lucide-react';
 
 import snehaPortrait from '../assets/images/sneha_sharma_portrait_1782673477953.jpg';
@@ -194,9 +195,23 @@ export default function TeamSection() {
         </div>
 
         {/* ================= TEAM CAROUSEL / SLIDER ================= */}
-        <div className="relative flex flex-col items-center justify-center py-8 min-h-[520px] w-full">
+        {/* Desktop 3D Carousel */}
+        <div className="flex relative flex-col items-center justify-center py-8 min-h-[520px] w-full">
           
-          <div className="relative w-full overflow-visible flex items-center justify-center gap-4 sm:gap-6 md:gap-8 max-w-5xl">
+          <motion.div 
+            className="relative w-full overflow-visible flex items-center justify-center gap-4 sm:gap-6 md:gap-8 max-w-5xl cursor-grab active:cursor-grabbing"
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.2}
+            onDragEnd={(e, { offset, velocity }) => {
+              const swipe = offset.x;
+              if (swipe < -50) {
+                handleNext();
+              } else if (swipe > 50) {
+                handlePrev();
+              }
+            }}
+          >
             {team.map((member, idx) => {
               const pos = getSlidePosition(idx);
               const isActive = pos === 0;
@@ -218,9 +233,9 @@ export default function TeamSection() {
               } else if (isNext) {
                 visibleClass = "flex lg:flex z-20 scale-90 opacity-40 blur-[1px] hover:opacity-60 cursor-pointer";
               } else if (isFarLeft) {
-                visibleClass = "hidden md:flex z-10 scale-80 opacity-15 blur-[2px] cursor-pointer";
+                visibleClass = "hidden sm:flex z-10 scale-80 opacity-15 blur-[2px] cursor-pointer";
               } else if (isFarRight) {
-                visibleClass = "hidden md:flex z-10 scale-80 opacity-15 blur-[2px] cursor-pointer";
+                visibleClass = "hidden sm:flex z-10 scale-80 opacity-15 blur-[2px] cursor-pointer";
               }
 
               return (
@@ -315,7 +330,7 @@ export default function TeamSection() {
                 </motion.div>
               );
             })}
-          </div>
+          </motion.div>
 
           {/* Bottom Slider Navigation arrows */}
           <div className="flex items-center gap-5 mt-12">

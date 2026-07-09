@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { MobileHorizontalScroller } from './MobileHorizontalScroller';
 import { Check, Sparkles, Rocket, TrendingUp, Crown, Shield, ArrowRight } from 'lucide-react';
 
 export default function PricingSection() {
@@ -203,7 +204,7 @@ export default function PricingSection() {
         </div>
 
         {/* ================= PRICING CARDS GRID ================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch mb-20">
+        <MobileHorizontalScroller className="md:grid lg:grid-cols-3 md:gap-8 items-stretch mb-20" mobileGap="gap-6" mobileItemWidth="w-[85vw] sm:w-[60vw]">
           {plans.map((plan, index) => {
             const displayPrice = billingPeriod === 'monthly' ? plan.priceMonthly : plan.priceYearly;
             const IconComponent = plan.icon;
@@ -301,7 +302,7 @@ export default function PricingSection() {
               </motion.div>
             );
           })}
-        </div>
+        </MobileHorizontalScroller>
 
         {/* ================= BOTTOM INFO BAR ================= */}
         <motion.div

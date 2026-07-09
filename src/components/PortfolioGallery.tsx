@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useMotionValue, animate } from 'motion/react';
 import { X, ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
 import { ServiceData } from '../data/services';
+import { MobileHorizontalScroller } from './MobileHorizontalScroller';
 
 interface ExtendedPortfolioItem {
   title: string;
@@ -52,18 +53,40 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
     };
   }, [selectedIndex]);
 
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [dragConstraints, setDragConstraints] = useState({ left: 0, right: 0 });
+  const x = useMotionValue(0);
+
+  useEffect(() => {
+    const updateConstraints = () => {
+      if (carouselRef.current && trackRef.current) {
+        setDragConstraints({
+          right: 0,
+          left: Math.min(0, carouselRef.current.offsetWidth - trackRef.current.offsetWidth)
+        });
+      }
+    };
+    
+    updateConstraints();
+    const timeout = setTimeout(updateConstraints, 200);
+    window.addEventListener('resize', updateConstraints);
+    return () => {
+      clearTimeout(timeout);
+      window.removeEventListener('resize', updateConstraints);
+    };
+  }, []);
 
   const scrollLeft = () => {
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollBy({ left: -600, behavior: 'smooth' });
-    }
+    const currentX = x.get();
+    const newX = Math.min(currentX + 600, dragConstraints.right);
+    animate(x, newX, { type: 'spring', bounce: 0.1, duration: 0.8 });
   };
 
   const scrollRight = () => {
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollBy({ left: 600, behavior: 'smooth' });
-    }
+    const currentX = x.get();
+    const newX = Math.max(currentX - 600, dragConstraints.left);
+    animate(x, newX, { type: 'spring', bounce: 0.1, duration: 0.8 });
   };
 
   if (!portfolio.length) return null;
@@ -75,7 +98,7 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
       <div className="absolute top-1/2 left-1/4 w-[500px] h-[500px] bg-brand-blue/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute top-1/3 right-1/4 w-[400px] h-[400px] bg-brand-purple/5 rounded-full blur-[100px] pointer-events-none" />
 
-      <div className="max-w-[100vw] mx-auto relative z-10">
+      <div className="w-full mx-auto relative z-10">
         
         {/* Header */}
         <div className="text-center mb-10 px-4 sm:px-6 lg:px-8">
@@ -133,14 +156,58 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
         </div>
 
         {/* Horizontal Scroll Grid */}
-        <div className="mt-12 w-full relative">
+        {/* Mobile Swipeable Gallery */}
+        <div className="md:hidden mt-10 w-full">
+          <MobileHorizontalScroller mobileItemWidth="w-[85vw]" mobileGap="gap-4">
+            {portfolio.map((item, idx) => (
+              <div
+                key={idx}
+                onClick={() => setSelectedIndex(idx)}
+                className="group relative shrink-0 snap-center w-full aspect-[4/5] sm:aspect-[3/4] rounded-3xl sm:rounded-[32px] overflow-hidden bg-[#0A0A0A] shadow-[0_15px_30px_rgba(0,0,0,0.4)] cursor-pointer"
+              >
+                <div className="absolute inset-0 w-full h-full">
+                  <img src={item.image} alt={item.title} className="w-full h-full object-cover" loading="lazy" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80" />
+                </div>
+                <div className="absolute top-0 left-0 right-0 p-6 flex items-start justify-between z-10">
+                  <div className="inline-flex px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase border border-white/10 backdrop-blur-md bg-black/40 text-white shadow-lg" style={{ color: service.color }}>
+                    {item.category}
+                  </div>
+                  <div className="w-10 h-10 rounded-full border border-white/20 bg-black/40 backdrop-blur-md flex items-center justify-center text-white">
+                    <ArrowUpRight className="w-5 h-5" />
+                  </div>
+                </div>
+                <div className="absolute bottom-0 left-0 right-0 p-6 z-10 flex flex-col justify-end">
+                  <h3 className="font-display font-extrabold tracking-tight text-white text-3xl mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-zinc-300 text-xs leading-relaxed line-clamp-2">
+                    {item.overview || "A comprehensive engagement focused on delivering premium results through strategic execution and meticulous attention to detail."}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </MobileHorizontalScroller>
+        </div>
+
+        {/* Desktop Framer Motion Gallery */}
+        <div className="hidden md:block mt-12 w-full relative">
           <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-24 bg-gradient-to-r from-[#030303] to-transparent z-10 pointer-events-none" />
           <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-24 bg-gradient-to-l from-[#030303] to-transparent z-10 pointer-events-none" />
 
-          <div 
-            ref={scrollContainerRef}
-            className="flex overflow-x-auto snap-x snap-mandatory gap-6 sm:gap-10 px-4 sm:px-[10vw] pb-16 pt-4 hide-scrollbar"
-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+          <div ref={carouselRef} className="w-full relative overflow-hidden">
+          {/* Edge Gradients for smooth fade out */}
+          <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-32 bg-gradient-to-r from-[#030303] to-transparent z-10 pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-32 bg-gradient-to-l from-[#030303] to-transparent z-10 pointer-events-none" />
+
+          <motion.div 
+            ref={trackRef}
+            drag="x"
+            dragConstraints={dragConstraints}
+            dragElastic={0.15}
+            dragTransition={{ bounceStiffness: 600, bounceDamping: 20 }}
+            style={{ x }}
+            className="flex gap-6 sm:gap-12 px-6 sm:px-[10vw] pb-16 pt-4 cursor-grab active:cursor-grabbing w-max"
           >
             {portfolio.map((item, idx) => (
               <motion.div
@@ -150,7 +217,7 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.8, delay: idx * 0.1, ease: "easeOut" }}
                 onClick={() => setSelectedIndex(idx)}
-                className="group relative shrink-0 snap-center w-[85vw] sm:w-[500px] lg:w-[600px] aspect-[4/5] rounded-[32px] bg-[#0A0A0A] border border-white/10 overflow-hidden cursor-pointer hover:border-white/30 hover:shadow-[0_30px_80px_rgba(0,0,0,0.8)] transition-all duration-700"
+                className="group relative shrink-0 snap-center w-[80vw] md:w-[500px] lg:w-[600px] aspect-[4/5] rounded-[32px] bg-[#0A0A0A] border border-white/10 overflow-hidden cursor-pointer hover:border-white/30 hover:shadow-[0_30px_80px_rgba(0,0,0,0.8)] transition-all duration-700"
               >
                 {/* Image Background */}
                 <div className="absolute inset-0 w-full h-full">
@@ -195,8 +262,9 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
                 <div className="absolute inset-0 rounded-[32px] border border-white/0 group-hover:border-white/10 pointer-events-none transition-colors duration-500" />
               </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
+      </div>
       </div>
 
       {/* Full Screen Modal */}

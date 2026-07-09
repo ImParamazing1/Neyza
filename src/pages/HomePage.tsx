@@ -54,7 +54,7 @@ export default function App() {
 
       {/* Hero section content area */}
       <main 
-        className="relative flex-1 flex flex-col justify-center px-4 sm:px-6 lg:px-8 pt-32 pb-12 lg:pt-40 lg:pb-20 z-10 bg-cover bg-center bg-no-repeat"
+        className="relative flex-1 flex flex-col justify-center px-4 sm:px-6 lg:px-8 pt-24 pb-8 lg:pt-40 lg:pb-20 z-10 bg-cover bg-center bg-no-repeat"
         style={{ 
           backgroundImage: 'url("https://lh3.googleusercontent.com/d/1Sp0_6zs3QTrfTcJY61efNLiENqnFpdvG")' 
         }}
@@ -65,7 +65,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto w-full flex flex-col justify-center relative z-10">
           
           {/* Main Grid layout */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
             
             {/* Left Content Column (Hero text, CTA, and social proofs) */}
             <div className="lg:col-span-8 flex flex-col text-left">
@@ -87,7 +87,7 @@ export default function App() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="mt-6 font-display text-[42px] sm:text-[56px] lg:text-[72px] font-extrabold tracking-[-0.03em] leading-[1.08] text-white"
+                className="mt-3 sm:mt-6 font-display text-[42px] sm:text-[56px] lg:text-[72px] font-extrabold tracking-[-0.03em] leading-[1.08] text-white"
               >
                 We Build Brands <br />
                 That Grow &amp; <br />
@@ -101,7 +101,7 @@ export default function App() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.25 }}
-                className="mt-6 text-zinc-400 text-[15px] sm:text-[17px] leading-relaxed w-[548px] max-w-full font-normal"
+                className="mt-3 sm:mt-6 text-zinc-400 text-[15px] sm:text-[17px] leading-relaxed w-[548px] max-w-full font-normal"
               >
                 From powerful branding to performance marketing, we help businesses stand out, connect deeply, and grow consistently.
               </motion.p>
@@ -111,7 +111,7 @@ export default function App() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.35 }}
-                className="mt-10 flex flex-wrap items-center gap-6"
+                className="mt-6 sm:mt-10 flex flex-wrap items-center gap-4 sm:gap-6"
               >
                 <PrimaryPremiumButton onClick={() => handleScroll('#services-section')} />
                 <SecondaryPremiumButton onClick={() => handleScroll('#projects-section')} />
@@ -122,7 +122,7 @@ export default function App() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.45 }}
-                className="flex flex-col sm:flex-row items-start sm:items-center gap-5 mt-14 pt-8 border-t border-white/5 max-w-sm sm:max-w-none relative"
+                className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-5 mt-8 sm:mt-14 pt-6 sm:pt-8 border-t border-white/5 max-w-sm sm:max-w-none relative"
               >
                 {/* Decorative glowing top border line */}
                 <div className="absolute top-0 left-0 w-32 h-[1px] bg-gradient-to-r from-[#2563FF] via-[#A855F7] to-transparent opacity-50" />

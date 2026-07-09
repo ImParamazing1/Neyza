@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useInView } from 'motion/react';
 import { Target, Zap, TrendingUp, Sparkles } from 'lucide-react';
+import { LogoMarquee } from './LogoMarquee';
 
 const CountUp = ({ value, duration = 2000 }: { value: string; duration?: number }) => {
   const [count, setCount] = useState(0);
@@ -59,15 +60,15 @@ export default function TrustedBanner() {
         {/* Animated gradient border effect sweeping across */}
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#A855F7]/30 to-transparent translate-x-[-150%] group-hover:translate-x-[150%] transition-transform duration-[1.5s] ease-in-out pointer-events-none" />
         
-        <div className="relative rounded-[2.25rem] bg-gradient-to-b from-white/[0.04] to-transparent border border-white/[0.03] p-8 lg:p-12 flex flex-col xl:flex-row items-center justify-between gap-12 overflow-hidden backdrop-blur-2xl">
+        <div className="relative rounded-[2.25rem] bg-gradient-to-b from-white/[0.04] to-transparent border border-white/[0.03] p-4 lg:p-6 xl:p-6 flex flex-col xl:flex-row items-center justify-between gap-4 xl:gap-6 overflow-hidden backdrop-blur-2xl">
           
           {/* Ambient Background Glows */}
           <div className="absolute top-0 left-1/4 -translate-y-1/2 w-96 h-96 bg-[#A855F7]/10 rounded-full blur-[100px] pointer-events-none" />
           <div className="absolute bottom-0 right-1/4 translate-y-1/2 w-96 h-96 bg-[#2563FF]/10 rounded-full blur-[100px] pointer-events-none" />
 
           {/* Left side: Trusted Brands */}
-          <div className="flex flex-col gap-8 w-full xl:w-7/12 relative z-10">
-            <div className="flex items-center gap-3">
+          <div className="flex flex-col xl:flex-row items-start xl:items-center gap-6 xl:gap-8 w-full relative z-10">
+            <div className="flex items-center gap-3 shrink-0">
               <div className="relative flex items-center justify-center w-8 h-8 rounded-full bg-white/5 border border-white/10">
                  <div className="absolute inset-0 rounded-full animate-ping bg-[#A855F7]/20 opacity-75 duration-1000" />
                  <Sparkles className="w-4 h-4 text-[#A855F7]" />
@@ -77,55 +78,13 @@ export default function TrustedBanner() {
               </h3>
             </div>
             
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-              {/* Premium Logo Pills */}
-              {brands.map((brand) => (
-                <motion.div
-                  key={brand.name}
-                  whileHover={{ y: -3, scale: 1.03 }}
-                  className={`group/brand flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/[0.02] border border-white/[0.06] text-zinc-500 cursor-pointer transition-all duration-300 ${brand.highlight}`}
-                >
-                  {brand.icon && (
-                    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                      {brand.icon}
-                    </svg>
-                  )}
-                  <span className={`font-sans text-[15px] tracking-tight ${brand.textClass}`}>{brand.name}</span>
-                </motion.div>
-              ))}
+            
+            <div className="w-full xl:w-auto xl:mx-0 xl:-mr-6 xl:flex-1 xl:min-w-0 overflow-hidden">
+              <LogoMarquee items={brands} speed="slow" />
             </div>
           </div>
 
-          {/* Divider */}
-          <div className="hidden xl:block w-px h-32 bg-gradient-to-b from-white/0 via-white/10 to-white/0" />
-          <div className="block xl:hidden w-full h-px bg-gradient-to-r from-white/0 via-white/10 to-white/0" />
-
-          {/* Right side: Key highlights */}
-          <div className="flex flex-col sm:flex-row gap-8 sm:gap-10 xl:gap-14 w-full xl:w-auto relative z-10 justify-center xl:justify-end">
-            {highlights.map((item) => (
-              <div key={item.label} className="flex flex-col sm:flex-row items-center sm:items-start gap-4 relative group cursor-default text-center sm:text-left">
-                 {/* Icon container */}
-                 <div className={`w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 border border-white/10 relative overflow-hidden transition-colors duration-500 ${item.bg}`}>
-                    <div className="absolute inset-0 opacity-50 bg-gradient-to-br from-white/20 to-transparent pointer-events-none" />
-                    <div className="relative z-10 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-500 ease-out">
-                      {item.icon}
-                    </div>
-                 </div>
-
-                 {/* Text Content */}
-                 <div className="flex flex-col pt-1">
-                    <span className="font-display font-black text-3xl text-white tracking-tight leading-none drop-shadow-md">
-                      <CountUp value={item.value} />
-                    </span>
-                    <span className="text-[11px] text-zinc-400 font-bold tracking-wider mt-2 uppercase">
-                      {item.label}
-                    </span>
-                 </div>
-              </div>
-            ))}
-          </div>
-
-        </div>
+                  </div>
       </div>
     </motion.div>
   );

@@ -1,19 +1,22 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
-import { ArrowUpRight, X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
+import { motion, AnimatePresence, useMotionValue, animate } from 'motion/react';
+import { MobileHorizontalScroller } from './MobileHorizontalScroller';
+import { ArrowUpRight, X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export default function ProjectsSection() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   
-  // Premium, realistic images
+  // Premium, realistic images and detailed case studies
   const projects = [
     {
       id: "luxora",
-      category: "Brand Identity • 2026",
+      year: "2026",
+      services: ["Brand Identity", "Packaging", "Art Direction"],
+      category: "Brand Identity",
       name: "LUXORA",
       title: "Luxury Brand Identity",
       desc: "Created a complete premium visual identity, logo system, typography, packaging, and brand guidelines for a luxury lifestyle company.",
-      image: "https://images.unsplash.com/photo-1549490349-8643362247b5?q=80&w=1400&auto=format&fit=crop",
+      image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1600&auto=format&fit=crop",
       overview: "Luxora approached us to completely reimagine their brand identity for a modern, digital-first luxury market. The goal was to create a visual language that spoke to heritage while feeling unequivocally contemporary.",
       challenge: "The luxury lifestyle market is heavily saturated. Luxora needed to stand out without resorting to flashy, trend-chasing design. They required a timeless system that worked flawlessly across digital platforms and physical packaging.",
       solution: "We developed a minimalist yet highly structural visual identity. By relying on bespoke typography, ample negative space, and a restrained color palette, we created a brand system that feels both exclusive and accessible. The packaging was redesigned using sustainable, premium materials.",
@@ -30,11 +33,13 @@ export default function ProjectsSection() {
     },
     {
       id: "urbanspace",
-      category: "Website Design • 2026",
+      year: "2025",
+      services: ["Web Design", "Development", "3D Rendering"],
+      category: "Website Design",
       name: "URBANSPACE",
       title: "Premium Real Estate",
       desc: "Designed and developed a premium high-converting real estate website with modern UI, smooth interactions, and responsive layouts.",
-      image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1400&auto=format&fit=crop",
+      image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1600&auto=format&fit=crop",
       overview: "UrbanSpace needed a digital platform that matched the premium quality of their real estate developments. We built a high-performance, immersive website.",
       challenge: "Showcasing properties effectively online while maintaining fast load times and an intuitive user experience across all devices.",
       solution: "Implemented a headless architecture with seamless page transitions, interactive property maps, and high-resolution image optimization.",
@@ -50,12 +55,14 @@ export default function ProjectsSection() {
       badgeText: "text-[#A855F7]",
     },
     {
-      id: "fitfuel",
-      category: "Creative Direction • 2026",
+      id: "neovision",
+      year: "2026",
+      services: ["Creative Direction", "CGI", "Campaign"],
+      category: "Creative Direction",
       name: "NEO VISION",
-      title: "Creative Direction",
+      title: "Visionary Campaign",
       desc: "Designed a premium product launch campaign, digital assets, and physical installations that captivated audiences globally.",
-      image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1400&auto=format&fit=crop",
+      image: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?q=80&w=1600&auto=format&fit=crop",
       overview: "Neo Vision required a fresh, dynamic creative presence to launch their new line of high-tech eyewear.",
       challenge: "Cutting through the noise in the highly competitive tech-fashion space and building genuine community engagement.",
       solution: "Developed a bold, high-contrast visual style for social content, combining educational posts with high-energy video content.",
@@ -72,11 +79,13 @@ export default function ProjectsSection() {
     },
     {
       id: "chronix",
-      category: "Digital Experience • 2026",
+      year: "2025",
+      services: ["Digital Experience", "WebGL", "UX/UI"],
+      category: "Digital Experience",
       name: "CHRONIX",
-      title: "Digital Immersive Web",
+      title: "Immersive Showroom",
       desc: "Created a high-end digital showroom for luxury timepieces with WebGL interactions and seamless user flows.",
-      image: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?q=80&w=1400&auto=format&fit=crop",
+      image: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?q=80&w=1600&auto=format&fit=crop",
       overview: "Chronix Watches needed to scale their customer acquisition profitably through a digital showroom without discounting their premium brand.",
       challenge: "High CPA and low conversion rates on previous campaigns. Needed an immersive WebGL experience to target high-intent luxury buyers effectively.",
       solution: "Implemented a full-funnel strategy with compelling WebGL creatives, 3D models, and highly optimized landing pages.",
@@ -125,103 +134,165 @@ export default function ProjectsSection() {
   }, [selectedIndex]);
 
   // Horizontal scroll container reference
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [dragConstraints, setDragConstraints] = useState({ left: 0, right: 0 });
+  const x = useMotionValue(0);
+
+  useEffect(() => {
+    const updateConstraints = () => {
+      if (carouselRef.current && trackRef.current) {
+        setDragConstraints({
+          right: 0,
+          left: Math.min(0, carouselRef.current.offsetWidth - trackRef.current.offsetWidth)
+        });
+      }
+    };
+    
+    updateConstraints();
+    // Slight delay to ensure fonts/images are laid out
+    const timeout = setTimeout(updateConstraints, 200);
+    window.addEventListener('resize', updateConstraints);
+    return () => {
+      clearTimeout(timeout);
+      window.removeEventListener('resize', updateConstraints);
+    };
+  }, []);
 
   const scrollLeft = () => {
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollBy({ left: -600, behavior: 'smooth' });
-    }
+    const currentX = x.get();
+    const newX = Math.min(currentX + 600, dragConstraints.right);
+    animate(x, newX, { type: 'spring', bounce: 0.1, duration: 0.8 });
   };
 
   const scrollRight = () => {
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollBy({ left: 600, behavior: 'smooth' });
-    }
+    const currentX = x.get();
+    const newX = Math.max(currentX - 600, dragConstraints.left);
+    animate(x, newX, { type: 'spring', bounce: 0.1, duration: 0.8 });
   };
 
   return (
-    <section id="projects-section" className="relative w-full bg-[#050505] text-white py-24 lg:py-32 overflow-hidden z-20 border-t border-white/5">
+    <section id="projects-section" className="relative w-full bg-[#030303] text-white py-24 lg:py-32 overflow-hidden z-20 border-t border-white/5">
       
-      {/* 1. Thin low-opacity square grid overlay */}
+      {/* 1. Subtle background grid & glowing orbs */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.012)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.012)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-[#2563FF]/5 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-[#A855F7]/5 rounded-full blur-[150px] pointer-events-none" />
 
-      {/* 2. Soft ambient lighting overlays */}
-      <div className="absolute top-1/4 left-1/10 w-[600px] h-[600px] bg-[#2563FF]/4 rounded-full blur-[150px] pointer-events-none animate-pulse" style={{ animationDuration: '12s' }} />
-      <div className="absolute bottom-1/3 right-1/10 w-[600px] h-[600px] bg-[#A855F7]/4 rounded-full blur-[150px] pointer-events-none animate-pulse" style={{ animationDuration: '16s' }} />
-
-      <div className="max-w-[100vw] mx-auto relative z-10">
+      <div className="w-full mx-auto relative z-10">
         
-        {/* ================= TOP BADGE & HEADER ================= */}
-        <div className="flex flex-col items-center text-center px-4 sm:px-6 lg:px-8">
-          
-          <motion.div
-            initial={{ opacity: 0, y: -15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex"
-          >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
-              <span className="text-xs font-semibold tracking-wider text-[#A855F7]">✦</span>
-              <span className="text-[11px] font-bold tracking-[0.2em] text-zinc-300 uppercase">
-                FEATURED PROJECTS
-              </span>
+        {/* ================= TOP HEADER ================= */}
+        <div className="flex flex-col px-4 sm:px-6 lg:px-12 xl:px-20 mb-16 lg:mb-24">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+            <div className="max-w-3xl">
+              <motion.div
+                initial={{ opacity: 0, y: -15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+                className="inline-flex mb-8"
+              >
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md">
+                  <span className="text-xs font-semibold tracking-wider text-[#2563FF]">✦</span>
+                  <span className="text-[11px] font-bold tracking-[0.2em] text-zinc-300 uppercase">
+                    SELECTED WORKS
+                  </span>
+                </div>
+              </motion.div>
+
+              <motion.h2
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7, delay: 0.1 }}
+                className="font-display text-[50px] sm:text-[70px] lg:text-[85px] font-extrabold tracking-tight leading-[1.05] text-white"
+              >
+                Creating {" "}
+                <span className="font-serif italic font-normal text-zinc-400">
+                  Digital
+                </span>
+                <br />
+                Masterpieces.
+              </motion.h2>
             </div>
-          </motion.div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="mt-8 font-display text-[44px] sm:text-[60px] lg:text-[68px] font-extrabold tracking-tight leading-[1.1] text-white"
-          >
-            Our Work{" "}
-            <span className="font-serif italic font-normal bg-gradient-to-r from-[#2563FF] via-[#6D28FF] to-[#A855F7] bg-clip-text text-transparent select-none drop-shadow-[0_0_20px_rgba(109,40,255,0.255)]">
-              Speaks
-            </span>
-            <br />
-            Before We Do.
-          </motion.h2>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-10 flex items-center justify-between w-full max-w-7xl mx-auto"
-          >
-            <p className="text-[#A8A8B3] text-[15px] sm:text-[17px] leading-relaxed max-w-lg text-left font-normal hidden md:block">
-              Every project reflects our commitment to strategy, creativity, and measurable business growth. Scroll to explore.
-            </p>
-            
-            <div className="flex items-center gap-3 ml-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+              className="flex items-center gap-4"
+            >
               <button 
                 onClick={scrollLeft}
-                className="w-12 h-12 rounded-full border border-white/10 bg-white/5 backdrop-blur-md flex items-center justify-center text-white hover:bg-white/10 hover:border-white/20 transition-all duration-300"
+                className="group w-14 h-14 rounded-full border border-white/20 bg-transparent flex items-center justify-center text-white hover:bg-white hover:text-black transition-all duration-300"
               >
-                <ChevronLeft className="w-5 h-5" />
+                <ChevronLeft className="w-6 h-6 group-hover:-translate-x-1 transition-transform duration-300" />
               </button>
               <button 
                 onClick={scrollRight}
-                className="w-12 h-12 rounded-full border border-white/10 bg-white/5 backdrop-blur-md flex items-center justify-center text-white hover:bg-white/10 hover:border-white/20 transition-all duration-300"
+                className="group w-14 h-14 rounded-full border border-white/20 bg-transparent flex items-center justify-center text-white hover:bg-white hover:text-black transition-all duration-300"
               >
-                <ChevronRight className="w-5 h-5" />
+                <ChevronRight className="w-6 h-6 group-hover:translate-x-1 transition-transform duration-300" />
               </button>
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
         </div>
 
-        {/* ================= HORIZONTAL SCROLL GRID ================= */}
-        <div className="mt-12 w-full relative">
-          {/* Edge Gradients for smooth fade out */}
-          <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-24 bg-gradient-to-r from-[#050505] to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-24 bg-gradient-to-l from-[#050505] to-transparent z-10 pointer-events-none" />
+        {/* ================= HORIZONTAL SCROLL GRID (AWWWARDS STYLE) ================= */}
+        {/* Mobile Swipeable Gallery */}
+        <div className="md:hidden w-full">
+          <MobileHorizontalScroller mobileItemWidth="w-[85vw]" mobileGap="gap-4">
+            {projects.map((proj, idx) => (
+              <div
+                key={proj.id}
+                onClick={() => setSelectedIndex(idx)}
+                className="group relative shrink-0 snap-center w-full aspect-[4/5] sm:aspect-[3/4] rounded-3xl sm:rounded-[40px] bg-[#0A0A0A] overflow-hidden cursor-pointer shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+              >
+                <div className="absolute inset-0 w-full h-full overflow-hidden bg-[#111]">
+                  <img src={proj.image} alt={proj.title} className="w-full h-full object-cover" loading="lazy" />
+                  <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/90 opacity-90" />
+                  <div className="absolute inset-0 bg-black/20 mix-blend-overlay" />
+                </div>
+                <div className="absolute top-0 left-0 right-0 p-6 flex justify-between items-start z-10">
+                  <span className="font-mono text-xs font-medium tracking-widest text-white/70">NO. 0{idx + 1}</span>
+                  <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white shadow-lg">
+                    <ArrowUpRight className="w-5 h-5" />
+                  </div>
+                </div>
+                <div className="absolute bottom-0 left-0 right-0 p-6 z-10 flex flex-col justify-end">
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {proj.services.map((service, i) => (
+                      <span key={i} className="px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[9px] font-bold tracking-wider text-white uppercase">{service}</span>
+                    ))}
+                  </div>
+                  <h3 className="font-display text-3xl font-extrabold text-white tracking-tighter leading-none mb-2">{proj.title}</h3>
+                  <p className="text-zinc-300 text-xs leading-relaxed line-clamp-2">{proj.desc}</p>
+                </div>
+              </div>
+            ))}
+          </MobileHorizontalScroller>
+        </div>
 
-          <div 
-            ref={scrollContainerRef}
-            className="flex overflow-x-auto snap-x snap-mandatory gap-6 sm:gap-10 px-4 sm:px-[10vw] pb-16 pt-4 hide-scrollbar"
-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+        {/* Desktop Framer Motion Gallery */}
+        <div className="hidden md:block w-full relative">
+          {/* Edge Gradients for smooth fade out */}
+          <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-32 bg-gradient-to-r from-[#030303] to-transparent z-10 pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-32 bg-gradient-to-l from-[#030303] to-transparent z-10 pointer-events-none" />
+
+          <div ref={carouselRef} className="w-full relative overflow-hidden">
+          {/* Edge Gradients for smooth fade out */}
+          <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-32 bg-gradient-to-r from-[#030303] to-transparent z-10 pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-32 bg-gradient-to-l from-[#030303] to-transparent z-10 pointer-events-none" />
+
+          <motion.div 
+            ref={trackRef}
+            drag="x"
+            dragConstraints={dragConstraints}
+            dragElastic={0.15}
+            dragTransition={{ bounceStiffness: 600, bounceDamping: 20 }}
+            style={{ x }}
+            className="flex gap-6 sm:gap-12 px-6 sm:px-[10vw] pb-16 pt-4 cursor-grab active:cursor-grabbing w-max"
           >
             {projects.map((proj, idx) => (
               <motion.div
@@ -231,62 +302,71 @@ export default function ProjectsSection() {
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.8, delay: idx * 0.1, ease: "easeOut" }}
                 onClick={() => setSelectedIndex(idx)}
-                className="group relative shrink-0 snap-center w-[85vw] sm:w-[500px] lg:w-[600px] aspect-[4/5] sm:aspect-[4/5] rounded-[32px] bg-[#0B0B14] border border-white/10 overflow-hidden cursor-pointer hover:border-white/30 hover:shadow-[0_30px_80px_rgba(0,0,0,0.8)] transition-all duration-700"
+                className="group relative shrink-0 snap-center w-[80vw] md:w-[500px] lg:w-[650px] aspect-[4/5] sm:aspect-[3/4] rounded-3xl sm:rounded-[40px] bg-[#0A0A0A] overflow-hidden cursor-pointer hover:shadow-[0_40px_100px_rgba(0,0,0,0.5)] transition-all duration-700"
               >
                 {/* Image Background */}
-                <div className="absolute inset-0 w-full h-full">
+                <div className="absolute inset-0 w-full h-full overflow-hidden bg-[#111]">
                   <img
                     src={proj.image}
                     alt={proj.title}
-                    className="w-full h-full object-cover transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-110"
+                    className="w-full h-full object-cover transition-transform duration-[2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110"
                     loading="lazy"
                   />
-                  {/* Premium Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500" />
+                  {/* Premium Gradient Overlays */}
+                  <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/90 opacity-90 transition-opacity duration-700 group-hover:opacity-70" />
+                  <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-700 mix-blend-overlay" />
                 </div>
                 
-                {/* Content Overlay */}
-                <div className="absolute inset-0 p-8 sm:p-10 flex flex-col justify-between">
-                  {/* Top: Category & View Button */}
-                  <div className="flex items-start justify-between w-full translate-y-[-10px] opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-100">
-                    <div className="inline-flex px-4 py-1.5 rounded-full text-[11px] font-bold tracking-widest uppercase border border-white/10 backdrop-blur-md bg-black/40 text-white shadow-lg">
-                      {proj.category}
-                    </div>
-
-                    <div className="w-12 h-12 rounded-full bg-white text-black flex items-center justify-center shrink-0 shadow-xl scale-90 group-hover:scale-100 transition-transform duration-500">
-                      <ArrowUpRight className="w-5 h-5 group-hover:rotate-45 transition-transform duration-300" />
-                    </div>
+                {/* Top Overlay: Number & Arrow */}
+                <div className="absolute top-0 left-0 right-0 p-8 sm:p-10 flex justify-between items-start z-10">
+                  <div className="relative h-6 overflow-hidden min-w-[80px]">
+                    <span className="absolute inset-0 font-mono text-sm sm:text-base font-medium tracking-widest text-white/50 group-hover:-translate-y-full transition-transform duration-500 ease-in-out">
+                      NO. 0{idx + 1}
+                    </span>
+                    <span className="absolute inset-0 font-mono text-sm sm:text-base font-medium tracking-widest text-white translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-in-out">
+                      {proj.year}
+                    </span>
                   </div>
+                  
+                  <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white group-hover:bg-white group-hover:text-black group-hover:scale-110 transition-all duration-500">
+                    <ArrowUpRight className="w-6 h-6 transform group-hover:rotate-45 transition-transform duration-500" />
+                  </div>
+                </div>
 
-                  {/* Bottom: Title & Details */}
-                  <div className="translate-y-4 group-hover:translate-y-0 transition-transform duration-700 ease-out">
-                    <h3 className="font-display font-extrabold tracking-tight text-white text-3xl sm:text-4xl lg:text-5xl mb-4 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-zinc-400 transition-all duration-500">
-                      {proj.title}
-                    </h3>
-                    
-                    <div className="h-0 opacity-0 group-hover:h-auto group-hover:opacity-100 group-hover:mt-4 transition-all duration-500 ease-out overflow-hidden">
-                      <p className="text-zinc-300 text-sm sm:text-base leading-relaxed line-clamp-3">
+                {/* Bottom Overlay: Title & Details */}
+                <div className="absolute bottom-0 left-0 right-0 p-8 sm:p-10 z-10 flex flex-col justify-end">
+                  
+                  {/* Services Tags */}
+                  <div className="flex flex-wrap gap-2 mb-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-700 ease-out">
+                    {proj.services.map((service, i) => (
+                      <span key={i} className="px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[10px] sm:text-xs font-bold tracking-wider text-white uppercase">
+                        {service}
+                      </span>
+                    ))}
+                  </div>
+                  
+                  {/* Title */}
+                  <h3 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tighter leading-none mb-4 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-zinc-400 transition-all duration-500">
+                    {proj.title}
+                  </h3>
+                  
+                  {/* Expandable Description */}
+                  <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-700 ease-in-out opacity-0 group-hover:opacity-100">
+                    <div className="overflow-hidden">
+                      <p className="text-zinc-300 text-sm sm:text-base leading-relaxed max-w-md pt-2">
                         {proj.desc}
                       </p>
-                      <div className="flex flex-wrap gap-2 mt-5">
-                        {proj.technologies.slice(0, 3).map((tech, i) => (
-                          <span key={i} className="px-3 py-1 bg-white/10 border border-white/5 rounded-full text-xs font-medium text-zinc-300 backdrop-blur-sm">
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
                     </div>
                   </div>
                 </div>
                 
                 {/* Inner Glow Border */}
-                <div className="absolute inset-0 rounded-[32px] border border-white/0 group-hover:border-white/10 pointer-events-none transition-colors duration-500" />
+                <div className="absolute inset-0 rounded-3xl sm:rounded-[40px] border-[1.5px] border-white/0 group-hover:border-white/20 pointer-events-none transition-colors duration-700" />
               </motion.div>
             ))}
-          </div>
-
+          </motion.div>
         </div>
-
+      </div>
       </div>
 
       {/* ================= FULL SCREEN MODAL ================= */}
