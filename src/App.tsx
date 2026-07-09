@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import React, { useEffect, Suspense } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
 import HomePage from './pages/HomePage';
+import MobileHoverObserver from './components/MobileHoverObserver';
 
 const ServicePage = React.lazy(() => import('./pages/ServicePage'));
 const BlogDetailPage = React.lazy(() => import('./pages/BlogDetailPage'));
@@ -19,6 +20,7 @@ function ScrollToTop() {
 export default function App() {
   return (
     <HelmetProvider>
+      <MobileHoverObserver />
       <Router>
         <ScrollToTop />
         <Suspense fallback={<div className="min-h-screen bg-black flex items-center justify-center text-white">Loading...</div>}>

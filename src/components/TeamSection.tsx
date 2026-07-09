@@ -229,9 +229,9 @@ export default function TeamSection() {
                 visibleClass = "flex z-30 scale-100 opacity-100";
                 cardWidthClass = "w-[310px] sm:w-[350px] md:w-[380px]";
               } else if (isPrev) {
-                visibleClass = "flex lg:flex z-20 scale-90 opacity-40 blur-[1px] hover:opacity-60 cursor-pointer";
+                visibleClass = "flex lg:flex z-20 scale-90 opacity-40 blur-[1px] hover:opacity-60 data-[active=true]:opacity-60 cursor-pointer";
               } else if (isNext) {
-                visibleClass = "flex lg:flex z-20 scale-90 opacity-40 blur-[1px] hover:opacity-60 cursor-pointer";
+                visibleClass = "flex lg:flex z-20 scale-90 opacity-40 blur-[1px] hover:opacity-60 data-[active=true]:opacity-60 cursor-pointer";
               } else if (isFarLeft) {
                 visibleClass = "hidden sm:flex z-10 scale-80 opacity-15 blur-[2px] cursor-pointer";
               } else if (isFarRight) {
@@ -267,7 +267,7 @@ export default function TeamSection() {
                     <img
                       src={member.image}
                       alt={member.name}
-                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 group-data-[active=true]:scale-105"
                       referrerPolicy="no-referrer"
                     />
                     
@@ -281,7 +281,7 @@ export default function TeamSection() {
                           href={member.linkedin}
                           target="_blank"
                           rel="noreferrer"
-                          className="w-9 h-9 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-zinc-300 hover:text-[#A855F7] hover:border-[#A855F7]/50 hover:bg-[#A855F7]/10 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
+                          className="w-9 h-9 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-zinc-300 hover:text-[ data-[active=true]:text-[#A855F7] hover:border-[ data-[active=true]:border-[#A855F7]/50 hover:bg-[ data-[active=true]:bg-[#A855F7]/10 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
                         >
                           <Linkedin className="w-4 h-4" />
                         </a>
@@ -289,7 +289,7 @@ export default function TeamSection() {
                           href={member.instagram}
                           target="_blank"
                           rel="noreferrer"
-                          className="w-9 h-9 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-zinc-300 hover:text-[#A855F7] hover:border-[#A855F7]/50 hover:bg-[#A855F7]/10 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
+                          className="w-9 h-9 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-zinc-300 hover:text-[ data-[active=true]:text-[#A855F7] hover:border-[ data-[active=true]:border-[#A855F7]/50 hover:bg-[ data-[active=true]:bg-[#A855F7]/10 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
                         >
                           <Instagram className="w-4 h-4" />
                         </a>
@@ -297,7 +297,7 @@ export default function TeamSection() {
                           href={member.twitter}
                           target="_blank"
                           rel="noreferrer"
-                          className="w-9 h-9 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-zinc-300 hover:text-[#A855F7] hover:border-[#A855F7]/50 hover:bg-[#A855F7]/10 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
+                          className="w-9 h-9 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-zinc-300 hover:text-[ data-[active=true]:text-[#A855F7] hover:border-[ data-[active=true]:border-[#A855F7]/50 hover:bg-[ data-[active=true]:bg-[#A855F7]/10 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
                         >
                           <Twitter className="w-4 h-4" />
                         </a>
@@ -336,13 +336,13 @@ export default function TeamSection() {
           <div className="flex items-center gap-5 mt-12">
             <button
               onClick={handlePrev}
-              className="w-12 h-12 rounded-full border border-white/10 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-zinc-400 hover:text-white hover:border-white/20 hover:bg-white/5 transition-all duration-300"
+              className="w-12 h-12 rounded-full border border-white/10 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-zinc-400 hover:text-white data-[active=true]:text-white hover:border-white/20 data-[active=true]:border-white/20 hover:bg-white/5 data-[active=true]:bg-white/5 transition-all duration-300"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
               onClick={handleNext}
-              className="w-12 h-12 rounded-full border border-white/10 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-zinc-400 hover:text-white hover:border-white/20 hover:bg-white/5 transition-all duration-300"
+              className="w-12 h-12 rounded-full border border-white/10 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-zinc-400 hover:text-white data-[active=true]:text-white hover:border-white/20 data-[active=true]:border-white/20 hover:bg-white/5 data-[active=true]:bg-white/5 transition-all duration-300"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -375,11 +375,11 @@ export default function TeamSection() {
                 <motion.div
                   key={idx}
                   whileHover={{ y: -4 }}
-                  className="group flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-3 lg:gap-4 p-3.5 sm:p-4 rounded-xl hover:bg-white/[0.02] border border-transparent hover:border-white/[0.04] transition-all duration-300 relative"
+                  className="group flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-3 lg:gap-4 p-3.5 sm:p-4 rounded-xl hover:bg-white/[0 data-[active=true]:bg-white/[0.02] border border-transparent hover:border-white/[0 data-[active=true]:border-white/[0.04] transition-all duration-300 relative"
                 >
                   {/* Subtle hover background radial accent glow */}
                   <div 
-                    className="absolute inset-0 opacity-0 group-hover:opacity-[0.04] transition-opacity duration-300 pointer-events-none rounded-xl" 
+                    className="absolute inset-0 opacity-0 group-hover:opacity-[0 group-data-[active=true]:opacity-[0.04] transition-opacity duration-300 pointer-events-none rounded-xl" 
                     style={{ background: `radial-gradient(circle at center, ${stat.color} 0%, transparent 70%)` }}
                   />
 
@@ -387,20 +387,20 @@ export default function TeamSection() {
                   <div className="relative flex-shrink-0">
                     {/* Pulsing colored glow ring */}
                     <div 
-                      className="absolute -inset-1 rounded-full opacity-0 group-hover:opacity-30 blur-[4px] transition-all duration-500" 
+                      className="absolute -inset-1 rounded-full opacity-0 group-hover:opacity-30 group-data-[active=true]:opacity-30 blur-[4px] transition-all duration-500" 
                       style={{ backgroundColor: stat.color }}
                     />
                     
                     {/* Icon base container */}
                     <div 
-                      className="w-12 h-12 rounded-xl bg-white/[0.01] border border-white/[0.06] flex items-center justify-center text-zinc-400 group-hover:text-white transition-all duration-300 relative overflow-hidden"
+                      className="w-12 h-12 rounded-xl bg-white/[0.01] border border-white/[0.06] flex items-center justify-center text-zinc-400 group-hover:text-white group-data-[active=true]:text-white transition-all duration-300 relative overflow-hidden"
                       style={{
                         boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.03)'
                       }}
                     >
                       {/* Inner glowing circle */}
                       <div 
-                        className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-300"
+                        className="absolute inset-0 opacity-0 group-hover:opacity-10 group-data-[active=true]:opacity-10 transition-opacity duration-300"
                         style={{
                           background: `radial-gradient(circle, ${stat.color} 30%, transparent 70%)`
                         }}
@@ -408,13 +408,13 @@ export default function TeamSection() {
                       
                       {/* Spin ring orbit inside icon container */}
                       <motion.div
-                        className="absolute inset-1 rounded-[10px] border border-dashed border-white/[0.02] group-hover:border-white/[0.12] pointer-events-none"
+                        className="absolute inset-1 rounded-[10px] border border-dashed border-white/[0.02] group-hover:border-white/[0 group-data-[active=true]:border-white/[0.12] pointer-events-none"
                         animate={{ rotate: 360 }}
                         transition={{ duration: 16, repeat: Infinity, ease: "linear" }}
                       />
 
                       <Icon 
-                        className="w-5 h-5 relative z-10 transition-all duration-300 group-hover:scale-110 text-zinc-400 group-hover:text-white"
+                        className="w-5 h-5 relative z-10 transition-all duration-300 group-hover:scale-110 group-data-[active=true]:scale-110 text-zinc-400 group-hover:text-white group-data-[active=true]:text-white"
                         style={{
                           filter: 'drop-shadow(0 0 6px rgba(255, 255, 255, 0.1))'
                         }}
@@ -425,12 +425,12 @@ export default function TeamSection() {
                   {/* Text/Number info */}
                   <div className="flex flex-col select-none">
                     <span 
-                      className="text-3.5xl sm:text-4xl font-display font-black tracking-tight leading-none text-white group-hover:text-[var(--hover-color)] transition-colors duration-300"
+                      className="text-3.5xl sm:text-4xl font-display font-black tracking-tight leading-none text-white group-hover:text-[var group-data-[active=true]:text-[var(--hover-color)] transition-colors duration-300"
                       style={{ '--hover-color': stat.color } as React.CSSProperties}
                     >
                       {stat.num}
                     </span>
-                    <span className="text-[11px] font-extrabold text-zinc-400 group-hover:text-zinc-200 transition-colors duration-300 mt-2 uppercase tracking-wider">
+                    <span className="text-[11px] font-extrabold text-zinc-400 group-hover:text-zinc-200 group-data-[active=true]:text-zinc-200 transition-colors duration-300 mt-2 uppercase tracking-wider">
                       {stat.label}
                     </span>
                   </div>

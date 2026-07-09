@@ -118,7 +118,7 @@ export default function AboutSection() {
               <div className="flex items-center gap-4">
                 {/* Left: Circular glowing icon containing the NEYZA logo */}
                 <div className="relative w-14 h-14 rounded-full flex items-center justify-center shrink-0">
-                  <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#2563FF]/30 to-[#A855F7]/30 blur-md group-hover/infocard:scale-110 transition-transform duration-300" />
+                  <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#2563FF]/30 to-[#A855F7]/30 blur-md group-hover/infocard:scale-110 group-data-[active=true]/infocard:scale-110 transition-transform duration-300" />
                   <div className="relative w-12 h-12 rounded-full bg-black border border-white/10 flex items-center justify-center overflow-hidden">
                     <img 
                       src="https://lh3.googleusercontent.com/d/1sqYV5xz-wdWNkiiCjMrRAnTV8ldl5ocT" 
@@ -137,10 +137,10 @@ export default function AboutSection() {
               </div>
 
               {/* Premium rounded CTA button next to it */}
-              <a href="#cta-section" className="group relative w-full sm:w-auto justify-center px-6 py-3.5 rounded-full bg-[#050505] border border-[#6D28FF]/30 text-white text-[14px] font-bold flex items-center gap-2 overflow-hidden hover:border-[#A855F7] shadow-[0_0_15px_rgba(109,40,255,0.15)] hover:shadow-[0_0_25px_rgba(168,85,247,0.35)] transition-all duration-300 shrink-0">
-                <div className="absolute inset-0 bg-gradient-to-r from-[#2563FF]/10 to-[#A855F7]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <a href="#cta-section" className="group relative w-full sm:w-auto justify-center px-6 py-3.5 rounded-full bg-[#050505] border border-[#6D28FF]/30 text-white text-[14px] font-bold flex items-center gap-2 overflow-hidden hover:border-[ data-[active=true]:border-[#A855F7] shadow-[0_0_15px_rgba(109,40,255,0.15)] hover:shadow-[0_0_25px_rgba data-[active=true]:shadow-[0_0_25px_rgba(168,85,247,0.35)] transition-all duration-300 shrink-0">
+                <div className="absolute inset-0 bg-gradient-to-r from-[#2563FF]/10 to-[#A855F7]/10 opacity-0 group-hover:opacity-100 group-data-[active=true]:opacity-100 transition-opacity duration-300" />
                 <span className="whitespace-nowrap">Let's Build Together</span>
-                <ArrowRight className="w-4 h-4 text-[#A855F7] shrink-0 group-hover:translate-x-1.5 transition-transform duration-200" />
+                <ArrowRight className="w-4 h-4 text-[#A855F7] shrink-0 group-hover:translate-x-1 group-data-[active=true]:translate-x-1.5 transition-transform duration-200" />
               </a>
             </motion.div>
 
@@ -179,7 +179,7 @@ export default function AboutSection() {
               <img
                 src={neyzaTeamImage}
                 alt="NEYZA Creative Team in Luxury Office"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover/imgcontainer:scale-105"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover/imgcontainer:scale-105 group-data-[active=true]/imgcontainer:scale-105"
                 referrerPolicy="no-referrer"
               />
             </motion.div>
@@ -190,7 +190,7 @@ export default function AboutSection() {
               whileInView={{ opacity: 1, x: 0, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-              className="absolute -bottom-10 left-0 sm:-left-6 md:-left-8 max-w-[220px] sm:max-w-[240px] w-full rounded-2xl border border-white/12 bg-white/[0.02] backdrop-blur-2xl p-4 sm:p-5 shadow-[0_20px_50px_rgba(0,0,0,0.6)] z-20 group/statscard"
+              className="absolute -bottom-10 left-0 sm:-left-6 md:-left-8 w-[221px] rounded-2xl border border-white/12 bg-white/[0.02] backdrop-blur-2xl p-4 sm:p-5 shadow-[0_20px_50px_rgba(0,0,0,0.6)] z-20 group/statscard"
             >
               {/* Highlight shine */}
               <div className="absolute -inset-px bg-gradient-to-br from-white/8 to-transparent rounded-2xl pointer-events-none" />
@@ -201,7 +201,7 @@ export default function AboutSection() {
                 <div className="flex items-center gap-3">
                   <div className="w-2 h-2 rounded-full bg-[#00D9FF] shadow-[0_0_8px_#00D9FF]" />
                   <div className="flex flex-col">
-                    <span className="text-2xl font-display font-extrabold text-white tracking-tight leading-none">100%</span>
+                    <span className="text-2xl font-display font-extrabold text-white tracking-tight leading-none">98%</span>
                     <span className="text-[10px] font-semibold text-zinc-400 mt-0.5 uppercase tracking-wider">Client Satisfaction</span>
                   </div>
                 </div>
@@ -213,7 +213,7 @@ export default function AboutSection() {
                 <div className="flex items-center gap-3">
                   <div className="w-2 h-2 rounded-full bg-[#6D28FF] shadow-[0_0_8px_#6D28FF]" />
                   <div className="flex flex-col">
-                    <span className="text-2xl font-display font-extrabold text-white tracking-tight leading-none">100+</span>
+                    <span className="text-2xl font-display font-extrabold text-white tracking-tight leading-none">50+</span>
                     <span className="text-[10px] font-semibold text-zinc-400 mt-0.5 uppercase tracking-wider">Brands Scaled</span>
                   </div>
                 </div>
@@ -225,7 +225,7 @@ export default function AboutSection() {
                 <div className="flex items-center gap-3">
                   <div className="w-2 h-2 rounded-full bg-[#FF2D8D] shadow-[0_0_8px_#FF2D8D]" />
                   <div className="flex flex-col">
-                    <span className="text-2xl font-display font-extrabold text-white tracking-tight leading-none">500+</span>
+                    <span className="text-2xl font-display font-extrabold text-white tracking-tight leading-none">100+</span>
                     <span className="text-[10px] font-semibold text-zinc-400 mt-0.5 uppercase tracking-wider">Projects Delivered</span>
                   </div>
                 </div>
@@ -296,7 +296,7 @@ export default function AboutSection() {
                 {idx === 0 ? (
                   <FuturisticTargetIcon />
                 ) : (
-                  <div className={`w-12 h-12 rounded-xl border flex items-center justify-center transition-all duration-300 ${feat.glow} group-hover:scale-110`}>
+                  <div className={`w-12 h-12 rounded-xl border flex items-center justify-center transition-all duration-300 ${feat.glow} group-hover:scale-110 group-data-[active=true]:scale-110`}>
                     <IconComponent className="w-5 h-5" />
                   </div>
                 )}
@@ -307,7 +307,7 @@ export default function AboutSection() {
                 </h3>
 
                 {/* Description */}
-                <p className="mt-3 text-sm text-[#A8A8B3] leading-relaxed max-w-[240px] font-normal group-hover:text-zinc-200 transition-colors duration-200">
+                <p className="mt-3 text-sm text-[#A8A8B3] leading-relaxed max-w-[240px] font-normal group-hover:text-zinc-200 group-data-[active=true]:text-zinc-200 transition-colors duration-200">
                   {feat.desc}
                 </p>
               </motion.div>

@@ -1,8 +1,21 @@
-import React, { useState } from 'react';
-import { motion } from 'motion/react';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, useInView } from 'motion/react';
 
 export default function OurMissionGlassCard() {
-  const [isHovered, setIsHovered] = useState(false);
+  const [isMouseHovered, setIsHovered] = useState(false);
+  const ref = useRef(null);
+  const isInView = useInView(ref, { margin: "-20% 0px -20% 0px" });
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(hover: none) and (pointer: coarse)');
+    setIsTouchDevice(mediaQuery.matches);
+    const listener = (e) => setIsTouchDevice(e.matches);
+    mediaQuery.addEventListener('change', listener);
+    return () => mediaQuery.removeEventListener('change', listener);
+  }, []);
+
+  const isHovered = isMouseHovered || (isTouchDevice && isInView);
 
   // Gradient rotation coordinates for rotating gradient around target rings
   const gradientAnimate = {
@@ -51,9 +64,10 @@ export default function OurMissionGlassCard() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, ease: "easeOut" }}
+      ref={ref}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="relative w-full h-full rounded-[24px] border border-white/[0.08] bg-[#020204]/90 backdrop-blur-[20px] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.6),0_0_30px_rgba(139,92,246,0.03)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.7),0_0_40px_rgba(139,92,246,0.12)] transition-shadow duration-500 overflow-hidden cursor-pointer flex flex-col items-start text-left select-none group/mission"
+      className="relative w-full h-full rounded-[24px] border border-white/[0.08] bg-[#020204]/90 backdrop-blur-[20px] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.6),0_0_30px_rgba(139,92,246,0.03)] hover:shadow-[0_20px_50px_rgba data-[active=true]:shadow-[0_20px_50px_rgba(0,0,0,0.7),0_0_40px_rgba(139,92,246,0.12)] transition-shadow duration-500 overflow-hidden cursor-pointer flex flex-col items-start text-left select-none group/mission"
     >
       {/* 1. Subtle large luxury grid background */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.003)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.003)_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none rounded-[24px]" />
@@ -70,14 +84,13 @@ export default function OurMissionGlassCard() {
       <div className="absolute -inset-px bg-gradient-to-br from-white/10 via-white/2 to-transparent rounded-[24px] pointer-events-none" />
 
       {/* 3. Ambient soft radial glow behind the icon */}
-      <div className="absolute top-8 left-8 w-28 h-28 rounded-full pointer-events-none transition-all duration-700 blur-[30px]"
+      <div className="absolute top-8 left-8 w-32 h-32 rounded-full pointer-events-none transition-all duration-700 blur-[35px]"
         style={{
           background: isHovered 
-            ? 'radial-gradient(circle, rgba(47,128,255,0.18) 0%, rgba(139,92,246,0.18) 100%)' 
-            : 'radial-gradient(circle, rgba(47,128,255,0.08) 0%, rgba(139,92,246,0.08) 100%)'
+             ? 'radial-gradient(circle, rgba(47,128,255,0.4) 0%, rgba(47,128,255,0) 70%)'
+             : 'radial-gradient(circle, rgba(47,128,255,0.15) 0%, rgba(47,128,255,0) 70%)'
         }}
       />
-
       {/* 4. Tiny floating glass particles inside card */}
       {glassParticles.map((p) => (
         <motion.div
@@ -103,140 +116,98 @@ export default function OurMissionGlassCard() {
       ))}
 
       {/* 5. Animated subtle background gradient sheen */}
-      <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-[#8B5CF6]/[0.01] to-transparent opacity-0 group-hover/mission:opacity-100 transition-opacity duration-700 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-[#8B5CF6]/[0.01] to-transparent opacity-0 group-hover/mission:opacity-100 group-data-[active=true]/mission:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
       {/* ================= ICON SECTION ================= */}
       <motion.div
         variants={breathingVariants}
         animate="animate"
-        className="relative"
+        className="relative z-10"
       >
         <motion.div
           animate={{
-            scale: isHovered ? 1.08 : 1.0,
+            scale: isHovered ? 1.05 : 1.0,
+            y: isHovered ? -4 : 0,
+            boxShadow: isHovered 
+              ? '0 10px 30px rgba(47,128,255,0.3), inset 0 0 20px rgba(255,255,255,0.1), inset 0 1px 1px rgba(255,255,255,0.2)'
+              : '0 0 20px rgba(47,128,255,0.15), inset 0 0 15px rgba(255,255,255,0.05), inset 0 1px 1px rgba(255,255,255,0.15)',
+            backgroundColor: isHovered ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.03)',
           }}
-          transition={{ duration: 0.35, ease: "easeOut" }}
-          className="relative w-16 h-16 rounded-[18px] flex items-center justify-center bg-white/[0.02] border border-white/10 shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.1)] overflow-hidden"
+          transition={{ duration: 0.4, ease: "easeOut" }}
+          className="relative w-16 h-16 rounded-[18px] flex items-center justify-center backdrop-blur-xl border border-white/10 border-t-white/25 overflow-hidden"
         >
-          {/* Neon bloom filter element inside card */}
-          <div className="absolute inset-0 bg-gradient-to-tr from-[#2F80FF]/5 to-[#C026FF]/5 opacity-40 rounded-[18px]" />
+          {/* Glass Layers & Illumination */}
+          <div className="absolute inset-0 bg-gradient-to-br from-[#2F80FF]/10 to-[#A855F7]/10 opacity-50" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/20 via-transparent to-transparent opacity-60" />
 
+          {/* Premium Animated Icon */}
           <svg
             viewBox="0 0 64 64"
-            className="w-10 h-10 relative z-10 overflow-visible"
+            className="w-10 h-10 relative z-10 overflow-visible drop-shadow-md"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
             <defs>
-              <linearGradient id="mission-grad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#22D3EE"/>
-                <stop offset="55%" stopColor="#6366F1"/>
-                <stop offset="100%" stopColor="#A855F7"/>
+              <linearGradient id="mission-grad-main" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#22D3EE">
+                  <animate attributeName="stop-color" values="#22D3EE;#6366F1;#22D3EE" dur="8s" repeatCount="indefinite" />
+                </stop>
+                <stop offset="100%" stopColor="#A855F7">
+                  <animate attributeName="stop-color" values="#A855F7;#22D3EE;#A855F7" dur="8s" repeatCount="indefinite" />
+                </stop>
               </linearGradient>
-              {/* Soft glow for target */}
-              <filter id="mission-glow" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="3" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
+              <linearGradient id="mission-grad-accent" x1="0" y1="64" x2="64" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#6366F1" />
+                <stop offset="100%" stopColor="#22D3EE" />
+              </linearGradient>
+              <filter id="mission-glow-heavy" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
               </filter>
             </defs>
+            
+            {/* Base solid circle (translucent depth) */}
+            <circle cx="32" cy="32" r="22" fill="url(#mission-grad-main)" opacity="0.15" />
 
-            {/* Outer ring */}
+            {/* Slowly rotating radar rings */}
+            <motion.g
+              animate={{ rotate: isHovered ? 90 : 360 }}
+              transition={{ duration: isHovered ? 2 : 12, ease: isHovered ? "easeOut" : "linear", repeat: Infinity }}
+              style={{ transformOrigin: "32px 32px" }}
+            >
+              <circle cx="32" cy="32" r="22" stroke="url(#mission-grad-main)" strokeWidth="2" strokeDasharray="6 6" opacity="0.6" strokeLinecap="round" />
+              <circle cx="32" cy="32" r="14" stroke="url(#mission-grad-accent)" strokeWidth="1.5" strokeDasharray="30 10" opacity="0.8" strokeLinecap="round" />
+            </motion.g>
+
+            {/* Expanding target pulse */}
             <motion.circle
-              cx="29"
-              cy="35"
-              r="23"
-              stroke="url(#mission-grad)"
-              strokeWidth="3.5"
-              initial={{ pathLength: 0, opacity: 0.3 }}
+              cx="32"
+              cy="32"
+              r="7"
+              fill="url(#mission-grad-main)"
+              filter="url(#mission-glow-heavy)"
               animate={{ 
-                pathLength: 1, 
-                opacity: isHovered ? 0.9 : 0.6,
-                scale: isHovered ? [1, 1.03, 1] : 1 
+                scale: isHovered ? [1, 1.4, 1] : [1, 1.15, 1],
+                opacity: isHovered ? [0.9, 1, 0.9] : [0.6, 0.9, 0.6]
               }}
-              transition={{ 
-                pathLength: { duration: 1.2, ease: "easeOut" },
-                scale: { duration: 2, repeat: Infinity, ease: "easeInOut" }
-              }}
-              style={{ transformOrigin: "29px 35px" }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
             />
 
-            {/* Middle ring */}
-            <motion.circle
-              cx="29"
-              cy="35"
-              r="15.5"
-              stroke="url(#mission-grad)"
-              strokeWidth="3.5"
-              initial={{ pathLength: 0, opacity: 0.4 }}
-              animate={{ 
-                pathLength: 1, 
-                opacity: isHovered ? 1 : 0.7,
-                scale: isHovered ? [1, 1.06, 1] : 1
-              }}
-              transition={{ 
-                pathLength: { duration: 1, delay: 0.2, ease: "easeOut" },
-                scale: { duration: 2, repeat: Infinity, ease: "easeInOut", delay: 0.2 }
-              }}
-              style={{ transformOrigin: "29px 35px" }}
-            />
-
-            {/* Inner ring */}
-            <motion.circle
-              cx="29"
-              cy="35"
-              r="8"
-              stroke="url(#mission-grad)"
-              strokeWidth="3.5"
-              initial={{ pathLength: 0, opacity: 0.5 }}
-              animate={{ 
-                pathLength: 1, 
-                opacity: isHovered ? 1 : 0.8,
-                scale: isHovered ? [1, 1.1, 1] : 1
-              }}
-              transition={{ 
-                pathLength: { duration: 0.8, delay: 0.4, ease: "easeOut" },
-                scale: { duration: 2, repeat: Infinity, ease: "easeInOut", delay: 0.4 }
-              }}
-              style={{ transformOrigin: "29px 35px" }}
-            />
-
-            {/* Center solid dot */}
-            <motion.circle
-              cx="29"
-              cy="35"
-              r="2.2"
-              fill="url(#mission-grad)"
-              filter="url(#mission-glow)"
+            {/* Premium Arrow Layer */}
+            <motion.g
               animate={{
-                scale: isHovered ? [1, 1.8, 1] : [1, 1.3, 1]
+                x: isHovered ? [0, 6, 0] : [0, 2, 0],
+                y: isHovered ? [0, -6, 0] : [0, -2, 0],
               }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            />
-
-            {/* Target arrow pointing to center */}
-            <motion.path
-              d="M37 27 L54 10 M54 10 L46 11.5 M54 10 L52.5 18"
-              stroke="url(#mission-grad)"
-              strokeWidth="3.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              fill="none"
-              initial={{ pathLength: 0, opacity: 0 }}
-              animate={{ 
-                pathLength: 1, 
-                opacity: 1,
-                x: isHovered ? [-1, 2, -1] : 0,
-                y: isHovered ? [1, -2, 1] : 0
-              }}
-              transition={{ 
-                pathLength: { duration: 1.4, delay: 0.5, ease: "easeOut" },
-                x: { duration: 1.5, repeat: Infinity, ease: "easeInOut" },
-                y: { duration: 1.5, repeat: Infinity, ease: "easeInOut" }
-              }}
-            />
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+            >
+              {/* Outer thick stroke for depth */}
+              <path d="M38 26 L56 8 M56 8 L44 8 M56 8 L56 20" stroke="rgba(0,0,0,0.3)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+              {/* Inner glowing stroke */}
+              <path d="M38 26 L56 8 M56 8 L44 8 M56 8 L56 20" stroke="url(#mission-grad-main)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" filter="url(#mission-glow-heavy)" />
+              {/* Core bright stroke */}
+              <path d="M38 26 L56 8 M56 8 L44 8 M56 8 L56 20" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.9" />
+            </motion.g>
           </svg>
         </motion.div>
       </motion.div>
@@ -246,7 +217,7 @@ export default function OurMissionGlassCard() {
         OUR MISSION
       </h3>
 
-      <p className="mt-4 text-[14px] leading-[22.75px] text-white/75 font-normal transition-colors duration-300 group-hover/mission:text-white">
+      <p className="mt-4 text-[14px] leading-[22.75px] text-white/75 font-normal transition-colors duration-300 group-hover/mission:text-white group-data-[active=true]/mission:text-white">
         We transform ideas into strategic digital experiences that strengthen brands, attract the right audience, and deliver measurable business growth.
       </p>
     </motion.div>

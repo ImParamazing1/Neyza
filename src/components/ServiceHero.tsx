@@ -128,9 +128,9 @@ export default function ServiceHero({ service }: { service: ServiceData }) {
               className="flex flex-wrap items-center gap-6"
             >
               <MagneticButton>
-                <button onClick={() => { document.getElementById("cta-section")?.scrollIntoView({ behavior: "smooth" }); }} className="relative group h-[56px] px-8 rounded-full flex items-center justify-center gap-3 overflow-hidden select-none cursor-pointer transition-all duration-300 bg-[linear-gradient(135deg,#2563FF_0%,#6D28FF_50%,#A855F7_100%)] shadow-[0_0_0_1px_rgba(109,40,255,0.2),inset_0_2px_3px_rgba(255,255,255,0.3),0_10px_30px_rgba(37,99,255,0.4)] hover:shadow-[0_0_0_1px_rgba(168,85,247,0.4),inset_0_2px_4px_rgba(255,255,255,0.4),0_15px_45px_rgba(109,40,255,0.6)]">
+                <button onClick={() => { document.getElementById("cta-section")?.scrollIntoView({ behavior: "smooth" }); }} className="relative group h-[56px] px-8 rounded-full flex items-center justify-center gap-3 overflow-hidden select-none cursor-pointer transition-all duration-300 bg-[linear-gradient(135deg,#2563FF_0%,#6D28FF_50%,#A855F7_100%)] shadow-[0_0_0_1px_rgba(109,40,255,0.2),inset_0_2px_3px_rgba(255,255,255,0.3),0_10px_30px_rgba(37,99,255,0.4)] hover:shadow-[0_0_0_1px_rgba data-[active=true]:shadow-[0_0_0_1px_rgba(168,85,247,0.4),inset_0_2px_4px_rgba(255,255,255,0.4),0_15px_45px_rgba(109,40,255,0.6)]">
                   <div className="absolute inset-0 rounded-full shadow-[inset_0_0_20px_rgba(255,255,255,0.15)] pointer-events-none" />
-                  <div className="absolute top-0 bottom-0 w-24 bg-gradient-to-r from-transparent via-white/40 to-transparent skew-x-12 -left-[120%] group-hover:left-[200%] transition-all duration-1000 ease-in-out z-0 pointer-events-none" />
+                  <div className="absolute top-0 bottom-0 w-24 bg-gradient-to-r from-transparent via-white/40 to-transparent skew-x-12 -left-[120%] group-hover:left-[200 group-data-[active=true]:left-[200%] transition-all duration-1000 ease-in-out z-0 pointer-events-none" />
                   <span className="relative z-10 text-white font-sans text-[16px] font-semibold tracking-wide drop-shadow-sm">
                     Book Strategy Call
                   </span>
@@ -138,12 +138,12 @@ export default function ServiceHero({ service }: { service: ServiceData }) {
               </MagneticButton>
 
               <MagneticButton>
-                <button onClick={() => { document.getElementById("portfolio-section")?.scrollIntoView({ behavior: "smooth" }); }} className="relative group h-[56px] px-8 rounded-full flex items-center justify-center gap-3 overflow-hidden select-none cursor-pointer transition-all duration-300 bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20">
+                <button onClick={() => { document.getElementById("portfolio-section")?.scrollIntoView({ behavior: "smooth" }); }} className="relative group h-[56px] px-8 rounded-full flex items-center justify-center gap-3 overflow-hidden select-none cursor-pointer transition-all duration-300 bg-white/5 border border-white/10 hover:bg-white/10 data-[active=true]:bg-white/10 hover:border-white/20 data-[active=true]:border-white/20">
                   <span className="relative z-10 text-white font-sans text-[16px] font-semibold tracking-wide">
                     View Portfolio
                   </span>
-                  <div className="relative z-10 flex items-center justify-center w-8 h-8 rounded-full bg-white/10 group-hover:bg-white/20 transition-colors">
-                    <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform" />
+                  <div className="relative z-10 flex items-center justify-center w-8 h-8 rounded-full bg-white/10 group-hover:bg-white/20 group-data-[active=true]:bg-white/20 transition-colors">
+                    <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 group-data-[active=true]:translate-x-1 transition-transform" />
                   </div>
                 </button>
               </MagneticButton>

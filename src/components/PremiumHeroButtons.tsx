@@ -130,8 +130,8 @@ export function PrimaryPremiumButton({ onClick }: PremiumButtonProps) {
       </span>
 
       {/* Circular Arrow Icon on the right */}
-      <div className="relative z-10 flex items-center justify-center w-9 h-9 rounded-full bg-white/10 border border-white/20 transition-all duration-300 group-hover:bg-white/20 group-hover:scale-105">
-        <ArrowRight className="w-4 h-4 text-white transition-transform duration-300 ease-out group-hover:translate-x-[6px]" />
+      <div className="relative z-10 flex items-center justify-center w-9 h-9 rounded-full bg-white/10 border border-white/20 transition-all duration-300 group-hover:bg-white/20 group-data-[active=true]:bg-white/20 group-hover:scale-105 group-data-[active=true]:scale-105">
+        <ArrowRight className="w-4 h-4 text-white transition-transform duration-300 ease-out group-hover:translate-x-[6px] group-data-[active=true]:translate-x-[6px]" />
       </div>
     </motion.button>
   );
@@ -177,14 +177,14 @@ export function SecondaryPremiumButton({ onClick }: PremiumButtonProps) {
         x: springX,
         y: springY,
       }}
-      className="group relative h-[60px] px-8 rounded-full flex items-center justify-between gap-5 overflow-hidden select-none cursor-pointer transition-all duration-300 border border-white/15 bg-white/[0.03] backdrop-blur-[20px] hover:border-[#2F80FF] hover:bg-white/[0.06]"
+      className="group relative h-[60px] px-8 rounded-full flex items-center justify-between gap-5 overflow-hidden select-none cursor-pointer transition-all duration-300 border border-white/15 bg-white/[0.03] backdrop-blur-[20px] hover:border-[ data-[active=true]:border-[#2F80FF] hover:bg-white/[0 data-[active=true]:bg-white/[0.06]"
       whileHover={{ 
         y: -4,
         boxShadow: "0 10px 30px rgba(47, 128, 255, 0.15)"
       }}
     >
       {/* Light soft internal highlight */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-r from-[#2F80FF]/5 to-transparent pointer-events-none" />
+      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 group-data-[active=true]:opacity-100 transition-opacity duration-500 bg-gradient-to-r from-[#2F80FF]/5 to-transparent pointer-events-none" />
 
       {/* Button Text */}
       <span className="relative z-10 text-white font-sans text-[15px] sm:text-[16px] font-bold tracking-tight">
@@ -192,7 +192,7 @@ export function SecondaryPremiumButton({ onClick }: PremiumButtonProps) {
       </span>
 
       {/* Circle Play capsule with subtle blue glow */}
-      <div className="relative z-10 flex items-center justify-center w-9 h-9 rounded-full bg-zinc-950/40 border border-white/10 shadow-[0_0_15px_rgba(47,128,255,0.4)] transition-all duration-300 group-hover:scale-[1.08] group-hover:bg-zinc-900 group-hover:border-[#2F80FF]/40">
+      <div className="relative z-10 flex items-center justify-center w-9 h-9 rounded-full bg-zinc-950/40 border border-white/10 shadow-[0_0_15px_rgba(47,128,255,0.4)] transition-all duration-300 group-hover:scale-[1 group-data-[active=true]:scale-[1.08] group-hover:bg-zinc-900 group-data-[active=true]:bg-zinc-900 group-hover:border-[ group-data-[active=true]:border-[#2F80FF]/40">
         <Play className="w-3.5 h-3.5 text-white fill-white translate-x-[1px] transition-transform duration-300" />
       </div>
     </motion.button>

@@ -123,7 +123,7 @@ export default function BlogDetailPage() {
             className={`text-left text-sm transition-all duration-300 ${
               activeId === h.id 
                 ? 'text-[#A855F7] font-bold translate-x-1' 
-                : 'text-zinc-400 hover:text-white'
+                : 'text-zinc-400 hover:text-white data-[active=true]:text-white'
             } ${h.level === 3 ? 'ml-4 text-xs' : ''}`}
           >
             {h.text}
@@ -277,9 +277,9 @@ export default function BlogDetailPage() {
             transition={{ duration: 0.6 }}
             className="flex items-center gap-2 text-[11px] sm:text-xs font-bold tracking-widest text-zinc-500 uppercase mb-10 flex-wrap"
           >
-            <Link to="/" className="hover:text-white transition-colors">Home</Link>
+            <Link to="/" className="hover:text-white data-[active=true]:text-white transition-colors">Home</Link>
             <ChevronRight className="w-3.5 h-3.5 text-zinc-700" />
-            <a href="/#blog-section" className="hover:text-white transition-colors">Resources</a>
+            <a href="/#blog-section" className="hover:text-white data-[active=true]:text-white transition-colors">Resources</a>
             <ChevronRight className="w-3.5 h-3.5 text-zinc-700" />
             <span className="text-zinc-400">Blog</span>
             <ChevronRight className="w-3.5 h-3.5 text-zinc-700" />
@@ -388,7 +388,7 @@ export default function BlogDetailPage() {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8, delay: 0.2 }}
             ref={contentRef}
-            className="prose prose-invert prose-lg md:prose-xl max-w-none prose-headings:font-display prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-white prose-h2:text-3xl sm:prose-h2:text-4xl prose-h2:mt-16 prose-h2:mb-6 prose-h3:text-2xl sm:prose-h3:text-3xl prose-h3:mt-12 prose-h3:mb-4 prose-p:text-zinc-300 prose-p:leading-[1.8] prose-p:mb-8 prose-a:text-[#A855F7] hover:prose-a:text-white prose-a:transition-colors prose-a:underline-offset-4 prose-strong:text-white prose-strong:font-bold prose-ul:list-disc prose-ul:pl-6 prose-ul:mb-8 prose-li:text-zinc-300 prose-li:mb-2 prose-li:marker:text-[#A855F7] prose-ol:list-decimal prose-ol:pl-6 prose-ol:mb-8 prose-li:marker:text-[#A855F7] prose-blockquote:border-l-4 prose-blockquote:border-[#A855F7] prose-blockquote:bg-white/[0.02] prose-blockquote:py-6 prose-blockquote:px-8 prose-blockquote:rounded-r-2xl prose-blockquote:text-xl prose-blockquote:italic prose-blockquote:text-zinc-300 prose-blockquote:my-10 prose-blockquote:shadow-[inset_0_0_20px_rgba(255,255,255,0.02)] prose-img:rounded-3xl prose-img:w-full prose-img:shadow-[0_20px_40px_rgba(0,0,0,0.4)] prose-img:my-12 prose-img:border prose-img:border-white/10 prose-figcaption:text-center prose-figcaption:text-sm prose-figcaption:text-zinc-500 prose-figcaption:mt-4 prose-figcaption:font-medium prose-table:w-full prose-table:text-left prose-table:border-collapse prose-table:my-10 prose-th:bg-white/5 prose-th:p-4 prose-th:border-b prose-th:border-white/10 prose-th:font-bold prose-th:text-white prose-td:p-4 prose-td:border-b prose-td:border-white/5 prose-td:text-zinc-300 prose-code:bg-white/10 prose-code:px-2 prose-code:py-1 prose-code:rounded-md prose-code:text-[#A855F7] prose-code:text-sm prose-code:font-mono prose-pre:bg-[#08080C] prose-pre:border prose-pre:border-white/10 prose-pre:p-6 prose-pre:rounded-2xl prose-pre:overflow-x-auto prose-pre:shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+            className="prose prose-invert prose-lg md:prose-xl max-w-none prose-headings:font-display prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-white prose-h2:text-3xl sm:prose-h2:text-4xl prose-h2:mt-16 prose-h2:mb-6 prose-h3:text-2xl sm:prose-h3:text-3xl prose-h3:mt-12 prose-h3:mb-4 prose-p:text-zinc-300 prose-p:leading-[1.8] prose-p:mb-8 prose-a:text-[#A855F7] hover:prose-a data-[active=true]:prose-a:text-white prose-a:transition-colors prose-a:underline-offset-4 prose-strong:text-white prose-strong:font-bold prose-ul:list-disc prose-ul:pl-6 prose-ul:mb-8 prose-li:text-zinc-300 prose-li:mb-2 prose-li:marker:text-[#A855F7] prose-ol:list-decimal prose-ol:pl-6 prose-ol:mb-8 prose-li:marker:text-[#A855F7] prose-blockquote:border-l-4 prose-blockquote:border-[#A855F7] prose-blockquote:bg-white/[0.02] prose-blockquote:py-6 prose-blockquote:px-8 prose-blockquote:rounded-r-2xl prose-blockquote:text-xl prose-blockquote:italic prose-blockquote:text-zinc-300 prose-blockquote:my-10 prose-blockquote:shadow-[inset_0_0_20px_rgba(255,255,255,0.02)] prose-img:rounded-3xl prose-img:w-full prose-img:shadow-[0_20px_40px_rgba(0,0,0,0.4)] prose-img:my-12 prose-img:border prose-img:border-white/10 prose-figcaption:text-center prose-figcaption:text-sm prose-figcaption:text-zinc-500 prose-figcaption:mt-4 prose-figcaption:font-medium prose-table:w-full prose-table:text-left prose-table:border-collapse prose-table:my-10 prose-th:bg-white/5 prose-th:p-4 prose-th:border-b prose-th:border-white/10 prose-th:font-bold prose-th:text-white prose-td:p-4 prose-td:border-b prose-td:border-white/5 prose-td:text-zinc-300 prose-code:bg-white/10 prose-code:px-2 prose-code:py-1 prose-code:rounded-md prose-code:text-[#A855F7] prose-code:text-sm prose-code:font-mono prose-pre:bg-[#08080C] prose-pre:border prose-pre:border-white/10 prose-pre:p-6 prose-pre:rounded-2xl prose-pre:overflow-x-auto prose-pre:shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
             dangerouslySetInnerHTML={{ __html: post.content }}
           />
 
@@ -408,7 +408,7 @@ export default function BlogDetailPage() {
                 { Icon: Linkedin, name: 'LinkedIn' },
                 { Icon: Facebook, name: 'Facebook' }
               ].map(({ Icon, name }, idx) => (
-                <motion.button whileTap={{ scale: 0.95 }} key={idx} aria-label={`Share on ${name}`} className="w-12 h-12 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/10 transition-all hover:scale-110">
+                <motion.button whileTap={{ scale: 0.95 }} key={idx} aria-label={`Share on ${name}`} className="w-12 h-12 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-zinc-400 hover:text-white data-[active=true]:text-white hover:bg-white/10 data-[active=true]:bg-white/10 transition-all hover:scale-110 data-[active=true]:scale-110">
                   <Icon className="w-5 h-5" />
                 </motion.button>
               ))}
@@ -420,14 +420,14 @@ export default function BlogDetailPage() {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mt-16 group relative rounded-[2rem] bg-white/[0.02] border border-white/10 p-8 sm:p-10 overflow-hidden hover:bg-white/[0.04] hover:border-white/20 transition-all duration-500 shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+            className="mt-16 group relative rounded-[2rem] bg-white/[0.02] border border-white/10 p-8 sm:p-10 overflow-hidden hover:bg-white/[0 data-[active=true]:bg-white/[0.04] hover:border-white/20 data-[active=true]:border-white/20 transition-all duration-500 shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
           >
             {/* Ambient hover glowing backdrop */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#2563FF]/5 to-[#A855F7]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#2563FF]/5 to-[#A855F7]/5 opacity-0 group-hover:opacity-100 group-data-[active=true]:opacity-100 transition-opacity duration-500 pointer-events-none" />
             
             <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-8">
               {/* Logo */}
-              <div className="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-2xl bg-gradient-to-br from-[#2563FF] to-[#A855F7] p-[2px] shadow-[0_0_30px_rgba(168,85,247,0.3)] group-hover:shadow-[0_0_40px_rgba(37,99,255,0.4)] transition-shadow duration-500">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-2xl bg-gradient-to-br from-[#2563FF] to-[#A855F7] p-[2px] shadow-[0_0_30px_rgba(168,85,247,0.3)] group-hover:shadow-[0_0_40px_rgba group-data-[active=true]:shadow-[0_0_40px_rgba(37,99,255,0.4)] transition-shadow duration-500">
                 <div className="w-full h-full bg-[#0B0B14] rounded-2xl flex items-center justify-center">
                   <span className="font-display font-black text-white text-3xl sm:text-4xl tracking-tighter">N</span>
                 </div>
@@ -444,26 +444,26 @@ export default function BlogDetailPage() {
 
                 {/* Social/Contact Links */}
                 <div className="flex flex-wrap items-center gap-4">
-                  <a href="#" className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-zinc-400 hover:text-white transition-colors group/link">
-                    <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover/link:bg-[#A855F7] transition-colors group-hover/link:shadow-[0_0_15px_rgba(168,85,247,0.4)]">
+                  <a href="#" className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-zinc-400 hover:text-white data-[active=true]:text-white transition-colors group/link">
+                    <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover/link:bg-[ group-data-[active=true]/link:bg-[#A855F7] transition-colors group-hover/link:shadow-[0_0_15px_rgba group-data-[active=true]/link:shadow-[0_0_15px_rgba(168,85,247,0.4)]">
                       <Globe className="w-4 h-4" />
                     </div>
                     <span>Website</span>
                   </a>
-                  <a href="#" className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-zinc-400 hover:text-white transition-colors group/link">
-                    <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover/link:bg-[#2563FF] transition-colors group-hover/link:shadow-[0_0_15px_rgba(37,99,255,0.4)]">
+                  <a href="#" className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-zinc-400 hover:text-white data-[active=true]:text-white transition-colors group/link">
+                    <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover/link:bg-[ group-data-[active=true]/link:bg-[#2563FF] transition-colors group-hover/link:shadow-[0_0_15px_rgba group-data-[active=true]/link:shadow-[0_0_15px_rgba(37,99,255,0.4)]">
                       <Linkedin className="w-4 h-4" />
                     </div>
                     <span>LinkedIn</span>
                   </a>
-                  <a href="#" className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-zinc-400 hover:text-white transition-colors group/link">
-                    <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover/link:bg-[#FF2D8D] transition-colors group-hover/link:shadow-[0_0_15px_rgba(255,45,141,0.4)]">
+                  <a href="#" className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-zinc-400 hover:text-white data-[active=true]:text-white transition-colors group/link">
+                    <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover/link:bg-[ group-data-[active=true]/link:bg-[#FF2D8D] transition-colors group-hover/link:shadow-[0_0_15px_rgba group-data-[active=true]/link:shadow-[0_0_15px_rgba(255,45,141,0.4)]">
                       <Instagram className="w-4 h-4" />
                     </div>
                     <span>Instagram</span>
                   </a>
-                  <a href="mailto:hello@neyza.com" className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-zinc-400 hover:text-white transition-colors group/link">
-                    <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover/link:bg-[#00E5FF] group-hover/link:text-black transition-colors group-hover/link:shadow-[0_0_15px_rgba(0,229,255,0.4)]">
+                  <a href="mailto:hello@neyza.com" className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-zinc-400 hover:text-white data-[active=true]:text-white transition-colors group/link">
+                    <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover/link:bg-[ group-data-[active=true]/link:bg-[#00E5FF] group-hover/link:text-black group-data-[active=true]/link:text-black transition-colors group-hover/link:shadow-[0_0_15px_rgba group-data-[active=true]/link:shadow-[0_0_15px_rgba(0,229,255,0.4)]">
                       <Mail className="w-4 h-4" />
                     </div>
                     <span>Email</span>
@@ -511,9 +511,9 @@ export default function BlogDetailPage() {
             className="max-w-3xl mx-auto"
           >
             <Link to={`/blog/${nextPost.slug}`} className="block group">
-              <div className="relative rounded-[2rem] bg-white/5 border border-white/10 p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-8 overflow-hidden hover:bg-white/10 transition-colors duration-500 hover:shadow-[0_20px_50px_rgba(168,85,247,0.15)]">
+              <div className="relative rounded-[2rem] bg-white/5 border border-white/10 p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-8 overflow-hidden hover:bg-white/10 data-[active=true]:bg-white/10 transition-colors duration-500 hover:shadow-[0_20px_50px_rgba data-[active=true]:shadow-[0_20px_50px_rgba(168,85,247,0.15)]">
                 <div className="w-full sm:w-1/3 aspect-[4/3] rounded-2xl overflow-hidden shrink-0 relative">
-                  <img src={nextPost.coverImage} alt={nextPost.title} loading="lazy" className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
+                  <img src={nextPost.coverImage} alt={nextPost.title} loading="lazy" className="w-full h-full object-cover transform group-hover:scale-105 group-data-[active=true]:scale-105 transition-transform duration-700" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 </div>
                 
@@ -521,11 +521,11 @@ export default function BlogDetailPage() {
                   <span className="text-xs font-bold tracking-widest text-[#A855F7] uppercase mb-3">
                     {nextPost.category}
                   </span>
-                  <h3 className="text-2xl font-display font-bold text-white leading-snug mb-6 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-zinc-400 transition-all">
+                  <h3 className="text-2xl font-display font-bold text-white leading-snug mb-6 group-hover:text-transparent group-data-[active=true]:text-transparent group-hover:bg-clip-text group-data-[active=true]:bg-clip-text group-hover:bg-gradient-to-r group-data-[active=true]:bg-gradient-to-r group-hover:from-white group-data-[active=true]:from-white group-hover:to-zinc-400 group-data-[active=true]:to-zinc-400 transition-all">
                     {nextPost.title}
                   </h3>
                   <div className="flex items-center gap-2 text-sm font-bold text-white">
-                    Read Article <ArrowRight className="w-4 h-4 text-[#A855F7] transform group-hover:translate-x-1.5 transition-transform" />
+                    Read Article <ArrowRight className="w-4 h-4 text-[#A855F7] transform group-hover:translate-x-1 group-data-[active=true]:translate-x-1.5 transition-transform" />
                   </div>
                 </div>
               </div>
@@ -567,7 +567,7 @@ export default function BlogDetailPage() {
             className="max-w-4xl mx-auto relative group"
           >
             {/* Glass Card */}
-            <div className="absolute inset-0 bg-gradient-to-b from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 rounded-[3rem] pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-b from-white/10 to-transparent opacity-0 group-hover:opacity-100 group-data-[active=true]:opacity-100 transition-opacity duration-700 rounded-[3rem] pointer-events-none" />
             <div className="relative backdrop-blur-2xl bg-white/[0.02] border border-white/10 rounded-[3rem] p-12 sm:p-20 text-center overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
               {/* Floating particles inside card */}
               <div className="absolute inset-0 overflow-hidden pointer-events-none rounded-[3rem]">
@@ -601,10 +601,10 @@ export default function BlogDetailPage() {
                 transition={{ duration: 0.6, delay: 0.4 }}
                 className="flex flex-col sm:flex-row items-center justify-center gap-6"
               >
-                <motion.div whileTap={{ scale: 0.95 }} whileHover={{ scale: 1.05 }} className="w-full sm:w-auto"><a href="/#cta-section" className="w-full sm:w-auto px-8 py-4 bg-white text-black font-bold tracking-wide rounded-full hover:scale-105 transition-transform duration-300 shadow-[0_0_20px_rgba(255,255,255,0.2)] shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_0_30px_rgba(255,255,255,0.4)]">
+                <motion.div whileTap={{ scale: 0.95 }} whileHover={{ scale: 1.05 }} className="w-full sm:w-auto"><a href="/#cta-section" className="w-full sm:w-auto px-8 py-4 bg-white text-black font-bold tracking-wide rounded-full hover:scale-105 data-[active=true]:scale-105 transition-transform duration-300 shadow-[0_0_20px_rgba(255,255,255,0.2)] shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_0_30px_rgba data-[active=true]:shadow-[0_0_30px_rgba(255,255,255,0.4)]">
                   Book a Free Consultation
                 </a></motion.div>
-                <motion.div whileTap={{ scale: 0.95 }} whileHover={{ scale: 1.05 }} className="w-full sm:w-auto"><a href="/#services-section" className="w-full sm:w-auto px-8 py-4 bg-white/5 border border-white/10 text-white font-bold tracking-wide rounded-full hover:bg-white/10 transition-colors duration-300">
+                <motion.div whileTap={{ scale: 0.95 }} whileHover={{ scale: 1.05 }} className="w-full sm:w-auto"><a href="/#services-section" className="w-full sm:w-auto px-8 py-4 bg-white/5 border border-white/10 text-white font-bold tracking-wide rounded-full hover:bg-white/10 data-[active=true]:bg-white/10 transition-colors duration-300">
                   View Our Services
                 </a></motion.div>
               </motion.div>

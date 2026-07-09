@@ -95,8 +95,8 @@ export default function CtaSection() {
                   {/* Subtle rim reflections */}
                   <span className="absolute inset-0 rounded-full border border-white/20 pointer-events-none" />
                   {/* Inner circle with neon styling */}
-                  <span className="w-full h-full rounded-full bg-[#050505] flex items-center justify-center relative overflow-hidden group-hover/o:bg-transparent transition-colors duration-300">
-                    <ArrowUpRight className="w-[50%] h-[50%] text-white group-hover/o:scale-110 transition-transform duration-300" />
+                  <span className="w-full h-full rounded-full bg-[#050505] flex items-center justify-center relative overflow-hidden group-hover/o:bg-transparent group-data-[active=true]/o:bg-transparent transition-colors duration-300">
+                    <ArrowUpRight className="w-[50%] h-[50%] text-white group-hover/o:scale-110 group-data-[active=true]/o:scale-110 transition-transform duration-300" />
                   </span>
                 </span>
                 RK
@@ -137,10 +137,10 @@ export default function CtaSection() {
           <div className="lg:col-span-4 flex flex-col justify-center items-start lg:items-center">
             <button
               onClick={() => setIsModalOpen(true)}
-              className="group relative flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-[#2563FF] to-[#A855F7] text-white font-bold tracking-wide shadow-[0_0_20px_rgba(109,40,255,0.4)] hover:shadow-[0_0_35px_rgba(109,40,255,0.7)] hover:scale-[1.03] transition-all duration-300"
+              className="group relative flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-[#2563FF] to-[#A855F7] text-white font-bold tracking-wide shadow-[0_0_20px_rgba(109,40,255,0.4)] hover:shadow-[0_0_35px_rgba data-[active=true]:shadow-[0_0_35px_rgba(109,40,255,0.7)] hover:scale-[1 data-[active=true]:scale-[1.03] transition-all duration-300"
             >
               <span>Fill Contact Form</span>
-              <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-colors duration-300">
+              <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center group-hover:bg-white group-data-[active=true]:bg-white group-hover:text-black group-data-[active=true]:text-black transition-colors duration-300">
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </div>
             </button>
@@ -156,14 +156,14 @@ export default function CtaSection() {
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.02 }}
-              className="group w-full relative rounded-[28px] bg-[#0B0B14]/80 backdrop-blur-xl border border-white/8 p-6 flex items-center justify-between gap-4 cursor-pointer hover:border-[#A855F7]/30 hover:bg-[#0B0B14]/90 shadow-[0_15px_35px_rgba(0,0,0,0.5)] transition-all duration-500"
+              className="group w-full relative rounded-[28px] bg-[#0B0B14]/80 backdrop-blur-xl border border-white/8 p-6 flex items-center justify-between gap-4 cursor-pointer hover:border-[ data-[active=true]:border-[#A855F7]/30 hover:bg-[ data-[active=true]:bg-[#0B0B14]/90 shadow-[0_15px_35px_rgba(0,0,0,0.5)] transition-all duration-500"
             >
               {/* Highlight overlay */}
               <div className="absolute inset-0 rounded-[28px] bg-gradient-to-br from-white/[0.02] to-transparent pointer-events-none" />
 
               <div className="flex items-center gap-4 relative z-10">
                 {/* Glowing neon green WhatsApp Logo / Message Icon */}
-                <div className="w-12 h-12 rounded-full bg-[#25D366]/10 border border-[#25D366]/30 flex items-center justify-center text-[#25D366] shadow-[0_0_15px_rgba(37,211,102,0.25)] group-hover:shadow-[0_0_22px_rgba(37,211,102,0.45)] transition-all duration-300 overflow-hidden">
+                <div className="w-12 h-12 rounded-full bg-[#25D366]/10 border border-[#25D366]/30 flex items-center justify-center text-[#25D366] shadow-[0_0_15px_rgba(37,211,102,0.25)] group-hover:shadow-[0_0_22px_rgba group-data-[active=true]:shadow-[0_0_22px_rgba(37,211,102,0.45)] transition-all duration-300 overflow-hidden">
                   <Lottie animationData={whatsappAnimation} loop={true} className="w-10 h-10" />
                 </div>
 
@@ -181,7 +181,7 @@ export default function CtaSection() {
               </div>
 
               {/* Action Button */}
-              <div className="w-8 h-8 rounded-full bg-white/[0.03] border border-white/8 flex items-center justify-center text-zinc-400 group-hover:bg-white group-hover:text-[#050505] group-hover:border-white group-hover:rotate-45 transition-all duration-300">
+              <div className="w-8 h-8 rounded-full bg-white/[0.03] border border-white/8 flex items-center justify-center text-zinc-400 group-hover:bg-white group-data-[active=true]:bg-white group-hover:text-[ group-data-[active=true]:text-[#050505] group-hover:border-white group-data-[active=true]:border-white group-hover:rotate-45 group-data-[active=true]:rotate-45 transition-all duration-300">
                 <ArrowUpRight className="w-4 h-4" />
               </div>
 

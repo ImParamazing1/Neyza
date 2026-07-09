@@ -134,7 +134,7 @@ export default function App() {
                   {avatars.map((avatar, idx) => (
                     <div key={idx} className="relative z-10 rounded-full bg-[#0B0B14] p-[2px] bg-gradient-to-br from-white/20 to-white/5">
                       <img
-                        className="inline-block h-10 w-10 sm:h-11 sm:w-11 rounded-full object-cover hover:translate-y-[-6px] transition-all duration-300 hover:shadow-[0_0_15px_rgba(168,85,247,0.5)] cursor-pointer"
+                        className="inline-block h-10 w-10 sm:h-11 sm:w-11 rounded-full object-cover hover:translate-y-[-6px] data-[active=true]:translate-y-[-6px] transition-all duration-300 hover:shadow-[0_0_15px_rgba data-[active=true]:shadow-[0_0_15px_rgba(168,85,247,0.5)] cursor-pointer"
                         src={avatar.src}
                         alt={avatar.alt}
                         referrerPolicy="no-referrer"
@@ -143,7 +143,7 @@ export default function App() {
                   ))}
                   
                   {/* Plus icon indicating more users */}
-                  <div className="relative z-10 rounded-full bg-[#0B0B14] p-[2px] bg-gradient-to-br from-white/20 to-white/5 cursor-pointer hover:translate-y-[-6px] transition-all duration-300">
+                  <div className="relative z-10 rounded-full bg-[#0B0B14] p-[2px] bg-gradient-to-br from-white/20 to-white/5 cursor-pointer hover:translate-y-[-6px] data-[active=true]:translate-y-[-6px] transition-all duration-300">
                     <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-full bg-zinc-900 border border-white/10 flex items-center justify-center text-xs font-bold text-white shadow-[0_0_10px_rgba(0,0,0,0.5)]">
                       100+
                     </div>

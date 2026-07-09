@@ -225,15 +225,15 @@ export default function ProjectsSection() {
             >
               <button 
                 onClick={scrollLeft}
-                className="group w-14 h-14 rounded-full border border-white/20 bg-transparent flex items-center justify-center text-white hover:bg-white hover:text-black transition-all duration-300"
+                className="group w-14 h-14 rounded-full border border-white/20 bg-transparent flex items-center justify-center text-white hover:bg-white data-[active=true]:bg-white hover:text-black data-[active=true]:text-black transition-all duration-300"
               >
-                <ChevronLeft className="w-6 h-6 group-hover:-translate-x-1 transition-transform duration-300" />
+                <ChevronLeft className="w-6 h-6 group-hover:-translate-x-1 group-data-[active=true]:-translate-x-1 transition-transform duration-300" />
               </button>
               <button 
                 onClick={scrollRight}
-                className="group w-14 h-14 rounded-full border border-white/20 bg-transparent flex items-center justify-center text-white hover:bg-white hover:text-black transition-all duration-300"
+                className="group w-14 h-14 rounded-full border border-white/20 bg-transparent flex items-center justify-center text-white hover:bg-white data-[active=true]:bg-white hover:text-black data-[active=true]:text-black transition-all duration-300"
               >
-                <ChevronRight className="w-6 h-6 group-hover:translate-x-1 transition-transform duration-300" />
+                <ChevronRight className="w-6 h-6 group-hover:translate-x-1 group-data-[active=true]:translate-x-1 transition-transform duration-300" />
               </button>
             </motion.div>
           </div>
@@ -302,34 +302,34 @@ export default function ProjectsSection() {
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.8, delay: idx * 0.1, ease: "easeOut" }}
                 onClick={() => setSelectedIndex(idx)}
-                className="group relative shrink-0 snap-center w-[80vw] md:w-[500px] lg:w-[650px] aspect-[4/5] sm:aspect-[3/4] rounded-3xl sm:rounded-[40px] bg-[#0A0A0A] overflow-hidden cursor-pointer hover:shadow-[0_40px_100px_rgba(0,0,0,0.5)] transition-all duration-700"
+                className="group relative shrink-0 snap-center w-[80vw] md:w-[500px] lg:w-[650px] aspect-[4/5] sm:aspect-[3/4] rounded-3xl sm:rounded-[40px] bg-[#0A0A0A] overflow-hidden cursor-pointer hover:shadow-[0_40px_100px_rgba data-[active=true]:shadow-[0_40px_100px_rgba(0,0,0,0.5)] transition-all duration-700"
               >
                 {/* Image Background */}
                 <div className="absolute inset-0 w-full h-full overflow-hidden bg-[#111]">
                   <img
                     src={proj.image}
                     alt={proj.title}
-                    className="w-full h-full object-cover transition-transform duration-[2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110"
+                    className="w-full h-full object-cover transition-transform duration-[2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-data-[active=true]:scale-110"
                     loading="lazy"
                   />
                   {/* Premium Gradient Overlays */}
-                  <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/90 opacity-90 transition-opacity duration-700 group-hover:opacity-70" />
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-700 mix-blend-overlay" />
+                  <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/90 opacity-90 transition-opacity duration-700 group-hover:opacity-70 group-data-[active=true]:opacity-70" />
+                  <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent group-data-[active=true]:bg-transparent transition-colors duration-700 mix-blend-overlay" />
                 </div>
                 
                 {/* Top Overlay: Number & Arrow */}
                 <div className="absolute top-0 left-0 right-0 p-8 sm:p-10 flex justify-between items-start z-10">
                   <div className="relative h-6 overflow-hidden min-w-[80px]">
-                    <span className="absolute inset-0 font-mono text-sm sm:text-base font-medium tracking-widest text-white/50 group-hover:-translate-y-full transition-transform duration-500 ease-in-out">
+                    <span className="absolute inset-0 font-mono text-sm sm:text-base font-medium tracking-widest text-white/50 group-hover:-translate-y-full group-data-[active=true]:-translate-y-full transition-transform duration-500 ease-in-out">
                       NO. 0{idx + 1}
                     </span>
-                    <span className="absolute inset-0 font-mono text-sm sm:text-base font-medium tracking-widest text-white translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-in-out">
+                    <span className="absolute inset-0 font-mono text-sm sm:text-base font-medium tracking-widest text-white translate-y-full group-hover:translate-y-0 group-data-[active=true]:translate-y-0 transition-transform duration-500 ease-in-out">
                       {proj.year}
                     </span>
                   </div>
                   
-                  <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white group-hover:bg-white group-hover:text-black group-hover:scale-110 transition-all duration-500">
-                    <ArrowUpRight className="w-6 h-6 transform group-hover:rotate-45 transition-transform duration-500" />
+                  <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white group-hover:bg-white group-data-[active=true]:bg-white group-hover:text-black group-data-[active=true]:text-black group-hover:scale-110 group-data-[active=true]:scale-110 transition-all duration-500">
+                    <ArrowUpRight className="w-6 h-6 transform group-hover:rotate-45 group-data-[active=true]:rotate-45 transition-transform duration-500" />
                   </div>
                 </div>
 
@@ -337,7 +337,7 @@ export default function ProjectsSection() {
                 <div className="absolute bottom-0 left-0 right-0 p-8 sm:p-10 z-10 flex flex-col justify-end">
                   
                   {/* Services Tags */}
-                  <div className="flex flex-wrap gap-2 mb-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-700 ease-out">
+                  <div className="flex flex-wrap gap-2 mb-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-data-[active=true]:translate-y-0 group-hover:opacity-100 group-data-[active=true]:opacity-100 transition-all duration-700 ease-out">
                     {proj.services.map((service, i) => (
                       <span key={i} className="px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[10px] sm:text-xs font-bold tracking-wider text-white uppercase">
                         {service}
@@ -346,12 +346,12 @@ export default function ProjectsSection() {
                   </div>
                   
                   {/* Title */}
-                  <h3 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tighter leading-none mb-4 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-zinc-400 transition-all duration-500">
+                  <h3 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tighter leading-none mb-4 group-hover:text-transparent group-data-[active=true]:text-transparent group-hover:bg-clip-text group-data-[active=true]:bg-clip-text group-hover:bg-gradient-to-r group-data-[active=true]:bg-gradient-to-r group-hover:from-white group-data-[active=true]:from-white group-hover:to-zinc-400 group-data-[active=true]:to-zinc-400 transition-all duration-500">
                     {proj.title}
                   </h3>
                   
                   {/* Expandable Description */}
-                  <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-700 ease-in-out opacity-0 group-hover:opacity-100">
+                  <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] group-data-[active=true]:grid-rows-[1fr] transition-all duration-700 ease-in-out opacity-0 group-hover:opacity-100 group-data-[active=true]:opacity-100">
                     <div className="overflow-hidden">
                       <p className="text-zinc-300 text-sm sm:text-base leading-relaxed max-w-md pt-2">
                         {proj.desc}
@@ -361,7 +361,7 @@ export default function ProjectsSection() {
                 </div>
                 
                 {/* Inner Glow Border */}
-                <div className="absolute inset-0 rounded-3xl sm:rounded-[40px] border-[1.5px] border-white/0 group-hover:border-white/20 pointer-events-none transition-colors duration-700" />
+                <div className="absolute inset-0 rounded-3xl sm:rounded-[40px] border-[1.5px] border-white/0 group-hover:border-white/20 group-data-[active=true]:border-white/20 pointer-events-none transition-colors duration-700" />
               </motion.div>
             ))}
           </motion.div>
@@ -382,7 +382,7 @@ export default function ProjectsSection() {
             {/* Close Button */}
             <button 
               onClick={handleClose}
-              className="absolute top-6 right-6 lg:top-10 lg:right-10 z-[110] w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-colors"
+              className="absolute top-6 right-6 lg:top-10 lg:right-10 z-[110] w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white hover:bg-white/20 data-[active=true]:bg-white/20 transition-colors"
             >
               <X className="w-6 h-6" />
             </button>
@@ -392,13 +392,13 @@ export default function ProjectsSection() {
               <>
                 <button 
                   onClick={(e) => { e.stopPropagation(); handlePrev(); }}
-                  className="absolute left-4 lg:left-10 top-1/2 -translate-y-1/2 z-[110] w-14 h-14 rounded-full bg-black/50 border border-white/10 flex items-center justify-center text-white hover:bg-white/10 transition-colors backdrop-blur-md hidden sm:flex"
+                  className="absolute left-4 lg:left-10 top-1/2 -translate-y-1/2 z-[110] w-14 h-14 rounded-full bg-black/50 border border-white/10 flex items-center justify-center text-white hover:bg-white/10 data-[active=true]:bg-white/10 transition-colors backdrop-blur-md hidden sm:flex"
                 >
                   <ChevronLeft className="w-8 h-8" />
                 </button>
                 <button 
                   onClick={(e) => { e.stopPropagation(); handleNext(); }}
-                  className="absolute right-4 lg:right-10 top-1/2 -translate-y-1/2 z-[110] w-14 h-14 rounded-full bg-black/50 border border-white/10 flex items-center justify-center text-white hover:bg-white/10 transition-colors backdrop-blur-md hidden sm:flex"
+                  className="absolute right-4 lg:right-10 top-1/2 -translate-y-1/2 z-[110] w-14 h-14 rounded-full bg-black/50 border border-white/10 flex items-center justify-center text-white hover:bg-white/10 data-[active=true]:bg-white/10 transition-colors backdrop-blur-md hidden sm:flex"
                 >
                   <ChevronRight className="w-8 h-8" />
                 </button>
@@ -422,7 +422,7 @@ export default function ProjectsSection() {
                   transition={{ duration: 1.5, ease: "easeOut" }}
                   src={projects[selectedIndex].image} 
                   alt={projects[selectedIndex].title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[2s] ease-out"
+                  className="w-full h-full object-cover group-hover:scale-105 group-data-[active=true]:scale-105 transition-transform duration-[2s] ease-out"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/40 to-black/20 pointer-events-none" />
                 <div className="absolute bottom-10 left-10 right-10">
@@ -472,7 +472,7 @@ export default function ProjectsSection() {
                     <h3 className="text-xl font-bold text-white mb-5">Key Results</h3>
                     <ul className="space-y-4">
                       {projects[selectedIndex].results.map((result, i) => (
-                        <li key={i} className="flex items-start gap-4 p-5 rounded-2xl bg-white/[0.03] border border-white/5 transition-colors hover:bg-white/[0.05]">
+                        <li key={i} className="flex items-start gap-4 p-5 rounded-2xl bg-white/[0.03] border border-white/5 transition-colors hover:bg-white/[0 data-[active=true]:bg-white/[0.05]">
                           <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center shrink-0" style={{ backgroundColor: projects[selectedIndex].badgeBg }}>
                             <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: projects[selectedIndex].accentColor }} />
                           </div>

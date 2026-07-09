@@ -96,7 +96,7 @@ export default function FooterSection() {
               {/* Instagram */}
               <a
                 href="#"
-                className="w-10 h-10 rounded-full border border-white/8 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-[#A7A7A7] hover:text-white hover:border-[#A855F7]/50 hover:bg-[#A855F7]/10 hover:shadow-[0_0_12px_rgba(168,85,247,0.4)] transition-all duration-300"
+                className="w-10 h-10 rounded-full border border-white/8 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-[#A7A7A7] hover:text-white data-[active=true]:text-white hover:border-[ data-[active=true]:border-[#A855F7]/50 hover:bg-[ data-[active=true]:bg-[#A855F7]/10 hover:shadow-[0_0_12px_rgba data-[active=true]:shadow-[0_0_12px_rgba(168,85,247,0.4)] transition-all duration-300"
               >
                 <Instagram className="w-4.5 h-4.5" />
               </a>
@@ -104,7 +104,7 @@ export default function FooterSection() {
               {/* LinkedIn */}
               <a
                 href="#"
-                className="w-10 h-10 rounded-full border border-white/8 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-[#A7A7A7] hover:text-white hover:border-[#2563FF]/50 hover:bg-[#2563FF]/10 hover:shadow-[0_0_12px_rgba(37,99,255,0.4)] transition-all duration-300"
+                className="w-10 h-10 rounded-full border border-white/8 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-[#A7A7A7] hover:text-white data-[active=true]:text-white hover:border-[ data-[active=true]:border-[#2563FF]/50 hover:bg-[ data-[active=true]:bg-[#2563FF]/10 hover:shadow-[0_0_12px_rgba data-[active=true]:shadow-[0_0_12px_rgba(37,99,255,0.4)] transition-all duration-300"
               >
                 <Linkedin className="w-4.5 h-4.5" />
               </a>
@@ -112,7 +112,7 @@ export default function FooterSection() {
               {/* Facebook */}
               <a
                 href="#"
-                className="w-10 h-10 rounded-full border border-white/8 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-[#A7A7A7] hover:text-white hover:border-[#1877F2]/50 hover:bg-[#1877F2]/10 hover:shadow-[0_0_12px_rgba(24,119,242,0.4)] transition-all duration-300"
+                className="w-10 h-10 rounded-full border border-white/8 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-[#A7A7A7] hover:text-white data-[active=true]:text-white hover:border-[ data-[active=true]:border-[#1877F2]/50 hover:bg-[ data-[active=true]:bg-[#1877F2]/10 hover:shadow-[0_0_12px_rgba data-[active=true]:shadow-[0_0_12px_rgba(24,119,242,0.4)] transition-all duration-300"
               >
                 <Facebook className="w-4.5 h-4.5" />
               </a>
@@ -120,7 +120,7 @@ export default function FooterSection() {
               {/* X.com */}
               <a
                 href="#"
-                className="w-10 h-10 rounded-full border border-white/8 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-[#A7A7A7] hover:text-white hover:border-white/50 hover:bg-white/10 hover:shadow-[0_0_12px_rgba(255,255,255,0.4)] transition-all duration-300"
+                className="w-10 h-10 rounded-full border border-white/8 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-[#A7A7A7] hover:text-white data-[active=true]:text-white hover:border-white/50 data-[active=true]:border-white/50 hover:bg-white/10 data-[active=true]:bg-white/10 hover:shadow-[0_0_12px_rgba data-[active=true]:shadow-[0_0_12px_rgba(255,255,255,0.4)] transition-all duration-300"
               >
                 <svg className="w-4.5 h-4.5 fill-current" viewBox="0 0 24 24">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -130,7 +130,7 @@ export default function FooterSection() {
               {/* WhatsApp */}
               <a
                 href="#"
-                className="w-10 h-10 rounded-full border border-white/8 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-[#A7A7A7] hover:text-white hover:border-[#25D366]/50 hover:bg-[#25D366]/10 hover:shadow-[0_0_12px_rgba(37,211,102,0.4)] transition-all duration-300"
+                className="w-10 h-10 rounded-full border border-white/8 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-[#A7A7A7] hover:text-white data-[active=true]:text-white hover:border-[ data-[active=true]:border-[#25D366]/50 hover:bg-[ data-[active=true]:bg-[#25D366]/10 hover:shadow-[0_0_12px_rgba data-[active=true]:shadow-[0_0_12px_rgba(37,211,102,0.4)] transition-all duration-300"
               >
                 <MessageCircle className="w-4.5 h-4.5" />
               </a>
@@ -146,13 +146,13 @@ export default function FooterSection() {
             <ul className="space-y-4">
               {quickLinks.map((link) => (
                 <li key={link.name} className="flex items-center group/link">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#A855F7] mr-3 opacity-60 group-hover/link:opacity-100 group-hover/link:scale-125 transition-all duration-300" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#A855F7] mr-3 opacity-60 group-hover/link:opacity-100 group-data-[active=true]/link:opacity-100 group-hover/link:scale-125 group-data-[active=true]/link:scale-125 transition-all duration-300" />
                   <a
                     href={link.href}
-                    className="text-sm text-[#A7A7A7] hover:text-white transition-colors duration-300 relative py-0.5"
+                    className="text-sm text-[#A7A7A7] hover:text-white data-[active=true]:text-white transition-colors duration-300 relative py-0.5"
                   >
                     {link.name}
-                    <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[#A855F7] group-hover/link:w-full transition-all duration-300" />
+                    <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[#A855F7] group-hover/link:w-full group-data-[active=true]/link:w-full transition-all duration-300" />
                   </a>
                 </li>
               ))}
@@ -168,13 +168,13 @@ export default function FooterSection() {
             <ul className="space-y-4">
               {services.map((svc) => (
                 <li key={svc.name} className="flex items-center group/link">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#2563FF] mr-3 opacity-60 group-hover/link:opacity-100 group-hover/link:scale-125 transition-all duration-300" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#2563FF] mr-3 opacity-60 group-hover/link:opacity-100 group-data-[active=true]/link:opacity-100 group-hover/link:scale-125 group-data-[active=true]/link:scale-125 transition-all duration-300" />
                   <a
                     href="#services-section"
-                    className="text-sm text-[#A7A7A7] hover:text-white transition-colors duration-300 relative py-0.5"
+                    className="text-sm text-[#A7A7A7] hover:text-white data-[active=true]:text-white transition-colors duration-300 relative py-0.5"
                   >
                     {svc.name}
-                    <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[#2563FF] group-hover/link:w-full transition-all duration-300" />
+                    <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[#2563FF] group-hover/link:w-full group-data-[active=true]/link:w-full transition-all duration-300" />
                   </a>
                 </li>
               ))}
@@ -190,21 +190,21 @@ export default function FooterSection() {
             
             <div className="space-y-5 w-full">
               {/* Email item */}
-              <div className="group/card flex items-center gap-4 p-3.5 rounded-2xl bg-[#0B0B14]/40 border border-white/5 hover:border-[#A855F7]/30 hover:bg-[#0B0B14]/80 hover:shadow-[0_8px_20px_rgba(168,85,247,0.1)] hover:-translate-y-1 transition-all duration-300">
-                <div className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center text-[#A855F7] group-hover/card:bg-[#A855F7] group-hover/card:text-white shadow-[0_0_10px_rgba(168,85,247,0.2)] transition-all duration-300 shrink-0">
+              <div className="group/card flex items-center gap-4 p-3.5 rounded-2xl bg-[#0B0B14]/40 border border-white/5 hover:border-[ data-[active=true]:border-[#A855F7]/30 hover:bg-[ data-[active=true]:bg-[#0B0B14]/80 hover:shadow-[0_8px_20px_rgba data-[active=true]:shadow-[0_8px_20px_rgba(168,85,247,0.1)] hover:-translate-y-1 data-[active=true]:-translate-y-1 transition-all duration-300">
+                <div className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center text-[#A855F7] group-hover/card:bg-[ group-data-[active=true]/card:bg-[#A855F7] group-hover/card:text-white group-data-[active=true]/card:text-white shadow-[0_0_10px_rgba(168,85,247,0.2)] transition-all duration-300 shrink-0">
                   <Mail className="w-4.5 h-4.5" />
                 </div>
                 <div className="flex flex-col overflow-hidden">
                   <span className="text-[10px] font-bold text-[#A855F7] uppercase tracking-wider">Email</span>
-                  <a href="mailto:contact@neyza.xyz" className="text-sm font-semibold text-white truncate hover:underline">
+                  <a href="mailto:contact@neyza.xyz" className="text-sm font-semibold text-white truncate hover:underline data-[active=true]:underline">
                     contact@neyza.xyz
                   </a>
                 </div>
               </div>
 
               {/* Phone item */}
-              <div className="group/card flex items-center gap-4 p-3.5 rounded-2xl bg-[#0B0B14]/40 border border-white/5 hover:border-[#2563FF]/30 hover:bg-[#0B0B14]/80 hover:shadow-[0_8px_20px_rgba(37,99,255,0.1)] hover:-translate-y-1 transition-all duration-300">
-                <div className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center text-[#2563FF] group-hover/card:bg-[#2563FF] group-hover/card:text-white shadow-[0_0_10px_rgba(37,99,255,0.2)] transition-all duration-300 shrink-0">
+              <div className="group/card flex items-center gap-4 p-3.5 rounded-2xl bg-[#0B0B14]/40 border border-white/5 hover:border-[ data-[active=true]:border-[#2563FF]/30 hover:bg-[ data-[active=true]:bg-[#0B0B14]/80 hover:shadow-[0_8px_20px_rgba data-[active=true]:shadow-[0_8px_20px_rgba(37,99,255,0.1)] hover:-translate-y-1 data-[active=true]:-translate-y-1 transition-all duration-300">
+                <div className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center text-[#2563FF] group-hover/card:bg-[ group-data-[active=true]/card:bg-[#2563FF] group-hover/card:text-white group-data-[active=true]/card:text-white shadow-[0_0_10px_rgba(37,99,255,0.2)] transition-all duration-300 shrink-0">
                   <Phone className="w-4.5 h-4.5" />
                 </div>
                 <div className="flex flex-col">
@@ -216,8 +216,8 @@ export default function FooterSection() {
               </div>
 
               {/* Address item */}
-              <div className="group/card flex items-start gap-4 p-3.5 rounded-2xl bg-[#0B0B14]/40 border border-white/5 hover:border-[#A855F7]/30 hover:bg-[#0B0B14]/80 hover:shadow-[0_8px_20px_rgba(168,85,247,0.1)] hover:-translate-y-1 transition-all duration-300">
-                <div className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center text-[#A855F7] group-hover/card:bg-[#A855F7] group-hover/card:text-white shadow-[0_0_10px_rgba(168,85,247,0.2)] transition-all duration-300 shrink-0 mt-0.5">
+              <div className="group/card flex items-start gap-4 p-3.5 rounded-2xl bg-[#0B0B14]/40 border border-white/5 hover:border-[ data-[active=true]:border-[#A855F7]/30 hover:bg-[ data-[active=true]:bg-[#0B0B14]/80 hover:shadow-[0_8px_20px_rgba data-[active=true]:shadow-[0_8px_20px_rgba(168,85,247,0.1)] hover:-translate-y-1 data-[active=true]:-translate-y-1 transition-all duration-300">
+                <div className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center text-[#A855F7] group-hover/card:bg-[ group-data-[active=true]/card:bg-[#A855F7] group-hover/card:text-white group-data-[active=true]/card:text-white shadow-[0_0_10px_rgba(168,85,247,0.2)] transition-all duration-300 shrink-0 mt-0.5">
                   <MapPin className="w-4.5 h-4.5" />
                 </div>
                 <div className="flex flex-col">
@@ -257,10 +257,10 @@ export default function FooterSection() {
               <a
                 key={nav}
                 href="#"
-                className="text-xs text-[#A7A7A7] hover:text-white transition-colors duration-300 relative py-0.5 group/nav"
+                className="text-xs text-[#A7A7A7] hover:text-white data-[active=true]:text-white transition-colors duration-300 relative py-0.5 group/nav"
               >
                 {nav}
-                <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-[#A855F7] group-hover/nav:w-full transition-all duration-300" />
+                <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-[#A855F7] group-hover/nav:w-full group-data-[active=true]/nav:w-full transition-all duration-300" />
               </a>
             ))}
           </div>

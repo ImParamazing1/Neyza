@@ -21,14 +21,14 @@ function ProcessStepCard({ step }: { step: StepData }) {
     <motion.div
       whileHover={{ y: -6, scale: 1.015 }}
       style={{ '--hover-color': step.color } as React.CSSProperties}
-      className="group relative rounded-[24px] p-6 sm:p-8 bg-[#07070F]/80 backdrop-blur-xl border border-white/[0.06] transition-all duration-500 cursor-pointer overflow-hidden max-w-[480px] w-full hover:bg-[#090915]/95 hover:border-white/12 hover:shadow-[0_25px_50px_rgba(0,0,0,0.75)]"
+      className="group relative rounded-[24px] p-6 sm:p-8 bg-[#07070F]/80 backdrop-blur-xl border border-white/[0.06] transition-all duration-500 cursor-pointer overflow-hidden max-w-[480px] w-full hover:bg-[ data-[active=true]:bg-[#090915]/95 hover:border-white/12 data-[active=true]:border-white/12 hover:shadow-[0_25px_50px_rgba data-[active=true]:shadow-[0_25px_50px_rgba(0,0,0,0.75)]"
     >
       {/* Grid Pattern overlay */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.002)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.002)_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none opacity-40 rounded-[24px]" />
       
       {/* Top Edge Glow */}
       <div 
-        className="absolute top-0 left-6 right-6 h-[1.5px] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" 
+        className="absolute top-0 left-6 right-6 h-[1.5px] opacity-0 group-hover:opacity-100 group-data-[active=true]:opacity-100 transition-opacity duration-500 pointer-events-none" 
         style={{
           background: `linear-gradient(90deg, transparent, ${step.color}, transparent)`
         }}
@@ -36,7 +36,7 @@ function ProcessStepCard({ step }: { step: StepData }) {
 
       {/* Dynamic ambient spotlight */}
       <div 
-        className="absolute -bottom-16 -right-16 w-36 h-36 rounded-full blur-3xl pointer-events-none opacity-10 group-hover:opacity-45 group-hover:scale-125 transition-all duration-700"
+        className="absolute -bottom-16 -right-16 w-36 h-36 rounded-full blur-3xl pointer-events-none opacity-10 group-hover:opacity-45 group-data-[active=true]:opacity-45 group-hover:scale-125 group-data-[active=true]:scale-125 transition-all duration-700"
         style={{ backgroundColor: step.color }}
       />
 
@@ -45,11 +45,11 @@ function ProcessStepCard({ step }: { step: StepData }) {
         <div className="flex items-center gap-3">
           {/* Icon Container with glowing ring and spinning orbit */}
           <div 
-            className="w-11 h-11 rounded-xl bg-white/[0.01] border border-white/[0.06] flex items-center justify-center text-zinc-400 group-hover:text-white transition-all duration-300 relative overflow-hidden"
+            className="w-11 h-11 rounded-xl bg-white/[0.01] border border-white/[0.06] flex items-center justify-center text-zinc-400 group-hover:text-white group-data-[active=true]:text-white transition-all duration-300 relative overflow-hidden"
             style={{ boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.03)' }}
           >
             <div 
-              className="absolute inset-0 opacity-0 group-hover:opacity-15 transition-opacity duration-300"
+              className="absolute inset-0 opacity-0 group-hover:opacity-15 group-data-[active=true]:opacity-15 transition-opacity duration-300"
               style={{
                 background: `radial-gradient(circle, ${step.color} 30%, transparent 70%)`
               }}
@@ -57,34 +57,34 @@ function ProcessStepCard({ step }: { step: StepData }) {
             
             {/* Spinning ring orbit */}
             <motion.div
-              className="absolute inset-1 rounded-[9px] border border-dashed border-white/[0.02] group-hover:border-white/[0.12] pointer-events-none"
+              className="absolute inset-1 rounded-[9px] border border-dashed border-white/[0.02] group-hover:border-white/[0 group-data-[active=true]:border-white/[0.12] pointer-events-none"
               animate={{ rotate: 360 }}
               transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
             />
 
             <Icon 
-              className="w-4.5 h-4.5 relative z-10 transition-all duration-300 group-hover:scale-110 text-zinc-400 group-hover:[color:var(--hover-color)] group-hover:[filter:drop-shadow(0_0_6px_var(--hover-color))]" 
+              className="w-4.5 h-4.5 relative z-10 transition-all duration-300 group-hover:scale-110 group-data-[active=true]:scale-110 text-zinc-400 group-hover:[color group-data-[active=true]:[color:var(--hover-color)] group-hover:[filter group-data-[active=true]:[filter:drop-shadow(0_0_6px_var(--hover-color))]" 
             />
           </div>
 
           <div className="flex flex-col">
             <span className="text-[9px] font-mono font-bold tracking-widest text-zinc-500">STAGE</span>
-            <span className="text-[10px] font-bold tracking-wider text-zinc-400 group-hover:text-white transition-colors duration-300">PHASE {step.num}</span>
+            <span className="text-[10px] font-bold tracking-wider text-zinc-400 group-hover:text-white group-data-[active=true]:text-white transition-colors duration-300">PHASE {step.num}</span>
           </div>
         </div>
 
         {/* Small subtle badge */}
-        <span className="text-[10px] font-mono font-semibold text-zinc-500 bg-white/[0.02] border border-white/[0.05] rounded-full px-2.5 py-0.5 group-hover:border-white/10 group-hover:text-zinc-300 transition-all duration-300">
+        <span className="text-[10px] font-mono font-semibold text-zinc-500 bg-white/[0.02] border border-white/[0.05] rounded-full px-2.5 py-0.5 group-hover:border-white/10 group-data-[active=true]:border-white/10 group-hover:text-zinc-300 group-data-[active=true]:text-zinc-300 transition-all duration-300">
           ACTIVE
         </span>
       </div>
 
       {/* Title & Desc */}
       <div className="relative z-10">
-        <h3 className="text-[19px] sm:text-[21px] font-black font-display tracking-tight text-white group-hover:text-[var(--hover-color)] transition-colors duration-300">
+        <h3 className="text-[19px] sm:text-[21px] font-black font-display tracking-tight text-white group-hover:text-[var group-data-[active=true]:text-[var(--hover-color)] transition-colors duration-300">
           {step.title}
         </h3>
-        <p className="mt-3 text-zinc-400 text-[13.5px] sm:text-[14px] leading-relaxed font-normal group-hover:text-zinc-200 transition-colors duration-300">
+        <p className="mt-3 text-zinc-400 text-[13.5px] sm:text-[14px] leading-relaxed font-normal group-hover:text-zinc-200 group-data-[active=true]:text-zinc-200 transition-colors duration-300">
           {step.desc}
         </p>
       </div>
@@ -233,7 +233,7 @@ export default function ProcessSection() {
               {/* Premium 3D floating wrapper */}
               <div className="relative group/logo w-[150px] h-[150px] sm:w-[160px] sm:h-[160px] rounded-[32px] overflow-hidden border border-white/10 bg-white/[0.01] backdrop-blur-xl flex items-center justify-center shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
                 {/* Internal gradient glows */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-[#2563FF]/15 via-[#A855F7]/10 to-transparent opacity-60 group-hover:opacity-100 transition-opacity duration-700" />
+                <div className="absolute inset-0 bg-gradient-to-tr from-[#2563FF]/15 via-[#A855F7]/10 to-transparent opacity-60 group-hover:opacity-100 group-data-[active=true]:opacity-100 transition-opacity duration-700" />
                 
                 {/* 3D Generated Image */}
                 <img
@@ -329,7 +329,7 @@ export default function ProcessSection() {
                       
                       {/* Active glowing ring on hover */}
                       <motion.div
-                        className="absolute -inset-[3px] rounded-full opacity-0 group-hover:opacity-100 transition-all duration-500 pointer-events-none"
+                        className="absolute -inset-[3px] rounded-full opacity-0 group-hover:opacity-100 group-data-[active=true]:opacity-100 transition-all duration-500 pointer-events-none"
                         style={{
                           background: `radial-gradient(circle, transparent 55%, ${step.glowColor.replace('0.25', '0.4')} 100%)`,
                         }}
@@ -337,7 +337,7 @@ export default function ProcessSection() {
 
                       {/* Interactive Sonar Ripple Effect */}
                       <motion.div
-                        className="absolute inset-0 rounded-full pointer-events-none opacity-35 group-hover:opacity-75 transition-opacity duration-300"
+                        className="absolute inset-0 rounded-full pointer-events-none opacity-35 group-hover:opacity-75 group-data-[active=true]:opacity-75 transition-opacity duration-300"
                         style={{
                           border: `1px solid ${step.glowColor.replace('0.25', '0.6')}`,
                         }}
@@ -354,12 +354,12 @@ export default function ProcessSection() {
 
                       {/* Floating ambient glow around circle */}
                       <div 
-                        className="absolute inset-0 rounded-full blur-[10px] opacity-35 group-hover:opacity-70 transition-opacity duration-300 pointer-events-none" 
+                        className="absolute inset-0 rounded-full blur-[10px] opacity-35 group-hover:opacity-70 group-data-[active=true]:opacity-70 transition-opacity duration-300 pointer-events-none" 
                         style={{ backgroundColor: step.glowColor }} 
                       />
 
                       {/* Inner glowing core sphere */}
-                      <div className={`absolute inset-1 rounded-full bg-gradient-to-br ${step.numBg} opacity-85 group-hover:opacity-100 transition-opacity duration-300 shadow-[0_0_15px_rgba(109,40,255,0.4)] flex items-center justify-center`} />
+                      <div className={`absolute inset-1 rounded-full bg-gradient-to-br ${step.numBg} opacity-85 group-hover:opacity-100 group-data-[active=true]:opacity-100 transition-opacity duration-300 shadow-[0_0_15px_rgba(109,40,255,0.4)] flex items-center justify-center`} />
 
                       {/* Glass glare effect inside node */}
                       <div className="absolute inset-1.5 rounded-full bg-gradient-to-t from-white/0 via-white/5 to-white/15 opacity-60 pointer-events-none" />

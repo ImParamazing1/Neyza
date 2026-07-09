@@ -121,7 +121,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
               <button
                 type="button"
                 onClick={onClose}
-                className="absolute top-4 right-4 sm:top-6 sm:right-6 p-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 transition-all duration-200 z-[60]"
+                className="absolute top-4 right-4 sm:top-6 sm:right-6 p-2.5 rounded-full bg-white/10 hover:bg-white/20 data-[active=true]:bg-white/20 border border-white/20 transition-all duration-200 z-[60]"
               >
                 <X className="w-5 h-5 text-white" />
               </button>
@@ -197,7 +197,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                           className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all duration-300 select-none text-left ${
                             formData.services.includes(service)
                               ? 'bg-[#A855F7]/10 border-[#A855F7]/40 text-white'
-                              : 'bg-white/[0.02] border-white/5 text-zinc-400 hover:bg-white/[0.04] hover:border-white/10'
+                              : 'bg-white/[0.02] border-white/5 text-zinc-400 hover:bg-white/[0 data-[active=true]:bg-white/[0.04] hover:border-white/10 data-[active=true]:border-white/10'
                           }`}
                         >
                           <div className={`w-4 h-4 rounded-sm flex items-center justify-center border transition-colors shrink-0 ${
@@ -234,7 +234,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#2563FF] to-[#A855F7] rounded-xl text-white font-bold tracking-wide shadow-[0_0_20px_rgba(109,40,255,0.4)] hover:shadow-[0_0_30px_rgba(109,40,255,0.6)] hover:scale-[1.02] transition-all duration-300"
+                      className="flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#2563FF] to-[#A855F7] rounded-xl text-white font-bold tracking-wide shadow-[0_0_20px_rgba(109,40,255,0.4)] hover:shadow-[0_0_30px_rgba data-[active=true]:shadow-[0_0_30px_rgba(109,40,255,0.6)] hover:scale-[1 data-[active=true]:scale-[1.02] transition-all duration-300"
                     >
                       {loading ? "Sending..." : "Send Message"}
                       <Send className="w-4 h-4" />

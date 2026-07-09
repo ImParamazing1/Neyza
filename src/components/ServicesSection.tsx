@@ -17,7 +17,7 @@ export default function ServicesSection() {
       isFeatured: false,
       color: "#2563FF", // Primary Blue
       glowColor: "rgba(37, 99, 255, 0.2)",
-      borderColor: "hover:border-[#2563FF]/30",
+      borderColor: "hover:border-[ data-[active=true]:border-[#2563FF]/30",
       tag: "STRATEGY & DESIGN",
     },
     {
@@ -41,7 +41,7 @@ export default function ServicesSection() {
       isFeatured: false,
       color: "#A855F7", // Purple
       glowColor: "rgba(168, 85, 247, 0.2)",
-      borderColor: "hover:border-[#A855F7]/30",
+      borderColor: "hover:border-[ data-[active=true]:border-[#A855F7]/30",
       tag: "PAID MARKETING",
     },
     {
@@ -53,7 +53,7 @@ export default function ServicesSection() {
       isFeatured: false,
       color: "#00D9FF", // Cyan
       glowColor: "rgba(0, 217, 255, 0.2)",
-      borderColor: "hover:border-[#00D9FF]/30",
+      borderColor: "hover:border-[ data-[active=true]:border-[#00D9FF]/30",
       tag: "FULLSTACK WEB",
     },
     {
@@ -65,7 +65,7 @@ export default function ServicesSection() {
       isFeatured: false,
       color: "#FF2D8D", // Pink
       glowColor: "rgba(255, 45, 141, 0.2)",
-      borderColor: "hover:border-[#FF2D8D]/30",
+      borderColor: "hover:border-[ data-[active=true]:border-[#FF2D8D]/30",
       tag: "VIDEO & GRAPHICS",
     },
     {
@@ -77,7 +77,7 @@ export default function ServicesSection() {
       isFeatured: false,
       color: "#3B82F6", // Light Blue
       glowColor: "rgba(59, 130, 246, 0.2)",
-      borderColor: "hover:border-[#3B82F6]/30",
+      borderColor: "hover:border-[ data-[active=true]:border-[#3B82F6]/30",
       tag: "LOCAL SEARCH SEO",
     },
   ];
@@ -172,10 +172,10 @@ export default function ServicesSection() {
                   <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:16px_16px] opacity-40 pointer-events-none rounded-[28px]" />
 
                   {/* High sheen reflection */}
-                  <div className="absolute inset-0 bg-gradient-to-b from-white/[0.04] to-transparent opacity-100 group-hover:opacity-0 transition-opacity duration-500" />
+                  <div className="absolute inset-0 bg-gradient-to-b from-white/[0.04] to-transparent opacity-100 group-hover:opacity-0 group-data-[active=true]:opacity-0 transition-opacity duration-500" />
                   
                   {/* Massive radial background glow */}
-                  <div className="absolute -top-12 -right-12 w-40 h-40 bg-white/25 rounded-full blur-3xl pointer-events-none group-hover:scale-135 transition-transform duration-500" />
+                  <div className="absolute -top-12 -right-12 w-40 h-40 bg-white/25 rounded-full blur-3xl pointer-events-none group-hover:scale-135 group-data-[active=true]:scale-135 transition-transform duration-500" />
 
                   {/* Header Row */}
                   <div className="flex justify-between items-start relative z-10">
@@ -187,7 +187,7 @@ export default function ServicesSection() {
                           animate={{ rotate: 360 }}
                           transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
                         />
-                        <Icon className="w-5.5 h-5.5 relative z-10 text-white scale-100 group-hover/icon:scale-110 transition-transform duration-300" />
+                        <Icon className="w-5.5 h-5.5 relative z-10 text-white scale-100 group-hover/icon:scale-110 group-data-[active=true]/icon:scale-110 transition-transform duration-300" />
                       </div>
                       
                       {/* Meta stats / pill */}
@@ -198,7 +198,7 @@ export default function ServicesSection() {
                     </div>
 
                     {/* Circular arrow button */}
-                    <div className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white group-hover:bg-white group-hover:text-[#6D28FF] group-hover:rotate-45 transition-all duration-300 shadow-md">
+                    <div className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white group-hover:bg-white group-data-[active=true]:bg-white group-hover:text-[ group-data-[active=true]:text-[#6D28FF] group-hover:rotate-45 group-data-[active=true]:rotate-45 transition-all duration-300 shadow-md">
                       <ArrowUpRight className="w-4.5 h-4.5" />
                     </div>
                   </div>
@@ -231,14 +231,14 @@ export default function ServicesSection() {
                   window.scrollTo(0, 0);
                 }}
                 style={{ '--hover-color': svc.color } as React.CSSProperties}
-                className={`group relative rounded-[28px] p-8 sm:p-10 flex flex-col justify-between h-[380px] bg-[#07070F]/80 backdrop-blur-xl border border-white/[0.06] transition-all duration-500 cursor-pointer overflow-hidden ${svc.borderColor} hover:bg-[#090915]/95 hover:shadow-[0_30px_60px_rgba(0,0,0,0.85)]`}
+                className={`group relative rounded-[28px] p-8 sm:p-10 flex flex-col justify-between h-[380px] bg-[#07070F]/80 backdrop-blur-xl border border-white/[0.06] transition-all duration-500 cursor-pointer overflow-hidden ${svc.borderColor} hover:bg-[ data-[active=true]:bg-[#090915]/95 hover:shadow-[0_30px_60px_rgba data-[active=true]:shadow-[0_30px_60px_rgba(0,0,0,0.85)]`}
               >
                 {/* 1. Subtle card grid background */}
                 <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.002)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.002)_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none opacity-45 rounded-[28px]" />
 
                 {/* 2. Top-edge glow line */}
                 <div 
-                  className="absolute top-0 left-8 right-8 h-[1px] opacity-0 group-hover:opacity-100 transition-opacity duration-500" 
+                  className="absolute top-0 left-8 right-8 h-[1px] opacity-0 group-hover:opacity-100 group-data-[active=true]:opacity-100 transition-opacity duration-500" 
                   style={{
                     background: `linear-gradient(90deg, transparent, ${svc.color}, transparent)`
                   }}
@@ -246,7 +246,7 @@ export default function ServicesSection() {
                 
                 {/* 3. Deep ambient background spotlight glow */}
                 <div 
-                  className="absolute -bottom-24 -right-24 w-52 h-52 rounded-full blur-3xl pointer-events-none opacity-20 group-hover:opacity-60 group-hover:scale-125 transition-all duration-700"
+                  className="absolute -bottom-24 -right-24 w-52 h-52 rounded-full blur-3xl pointer-events-none opacity-20 group-hover:opacity-60 group-data-[active=true]:opacity-60 group-hover:scale-125 group-data-[active=true]:scale-125 transition-all duration-700"
                   style={{ backgroundColor: svc.color }}
                 />
 
@@ -255,14 +255,14 @@ export default function ServicesSection() {
                   <div className="flex items-center gap-3">
                     {/* Icon container */}
                     <div 
-                      className="w-13 h-13 rounded-2xl bg-white/[0.01] border border-white/[0.06] flex items-center justify-center text-zinc-400 group-hover:text-white transition-all duration-300 relative overflow-hidden"
+                      className="w-13 h-13 rounded-2xl bg-white/[0.01] border border-white/[0.06] flex items-center justify-center text-zinc-400 group-hover:text-white group-data-[active=true]:text-white transition-all duration-300 relative overflow-hidden"
                       style={{
                         boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.03)'
                       }}
                     >
                       {/* Inner continuous glowing ring */}
                       <div 
-                        className="absolute inset-0 opacity-0 group-hover:opacity-15 transition-opacity duration-300"
+                        className="absolute inset-0 opacity-0 group-hover:opacity-15 group-data-[active=true]:opacity-15 transition-opacity duration-300"
                         style={{
                           background: `radial-gradient(circle, ${svc.color} 30%, transparent 70%)`
                         }}
@@ -270,26 +270,26 @@ export default function ServicesSection() {
                       
                       {/* Spin ring orbit */}
                       <motion.div
-                        className="absolute inset-1 rounded-[12px] border border-dashed border-white/[0.02] group-hover:border-white/[0.12] pointer-events-none"
+                        className="absolute inset-1 rounded-[12px] border border-dashed border-white/[0.02] group-hover:border-white/[0 group-data-[active=true]:border-white/[0.12] pointer-events-none"
                         animate={{ rotate: 360 }}
                         transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
                       />
 
                       <Icon 
-                        className="w-5.5 h-5.5 relative z-10 transition-all duration-300 group-hover:scale-110 text-zinc-400 group-hover:[color:var(--hover-color)] group-hover:[filter:drop-shadow(0_0_8px_var(--hover-color))]" 
+                        className="w-5.5 h-5.5 relative z-10 transition-all duration-300 group-hover:scale-110 group-data-[active=true]:scale-110 text-zinc-400 group-hover:[color group-data-[active=true]:[color:var(--hover-color)] group-hover:[filter group-data-[active=true]:[filter:drop-shadow(0_0_8px_var(--hover-color))]" 
                       />
                     </div>
 
                     {/* Metadata column */}
                     <div className="flex flex-col">
                       <span className="text-[9px] font-mono font-bold tracking-widest text-zinc-500">SERVICE</span>
-                      <span className="text-[10px] font-bold tracking-wide text-zinc-400 group-hover:text-white transition-colors duration-300">{svc.tag}</span>
+                      <span className="text-[10px] font-bold tracking-wide text-zinc-400 group-hover:text-white group-data-[active=true]:text-white transition-colors duration-300">{svc.tag}</span>
                     </div>
                   </div>
 
                   {/* Circular trigger button */}
                   <div 
-                    className="w-10 h-10 rounded-full bg-white/[0.01] border border-white/[0.06] flex items-center justify-center text-zinc-400 group-hover:bg-white group-hover:text-[#050505] group-hover:border-white group-hover:rotate-45 transition-all duration-300 shadow-sm"
+                    className="w-10 h-10 rounded-full bg-white/[0.01] border border-white/[0.06] flex items-center justify-center text-zinc-400 group-hover:bg-white group-data-[active=true]:bg-white group-hover:text-[ group-data-[active=true]:text-[#050505] group-hover:border-white group-data-[active=true]:border-white group-hover:rotate-45 group-data-[active=true]:rotate-45 transition-all duration-300 shadow-sm"
                   >
                     <ArrowUpRight className="w-4.5 h-4.5" />
                   </div>
@@ -307,11 +307,11 @@ export default function ServicesSection() {
                     {svc.num} // SERVICE
                   </div>
 
-                  <h3 className="text-[21px] sm:text-[23px] font-extrabold font-display tracking-tight text-white group-hover:text-[var(--hover-color)] transition-colors duration-300">
+                  <h3 className="text-[21px] sm:text-[23px] font-extrabold font-display tracking-tight text-white group-hover:text-[var group-data-[active=true]:text-[var(--hover-color)] transition-colors duration-300">
                     {svc.title}
                   </h3>
 
-                  <p className="mt-3.5 text-[#A7A7B5] text-sm leading-relaxed font-normal group-hover:text-zinc-200 transition-colors duration-300">
+                  <p className="mt-3.5 text-[#A7A7B5] text-sm leading-relaxed font-normal group-hover:text-zinc-200 group-data-[active=true]:text-zinc-200 transition-colors duration-300">
                     {svc.desc}
                   </p>
                 </div>
@@ -338,10 +338,10 @@ export default function ServicesSection() {
             </span>
 
             {/* Premium rounded gradient button */}
-            <a href="#cta-section" className="group mt-8 relative px-5 sm:px-8 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-[#2563FF] to-[#A855F7] text-white text-[13px] sm:text-[15px] font-bold flex justify-center items-center gap-2 sm:gap-2.5 overflow-hidden shadow-[0_10px_30px_rgba(109,40,255,0.3)] hover:shadow-[0_15px_40px_rgba(168,85,247,0.5)] transition-all duration-300 w-[90vw] sm:w-auto max-w-[300px] sm:max-w-none">
-              <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <a href="#cta-section" className="group mt-8 relative px-5 sm:px-8 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-[#2563FF] to-[#A855F7] text-white text-[13px] sm:text-[15px] font-bold flex justify-center items-center gap-2 sm:gap-2.5 overflow-hidden shadow-[0_10px_30px_rgba(109,40,255,0.3)] hover:shadow-[0_15px_40px_rgba data-[active=true]:shadow-[0_15px_40px_rgba(168,85,247,0.5)] transition-all duration-300 w-[90vw] sm:w-auto max-w-[300px] sm:max-w-none">
+              <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 group-data-[active=true]:opacity-100 transition-opacity duration-300" />
               <span>Let's Build Your Brand</span>
-              <ArrowUpRight className="w-4.5 h-4.5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-200" />
+              <ArrowUpRight className="w-4.5 h-4.5 group-hover:translate-x-1 group-data-[active=true]:translate-x-1 group-hover:-translate-y-1 group-data-[active=true]:-translate-y-1 transition-transform duration-200" />
             </a>
           </motion.div>
 

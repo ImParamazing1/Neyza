@@ -77,7 +77,7 @@ export default function Header() {
         <div className={`flex items-center justify-between transition-all duration-300 ${isScrolled ? 'h-16' : 'h-20'}`}>
           
           {/* Logo / Brand */}
-          <div className="flex items-center gap-3 cursor-pointer group">
+          <div className="flex items-center gap-3 cursor-pointer group" onClick={(e) => handleNavigation(e, '#root')}>
             {/* Custom logo from Drive */}
             <div className="relative w-14 h-14 flex items-center justify-center">
               <img 
@@ -90,10 +90,10 @@ export default function Header() {
             
             {/* Title & Subtitle with custom styling from the brand identity */}
             <div className="flex flex-col relative justify-center">
-              <span className="font-sans font-bold text-xl tracking-[0.25em] text-white leading-none mt-1 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-brand-purple transition-all duration-300">
+              <span className="font-sans font-bold text-xl tracking-[0.25em] text-white leading-none mt-1 group-hover:text-transparent group-data-[active=true]:text-transparent group-hover:bg-clip-text group-data-[active=true]:bg-clip-text group-hover:bg-gradient-to-r group-data-[active=true]:bg-gradient-to-r group-hover:from-white group-data-[active=true]:from-white group-hover:to-brand-purple group-data-[active=true]:to-brand-purple transition-all duration-300">
                 NEYZA
               </span>
-              <span className="text-[7.5px] font-semibold tracking-[0.22em] text-zinc-400 mt-1 leading-none group-hover:text-[#1e50ff] transition-all duration-300">
+              <span className="text-[7.5px] font-semibold tracking-[0.22em] text-zinc-400 mt-1 leading-none group-hover:text-[ group-data-[active=true]:text-[#1e50ff] transition-all duration-300">
                 CREATIVE GROWTH AGENCY
               </span>
             </div>
@@ -109,7 +109,7 @@ export default function Header() {
                   handleNavigation(e, item.href);
                   setActiveTab(item.label);
                 }}
-                className="relative py-2 text-[14px] font-medium text-zinc-400 hover:text-white transition-colors duration-200 flex items-center gap-1 group/item"
+                className="relative py-2 text-[14px] font-medium text-zinc-400 hover:text-white data-[active=true]:text-white transition-colors duration-200 flex items-center gap-1 group/item"
               >
                 <span className={activeTab === item.label ? "text-white" : ""}>{item.label}</span>
                 
@@ -130,20 +130,20 @@ export default function Header() {
             <a 
               href="#cta-section" 
               onClick={(e) => handleNavigation(e, '#cta-section')}
-              className="text-[14px] font-semibold text-zinc-300 hover:text-white transition-colors duration-200"
+              className="text-[14px] font-semibold text-zinc-300 hover:text-white data-[active=true]:text-white transition-colors duration-200"
             >
               Let's Talk
             </a>
             
             <button 
               onClick={(e) => handleNavigation(e, '#pricing')}
-              className="relative group h-[44px] px-6 rounded-full flex items-center justify-center overflow-hidden select-none cursor-pointer transition-all duration-300 bg-[linear-gradient(135deg,#2563FF_0%,#6D28FF_50%,#A855F7_100%)] shadow-[0_0_0_1px_rgba(109,40,255,0.2),inset_0_2px_3px_rgba(255,255,255,0.3),0_10px_30px_rgba(37,99,255,0.4)] hover:shadow-[0_0_0_1px_rgba(168,85,247,0.4),inset_0_2px_4px_rgba(255,255,255,0.4),0_15px_45px_rgba(109,40,255,0.6)] hover:-translate-y-1 hover:scale-[1.02]"
+              className="relative group h-[44px] px-6 rounded-full flex items-center justify-center overflow-hidden select-none cursor-pointer transition-all duration-300 bg-[linear-gradient(135deg,#2563FF_0%,#6D28FF_50%,#A855F7_100%)] shadow-[0_0_0_1px_rgba(109,40,255,0.2),inset_0_2px_3px_rgba(255,255,255,0.3),0_10px_30px_rgba(37,99,255,0.4)] hover:shadow-[0_0_0_1px_rgba data-[active=true]:shadow-[0_0_0_1px_rgba(168,85,247,0.4),inset_0_2px_4px_rgba(255,255,255,0.4),0_15px_45px_rgba(109,40,255,0.6)] hover:-translate-y-1 data-[active=true]:-translate-y-1 hover:scale-[1 data-[active=true]:scale-[1.02]"
             >
               {/* Inner glowing shadow ring */}
               <div className="absolute inset-0 rounded-full shadow-[inset_0_0_20px_rgba(255,255,255,0.15)] pointer-events-none" />
               
               {/* Shimmer overlay */}
-              <div className="absolute inset-0 w-24 bg-gradient-to-r from-transparent via-white/40 to-transparent skew-x-12 -left-[120%] group-hover:left-[200%] transition-all duration-1000 ease-in-out z-0 pointer-events-none" />
+              <div className="absolute inset-0 w-24 bg-gradient-to-r from-transparent via-white/40 to-transparent skew-x-12 -left-[120%] group-hover:left-[200 group-data-[active=true]:left-[200%] transition-all duration-1000 ease-in-out z-0 pointer-events-none" />
               
               <span className="relative z-10 text-white font-sans text-[14px] font-semibold tracking-wide drop-shadow-sm">
                 Get Started
@@ -156,7 +156,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="text-zinc-400 hover:text-white p-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+              className="text-zinc-400 hover:text-white data-[active=true]:text-white p-2 rounded-lg hover:bg-white/5 data-[active=true]:bg-white/5 transition-colors cursor-pointer"
             >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -187,7 +187,7 @@ export default function Header() {
                   className={`block text-base font-medium py-2 border-l-2 pl-3 transition-colors cursor-pointer ${
                     activeTab === item.label
                       ? 'text-white border-brand-purple bg-brand-purple/5'
-                      : 'text-zinc-400 border-transparent hover:text-white'
+                      : 'text-zinc-400 border-transparent hover:text-white data-[active=true]:text-white'
                   }`}
                 >
                   {item.label}
@@ -196,7 +196,7 @@ export default function Header() {
               <div className="pt-4 border-t border-white/5 flex flex-col gap-4">
                 <a 
                   href="#cta-section" 
-                  className="text-base font-semibold text-zinc-300 hover:text-white py-2 pl-3 cursor-pointer block"
+                  className="text-base font-semibold text-zinc-300 hover:text-white data-[active=true]:text-white py-2 pl-3 cursor-pointer block"
                   onClick={(e) => {
                     handleNavigation(e, '#cta-section', true);
                   }}
@@ -208,7 +208,7 @@ export default function Header() {
                   onClick={(e) => {
                     handleNavigation(e, '#pricing', true);
                   }}
-                  className="w-full bg-gradient-to-r from-brand-blue to-brand-purple text-white py-3 px-5 rounded-full font-semibold flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all cursor-pointer"
+                  className="w-full bg-gradient-to-r from-brand-blue to-brand-purple text-white py-3 px-5 rounded-full font-semibold flex items-center justify-center gap-2 hover:opacity-90 data-[active=true]:opacity-90 active:scale-95 transition-all cursor-pointer"
                 >
                   <span>Get Started</span>
                   <ArrowRight className="w-4 h-4" />

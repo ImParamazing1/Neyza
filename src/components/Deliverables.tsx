@@ -20,7 +20,7 @@ export default function Deliverables({ service }: { service: ServiceData }) {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="bg-gradient-to-br from-white/5 to-white/10 border border-white/10 rounded-2xl p-6 flex flex-col items-center text-center hover:border-brand-purple/50 transition-colors"
+              className="bg-gradient-to-br from-white/5 to-white/10 border border-white/10 rounded-2xl p-6 flex flex-col items-center text-center hover:border-brand-purple/50 data-[active=true]:border-brand-purple/50 transition-colors"
             >
               <Sparkles className="w-8 h-8 text-brand-purple mb-4" />
               <h3 className="text-xl font-semibold text-white">{item}</h3>

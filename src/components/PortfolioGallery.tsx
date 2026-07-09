@@ -141,13 +141,13 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
             <div className="flex items-center gap-3 ml-auto">
               <button 
                 onClick={scrollLeft}
-                className="w-12 h-12 rounded-full border border-white/10 bg-white/5 backdrop-blur-md flex items-center justify-center text-white hover:bg-white/10 hover:border-white/20 transition-all duration-300"
+                className="w-12 h-12 rounded-full border border-white/10 bg-white/5 backdrop-blur-md flex items-center justify-center text-white hover:bg-white/10 data-[active=true]:bg-white/10 hover:border-white/20 data-[active=true]:border-white/20 transition-all duration-300"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <button 
                 onClick={scrollRight}
-                className="w-12 h-12 rounded-full border border-white/10 bg-white/5 backdrop-blur-md flex items-center justify-center text-white hover:bg-white/10 hover:border-white/20 transition-all duration-300"
+                className="w-12 h-12 rounded-full border border-white/10 bg-white/5 backdrop-blur-md flex items-center justify-center text-white hover:bg-white/10 data-[active=true]:bg-white/10 hover:border-white/20 data-[active=true]:border-white/20 transition-all duration-300"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -217,40 +217,40 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.8, delay: idx * 0.1, ease: "easeOut" }}
                 onClick={() => setSelectedIndex(idx)}
-                className="group relative shrink-0 snap-center w-[80vw] md:w-[500px] lg:w-[600px] aspect-[4/5] rounded-[32px] bg-[#0A0A0A] border border-white/10 overflow-hidden cursor-pointer hover:border-white/30 hover:shadow-[0_30px_80px_rgba(0,0,0,0.8)] transition-all duration-700"
+                className="group relative shrink-0 snap-center w-[80vw] md:w-[500px] lg:w-[600px] aspect-[4/5] rounded-[32px] bg-[#0A0A0A] border border-white/10 overflow-hidden cursor-pointer hover:border-white/30 data-[active=true]:border-white/30 hover:shadow-[0_30px_80px_rgba data-[active=true]:shadow-[0_30px_80px_rgba(0,0,0,0.8)] transition-all duration-700"
               >
                 {/* Image Background */}
                 <div className="absolute inset-0 w-full h-full">
                   <img
                     src={item.image}
                     alt={item.title}
-                    className="w-full h-full object-cover transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-110"
+                    className="w-full h-full object-cover transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-110 group-data-[active=true]:scale-110"
                     loading="lazy"
                   />
                   {/* Premium Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80 group-hover:opacity-90 group-data-[active=true]:opacity-90 transition-opacity duration-500" />
                 </div>
                 
                 {/* Content Overlay */}
                 <div className="absolute inset-0 p-8 sm:p-10 flex flex-col justify-between">
                   {/* Top: Category & View Button */}
-                  <div className="flex items-start justify-between w-full translate-y-[-10px] opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-100">
+                  <div className="flex items-start justify-between w-full translate-y-[-10px] opacity-0 group-hover:translate-y-0 group-data-[active=true]:translate-y-0 group-hover:opacity-100 group-data-[active=true]:opacity-100 transition-all duration-500 delay-100">
                     <div className="inline-flex px-4 py-1.5 rounded-full text-[11px] font-bold tracking-widest uppercase border border-white/10 backdrop-blur-md bg-black/40 text-white shadow-lg" style={{ color: service.color }}>
                       {item.category}
                     </div>
 
-                    <div className="w-12 h-12 rounded-full bg-white text-black flex items-center justify-center shrink-0 shadow-xl scale-90 group-hover:scale-100 transition-transform duration-500">
-                      <ArrowUpRight className="w-5 h-5 group-hover:rotate-45 transition-transform duration-300" />
+                    <div className="w-12 h-12 rounded-full bg-white text-black flex items-center justify-center shrink-0 shadow-xl scale-90 group-hover:scale-100 group-data-[active=true]:scale-100 transition-transform duration-500">
+                      <ArrowUpRight className="w-5 h-5 group-hover:rotate-45 group-data-[active=true]:rotate-45 transition-transform duration-300" />
                     </div>
                   </div>
 
                   {/* Bottom: Title & Details */}
-                  <div className="translate-y-4 group-hover:translate-y-0 transition-transform duration-700 ease-out">
-                    <h3 className="font-display font-extrabold tracking-tight text-white text-3xl sm:text-4xl lg:text-5xl mb-4 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-zinc-400 transition-all duration-500">
+                  <div className="translate-y-4 group-hover:translate-y-0 group-data-[active=true]:translate-y-0 transition-transform duration-700 ease-out">
+                    <h3 className="font-display font-extrabold tracking-tight text-white text-3xl sm:text-4xl lg:text-5xl mb-4 group-hover:text-transparent group-data-[active=true]:text-transparent group-hover:bg-clip-text group-data-[active=true]:bg-clip-text group-hover:bg-gradient-to-r group-data-[active=true]:bg-gradient-to-r group-hover:from-white group-data-[active=true]:from-white group-hover:to-zinc-400 group-data-[active=true]:to-zinc-400 transition-all duration-500">
                       {item.title}
                     </h3>
                     
-                    <div className="h-0 opacity-0 group-hover:h-auto group-hover:opacity-100 group-hover:mt-4 transition-all duration-500 ease-out overflow-hidden">
+                    <div className="h-0 opacity-0 group-hover:h-auto group-data-[active=true]:h-auto group-hover:opacity-100 group-data-[active=true]:opacity-100 group-hover:mt-4 group-data-[active=true]:mt-4 transition-all duration-500 ease-out overflow-hidden">
                       <p className="text-zinc-300 text-sm sm:text-base leading-relaxed line-clamp-3">
                         {item.overview || "A comprehensive engagement focused on delivering premium results through strategic execution and meticulous attention to detail."}
                       </p>
@@ -259,7 +259,7 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
                 </div>
                 
                 {/* Inner Glow Border */}
-                <div className="absolute inset-0 rounded-[32px] border border-white/0 group-hover:border-white/10 pointer-events-none transition-colors duration-500" />
+                <div className="absolute inset-0 rounded-[32px] border border-white/0 group-hover:border-white/10 group-data-[active=true]:border-white/10 pointer-events-none transition-colors duration-500" />
               </motion.div>
             ))}
           </motion.div>
@@ -280,7 +280,7 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
             {/* Close Button */}
             <button 
               onClick={handleClose}
-              className="absolute top-6 right-6 lg:top-10 lg:right-10 z-[110] w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-colors"
+              className="absolute top-6 right-6 lg:top-10 lg:right-10 z-[110] w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white hover:bg-white/20 data-[active=true]:bg-white/20 transition-colors"
             >
               <X className="w-6 h-6" />
             </button>
@@ -290,13 +290,13 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
               <>
                 <button 
                   onClick={(e) => { e.stopPropagation(); handlePrev(); }}
-                  className="absolute left-4 lg:left-10 top-1/2 -translate-y-1/2 z-[110] w-14 h-14 rounded-full bg-black/50 border border-white/10 flex items-center justify-center text-white hover:bg-white/10 transition-colors backdrop-blur-md hidden sm:flex"
+                  className="absolute left-4 lg:left-10 top-1/2 -translate-y-1/2 z-[110] w-14 h-14 rounded-full bg-black/50 border border-white/10 flex items-center justify-center text-white hover:bg-white/10 data-[active=true]:bg-white/10 transition-colors backdrop-blur-md hidden sm:flex"
                 >
                   <ChevronLeft className="w-8 h-8" />
                 </button>
                 <button 
                   onClick={(e) => { e.stopPropagation(); handleNext(); }}
-                  className="absolute right-4 lg:right-10 top-1/2 -translate-y-1/2 z-[110] w-14 h-14 rounded-full bg-black/50 border border-white/10 flex items-center justify-center text-white hover:bg-white/10 transition-colors backdrop-blur-md hidden sm:flex"
+                  className="absolute right-4 lg:right-10 top-1/2 -translate-y-1/2 z-[110] w-14 h-14 rounded-full bg-black/50 border border-white/10 flex items-center justify-center text-white hover:bg-white/10 data-[active=true]:bg-white/10 transition-colors backdrop-blur-md hidden sm:flex"
                 >
                   <ChevronRight className="w-8 h-8" />
                 </button>
@@ -320,7 +320,7 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
                   transition={{ duration: 1.5, ease: "easeOut" }}
                   src={portfolio[selectedIndex].image} 
                   alt={portfolio[selectedIndex].title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[2s] ease-out"
+                  className="w-full h-full object-cover group-hover:scale-105 group-data-[active=true]:scale-105 transition-transform duration-[2s] ease-out"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-black/30 pointer-events-none" />
                 <div className="absolute bottom-10 left-10 right-10">
@@ -370,7 +370,7 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
                     <h3 className="text-xl font-bold text-white mb-5">Key Results</h3>
                     <ul className="space-y-4">
                       {(portfolio[selectedIndex].results || ["250% Increase in Engagement", "45% Higher Conversion Rate", "Award-winning Design"]).map((result, i) => (
-                        <li key={i} className="flex items-start gap-4 p-5 rounded-2xl bg-white/[0.03] border border-white/5 transition-colors hover:bg-white/[0.05]">
+                        <li key={i} className="flex items-start gap-4 p-5 rounded-2xl bg-white/[0.03] border border-white/5 transition-colors hover:bg-white/[0 data-[active=true]:bg-white/[0.05]">
                           <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: `${service.color}20` }}>
                             <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: service.color }} />
                           </div>

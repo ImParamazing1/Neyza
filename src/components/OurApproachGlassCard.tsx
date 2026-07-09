@@ -1,8 +1,21 @@
-import React, { useState } from 'react';
-import { motion } from 'motion/react';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, useInView } from 'motion/react';
 
 export default function OurApproachGlassCard() {
-  const [isHovered, setIsHovered] = useState(false);
+  const [isMouseHovered, setIsHovered] = useState(false);
+  const ref = useRef(null);
+  const isInView = useInView(ref, { margin: "-20% 0px -20% 0px" });
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(hover: none) and (pointer: coarse)');
+    setIsTouchDevice(mediaQuery.matches);
+    const listener = (e) => setIsTouchDevice(e.matches);
+    mediaQuery.addEventListener('change', listener);
+    return () => mediaQuery.removeEventListener('change', listener);
+  }, []);
+
+  const isHovered = isMouseHovered || (isTouchDevice && isInView);
 
   // Breathing effect for the entire icon
   const breathingVariants = {
@@ -51,9 +64,10 @@ export default function OurApproachGlassCard() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, ease: "easeOut" }}
+      ref={ref}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="relative w-full h-full rounded-[24px] border border-white/[0.08] bg-[#020204]/90 backdrop-blur-[20px] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.6),0_0_30px_rgba(139,92,246,0.03)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.7),0_0_40px_rgba(139,92,246,0.12)] transition-shadow duration-500 overflow-hidden cursor-pointer flex flex-col items-start text-left select-none group/approach"
+      className="relative w-full h-full rounded-[24px] border border-white/[0.08] bg-[#020204]/90 backdrop-blur-[20px] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.6),0_0_30px_rgba(139,92,246,0.03)] hover:shadow-[0_20px_50px_rgba data-[active=true]:shadow-[0_20px_50px_rgba(0,0,0,0.7),0_0_40px_rgba(139,92,246,0.12)] transition-shadow duration-500 overflow-hidden cursor-pointer flex flex-col items-start text-left select-none group/approach"
     >
       {/* 1. Subtle large luxury grid background */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.003)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.003)_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none rounded-[24px]" />
@@ -107,184 +121,75 @@ export default function OurApproachGlassCard() {
       <motion.div
         variants={breathingVariants}
         animate="animate"
-        className="relative"
+        className="relative z-10"
       >
         <motion.div
           animate={{
-            scale: isHovered ? 1.08 : 1.0,
+            scale: isHovered ? 1.05 : 1.0,
+            y: isHovered ? -4 : 0,
+            boxShadow: isHovered 
+              ? '0 10px 30px rgba(168,85,247,0.3), inset 0 0 20px rgba(255,255,255,0.1), inset 0 1px 1px rgba(255,255,255,0.2)'
+              : '0 0 20px rgba(168,85,247,0.15), inset 0 0 15px rgba(255,255,255,0.05), inset 0 1px 1px rgba(255,255,255,0.15)',
+            backgroundColor: isHovered ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.03)',
           }}
-          transition={{ duration: 0.35, ease: "easeOut" }}
-          className="relative w-16 h-16 rounded-[18px] flex items-center justify-center bg-white/[0.02] border border-white/10 shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.1)] overflow-hidden"
+          transition={{ duration: 0.4, ease: "easeOut" }}
+          className="relative w-16 h-16 rounded-[18px] flex items-center justify-center backdrop-blur-xl border border-white/10 border-t-white/25 overflow-hidden"
         >
-          {/* Glass internal background highlight */}
-          <div className="absolute inset-0 bg-gradient-to-tr from-[#00C8FF]/5 to-[#8B5CF6]/5 opacity-40 rounded-[18px]" />
+          {/* Glass Layers & Illumination */}
+          <div className="absolute inset-0 bg-gradient-to-br from-[#A855F7]/10 to-[#EC4899]/10 opacity-50" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/20 via-transparent to-transparent opacity-60" />
 
+          {/* Premium Animated Icon */}
           <svg
             viewBox="0 0 64 64"
-            className="w-10 h-10 relative z-10 overflow-visible"
+            className="w-10 h-10 relative z-10 overflow-visible drop-shadow-md"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
             <defs>
-              <linearGradient id="approach-grad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#22D3EE"/>
-                <stop offset="55%" stopColor="#6366F1"/>
-                <stop offset="100%" stopColor="#A855F7"/>
+              <linearGradient id="approach-grad-main" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#A855F7">
+                  <animate attributeName="stop-color" values="#A855F7;#EC4899;#A855F7" dur="6s" repeatCount="indefinite" />
+                </stop>
+                <stop offset="100%" stopColor="#EC4899">
+                  <animate attributeName="stop-color" values="#EC4899;#A855F7;#EC4899" dur="6s" repeatCount="indefinite" />
+                </stop>
               </linearGradient>
-              <filter id="approach-glow" x="-20%" y="-20%" width="140%" height="140%">
+              <filter id="approach-glow-heavy" x="-50%" y="-50%" width="200%" height="200%">
                 <feGaussianBlur stdDeviation="3" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
               </filter>
             </defs>
 
-            {/* Connecting Lines */}
-            <motion.line
-              x1="22.5" y1="22.5" x2="14.5" y2="14.5"
-              stroke="url(#approach-grad)" strokeWidth="3.5" strokeLinecap="round"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-            />
-            <motion.line
-              x1="41.5" y1="22.5" x2="49.5" y2="14.5"
-              stroke="url(#approach-grad)" strokeWidth="3.5" strokeLinecap="round"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-            />
-            <motion.line
-              x1="22.5" y1="41.5" x2="14.5" y2="49.5"
-              stroke="url(#approach-grad)" strokeWidth="3.5" strokeLinecap="round"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-            />
-            <motion.line
-              x1="41.5" y1="41.5" x2="49.5" y2="49.5"
-              stroke="url(#approach-grad)" strokeWidth="3.5" strokeLinecap="round"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-            />
-
-            {/* Corner Circles */}
-            <motion.circle
-              cx="11.5" cy="11.5" r="4.5"
-              stroke="url(#approach-grad)" strokeWidth="3.5"
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ 
-                scale: 1, 
-                opacity: 1,
-                y: isHovered ? [0, -2, 0] : 0,
-                x: isHovered ? [0, -2, 0] : 0
-              }}
-              transition={{ 
-                scale: { delay: 0.6, duration: 0.4 },
-                y: { duration: 1.5, repeat: Infinity, ease: "easeInOut" },
-                x: { duration: 1.5, repeat: Infinity, ease: "easeInOut" }
-              }}
-            />
-            <motion.circle
-              cx="52.5" cy="11.5" r="4.5"
-              stroke="url(#approach-grad)" strokeWidth="3.5"
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ 
-                scale: 1, 
-                opacity: 1,
-                y: isHovered ? [0, -2, 0] : 0,
-                x: isHovered ? [0, 2, 0] : 0
-              }}
-              transition={{ 
-                scale: { delay: 0.6, duration: 0.4 },
-                y: { duration: 1.5, repeat: Infinity, ease: "easeInOut" },
-                x: { duration: 1.5, repeat: Infinity, ease: "easeInOut" }
-              }}
-            />
-            <motion.circle
-              cx="11.5" cy="52.5" r="4.5"
-              stroke="url(#approach-grad)" strokeWidth="3.5"
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ 
-                scale: 1, 
-                opacity: 1,
-                y: isHovered ? [0, 2, 0] : 0,
-                x: isHovered ? [0, -2, 0] : 0
-              }}
-              transition={{ 
-                scale: { delay: 0.6, duration: 0.4 },
-                y: { duration: 1.5, repeat: Infinity, ease: "easeInOut" },
-                x: { duration: 1.5, repeat: Infinity, ease: "easeInOut" }
-              }}
-            />
-            <motion.circle
-              cx="52.5" cy="52.5" r="4.5"
-              stroke="url(#approach-grad)" strokeWidth="3.5"
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ 
-                scale: 1, 
-                opacity: 1,
-                y: isHovered ? [0, 2, 0] : 0,
-                x: isHovered ? [0, 2, 0] : 0
-              }}
-              transition={{ 
-                scale: { delay: 0.6, duration: 0.4 },
-                y: { duration: 1.5, repeat: Infinity, ease: "easeInOut" },
-                x: { duration: 1.5, repeat: Infinity, ease: "easeInOut" }
-              }}
-            />
-
-            {/* Center Circle Outline */}
-            <motion.circle
-              cx="32" cy="32" r="15.5"
-              stroke="url(#approach-grad)" strokeWidth="3.5" fill="none"
-              initial={{ pathLength: 0 }}
-              animate={{ 
-                pathLength: 1,
-                scale: isHovered ? 1.05 : 1
-              }}
-              transition={{ 
-                pathLength: { duration: 1, ease: "easeOut" },
-                scale: { duration: 0.3 }
-              }}
+            {/* Connection Lines */}
+            <motion.g
+              animate={{ rotate: isHovered ? 180 : 0 }}
+              transition={{ duration: isHovered ? 10 : 30, repeat: Infinity, ease: "linear" }}
               style={{ transformOrigin: "32px 32px" }}
-            />
+            >
+              <line x1="32" y1="32" x2="32" y2="12" stroke="url(#approach-grad-main)" strokeWidth="2" strokeDasharray="4 4" opacity="0.6" />
+              <line x1="32" y1="32" x2="50" y2="42" stroke="url(#approach-grad-main)" strokeWidth="2" strokeDasharray="4 4" opacity="0.6" />
+              <line x1="32" y1="32" x2="14" y2="42" stroke="url(#approach-grad-main)" strokeWidth="2" strokeDasharray="4 4" opacity="0.6" />
+              
+              {/* Nodes gently orbiting */}
+              <circle cx="32" cy="12" r="5" fill="url(#approach-grad-main)" filter="url(#approach-glow-heavy)" />
+              <circle cx="50" cy="42" r="4" fill="url(#approach-grad-main)" filter="url(#approach-glow-heavy)" />
+              <circle cx="14" cy="42" r="4" fill="url(#approach-grad-main)" filter="url(#approach-glow-heavy)" />
+            </motion.g>
 
-            {/* Inner Head */}
+            {/* Center Glowing Core */}
             <motion.circle
-              cx="32" cy="26" r="4.5"
-              stroke="url(#approach-grad)" strokeWidth="3"
-              initial={{ scale: 0, opacity: 0 }}
+              cx="32" cy="32" r="8"
+              fill="url(#approach-grad-main)"
+              filter="url(#approach-glow-heavy)"
               animate={{ 
-                scale: 1, 
-                opacity: 1,
-                y: isHovered ? [0, -1, 0] : 0
+                scale: isHovered ? [1, 1.4, 1] : [1, 1.1, 1],
+                opacity: isHovered ? [0.9, 1, 0.9] : [0.7, 0.9, 0.7]
               }}
-              transition={{ 
-                scale: { delay: 0.4, duration: 0.4 },
-                y: { duration: 2, repeat: Infinity, ease: "easeInOut" }
-              }}
-              style={{ transformOrigin: "32px 26px" }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
             />
+            <circle cx="32" cy="32" r="4" fill="#FFFFFF" opacity="0.9" filter="url(#approach-glow-heavy)" />
 
-            {/* Inner Shoulders */}
-            <motion.path
-              d="M22.5 41 C22.5 34.5 26.7 30.5 32 30.5 C37.3 30.5 41.5 34.5 41.5 41"
-              stroke="url(#approach-grad)" strokeWidth="3" strokeLinecap="round" fill="none"
-              initial={{ pathLength: 0, opacity: 0 }}
-              animate={{ 
-                pathLength: 1, 
-                opacity: 1,
-                y: isHovered ? [0, 0.5, 0] : 0
-              }}
-              transition={{ 
-                pathLength: { delay: 0.6, duration: 0.5 },
-                y: { duration: 2, repeat: Infinity, ease: "easeInOut" }
-              }}
-              style={{ transformOrigin: "32px 41px" }}
-            />
           </svg>
         </motion.div>
       </motion.div>
@@ -294,7 +199,7 @@ export default function OurApproachGlassCard() {
         OUR APPROACH
       </h3>
 
-      <p className="mt-4 text-[14px] leading-[22.75px] text-white/75 font-normal transition-colors duration-300 group-hover/approach:text-white">
+      <p className="mt-4 text-[14px] leading-[22.75px] text-white/75 font-normal transition-colors duration-300 group-hover/approach:text-white group-data-[active=true]/approach:text-white">
         We synchronize Strategy, Creativity, Technology, and Growth around your goals. Every decision starts with the client and expands through a structured process.
       </p>
     </motion.div>

@@ -156,7 +156,7 @@ export default function PricingSection() {
               <button
                 onClick={() => setBillingPeriod('monthly')}
                 className={`relative px-6 py-2 text-xs font-sans font-medium tracking-wider rounded-full z-10 transition-colors duration-300 ${
-                  billingPeriod === 'monthly' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'
+                  billingPeriod === 'monthly' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300 data-[active=true]:text-zinc-300'
                 }`}
               >
                 Monthly
@@ -164,7 +164,7 @@ export default function PricingSection() {
               <button
                 onClick={() => setBillingPeriod('yearly')}
                 className={`relative px-6 py-2 text-xs font-sans font-medium tracking-wider rounded-full z-10 transition-colors duration-300 ${
-                  billingPeriod === 'yearly' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'
+                  billingPeriod === 'yearly' ? 'text-white' : 'text-zinc-500 hover:text-zinc-300 data-[active=true]:text-zinc-300'
                 }`}
               >
                 Yearly
@@ -220,7 +220,7 @@ export default function PricingSection() {
                 className={`relative flex flex-col rounded-[28px] p-8 sm:p-10 transition-all duration-500 overflow-hidden ${
                   plan.isPopular
                     ? 'bg-zinc-900/40 border-2 border-brand-purple shadow-[0_24px_60px_rgba(109,40,255,0.15)]'
-                    : 'bg-[#12121E]/60 border border-white/[0.08] hover:border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.4)]'
+                    : 'bg-[#12121E]/60 border border-white/[0.08] hover:border-white/20 data-[active=true]:border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.4)]'
                 }`}
               >
                 {/* Popular Badge */}
@@ -265,14 +265,14 @@ export default function PricingSection() {
                   onClick={() => { document.getElementById("cta-section")?.scrollIntoView({ behavior: "smooth" }); }}
                   className={`w-full group/btn py-4 rounded-[18px] text-sm font-semibold flex items-center justify-center gap-2 transition-all duration-300 relative overflow-hidden ${
                     plan.isPopular
-                      ? 'bg-gradient-to-r from-[#2563FF] to-[#A855F7] text-white shadow-[0_10px_25px_-5px_rgba(109,40,255,0.4)] hover:shadow-[0_15px_30px_rgba(109,40,255,0.6)]'
-                      : 'bg-white/5 hover:bg-white/10 text-white border border-white/10 hover:border-white/20'
+                      ? 'bg-gradient-to-r from-[#2563FF] to-[#A855F7] text-white shadow-[0_10px_25px_-5px_rgba(109,40,255,0.4)] hover:shadow-[0_15px_30px_rgba data-[active=true]:shadow-[0_15px_30px_rgba(109,40,255,0.6)]'
+                      : 'bg-white/5 hover:bg-white/10 data-[active=true]:bg-white/10 text-white border border-white/10 hover:border-white/20 data-[active=true]:border-white/20'
                   }`}
                 >
                   <span className="relative z-10 transition-transform duration-300">{plan.buttonText}</span>
-                  <ArrowRight className="w-4 h-4 relative z-10 transition-transform duration-300 group-hover/btn:translate-x-1.5" />
+                  <ArrowRight className="w-4 h-4 relative z-10 transition-transform duration-300 group-hover/btn:translate-x-1 group-data-[active=true]/btn:translate-x-1.5" />
                   {/* Subtle inner hover glow */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover/btn:animate-shimmer pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover/btn:animate-shimmer group-data-[active=true]/btn:animate-shimmer pointer-events-none" />
                 </button>
 
                 {/* What's Included */}
