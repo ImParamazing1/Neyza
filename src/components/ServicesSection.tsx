@@ -17,7 +17,7 @@ export default function ServicesSection() {
       isFeatured: false,
       color: "#2563FF", // Primary Blue
       glowColor: "rgba(37, 99, 255, 0.2)",
-      borderColor: "hover:border-[ data-[active=true]:border-[#2563FF]/30",
+      borderColor: "hover:border-[#2563FF] data-[active=true]:border-[#2563FF]/30",
       tag: "STRATEGY & DESIGN",
     },
     {
@@ -41,7 +41,7 @@ export default function ServicesSection() {
       isFeatured: false,
       color: "#A855F7", // Purple
       glowColor: "rgba(168, 85, 247, 0.2)",
-      borderColor: "hover:border-[ data-[active=true]:border-[#A855F7]/30",
+      borderColor: "hover:border-[#A855F7] data-[active=true]:border-[#A855F7]/30",
       tag: "PAID MARKETING",
     },
     {
@@ -53,7 +53,7 @@ export default function ServicesSection() {
       isFeatured: false,
       color: "#00D9FF", // Cyan
       glowColor: "rgba(0, 217, 255, 0.2)",
-      borderColor: "hover:border-[ data-[active=true]:border-[#00D9FF]/30",
+      borderColor: "hover:border-[#00D9FF] data-[active=true]:border-[#00D9FF]/30",
       tag: "FULLSTACK WEB",
     },
     {
@@ -65,7 +65,7 @@ export default function ServicesSection() {
       isFeatured: false,
       color: "#FF2D8D", // Pink
       glowColor: "rgba(255, 45, 141, 0.2)",
-      borderColor: "hover:border-[ data-[active=true]:border-[#FF2D8D]/30",
+      borderColor: "hover:border-[#FF2D8D] data-[active=true]:border-[#FF2D8D]/30",
       tag: "VIDEO & GRAPHICS",
     },
     {
@@ -77,7 +77,7 @@ export default function ServicesSection() {
       isFeatured: false,
       color: "#3B82F6", // Light Blue
       glowColor: "rgba(59, 130, 246, 0.2)",
-      borderColor: "hover:border-[ data-[active=true]:border-[#3B82F6]/30",
+      borderColor: "hover:border-[#3B82F6] data-[active=true]:border-[#3B82F6]/30",
       tag: "LOCAL SEARCH SEO",
     },
   ];
@@ -198,7 +198,7 @@ export default function ServicesSection() {
                     </div>
 
                     {/* Circular arrow button */}
-                    <div className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white group-hover:bg-white group-data-[active=true]:bg-white group-hover:text-[ group-data-[active=true]:text-[#6D28FF] group-hover:rotate-45 group-data-[active=true]:rotate-45 transition-all duration-300 shadow-md">
+                    <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white group-hover:bg-white group-data-[active=true]:bg-white group-hover:text-[#6D28FF] group-data-[active=true]:text-[#6D28FF] group-hover:rotate-45 group-data-[active=true]:rotate-45 group-hover:scale-110 group-data-[active=true]:scale-110 group-hover:shadow-[0_0_20px_rgba(255,255,255,0.4)] group-data-[active=true]:shadow-[0_0_20px_rgba(255,255,255,0.4)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
                       <ArrowUpRight className="w-4.5 h-4.5" />
                     </div>
                   </div>
@@ -231,7 +231,7 @@ export default function ServicesSection() {
                   window.scrollTo(0, 0);
                 }}
                 style={{ '--hover-color': svc.color } as React.CSSProperties}
-                className={`group relative rounded-[28px] p-8 sm:p-10 flex flex-col justify-between h-[380px] bg-[#07070F]/80 backdrop-blur-xl border border-white/[0.06] transition-all duration-500 cursor-pointer overflow-hidden ${svc.borderColor} hover:bg-[ data-[active=true]:bg-[#090915]/95 hover:shadow-[0_30px_60px_rgba data-[active=true]:shadow-[0_30px_60px_rgba(0,0,0,0.85)]`}
+                className={`group relative rounded-[28px] p-8 sm:p-10 flex flex-col justify-between h-[380px] bg-[#07070F]/80 backdrop-blur-xl border border-white/[0.06] transition-all duration-500 cursor-pointer overflow-hidden ${svc.borderColor} hover:bg-[#090915] data-[active=true]:bg-[#090915]/95 hover:shadow-[0_30px_60px_rgba data-[active=true]:shadow-[0_30px_60px_rgba(0,0,0,0.85)]`}
               >
                 {/* 1. Subtle card grid background */}
                 <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.002)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.002)_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none opacity-45 rounded-[28px]" />
@@ -289,7 +289,7 @@ export default function ServicesSection() {
 
                   {/* Circular trigger button */}
                   <div 
-                    className="w-10 h-10 rounded-full bg-white/[0.01] border border-white/[0.06] flex items-center justify-center text-zinc-400 group-hover:bg-white group-data-[active=true]:bg-white group-hover:text-[ group-data-[active=true]:text-[#050505] group-hover:border-white group-data-[active=true]:border-white group-hover:rotate-45 group-data-[active=true]:rotate-45 transition-all duration-300 shadow-sm"
+                    className="w-12 h-12 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center text-zinc-400 group-hover:bg-white group-data-[active=true]:bg-white group-hover:text-black group-data-[active=true]:text-black group-hover:border-white group-data-[active=true]:border-white group-hover:rotate-45 group-data-[active=true]:rotate-45 group-hover:scale-110 group-data-[active=true]:scale-110 group-hover:shadow-[0_0_20px_rgba(255,255,255,0.3)] group-data-[active=true]:shadow-[0_0_20px_rgba(255,255,255,0.3)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
                   >
                     <ArrowUpRight className="w-4.5 h-4.5" />
                   </div>
@@ -338,7 +338,7 @@ export default function ServicesSection() {
             </span>
 
             {/* Premium rounded gradient button */}
-            <a href="#cta-section" className="group mt-8 relative px-5 sm:px-8 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-[#2563FF] to-[#A855F7] text-white text-[13px] sm:text-[15px] font-bold flex justify-center items-center gap-2 sm:gap-2.5 overflow-hidden shadow-[0_10px_30px_rgba(109,40,255,0.3)] hover:shadow-[0_15px_40px_rgba data-[active=true]:shadow-[0_15px_40px_rgba(168,85,247,0.5)] transition-all duration-300 w-[90vw] sm:w-auto max-w-[300px] sm:max-w-none">
+            <a href="#cta-section" className="group mt-8 relative px-5 sm:px-8 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-[#2563FF] to-[#A855F7] text-white text-[13px] sm:text-[15px] font-bold flex justify-center items-center gap-2 sm:gap-2.5 overflow-hidden shadow-[0_10px_30px_rgba(109,40,255,0.3)] hover:shadow-[0_15px_40px_rgba(168,85,247,0.5)] data-[active=true]:shadow-[0_15px_40px_rgba(168,85,247,0.5)] hover:scale-[1.03] data-[active=true]:scale-[1.03] transition-all duration-300 w-[90vw] sm:w-auto max-w-[300px] sm:max-w-none">
               <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 group-data-[active=true]:opacity-100 transition-opacity duration-300" />
               <span>Let's Build Your Brand</span>
               <ArrowUpRight className="w-4.5 h-4.5 group-hover:translate-x-1 group-data-[active=true]:translate-x-1 group-hover:-translate-y-1 group-data-[active=true]:-translate-y-1 transition-transform duration-200" />

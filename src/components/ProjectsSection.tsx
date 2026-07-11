@@ -328,7 +328,7 @@ export default function ProjectsSection() {
                     </span>
                   </div>
                   
-                  <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white group-hover:bg-white group-data-[active=true]:bg-white group-hover:text-black group-data-[active=true]:text-black group-hover:scale-110 group-data-[active=true]:scale-110 transition-all duration-500">
+                  <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white group-hover:bg-white group-data-[active=true]:bg-white group-hover:text-black group-data-[active=true]:text-black group-hover:scale-110 group-data-[active=true]:scale-110 group-hover:shadow-[0_0_25px_rgba(255,255,255,0.4)] group-data-[active=true]:shadow-[0_0_25px_rgba(255,255,255,0.4)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
                     <ArrowUpRight className="w-6 h-6 transform group-hover:rotate-45 group-data-[active=true]:rotate-45 transition-transform duration-500" />
                   </div>
                 </div>

@@ -14,7 +14,7 @@ export default function MobileHoverObserver() {
         }
       });
     }, {
-      rootMargin: '-25% 0px -25% 0px',
+      rootMargin: '-15% 0px -15% 0px',
       threshold: 0
     });
 

@@ -96,7 +96,7 @@ export default function FooterSection() {
               {/* Instagram */}
               <a
                 href="#"
-                className="w-10 h-10 rounded-full border border-white/8 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-[#A7A7A7] hover:text-white data-[active=true]:text-white hover:border-[ data-[active=true]:border-[#A855F7]/50 hover:bg-[ data-[active=true]:bg-[#A855F7]/10 hover:shadow-[0_0_12px_rgba data-[active=true]:shadow-[0_0_12px_rgba(168,85,247,0.4)] transition-all duration-300"
+                className="w-10 h-10 rounded-full border border-white/8 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-[#A7A7A7] hover:text-white data-[active=true]:text-white hover:border-[#A855F7] data-[active=true]:border-[#A855F7]/50 hover:bg-[#A855F7] data-[active=true]:bg-[#A855F7]/10 hover:shadow-[0_0_12px_rgba data-[active=true]:shadow-[0_0_12px_rgba(168,85,247,0.4)] transition-all duration-300"
               >
                 <Instagram className="w-4.5 h-4.5" />
               </a>
@@ -104,7 +104,7 @@ export default function FooterSection() {
               {/* LinkedIn */}
               <a
                 href="#"
-                className="w-10 h-10 rounded-full border border-white/8 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-[#A7A7A7] hover:text-white data-[active=true]:text-white hover:border-[ data-[active=true]:border-[#2563FF]/50 hover:bg-[ data-[active=true]:bg-[#2563FF]/10 hover:shadow-[0_0_12px_rgba data-[active=true]:shadow-[0_0_12px_rgba(37,99,255,0.4)] transition-all duration-300"
+                className="w-10 h-10 rounded-full border border-white/8 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-[#A7A7A7] hover:text-white data-[active=true]:text-white hover:border-[#2563FF] data-[active=true]:border-[#2563FF]/50 hover:bg-[#2563FF] data-[active=true]:bg-[#2563FF]/10 hover:shadow-[0_0_12px_rgba data-[active=true]:shadow-[0_0_12px_rgba(37,99,255,0.4)] transition-all duration-300"
               >
                 <Linkedin className="w-4.5 h-4.5" />
               </a>
@@ -112,7 +112,7 @@ export default function FooterSection() {
               {/* Facebook */}
               <a
                 href="#"
-                className="w-10 h-10 rounded-full border border-white/8 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-[#A7A7A7] hover:text-white data-[active=true]:text-white hover:border-[ data-[active=true]:border-[#1877F2]/50 hover:bg-[ data-[active=true]:bg-[#1877F2]/10 hover:shadow-[0_0_12px_rgba data-[active=true]:shadow-[0_0_12px_rgba(24,119,242,0.4)] transition-all duration-300"
+                className="w-10 h-10 rounded-full border border-white/8 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-[#A7A7A7] hover:text-white data-[active=true]:text-white hover:border-[#1877F2] data-[active=true]:border-[#1877F2]/50 hover:bg-[#1877F2] data-[active=true]:bg-[#1877F2]/10 hover:shadow-[0_0_12px_rgba data-[active=true]:shadow-[0_0_12px_rgba(24,119,242,0.4)] transition-all duration-300"
               >
                 <Facebook className="w-4.5 h-4.5" />
               </a>
@@ -130,7 +130,7 @@ export default function FooterSection() {
               {/* WhatsApp */}
               <a
                 href="#"
-                className="w-10 h-10 rounded-full border border-white/8 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-[#A7A7A7] hover:text-white data-[active=true]:text-white hover:border-[ data-[active=true]:border-[#25D366]/50 hover:bg-[ data-[active=true]:bg-[#25D366]/10 hover:shadow-[0_0_12px_rgba data-[active=true]:shadow-[0_0_12px_rgba(37,211,102,0.4)] transition-all duration-300"
+                className="w-10 h-10 rounded-full border border-white/8 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-[#A7A7A7] hover:text-white data-[active=true]:text-white hover:border-[#25D366] data-[active=true]:border-[#25D366]/50 hover:bg-[#25D366] data-[active=true]:bg-[#25D366]/10 hover:shadow-[0_0_12px_rgba data-[active=true]:shadow-[0_0_12px_rgba(37,211,102,0.4)] transition-all duration-300"
               >
                 <MessageCircle className="w-4.5 h-4.5" />
               </a>
@@ -190,7 +190,7 @@ export default function FooterSection() {
             
             <div className="space-y-5 w-full">
               {/* Email item */}
-              <div className="group/card flex items-center gap-4 p-3.5 rounded-2xl bg-[#0B0B14]/40 border border-white/5 hover:border-[ data-[active=true]:border-[#A855F7]/30 hover:bg-[ data-[active=true]:bg-[#0B0B14]/80 hover:shadow-[0_8px_20px_rgba data-[active=true]:shadow-[0_8px_20px_rgba(168,85,247,0.1)] hover:-translate-y-1 data-[active=true]:-translate-y-1 transition-all duration-300">
+              <div className="group/card flex items-center gap-4 p-3.5 rounded-2xl bg-[#0B0B14]/40 border border-white/5 hover:border-[#A855F7] data-[active=true]:border-[#A855F7]/30 hover:bg-[#0B0B14] data-[active=true]:bg-[#0B0B14]/80 hover:shadow-[0_8px_20px_rgba data-[active=true]:shadow-[0_8px_20px_rgba(168,85,247,0.1)] hover:-translate-y-1 data-[active=true]:-translate-y-1 transition-all duration-300">
                 <div className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center text-[#A855F7] group-hover/card:bg-[ group-data-[active=true]/card:bg-[#A855F7] group-hover/card:text-white group-data-[active=true]/card:text-white shadow-[0_0_10px_rgba(168,85,247,0.2)] transition-all duration-300 shrink-0">
                   <Mail className="w-4.5 h-4.5" />
                 </div>
@@ -203,7 +203,7 @@ export default function FooterSection() {
               </div>
 
               {/* Phone item */}
-              <div className="group/card flex items-center gap-4 p-3.5 rounded-2xl bg-[#0B0B14]/40 border border-white/5 hover:border-[ data-[active=true]:border-[#2563FF]/30 hover:bg-[ data-[active=true]:bg-[#0B0B14]/80 hover:shadow-[0_8px_20px_rgba data-[active=true]:shadow-[0_8px_20px_rgba(37,99,255,0.1)] hover:-translate-y-1 data-[active=true]:-translate-y-1 transition-all duration-300">
+              <div className="group/card flex items-center gap-4 p-3.5 rounded-2xl bg-[#0B0B14]/40 border border-white/5 hover:border-[#2563FF] data-[active=true]:border-[#2563FF]/30 hover:bg-[#0B0B14] data-[active=true]:bg-[#0B0B14]/80 hover:shadow-[0_8px_20px_rgba data-[active=true]:shadow-[0_8px_20px_rgba(37,99,255,0.1)] hover:-translate-y-1 data-[active=true]:-translate-y-1 transition-all duration-300">
                 <div className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center text-[#2563FF] group-hover/card:bg-[ group-data-[active=true]/card:bg-[#2563FF] group-hover/card:text-white group-data-[active=true]/card:text-white shadow-[0_0_10px_rgba(37,99,255,0.2)] transition-all duration-300 shrink-0">
                   <Phone className="w-4.5 h-4.5" />
                 </div>
@@ -216,7 +216,7 @@ export default function FooterSection() {
               </div>
 
               {/* Address item */}
-              <div className="group/card flex items-start gap-4 p-3.5 rounded-2xl bg-[#0B0B14]/40 border border-white/5 hover:border-[ data-[active=true]:border-[#A855F7]/30 hover:bg-[ data-[active=true]:bg-[#0B0B14]/80 hover:shadow-[0_8px_20px_rgba data-[active=true]:shadow-[0_8px_20px_rgba(168,85,247,0.1)] hover:-translate-y-1 data-[active=true]:-translate-y-1 transition-all duration-300">
+              <div className="group/card flex items-start gap-4 p-3.5 rounded-2xl bg-[#0B0B14]/40 border border-white/5 hover:border-[#A855F7] data-[active=true]:border-[#A855F7]/30 hover:bg-[#0B0B14] data-[active=true]:bg-[#0B0B14]/80 hover:shadow-[0_8px_20px_rgba data-[active=true]:shadow-[0_8px_20px_rgba(168,85,247,0.1)] hover:-translate-y-1 data-[active=true]:-translate-y-1 transition-all duration-300">
                 <div className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center text-[#A855F7] group-hover/card:bg-[ group-data-[active=true]/card:bg-[#A855F7] group-hover/card:text-white group-data-[active=true]/card:text-white shadow-[0_0_10px_rgba(168,85,247,0.2)] transition-all duration-300 shrink-0 mt-0.5">
                   <MapPin className="w-4.5 h-4.5" />
                 </div>

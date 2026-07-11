@@ -75,7 +75,7 @@ export default function BlogSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.6, delay: index * 0.15 }}
-                className="group relative flex flex-col rounded-[28px] bg-[#0B0B14]/70 border border-white/8 overflow-hidden hover:border-white/18 data-[active=true]:border-white/18 hover:bg-[ data-[active=true]:bg-[#0B0B14]/85 hover:shadow-[0_22px_50px_rgba data-[active=true]:shadow-[0_22px_50px_rgba(0,0,0,0.6)] transition-all duration-500 h-full"
+                className="group relative flex flex-col rounded-[28px] bg-[#0B0B14]/70 border border-white/8 overflow-hidden hover:border-white/18 data-[active=true]:border-white/18 hover:bg-[#0B0B14] data-[active=true]:bg-[#0B0B14]/85 hover:shadow-[0_22px_50px_rgba data-[active=true]:shadow-[0_22px_50px_rgba(0,0,0,0.6)] transition-all duration-500 h-full"
               >
                 {/* Overlap Glow */}
                 <div className="absolute -inset-px rounded-[28px] bg-gradient-to-br from-white/[0.03] to-transparent pointer-events-none" />
@@ -120,7 +120,7 @@ export default function BlogSection() {
 
                   {/* CTA Action Link */}
                   <div className="mt-6 pt-4 border-t border-white/5 flex items-center gap-2">
-                    <span className="text-sm font-bold text-[#A855F7] group-hover:text-[ group-data-[active=true]:text-[#9333EA] transition-colors duration-300">
+                    <span className="text-sm font-bold text-[#A855F7] group-hover:text-[#9333EA] group-data-[active=true]:text-[#9333EA] transition-colors duration-300">
                       Read Article
                     </span>
                     <ArrowRight className="w-4 h-4 text-[#A855F7] transform group-hover:translate-x-1 group-data-[active=true]:translate-x-1.5 transition-transform duration-300" />
@@ -139,7 +139,7 @@ export default function BlogSection() {
             viewport={{ once: true }}
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.95 }}
-            className="group relative px-8 py-4 rounded-full border border-white/10 bg-[#0B0B14]/90 backdrop-blur-md flex items-center gap-3.5 shadow-[0_15px_35px_rgba(0,0,0,0.5)] overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.05)] hover:shadow-[0_0_30px_rgba data-[active=true]:shadow-[0_0_30px_rgba(255,255,255,0.15)]"
+            className="group relative px-8 py-4 rounded-full border border-white/10 bg-[#0B0B14]/90 backdrop-blur-md flex items-center gap-3.5 shadow-[0_15px_35px_rgba(0,0,0,0.5)] overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.05)] hover:shadow-[0_0_30px_rgba(255,255,255,0.15)] data-[active=true]:shadow-[0_0_30px_rgba(255,255,255,0.15)]"
           >
             {/* Ambient hover glowing backdrop */}
             <div className="absolute inset-0 bg-gradient-to-r from-[#2563FF]/10 via-[#A855F7]/10 to-transparent opacity-0 group-hover:opacity-100 group-data-[active=true]:opacity-100 transition-opacity duration-500" />
@@ -150,7 +150,7 @@ export default function BlogSection() {
             <ArrowRight className="relative z-10 w-4 h-4 text-[#A855F7] transform group-hover:translate-x-1 group-data-[active=true]:translate-x-1 transition-transform duration-300" />
 
             {/* Glowing borders */}
-            <div className="absolute -inset-px rounded-full border border-transparent group-hover:border-[ group-data-[active=true]:border-[#A855F7]/30 transition-all duration-500" />
+            <div className="absolute -inset-px rounded-full border border-transparent group-hover:border-[#A855F7]/30 group-data-[active=true]:border-[#A855F7]/30 transition-all duration-500" />
           </motion.button>
         </div>
 

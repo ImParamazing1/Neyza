@@ -281,7 +281,7 @@ export default function TeamSection() {
                           href={member.linkedin}
                           target="_blank"
                           rel="noreferrer"
-                          className="w-9 h-9 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-zinc-300 hover:text-[ data-[active=true]:text-[#A855F7] hover:border-[ data-[active=true]:border-[#A855F7]/50 hover:bg-[ data-[active=true]:bg-[#A855F7]/10 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
+                          className="w-9 h-9 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-zinc-300 hover:text-[#A855F7] data-[active=true]:text-[#A855F7] hover:border-[#A855F7] data-[active=true]:border-[#A855F7]/50 hover:bg-[#A855F7] data-[active=true]:bg-[#A855F7]/10 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
                         >
                           <Linkedin className="w-4 h-4" />
                         </a>
@@ -289,7 +289,7 @@ export default function TeamSection() {
                           href={member.instagram}
                           target="_blank"
                           rel="noreferrer"
-                          className="w-9 h-9 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-zinc-300 hover:text-[ data-[active=true]:text-[#A855F7] hover:border-[ data-[active=true]:border-[#A855F7]/50 hover:bg-[ data-[active=true]:bg-[#A855F7]/10 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
+                          className="w-9 h-9 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-zinc-300 hover:text-[#A855F7] data-[active=true]:text-[#A855F7] hover:border-[#A855F7] data-[active=true]:border-[#A855F7]/50 hover:bg-[#A855F7] data-[active=true]:bg-[#A855F7]/10 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
                         >
                           <Instagram className="w-4 h-4" />
                         </a>
@@ -297,7 +297,7 @@ export default function TeamSection() {
                           href={member.twitter}
                           target="_blank"
                           rel="noreferrer"
-                          className="w-9 h-9 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-zinc-300 hover:text-[ data-[active=true]:text-[#A855F7] hover:border-[ data-[active=true]:border-[#A855F7]/50 hover:bg-[ data-[active=true]:bg-[#A855F7]/10 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
+                          className="w-9 h-9 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-zinc-300 hover:text-[#A855F7] data-[active=true]:text-[#A855F7] hover:border-[#A855F7] data-[active=true]:border-[#A855F7]/50 hover:bg-[#A855F7] data-[active=true]:bg-[#A855F7]/10 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
                         >
                           <Twitter className="w-4 h-4" />
                         </a>

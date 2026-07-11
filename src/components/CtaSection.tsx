@@ -156,7 +156,7 @@ export default function CtaSection() {
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.02 }}
-              className="group w-full relative rounded-[28px] bg-[#0B0B14]/80 backdrop-blur-xl border border-white/8 p-6 flex items-center justify-between gap-4 cursor-pointer hover:border-[ data-[active=true]:border-[#A855F7]/30 hover:bg-[ data-[active=true]:bg-[#0B0B14]/90 shadow-[0_15px_35px_rgba(0,0,0,0.5)] transition-all duration-500"
+              className="group w-full relative rounded-[28px] bg-[#0B0B14]/80 backdrop-blur-xl border border-white/8 p-6 flex items-center justify-between gap-4 cursor-pointer hover:border-[#A855F7] data-[active=true]:border-[#A855F7]/30 hover:bg-[#0B0B14] data-[active=true]:bg-[#0B0B14]/90 shadow-[0_15px_35px_rgba(0,0,0,0.5)] transition-all duration-500"
             >
               {/* Highlight overlay */}
               <div className="absolute inset-0 rounded-[28px] bg-gradient-to-br from-white/[0.02] to-transparent pointer-events-none" />
@@ -181,7 +181,7 @@ export default function CtaSection() {
               </div>
 
               {/* Action Button */}
-              <div className="w-8 h-8 rounded-full bg-white/[0.03] border border-white/8 flex items-center justify-center text-zinc-400 group-hover:bg-white group-data-[active=true]:bg-white group-hover:text-[ group-data-[active=true]:text-[#050505] group-hover:border-white group-data-[active=true]:border-white group-hover:rotate-45 group-data-[active=true]:rotate-45 transition-all duration-300">
+              <div className="w-8 h-8 rounded-full bg-white/[0.03] border border-white/8 flex items-center justify-center text-zinc-400 group-hover:bg-white group-data-[active=true]:bg-white group-hover:text-[#050505] group-data-[active=true]:text-[#050505] group-hover:border-white group-data-[active=true]:border-white group-hover:rotate-45 group-data-[active=true]:rotate-45 transition-all duration-300">
                 <ArrowUpRight className="w-4 h-4" />
               </div>
 

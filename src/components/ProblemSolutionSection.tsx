@@ -110,7 +110,7 @@ export default function ProblemSolutionSection({ service }: { service: ServiceDa
               className="bg-white/[0.02] border border-white/5 rounded-[24px] p-8 hover:bg-white/[0 data-[active=true]:bg-white/[0.04] hover:border-white/10 data-[active=true]:border-white/10 hover:-translate-y-2 data-[active=true]:-translate-y-2 transition-all duration-300 group"
             >
               <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-6 group-hover:bg-brand-purple/20 group-data-[active=true]:bg-brand-purple/20 group-hover:border-brand-purple/30 group-data-[active=true]:border-brand-purple/30 transition-colors">
-                <item.icon className="w-6 h-6 text-zinc-400 group-hover:text-[ group-data-[active=true]:text-[#A855F7] transition-colors" />
+                <item.icon className="w-6 h-6 text-zinc-400 group-hover:text-[#A855F7] group-data-[active=true]:text-[#A855F7] transition-colors" />
               </div>
               <h3 className="text-xl font-bold text-white mb-3 tracking-wide">{item.title}</h3>
               <p className="text-zinc-400 text-[15px] leading-relaxed">

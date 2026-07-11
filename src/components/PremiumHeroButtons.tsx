@@ -177,7 +177,7 @@ export function SecondaryPremiumButton({ onClick }: PremiumButtonProps) {
         x: springX,
         y: springY,
       }}
-      className="group relative h-[60px] px-8 rounded-full flex items-center justify-between gap-5 overflow-hidden select-none cursor-pointer transition-all duration-300 border border-white/15 bg-white/[0.03] backdrop-blur-[20px] hover:border-[ data-[active=true]:border-[#2F80FF] hover:bg-white/[0 data-[active=true]:bg-white/[0.06]"
+      className="group relative h-[60px] px-8 rounded-full flex items-center justify-between gap-5 overflow-hidden select-none cursor-pointer transition-all duration-300 border border-white/15 bg-white/[0.03] backdrop-blur-[20px] hover:border-[#2F80FF] data-[active=true]:border-[#2F80FF] hover:bg-white/[0 data-[active=true]:bg-white/[0.06]"
       whileHover={{ 
         y: -4,
         boxShadow: "0 10px 30px rgba(47, 128, 255, 0.15)"
@@ -192,7 +192,7 @@ export function SecondaryPremiumButton({ onClick }: PremiumButtonProps) {
       </span>
 
       {/* Circle Play capsule with subtle blue glow */}
-      <div className="relative z-10 flex items-center justify-center w-9 h-9 rounded-full bg-zinc-950/40 border border-white/10 shadow-[0_0_15px_rgba(47,128,255,0.4)] transition-all duration-300 group-hover:scale-[1 group-data-[active=true]:scale-[1.08] group-hover:bg-zinc-900 group-data-[active=true]:bg-zinc-900 group-hover:border-[ group-data-[active=true]:border-[#2F80FF]/40">
+      <div className="relative z-10 flex items-center justify-center w-9 h-9 rounded-full bg-zinc-950/40 border border-white/10 shadow-[0_0_15px_rgba(47,128,255,0.4)] transition-all duration-300 group-hover:scale-[1.08] group-data-[active=true]:scale-[1.08] group-hover:bg-zinc-900 group-data-[active=true]:bg-zinc-900 group-hover:border-[#2F80FF] group-data-[active=true]:border-[#2F80FF]/40">
         <Play className="w-3.5 h-3.5 text-white fill-white translate-x-[1px] transition-transform duration-300" />
       </div>
     </motion.button>

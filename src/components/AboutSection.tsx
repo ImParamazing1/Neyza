@@ -137,7 +137,7 @@ export default function AboutSection() {
               </div>
 
               {/* Premium rounded CTA button next to it */}
-              <a href="#cta-section" className="group relative w-full sm:w-auto justify-center px-6 py-3.5 rounded-full bg-[#050505] border border-[#6D28FF]/30 text-white text-[14px] font-bold flex items-center gap-2 overflow-hidden hover:border-[ data-[active=true]:border-[#A855F7] shadow-[0_0_15px_rgba(109,40,255,0.15)] hover:shadow-[0_0_25px_rgba data-[active=true]:shadow-[0_0_25px_rgba(168,85,247,0.35)] transition-all duration-300 shrink-0">
+              <a href="#cta-section" className="group relative w-full sm:w-auto justify-center px-6 py-3.5 rounded-full bg-[#050505] border border-[#6D28FF]/30 text-white text-[14px] font-bold flex items-center gap-2 overflow-hidden hover:border-[#A855F7] data-[active=true]:border-[#A855F7] shadow-[0_0_15px_rgba(109,40,255,0.15)] hover:shadow-[0_0_25px_rgba data-[active=true]:shadow-[0_0_25px_rgba(168,85,247,0.35)] transition-all duration-300 shrink-0">
                 <div className="absolute inset-0 bg-gradient-to-r from-[#2563FF]/10 to-[#A855F7]/10 opacity-0 group-hover:opacity-100 group-data-[active=true]:opacity-100 transition-opacity duration-300" />
                 <span className="whitespace-nowrap">Let's Build Together</span>
                 <ArrowRight className="w-4 h-4 text-[#A855F7] shrink-0 group-hover:translate-x-1 group-data-[active=true]:translate-x-1.5 transition-transform duration-200" />

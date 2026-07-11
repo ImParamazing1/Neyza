@@ -93,7 +93,7 @@ export default function Header() {
               <span className="font-sans font-bold text-xl tracking-[0.25em] text-white leading-none mt-1 group-hover:text-transparent group-data-[active=true]:text-transparent group-hover:bg-clip-text group-data-[active=true]:bg-clip-text group-hover:bg-gradient-to-r group-data-[active=true]:bg-gradient-to-r group-hover:from-white group-data-[active=true]:from-white group-hover:to-brand-purple group-data-[active=true]:to-brand-purple transition-all duration-300">
                 NEYZA
               </span>
-              <span className="text-[7.5px] font-semibold tracking-[0.22em] text-zinc-400 mt-1 leading-none group-hover:text-[ group-data-[active=true]:text-[#1e50ff] transition-all duration-300">
+              <span className="text-[7.5px] font-semibold tracking-[0.22em] text-zinc-400 mt-1 leading-none group-hover:text-[#1e50ff] group-data-[active=true]:text-[#1e50ff] transition-all duration-300">
                 CREATIVE GROWTH AGENCY
               </span>
             </div>

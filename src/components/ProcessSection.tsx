@@ -21,7 +21,7 @@ function ProcessStepCard({ step }: { step: StepData }) {
     <motion.div
       whileHover={{ y: -6, scale: 1.015 }}
       style={{ '--hover-color': step.color } as React.CSSProperties}
-      className="group relative rounded-[24px] p-6 sm:p-8 bg-[#07070F]/80 backdrop-blur-xl border border-white/[0.06] transition-all duration-500 cursor-pointer overflow-hidden max-w-[480px] w-full hover:bg-[ data-[active=true]:bg-[#090915]/95 hover:border-white/12 data-[active=true]:border-white/12 hover:shadow-[0_25px_50px_rgba data-[active=true]:shadow-[0_25px_50px_rgba(0,0,0,0.75)]"
+      className="group relative rounded-[24px] p-6 sm:p-8 bg-[#07070F]/80 backdrop-blur-xl border border-white/[0.06] transition-all duration-500 cursor-pointer overflow-hidden max-w-[480px] w-full hover:bg-[#090915] data-[active=true]:bg-[#090915]/95 hover:border-white/12 data-[active=true]:border-white/12 hover:shadow-[0_25px_50px_rgba data-[active=true]:shadow-[0_25px_50px_rgba(0,0,0,0.75)]"
     >
       {/* Grid Pattern overlay */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.002)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.002)_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none opacity-40 rounded-[24px]" />
