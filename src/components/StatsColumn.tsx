@@ -48,7 +48,7 @@ export default function StatsColumn() {
       initial={{ opacity: 0, x: 40 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.8, ease: "easeOut" }}
-      className="w-full max-w-full md:max-w-[345px] ml-auto relative rounded-[28px] border border-white/[0.06] bg-[#07070F]/20 backdrop-blur-[28px] p-6 sm:p-7 shadow-[0_30px_70px_rgba(0,0,0,0.9)] overflow-hidden group/card"
+      className="w-full max-w-full md:max-w-[345px] ml-auto relative rounded-[28px] border border-white/[0.06] bg-[#07070F]/20 backdrop-blur-[28px] p-6 sm:p-7 shadow-[inset_0_1px_1px_rgba(255,255,255,0.05),0_30px_70px_rgba(0,0,0,0.9)] overflow-hidden"
     >
       {/* Subtle grid pattern for texture */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.002)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.002)_1px,transparent_1px)] bg-[size:16px_16px] opacity-45 pointer-events-none rounded-[28px]" />
@@ -68,7 +68,7 @@ export default function StatsColumn() {
       <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-white/12 to-transparent pointer-events-none" />
 
       {/* Floating high-end ambient light/reflections */}
-      <div className="absolute -top-32 -right-32 w-72 h-72 bg-gradient-to-br from-[#2F80FF]/12 to-[#8A2EFF]/12 rounded-full blur-[70px] pointer-events-none group-hover/card:scale-110 group-data-[active=true]/card:scale-110 transition-transform duration-700" />
+      <div className="absolute -top-32 -right-32 w-72 h-72 bg-gradient-to-br from-[#2F80FF]/12 to-[#8A2EFF]/12 rounded-full blur-[70px] pointer-events-none" />
       <div className="absolute -bottom-32 -left-32 w-72 h-72 bg-gradient-to-tr from-[#00F2FE]/8 to-[#8A2EFF]/8 rounded-full blur-[70px] pointer-events-none" />
 
       {/* Floating Particles Inside the Card */}
@@ -104,29 +104,29 @@ export default function StatsColumn() {
             <React.Fragment key={block.id}>
               {/* Metric Block with soft hover glow appearance */}
               <motion.div 
-                className="group/block flex flex-col items-start shrink-0 snap-center w-[250px] md:w-auto rounded-2xl p-3 sm:p-4 border border-transparent hover:border-white/[0 data-[active=true]:border-white/[0.04] hover:bg-white/[0 data-[active=true]:bg-white/[0.025] transition-all duration-300 cursor-pointer"
-                whileHover={{ y: -3, scale: 1.01 }}
+                className="group/block flex flex-col items-start shrink-0 snap-center w-[250px] md:w-auto rounded-2xl p-3 sm:p-4 border border-transparent bg-transparent"
+                
               >
                 {/* Header Row: Icon and Subtitle */}
                 <div className="flex items-center gap-3.5 w-full">
                   {/* Icon with soft ambient glow and neon glass background */}
                   <div className="relative shrink-0 select-none">
                     <div 
-                      className="absolute inset-0 rounded-full blur-[10px] opacity-30 group-hover/block:opacity-65 group-data-[active=true]/block:opacity-65 transition-opacity duration-300 pointer-events-none" 
+                      className="absolute inset-0 rounded-full blur-[10px] opacity-50 pointer-events-none" 
                       style={{ backgroundColor: block.glowColor }}
                     />
-                    <div className="relative w-11 h-11 rounded-full flex items-center justify-center bg-white/[0.02] border border-white/8 shadow-[inset_0_1px_1px_rgba(255,255,255,0.03)] transition-all duration-300 group-hover/block:border-white/15 group-data-[active=true]/block:border-white/15 group-hover/block:bg-white/[0 group-data-[active=true]/block:bg-white/[0.06] overflow-hidden">
+                    <div className="relative w-[48px] h-[48px] rounded-full flex items-center justify-center bg-white/[0.06] border border-white/15 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08),0_4px_10px_rgba(0,0,0,0.3),0_0_15px_rgba(255,255,255,0.05)] overflow-hidden">
                       {/* Spin ring orbit inside icon container */}
                       <motion.div
-                        className="absolute inset-1 rounded-full border border-dashed border-white/[0.02] group-hover/block:border-white/[0 group-data-[active=true]/block:border-white/[0.12] pointer-events-none"
+                        className="absolute inset-1 rounded-full border border-dashed border-white/[0.08] pointer-events-none"
                         animate={{ rotate: 360 }}
                         transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
                       />
                       <IconComponent 
-                        className="w-[18px] h-[18px] relative z-10 transition-transform duration-300 group-hover/block:scale-115 group-data-[active=true]/block:scale-115 text-zinc-400 group-hover/block:text-white group-data-[active=true]/block:text-white" 
+                        className="w-[18px] h-[18px] relative z-10 text-white scale-[1.05]" 
                         style={{
                           color: block.color,
-                          filter: `drop-shadow(0 0 5px ${block.color})`
+                          filter: `drop-shadow(0 0 8px ${block.color}) drop-shadow(0 0 20px ${block.color})`
                         }}
                         strokeWidth={2}
                       />
@@ -134,19 +134,19 @@ export default function StatsColumn() {
                   </div>
 
                   {/* Text Details (Title & Caption) */}
-                  <div className="flex flex-col min-w-0">
-                    <span className="text-[15px] text-zinc-300 group-hover/block:text-white group-data-[active=true]/block:text-white font-semibold tracking-tight leading-snug transition-colors duration-300">
+                  <div className="flex flex-col min-w-0 ">
+                    <span className="text-[15.5px] text-white font-bold tracking-tight leading-snug drop-shadow-[0_0_5px_rgba(255,255,255,0.2)]">
                       {block.subtitle}
                     </span>
-                    <span className="text-[12px] text-zinc-500 group-hover/block:text-zinc-400 group-data-[active=true]/block:text-zinc-400 font-normal leading-normal mt-0.5 transition-colors duration-300">
+                    <span className="text-[12.5px] text-zinc-300 font-medium leading-normal mt-0.5">
                       {block.caption}
                     </span>
                   </div>
                 </div>
 
                 {/* Main Large Gradient Number */}
-                <div className="mt-2 pl-14 select-none">
-                  <span className={`text-[46px] sm:text-[50px] font-black font-display leading-none tracking-tighter bg-gradient-to-r ${block.numGrad} bg-clip-text text-transparent group-hover/block:scale-[1 group-data-[active=true]/block:scale-[1.03] origin-left inline-block transition-all duration-300`}>
+                <div className="mt-2 pl-[62px] select-none">
+                  <span className={`text-[48px] sm:text-[54px] font-black font-display leading-none tracking-tighter bg-gradient-to-r ${block.numGrad} bg-clip-text text-transparent origin-left inline-block drop-shadow-[0_0_10px_rgba(255,255,255,0.1)]`}>
                     {block.num}
                   </span>
                 </div>
@@ -155,7 +155,7 @@ export default function StatsColumn() {
               {/* Glowing Gradient Separator (only between blocks) */}
               {idx < blocks.length - 1 && (
                 <div className="hidden md:block relative h-[1px] w-full my-1.5 overflow-visible opacity-50">
-                  <div className="absolute inset-0 h-[1px] w-full bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+                  <div className="absolute inset-0 h-[1px] w-full bg-gradient-to-r from-transparent via-white/[0.12] to-transparent" />
                 </div>
               )}
             </React.Fragment>
