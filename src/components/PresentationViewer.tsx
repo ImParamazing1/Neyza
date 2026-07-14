@@ -199,14 +199,15 @@ export default function PresentationViewer({
             }}
             onClick={(e) => isZoomed && e.stopPropagation()} // Prevent click-to-next when zoomed
           >
+            <div className="absolute inset-0 flex items-center justify-center -z-10">
+              <div className="w-8 h-8 md:w-12 md:h-12 rounded-full border-4 border-white/10 border-t-white/80 animate-spin" style={{ borderTopColor: accentColor }} />
+            </div>
             <img 
               ref={imageRef}
               src={images[currentIndex]} 
               alt={`Slide ${currentIndex + 1}`}
-              className="w-full h-full object-contain drop-shadow-[0_0_30px_rgba(0,0,0,0.8)]"
-              loading="lazy"
+              className="w-full h-full object-contain drop-shadow-[0_0_30px_rgba(0,0,0,0.8)] relative z-10"
               draggable={false}
-              referrerPolicy="no-referrer"
             />
           </motion.div>
         </AnimatePresence>
@@ -281,7 +282,7 @@ export default function PresentationViewer({
                   }`}
                   style={{ borderColor: currentIndex === idx ? accentColor : 'transparent' }}
                 >
-                  <img src={img} alt={`Thumb ${idx + 1}`} className="w-full h-full object-cover" loading="lazy" referrerPolicy="no-referrer" />
+                  <img src={img} alt={`Thumb ${idx + 1}`} className="w-full h-full object-cover"   />
                   <div className="absolute top-1 left-2 px-1.5 py-0.5 rounded bg-black/50 backdrop-blur-md text-[9px] font-mono text-white">
                     {idx + 1}
                   </div>
