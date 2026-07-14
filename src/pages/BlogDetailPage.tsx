@@ -348,7 +348,7 @@ export default function BlogDetailPage() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="w-full aspect-video sm:aspect-[21/9] rounded-[2.5rem] overflow-hidden mb-16 border border-white/10 shadow-[0_30px_60px_rgba(0,0,0,0.6)]"
           >
-            <motion.img style={{ y: heroY }} src={post.coverImage} alt={post.title} loading="lazy" className="w-full h-[120%] object-cover -mt-[10%]" />
+            <motion.img style={{ y: heroY }} src={post.coverImage} alt={post.title} loading="lazy" className="w-full h-[120%] object-cover -mt-[10%]" referrerPolicy="no-referrer" />
           </motion.div>
 
           {/* Mobile TOC */}
@@ -513,7 +513,7 @@ export default function BlogDetailPage() {
             <Link to={`/blog/${nextPost.slug}`} className="block group">
               <div className="relative rounded-[2rem] bg-white/5 border border-white/10 p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-8 overflow-hidden hover:bg-white/10 data-[active=true]:bg-white/10 transition-colors duration-500 hover:shadow-[0_20px_50px_rgba data-[active=true]:shadow-[0_20px_50px_rgba(168,85,247,0.15)]">
                 <div className="w-full sm:w-1/3 aspect-[4/3] rounded-2xl overflow-hidden shrink-0 relative">
-                  <img src={nextPost.coverImage} alt={nextPost.title} loading="lazy" className="w-full h-full object-cover transform group-hover:scale-105 group-data-[active=true]:scale-105 transition-transform duration-700" />
+                  <img src={nextPost.coverImage} alt={nextPost.title} loading="lazy" className="w-full h-full object-cover transform group-hover:scale-105 group-data-[active=true]:scale-105 transition-transform duration-700" referrerPolicy="no-referrer" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 </div>
                 

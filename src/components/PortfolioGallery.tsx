@@ -166,7 +166,7 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
                 className="group relative shrink-0 snap-center w-full aspect-[4/5] sm:aspect-[3/4] rounded-3xl sm:rounded-[32px] overflow-hidden bg-[#0A0A0A] shadow-[0_15px_30px_rgba(0,0,0,0.4)] cursor-pointer"
               >
                 <div className="absolute inset-0 w-full h-full">
-                  <img src={item.image} alt={item.title} className="w-full h-full object-cover" loading="lazy" />
+                  <img src={item.image} alt={item.title} className="w-full h-full object-cover" loading="lazy" referrerPolicy="no-referrer" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80" />
                 </div>
                 <div className="absolute top-0 left-0 right-0 p-6 flex items-start justify-between z-10">
@@ -226,6 +226,7 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
                     alt={item.title}
                     className="w-full h-full object-cover transition-transform duration-[1.5s] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-110 group-data-[active=true]:scale-110"
                     loading="lazy"
+                    referrerPolicy="no-referrer"
                   />
                   {/* Premium Gradient Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-80 group-hover:opacity-90 group-data-[active=true]:opacity-90 transition-opacity duration-500" />
@@ -321,6 +322,7 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
                   src={portfolio[selectedIndex].image} 
                   alt={portfolio[selectedIndex].title}
                   className="w-full h-full object-cover group-hover:scale-105 group-data-[active=true]:scale-105 transition-transform duration-[2s] ease-out"
+                  referrerPolicy="no-referrer"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-black/30 pointer-events-none" />
                 <div className="absolute bottom-10 left-10 right-10">

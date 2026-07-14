@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Search, Compass, Palette, Zap, Gauge, TrendingUp } from 'lucide-react';
 
-import neyza3dLogo from '../assets/images/regenerated_image_1783500838166.png';
+import neyza3dLogo from '../assets/images/regenerated_image_1783990429337.png';
 
 interface StepData {
   num: string;

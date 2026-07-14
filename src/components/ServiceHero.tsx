@@ -160,7 +160,7 @@ export default function ServiceHero({ service }: { service: ServiceData }) {
               transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="relative z-10 w-full max-w-md aspect-[4/5] rounded-3xl overflow-hidden shadow-[0_30px_70px_rgba(0,0,0,0.8),0_0_40px_rgba(109,40,255,0.3)] border border-white/10"
             >
-              <img src={service.heroImage} alt={service.title} className="w-full h-full object-cover" />
+              <img src={service.heroImage} alt={service.title} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#030303] via-[#030303]/40 to-transparent opacity-80" />
             </motion.div>
 
@@ -192,7 +192,7 @@ export default function ServiceHero({ service }: { service: ServiceData }) {
               <div className="flex items-center gap-3 mb-2">
                 <div className="flex -space-x-2">
                   {avatars.map((src, i) => (
-                    <img key={i} src={src} alt="avatar" className="w-8 h-8 rounded-full border border-white/20 object-cover" />
+                    <img key={i} src={src} alt="avatar" className="w-8 h-8 rounded-full border border-white/20 object-cover" referrerPolicy="no-referrer" />
                   ))}
                 </div>
                 <div className="text-xs font-bold text-white bg-white/10 px-2 py-1 rounded-md">

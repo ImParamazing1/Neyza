@@ -6,8 +6,10 @@ import MobileHoverObserver from './components/MobileHoverObserver';
 
 const ServicePage = React.lazy(() => import('./pages/ServicePage'));
 const BlogDetailPage = React.lazy(() => import('./pages/BlogDetailPage'));
+const CaseStudyPage = React.lazy(() => import('./pages/CaseStudyPage'));
 
 function ScrollToTop() {
+
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -28,6 +30,7 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/services/:slug" element={<ServicePage />} />
             <Route path="/blog/:slug" element={<BlogDetailPage />} />
+            <Route path="/work/:slug" element={<CaseStudyPage />} />
           </Routes>
         </Suspense>
       </Router>
