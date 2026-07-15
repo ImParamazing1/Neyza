@@ -34,16 +34,16 @@ export const projects = [
     badgeBg: "rgba(168, 85, 247, 0.1)",
     badgeText: "text-[#A855F7]",
     gallery: [
-      blymoSlide1,
-      blymoSlide2,
-      blymoSlide3,
-      blymoSlide4,
-      blymoSlide5,
-      blymoSlide6,
-      blymoSlide7,
-      blymoSlide8,
-      blymoSlide9,
-      blymoSlide10
+      "https://lh3.googleusercontent.com/d/1EZDAMNWczH32OfqLfZJPe-OOEv_-9gzQ",
+      "https://lh3.googleusercontent.com/d/1W3ukZ9kquJGfG8mZxELC_rg0X4Xl-r_y",
+      "https://lh3.googleusercontent.com/d/1SQ_0u0blvs5mi9JlzKS_rUCuvfePCvRT",
+      "https://lh3.googleusercontent.com/d/1xjJfHaITNxygV6KBl3OumdzPJBqpiEqv",
+      "https://lh3.googleusercontent.com/d/1-6ZvOqiUJUMZJmu-_LcWilGbBwAzeOHs",
+      "https://lh3.googleusercontent.com/d/1lMhWv17CsIHlxJLQJzk7mPAd4ZUuwvFq",
+      "https://lh3.googleusercontent.com/d/1GJmEvgjFmGn_hzFe_Q3FM2CcbwQq0uEc",
+      "https://lh3.googleusercontent.com/d/1XnVAAUAr9HfgPrW88PUkWWWTuOcbOuj2",
+      "https://lh3.googleusercontent.com/d/12UQVk9idSNmtd2bDNXfYOzNQq7ARGfku",
+      "https://lh3.googleusercontent.com/d/1Z-gGnxMiqVVQmK1uegJnyI7FnNzBmm05"
     ]
   },
   {
