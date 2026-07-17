@@ -108,13 +108,13 @@ export default function ProjectsSection() {
               className="flex items-center gap-4"
             >
               <button 
-                onClick={scrollLeft}
+                onClick={scrollLeft} aria-label="Scroll left"
                 className="group w-14 h-14 rounded-full border border-white/20 bg-transparent flex items-center justify-center text-white hover:bg-white data-[active=true]:bg-white hover:text-black data-[active=true]:text-black transition-all duration-300"
               >
                 <ChevronLeft className="w-6 h-6 group-hover:-translate-x-1 group-data-[active=true]:-translate-x-1 transition-transform duration-300" />
               </button>
               <button 
-                onClick={scrollRight}
+                onClick={scrollRight} aria-label="Scroll right"
                 className="group w-14 h-14 rounded-full border border-white/20 bg-transparent flex items-center justify-center text-white hover:bg-white data-[active=true]:bg-white hover:text-black data-[active=true]:text-black transition-all duration-300"
               >
                 <ChevronRight className="w-6 h-6 group-hover:translate-x-1 group-data-[active=true]:translate-x-1 transition-transform duration-300" />
@@ -131,6 +131,9 @@ export default function ProjectsSection() {
               <div
                 key={proj.id}
                 onClick={() => navigate(`/work/${proj.id}`)}
+                role="button"
+                tabIndex={0}
+                aria-label={`View project: ${proj.title}`}
                 className="group relative shrink-0 snap-center w-full aspect-[4/5] sm:aspect-[3/4] rounded-3xl sm:rounded-[40px] bg-[#0A0A0A] overflow-hidden cursor-pointer shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
               >
                 <div className="absolute inset-0 w-full h-full overflow-hidden bg-[#111]">
@@ -186,6 +189,9 @@ export default function ProjectsSection() {
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.8, delay: idx * 0.1, ease: "easeOut" }}
                 onClick={() => navigate(`/work/${proj.id}`)}
+                role="button"
+                tabIndex={0}
+                aria-label={`View project: ${proj.title}`}
                 className="group relative shrink-0 snap-center w-[80vw] md:w-[500px] lg:w-[650px] aspect-[4/5] sm:aspect-[3/4] rounded-3xl sm:rounded-[40px] bg-[#0A0A0A] overflow-hidden cursor-pointer hover:shadow-[0_40px_100px_rgba(0,0,0,0.5)] data-[active=true]:shadow-[0_40px_100px_rgba(0,0,0,0.5)] transition-all duration-700"
               >
                 {/* Image Background */}

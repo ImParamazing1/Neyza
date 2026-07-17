@@ -278,7 +278,7 @@ export default function TeamSection() {
                     {isActive && (
                       <div className="absolute right-5 top-5 flex flex-col gap-3.5 z-20">
                         <a 
-                          href={member.linkedin}
+                          href={member.linkedin} aria-label={`${member.name} on LinkedIn`}
                           target="_blank"
                           rel="noreferrer"
                           className="w-9 h-9 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-zinc-300 hover:text-[#A855F7] data-[active=true]:text-[#A855F7] hover:border-[#A855F7] data-[active=true]:border-[#A855F7]/50 hover:bg-[#A855F7] data-[active=true]:bg-[#A855F7]/10 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
@@ -286,7 +286,7 @@ export default function TeamSection() {
                           <Linkedin className="w-4 h-4" />
                         </a>
                         <a 
-                          href={member.instagram}
+                          href={member.instagram} aria-label={`${member.name} on Instagram`}
                           target="_blank"
                           rel="noreferrer"
                           className="w-9 h-9 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-zinc-300 hover:text-[#A855F7] data-[active=true]:text-[#A855F7] hover:border-[#A855F7] data-[active=true]:border-[#A855F7]/50 hover:bg-[#A855F7] data-[active=true]:bg-[#A855F7]/10 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
@@ -294,7 +294,7 @@ export default function TeamSection() {
                           <Instagram className="w-4 h-4" />
                         </a>
                         <a 
-                          href={member.twitter}
+                          href={member.twitter} aria-label={`${member.name} on Twitter`}
                           target="_blank"
                           rel="noreferrer"
                           className="w-9 h-9 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-zinc-300 hover:text-[#A855F7] data-[active=true]:text-[#A855F7] hover:border-[#A855F7] data-[active=true]:border-[#A855F7]/50 hover:bg-[#A855F7] data-[active=true]:bg-[#A855F7]/10 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
@@ -335,13 +335,13 @@ export default function TeamSection() {
           {/* Bottom Slider Navigation arrows */}
           <div className="flex items-center gap-5 mt-12">
             <button
-              onClick={handlePrev}
+              onClick={handlePrev} aria-label="Previous team member"
               className="w-12 h-12 rounded-full border border-white/10 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-zinc-400 hover:text-white data-[active=true]:text-white hover:border-white/20 data-[active=true]:border-white/20 hover:bg-white/5 data-[active=true]:bg-white/5 transition-all duration-300"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
-              onClick={handleNext}
+              onClick={handleNext} aria-label="Next team member"
               className="w-12 h-12 rounded-full border border-white/10 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-zinc-400 hover:text-white data-[active=true]:text-white hover:border-white/20 data-[active=true]:border-white/20 hover:bg-white/5 data-[active=true]:bg-white/5 transition-all duration-300"
             >
               <ChevronRight className="w-5 h-5" />

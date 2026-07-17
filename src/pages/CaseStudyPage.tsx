@@ -313,7 +313,13 @@ export default function CaseStudyPage() {
 
         {/* ================= NEXT PROJECT ================= */}
         {nextProject && (
-          <section className="relative w-full h-[50vh] min-h-[400px] overflow-hidden group cursor-pointer" onClick={() => navigate(`/work/${nextProject.id}`)}>
+          <section 
+            className="relative w-full h-[50vh] min-h-[400px] overflow-hidden group cursor-pointer" 
+            onClick={() => navigate(`/work/${nextProject.id}`)}
+            role="button"
+            tabIndex={0}
+            aria-label={`View next project: ${nextProject.title}`}
+          >
             <div className="absolute inset-0 bg-[#111]">
               <img 
                 src={nextProject.image} 

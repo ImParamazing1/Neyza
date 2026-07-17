@@ -79,7 +79,7 @@ export default function Header() {
         <div className={`flex items-center justify-between transition-all duration-300 ${isScrolled ? 'h-16' : 'h-20'}`}>
           
           {/* Logo / Brand */}
-          <div className="flex items-center gap-2 lg:gap-3 cursor-pointer group" onClick={(e) => handleNavigation(e, '#root')}>
+          <div className="flex items-center gap-2 lg:gap-3 cursor-pointer group" onClick={(e) => handleNavigation(e, '#root')} role="button" tabIndex={0} aria-label="Go to homepage">
             {/* Custom logo from Drive */}
             <div className="relative w-12 h-12 lg:w-14 lg:h-14 flex items-center justify-center">
               <img 
@@ -207,7 +207,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="text-zinc-400 hover:text-white data-[active=true]:text-white p-2 rounded-lg hover:bg-white/5 data-[active=true]:bg-white/5 transition-colors cursor-pointer"
+              className="text-zinc-400 hover:text-white data-[active=true]:text-white p-2 rounded-lg hover:bg-white/5 data-[active=true]:bg-white/5 transition-colors cursor-pointer" aria-label="Toggle menu"
             >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>

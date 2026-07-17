@@ -27,7 +27,7 @@ export default function ServiceOverview({ service }: { service: ServiceData }) {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="rounded-3xl overflow-hidden border border-white/10 relative"
           >
-            <img src={service.heroImage} alt="Overview" className="w-full h-[400px] object-cover opacity-80" referrerPolicy="no-referrer" />
+            <img src={service.overviewImage || service.heroImage} alt="Overview" className="w-full h-[400px] object-cover opacity-80" referrerPolicy="no-referrer" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
           </motion.div>
         </div>

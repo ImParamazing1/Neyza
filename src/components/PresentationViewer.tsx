@@ -155,21 +155,21 @@ export default function PresentationViewer({
         
         <div className="flex items-center gap-2">
           <button 
-            onClick={() => setIsZoomed(!isZoomed)}
+            onClick={() => setIsZoomed(!isZoomed)} aria-label={isZoomed ? "Zoom out" : "Zoom in"}
             className="p-2 md:p-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white backdrop-blur-md transition-colors"
             title="Zoom"
           >
             {isZoomed ? <ZoomOut className="w-4 h-4 md:w-5 md:h-5" /> : <ZoomIn className="w-4 h-4 md:w-5 md:h-5" />}
           </button>
           <button 
-            onClick={() => setShowThumbnails(!showThumbnails)}
+            onClick={() => setShowThumbnails(!showThumbnails)} aria-label="Toggle thumbnails"
             className={`p-2 md:p-3 rounded-full border border-white/10 text-white backdrop-blur-md transition-colors ${showThumbnails ? 'bg-white/20' : 'bg-white/5 hover:bg-white/10'}`}
             title="Thumbnails"
           >
             <LayoutGrid className="w-4 h-4 md:w-5 md:h-5" />
           </button>
           <button 
-            onClick={toggleFullscreen}
+            onClick={toggleFullscreen} aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
             className="p-2 md:p-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white backdrop-blur-md transition-colors hidden sm:flex"
             title="Fullscreen"
           >
@@ -179,7 +179,7 @@ export default function PresentationViewer({
       </div>
 
       {/* Main Slide Viewer */}
-      <div className="relative flex-1 w-full h-full overflow-hidden flex items-center justify-center cursor-pointer" onClick={handleNext}>
+      <div className="relative flex-1 w-full h-full overflow-hidden flex items-center justify-center cursor-pointer" onClick={handleNext} role="button" tabIndex={0} aria-label="Advance to next slide">
         <AnimatePresence initial={false} mode="wait">
           <motion.div
             key={currentIndex}
@@ -214,13 +214,13 @@ export default function PresentationViewer({
 
         {/* Hover Navigation Arrows */}
         <button 
-          onClick={(e) => { e.stopPropagation(); handlePrev(); }}
+          onClick={(e) => { e.stopPropagation(); handlePrev(); }} aria-label="Previous slide"
           className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 w-12 h-12 md:w-16 md:h-16 rounded-full bg-black/20 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white backdrop-blur-xl opacity-0 group-hover:opacity-100 transition-all duration-300 -translate-x-4 group-hover:translate-x-0"
         >
           <ChevronLeft className="w-6 h-6 md:w-8 md:h-8" />
         </button>
         <button 
-          onClick={(e) => { e.stopPropagation(); handleNext(); }}
+          onClick={(e) => { e.stopPropagation(); handleNext(); }} aria-label="Next slide"
           className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 w-12 h-12 md:w-16 md:h-16 rounded-full bg-black/20 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white backdrop-blur-xl opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-4 group-hover:translate-x-0"
         >
           <ChevronRight className="w-6 h-6 md:w-8 md:h-8" />
@@ -277,6 +277,7 @@ export default function PresentationViewer({
                     setCurrentIndex(idx);
                     setIsZoomed(false);
                   }}
+                  aria-label={`View slide ${idx + 1}`}
                   className={`relative flex-shrink-0 w-32 md:w-48 aspect-video rounded-lg overflow-hidden border-2 transition-all duration-300 snap-center ${
                     currentIndex === idx ? 'border-white scale-105' : 'border-transparent opacity-50 hover:opacity-100 hover:scale-105'
                   }`}

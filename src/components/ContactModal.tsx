@@ -100,7 +100,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
             className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm"
-            onClick={onClose}
+            onClick={onClose} aria-label="Close modal"
           />
 
           {/* Modal Container */}
@@ -120,7 +120,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
               {/* Close Button */}
               <button
                 type="button"
-                onClick={onClose}
+                onClick={onClose} aria-label="Close modal"
                 className="absolute top-4 right-4 sm:top-6 sm:right-6 p-2.5 rounded-full bg-white/10 hover:bg-white/20 data-[active=true]:bg-white/20 border border-white/20 transition-all duration-200 z-[60]"
               >
                 <X className="w-5 h-5 text-white" />

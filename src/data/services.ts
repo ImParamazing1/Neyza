@@ -10,6 +10,7 @@ export interface ServiceData {
   category: string;
   icon: LucideIcon;
   heroImage: string;
+  overviewImage?: string;
   overview: string;
   benefits: string[];
   deliverables: string[];
@@ -31,7 +32,8 @@ export const servicesData: Record<string, ServiceData> = {
     category: 'Design',
     icon: PenTool,
     color: '#2563FF',
-    heroImage: "https://images.unsplash.com/photo-1634942537034-2531766767d1?q=80&w=1200&auto=format&fit=crop",
+    heroImage: "https://i.pinimg.com/736x/f6/a6/23/f6a6236b8f4d6b90d4ed88f12ed6f83c.jpg",
+    overviewImage: "https://i.pinimg.com/736x/7b/3d/23/7b3d2307afa8d268309ed17c7b768e15.jpg",
     overview: 'A strong brand identity is more than just a logo. We create comprehensive visual systems that communicate your values, resonate with your target audience, and differentiate you from the competition.',
     benefits: [
       'Establish trust and credibility instantly.',
@@ -75,7 +77,8 @@ export const servicesData: Record<string, ServiceData> = {
     category: 'Marketing',
     icon: Instagram,
     color: '#A855F7',
-    heroImage: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=1200&auto=format&fit=crop',
+    heroImage: 'https://i.pinimg.com/736x/93/87/a5/9387a5a8052f50738ade23f4f9d266b7.jpg',
+    overviewImage: 'https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?q=80&w=1200&auto=format&fit=crop',
     overview: 'Engage your audience and build a loyal community with strategic, high-quality social media content tailored to your brand voice.',
     benefits: [
       'Increase brand awareness organically.',
@@ -163,7 +166,7 @@ export const servicesData: Record<string, ServiceData> = {
     category: 'Development',
     icon: Monitor,
     color: '#00D9FF',
-    heroImage: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop',
+    heroImage: 'https://i.pinimg.com/736x/16/f5/a3/16f5a364700019b60e7c297461ea460e.jpg',
     overview: 'Your website is your digital storefront. We build lightning-fast, aesthetically stunning websites focused on user experience and conversion optimization.',
     benefits: [
       'Leave a lasting first impression.',
@@ -207,7 +210,8 @@ export const servicesData: Record<string, ServiceData> = {
     category: 'Creative',
     icon: Video,
     color: '#FF2D8D',
-    heroImage: 'https://images.unsplash.com/photo-1536240478700-b869070f9279?q=80&w=1200&auto=format&fit=crop',
+    heroImage: 'https://images.unsplash.com/photo-1658863025658-4a259cc68fc9?q=80&w=1200&auto=format&fit=crop',
+    overviewImage: 'https://images.pexels.com/photos/4665064/pexels-photo-4665064.jpeg',
     overview: 'In a visual-first world, your content needs to stand out. Our creative team produces high-end video and graphic assets that capture attention and tell your story effectively.',
     benefits: [
       'Higher engagement rates on social media.',
@@ -251,7 +255,8 @@ export const servicesData: Record<string, ServiceData> = {
     category: 'SEO',
     icon: Store,
     color: '#3B82F6',
-    heroImage: 'https://images.unsplash.com/photo-1512295767273-ac109ac3acfa?q=80&w=1200&auto=format&fit=crop',
+    heroImage: 'https://www.portableentrepreneur.com/wp-content/uploads/2022/06/gmp.jpg',
+    overviewImage: 'https://images.unsplash.com/photo-1548345680-f5475ea5df84?q=80&w=1200&auto=format&fit=crop',
     overview: 'Ensure customers find you when they search locally. We optimize your Google Business Profile to rank higher in the Maps pack and drive foot traffic or local leads.',
     benefits: [
       'Appear at the top of local search results.',

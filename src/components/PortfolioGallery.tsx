@@ -140,13 +140,13 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
             
             <div className="flex items-center gap-3 ml-auto">
               <button 
-                onClick={scrollLeft}
+                onClick={scrollLeft} aria-label="Scroll left"
                 className="w-12 h-12 rounded-full border border-white/10 bg-white/5 backdrop-blur-md flex items-center justify-center text-white hover:bg-white/10 data-[active=true]:bg-white/10 hover:border-white/20 data-[active=true]:border-white/20 transition-all duration-300"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <button 
-                onClick={scrollRight}
+                onClick={scrollRight} aria-label="Scroll right"
                 className="w-12 h-12 rounded-full border border-white/10 bg-white/5 backdrop-blur-md flex items-center justify-center text-white hover:bg-white/10 data-[active=true]:bg-white/10 hover:border-white/20 data-[active=true]:border-white/20 transition-all duration-300"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -280,7 +280,7 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
           >
             {/* Close Button */}
             <button 
-              onClick={handleClose}
+              onClick={handleClose} aria-label="Close modal"
               className="absolute top-6 right-6 lg:top-10 lg:right-10 z-[110] w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white hover:bg-white/20 data-[active=true]:bg-white/20 transition-colors"
             >
               <X className="w-6 h-6" />
@@ -290,13 +290,13 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
             {portfolio.length > 1 && (
               <>
                 <button 
-                  onClick={(e) => { e.stopPropagation(); handlePrev(); }}
+                  onClick={(e) => { e.stopPropagation(); handlePrev(); }} aria-label="Previous image"
                   className="absolute left-4 lg:left-10 top-1/2 -translate-y-1/2 z-[110] w-14 h-14 rounded-full bg-black/50 border border-white/10 flex items-center justify-center text-white hover:bg-white/10 data-[active=true]:bg-white/10 transition-colors backdrop-blur-md hidden sm:flex"
                 >
                   <ChevronLeft className="w-8 h-8" />
                 </button>
                 <button 
-                  onClick={(e) => { e.stopPropagation(); handleNext(); }}
+                  onClick={(e) => { e.stopPropagation(); handleNext(); }} aria-label="Next image"
                   className="absolute right-4 lg:right-10 top-1/2 -translate-y-1/2 z-[110] w-14 h-14 rounded-full bg-black/50 border border-white/10 flex items-center justify-center text-white hover:bg-white/10 data-[active=true]:bg-white/10 transition-colors backdrop-blur-md hidden sm:flex"
                 >
                   <ChevronRight className="w-8 h-8" />
