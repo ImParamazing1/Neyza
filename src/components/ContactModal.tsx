@@ -51,7 +51,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
 
   try {
     const response = await fetch(
-      "https://neyza-contact.imparamazing1.workers.dev/",
+      import.meta.env.DEV ? "/api/contact" : "https://neyza-contact.imparamazing1.workers.dev/",
       {
         method: "POST",
         headers: {
