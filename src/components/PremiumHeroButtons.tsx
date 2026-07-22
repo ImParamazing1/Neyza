@@ -98,12 +98,12 @@ export function PrimaryPremiumButton({ onClick }: PremiumButtonProps) {
       whileHover={{ 
         y: -4,
         scale: 1.02,
-        boxShadow: "0 0 0 1px rgba(168, 85, 247, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.4), 0 15px 45px rgba(109, 40, 255, 0.6)"
+        boxShadow: "0 0 0 1px rgba(196,121,255, 0.4), inset 0 2px 4px rgba(255,255,255, 0.4), 0 15px 45px rgba(158,61,255, 0.6)"
       }}
       // Intrinsic style gradients
       style={{
-        background: "linear-gradient(135deg, #2563FF 0%, #6D28FF 50%, #A855F7 100%)",
-        boxShadow: "0 0 0 1px rgba(109, 40, 255, 0.2), inset 0 2px 3px rgba(255, 255, 255, 0.3), 0 10px 30px rgba(37, 99, 255, 0.4)",
+        background: "linear-gradient(135deg, #0048ff 0%, #9e3dff 50%, #c479ff 100%)",
+        boxShadow: "0 0 0 1px rgba(158,61,255, 0.2), inset 0 2px 3px rgba(255,255,255, 0.3), 0 10px 30px rgba(0,72,255, 0.4)",
         x: springX,
         y: springY,
       }}
@@ -180,7 +180,7 @@ export function SecondaryPremiumButton({ onClick }: PremiumButtonProps) {
       className="group relative h-[60px] px-8 rounded-full flex items-center justify-between gap-5 overflow-hidden select-none cursor-pointer transition-all duration-300 border border-white/15 bg-white/[0.03] backdrop-blur-[20px] hover:border-[#2F80FF] data-[active=true]:border-[#2F80FF] hover:bg-white/[0 data-[active=true]:bg-white/[0.06]"
       whileHover={{ 
         y: -4,
-        boxShadow: "0 10px 30px rgba(47, 128, 255, 0.15)"
+        boxShadow: "0 10px 30px rgba(47,128,255, 0.15)"
       }}
     >
       {/* Light soft internal highlight */}

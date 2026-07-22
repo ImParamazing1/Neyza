@@ -35,12 +35,12 @@ export default function FooterSection() {
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.008)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.008)_1px,transparent_1px)] bg-[size:60px_60px] pointer-events-none z-0" />
 
       {/* Ambient background glows */}
-      <div className="absolute -bottom-20 left-1/3 w-[600px] h-[300px] bg-[#A855F7]/8 rounded-full blur-[140px] pointer-events-none z-0" />
-      <div className="absolute bottom-10 right-10 w-[450px] h-[450px] bg-[#2563FF]/5 rounded-full blur-[120px] pointer-events-none z-0" />
+      <div className="absolute -bottom-20 left-1/3 w-[600px] h-[300px] bg-[#c479ff]/8 rounded-full blur-[140px] pointer-events-none z-0" />
+      <div className="absolute bottom-10 right-10 w-[450px] h-[450px] bg-[#0048ff]/5 rounded-full blur-[120px] pointer-events-none z-0" />
 
       {/* Abstract 3D curved wave lines on the right side */}
       <div className="absolute right-0 top-0 bottom-0 w-1/2 opacity-25 pointer-events-none select-none z-0 overflow-hidden hidden md:block">
-        <svg className="w-full h-full text-[#A855F7]/30" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg className="w-full h-full text-[#c479ff]/30" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M100 100 C 300 260, 500 50, 750 350" stroke="url(#wave-gradient)" strokeWidth="2" strokeDasharray="4 4" />
           <path d="M150 150 C 350 310, 480 120, 780 400" stroke="url(#wave-gradient)" strokeWidth="1.5" />
           <path d="M200 200 C 400 360, 510 180, 800 450" stroke="url(#wave-gradient-blue)" strokeWidth="1" />
@@ -50,14 +50,14 @@ export default function FooterSection() {
           
           <defs>
             <linearGradient id="wave-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#A855F7" stopOpacity="0" />
+              <stop offset="0%" stopColor="#c479ff" stopOpacity="0" />
               <stop offset="50%" stopColor="#8A2EFF" stopOpacity="0.8" />
               <stop offset="100%" stopColor="#B64DFF" stopOpacity="0" />
             </linearGradient>
             <linearGradient id="wave-gradient-blue" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#2563FF" stopOpacity="0" />
+              <stop offset="0%" stopColor="#0048ff" stopOpacity="0" />
               <stop offset="60%" stopColor="#2962FF" stopOpacity="0.6" />
-              <stop offset="100%" stopColor="#A855F7" stopOpacity="0" />
+              <stop offset="100%" stopColor="#c479ff" stopOpacity="0" />
             </linearGradient>
           </defs>
         </svg>
@@ -82,7 +82,7 @@ export default function FooterSection() {
                 <span className="text-xl font-bold font-display tracking-widest text-white leading-none">
                   NEYZA
                 </span>
-                <span className="text-[10px] font-bold text-[#A855F7] tracking-[0.15em] uppercase mt-1">
+                <span className="text-[10px] font-bold text-[#c479ff] tracking-[0.15em] uppercase mt-1">
                   Creative Growth Agency
                 </span>
               </div>
@@ -101,12 +101,12 @@ export default function FooterSection() {
           <div className="lg:col-span-2 flex flex-col items-start text-left lg:pl-4 mt-6 lg:mt-0">
             <h4 className="text-sm font-extrabold font-display tracking-widest text-white uppercase mb-6 relative">
               Quick Links
-              <span className="absolute -bottom-1.5 left-0 w-8 h-[2px] bg-[#A855F7]" />
+              <span className="absolute -bottom-1.5 left-0 w-8 h-[2px] bg-[#c479ff]" />
             </h4>
             <div className="-ml-6">
               <LineSidebar
                 items={quickLinks.map(l => l.name)}
-                accentColor="#A855F7"
+                accentColor="#c479ff"
                 textColor="#A7A7A7"
                 showIndex={false}
                 markerLength={35}
@@ -124,12 +124,12 @@ export default function FooterSection() {
           <div className="lg:col-span-3 flex flex-col items-start text-left lg:pl-4 mt-6 lg:mt-0">
             <h4 className="text-sm font-extrabold font-display tracking-widest text-white uppercase mb-6 relative">
               Our Services
-              <span className="absolute -bottom-1.5 left-0 w-8 h-[2px] bg-[#2563FF]" />
+              <span className="absolute -bottom-1.5 left-0 w-8 h-[2px] bg-[#0048ff]" />
             </h4>
             <div className="-ml-6">
               <LineSidebar
                 items={services.map(s => s.name)}
-                accentColor="#2563FF"
+                accentColor="#0048ff"
                 textColor="#A7A7A7"
                 showIndex={false}
                 markerLength={35}
@@ -147,17 +147,17 @@ export default function FooterSection() {
           <div className="lg:col-span-3 flex flex-col items-start text-left">
             <h4 className="text-sm font-extrabold font-display tracking-widest text-white uppercase mb-6 relative">
               Contact Us
-              <span className="absolute -bottom-1.5 left-0 w-8 h-[2px] bg-[#A855F7]" />
+              <span className="absolute -bottom-1.5 left-0 w-8 h-[2px] bg-[#c479ff]" />
             </h4>
             
             <div className="space-y-5 w-full">
               {/* Email item */}
-              <div className="group/card flex items-center gap-4 p-3.5 rounded-2xl bg-[#0B0B14]/40 border border-white/5 hover:border-[#A855F7] data-[active=true]:border-[#A855F7]/30 hover:bg-[#0B0B14] data-[active=true]:bg-[#0B0B14]/80 hover:shadow-[0_8px_20px_rgba data-[active=true]:shadow-[0_8px_20px_rgba(168,85,247,0.1)] hover:-translate-y-1 data-[active=true]:-translate-y-1 transition-all duration-300">
-                <div className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center text-[#A855F7] group-hover/card:bg-[ group-data-[active=true]/card:bg-[#A855F7] group-hover/card:text-white group-data-[active=true]/card:text-white shadow-[0_0_10px_rgba(168,85,247,0.2)] transition-all duration-300 shrink-0">
+              <div className="group/card flex items-center gap-4 p-3.5 rounded-2xl bg-[#0B0B14]/40 border border-white/5 hover:border-[#c479ff] data-[active=true]:border-[#c479ff]/30 hover:bg-[#0B0B14] data-[active=true]:bg-[#0B0B14]/80 hover:shadow-[0_8px_20px_rgba data-[active=true]:shadow-[0_8px_20px_rgba(196,121,255,0.1)] hover:-translate-y-1 data-[active=true]:-translate-y-1 transition-all duration-300">
+                <div className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center text-[#c479ff] group-hover/card:bg-[ group-data-[active=true]/card:bg-[#c479ff] group-hover/card:text-white group-data-[active=true]/card:text-white shadow-[0_0_10px_rgba(196,121,255,0.2)] transition-all duration-300 shrink-0">
                   <Mail className="w-4.5 h-4.5" />
                 </div>
                 <div className="flex flex-col overflow-hidden">
-                  <span className="text-[10px] font-bold text-[#A855F7] uppercase tracking-wider">Email</span>
+                  <span className="text-[10px] font-bold text-[#c479ff] uppercase tracking-wider">Email</span>
                   <a href="mailto:contact@neyza.xyz" className="text-sm font-semibold text-white truncate hover:underline data-[active=true]:underline">
                     contact@neyza.xyz
                   </a>
@@ -165,12 +165,12 @@ export default function FooterSection() {
               </div>
 
               {/* Phone item */}
-              <div className="group/card flex items-center gap-4 p-3.5 rounded-2xl bg-[#0B0B14]/40 border border-white/5 hover:border-[#2563FF] data-[active=true]:border-[#2563FF]/30 hover:bg-[#0B0B14] data-[active=true]:bg-[#0B0B14]/80 hover:shadow-[0_8px_20px_rgba data-[active=true]:shadow-[0_8px_20px_rgba(37,99,255,0.1)] hover:-translate-y-1 data-[active=true]:-translate-y-1 transition-all duration-300">
-                <div className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center text-[#2563FF] group-hover/card:bg-[ group-data-[active=true]/card:bg-[#2563FF] group-hover/card:text-white group-data-[active=true]/card:text-white shadow-[0_0_10px_rgba(37,99,255,0.2)] transition-all duration-300 shrink-0">
+              <div className="group/card flex items-center gap-4 p-3.5 rounded-2xl bg-[#0B0B14]/40 border border-white/5 hover:border-[#0048ff] data-[active=true]:border-[#0048ff]/30 hover:bg-[#0B0B14] data-[active=true]:bg-[#0B0B14]/80 hover:shadow-[0_8px_20px_rgba data-[active=true]:shadow-[0_8px_20px_rgba(0,72,255,0.1)] hover:-translate-y-1 data-[active=true]:-translate-y-1 transition-all duration-300">
+                <div className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center text-[#0048ff] group-hover/card:bg-[ group-data-[active=true]/card:bg-[#0048ff] group-hover/card:text-white group-data-[active=true]/card:text-white shadow-[0_0_10px_rgba(0,72,255,0.2)] transition-all duration-300 shrink-0">
                   <Phone className="w-4.5 h-4.5" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[10px] font-bold text-[#2563FF] uppercase tracking-wider">Phone</span>
+                  <span className="text-[10px] font-bold text-[#0048ff] uppercase tracking-wider">Phone</span>
                   <span className="text-sm font-semibold text-white">
                     +91 78579 90713
                   </span>
@@ -178,17 +178,17 @@ export default function FooterSection() {
               </div>
 
               {/* Address item */}
-              <div className="group/card flex items-start gap-4 p-3.5 rounded-2xl bg-[#0B0B14]/40 border border-white/5 hover:border-[#A855F7] data-[active=true]:border-[#A855F7]/30 hover:bg-[#0B0B14] data-[active=true]:bg-[#0B0B14]/80 hover:shadow-[0_8px_20px_rgba data-[active=true]:shadow-[0_8px_20px_rgba(168,85,247,0.1)] hover:-translate-y-1 data-[active=true]:-translate-y-1 transition-all duration-300">
-                <div className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center text-[#A855F7] group-hover/card:bg-[ group-data-[active=true]/card:bg-[#A855F7] group-hover/card:text-white group-data-[active=true]/card:text-white shadow-[0_0_10px_rgba(168,85,247,0.2)] transition-all duration-300 shrink-0 mt-0.5">
+              <div className="group/card flex items-start gap-4 p-3.5 rounded-2xl bg-[#0B0B14]/40 border border-white/5 hover:border-[#c479ff] data-[active=true]:border-[#c479ff]/30 hover:bg-[#0B0B14] data-[active=true]:bg-[#0B0B14]/80 hover:shadow-[0_8px_20px_rgba data-[active=true]:shadow-[0_8px_20px_rgba(196,121,255,0.1)] hover:-translate-y-1 data-[active=true]:-translate-y-1 transition-all duration-300">
+                <div className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center text-[#c479ff] group-hover/card:bg-[ group-data-[active=true]/card:bg-[#c479ff] group-hover/card:text-white group-data-[active=true]/card:text-white shadow-[0_0_10px_rgba(196,121,255,0.2)] transition-all duration-300 shrink-0 mt-0.5">
                   <MapPin className="w-4.5 h-4.5" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[10px] font-bold text-[#A855F7] uppercase tracking-wider">Location</span>
+                  <span className="text-[10px] font-bold text-[#c479ff] uppercase tracking-wider">Location</span>
                   <p className="text-xs leading-relaxed font-semibold text-white mt-1">
                     Hazaribagh, Jharkhand, India
                   </p>
                   <p className="text-[10px] text-[#A7A7A7] mt-1 flex items-center gap-1">
-                    <Clock className="w-3 h-3 text-[#A855F7]" /> Mon–Sat: 10AM–7PM
+                    <Clock className="w-3 h-3 text-[#c479ff]" /> Mon–Sat: 10AM–7PM
                   </p>
                 </div>
               </div>
@@ -222,7 +222,7 @@ export default function FooterSection() {
                 className="text-xs text-[#A7A7A7] hover:text-white data-[active=true]:text-white transition-colors duration-300 relative py-0.5 group/nav"
               >
                 {nav}
-                <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-[#A855F7] group-hover/nav:w-full group-data-[active=true]/nav:w-full transition-all duration-300" />
+                <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-[#c479ff] group-hover/nav:w-full group-data-[active=true]/nav:w-full transition-all duration-300" />
               </a>
             ))}
           </div>
@@ -233,13 +233,13 @@ export default function FooterSection() {
         <div className="relative w-full h-[180px] sm:h-[280px] lg:h-[350px] mt-12 flex items-center justify-center select-none pointer-events-none z-10 overflow-hidden">
           
           {/* Horizontal glowing violet scan lines */}
-          <div className="absolute inset-x-0 top-[35%] h-[1px] bg-gradient-to-r from-transparent via-[#A855F7]/45 to-transparent shadow-[0_0_15px_rgba(168,85,247,0.5)] z-20" />
-          <div className="absolute inset-x-0 top-[55%] h-[1px] bg-gradient-to-r from-transparent via-[#2563FF]/30 to-transparent shadow-[0_0_12px_rgba(37,99,255,0.4)] z-20" />
-          <div className="absolute inset-x-0 top-[75%] h-[1px] bg-gradient-to-r from-transparent via-[#A855F7]/25 to-transparent shadow-[0_0_10px_rgba(168,85,247,0.3)] z-20" />
+          <div className="absolute inset-x-0 top-[35%] h-[1px] bg-gradient-to-r from-transparent via-[#c479ff]/45 to-transparent shadow-[0_0_15px_rgba(196,121,255,0.5)] z-20" />
+          <div className="absolute inset-x-0 top-[55%] h-[1px] bg-gradient-to-r from-transparent via-[#0048ff]/30 to-transparent shadow-[0_0_12px_rgba(0,72,255,0.4)] z-20" />
+          <div className="absolute inset-x-0 top-[75%] h-[1px] bg-gradient-to-r from-transparent via-[#c479ff]/25 to-transparent shadow-[0_0_10px_rgba(196,121,255,0.3)] z-20" />
 
           {/* Giant typography */}
           <span 
-            className="text-[110px] sm:text-[190px] lg:text-[270px] font-display font-black tracking-tight text-center leading-none text-transparent bg-clip-text bg-gradient-to-b from-[#1a1c29]/10 via-[#272a42]/35 to-white/95 filter drop-shadow-[0_0_40px_rgba(168,85,247,0.4)] animate-pulse"
+            className="text-[110px] sm:text-[190px] lg:text-[270px] font-display font-black tracking-tight text-center leading-none text-transparent bg-clip-text bg-gradient-to-b from-[#1a1c29]/10 via-[#272a42]/35 to-white/95 filter drop-shadow-[0_0_40px_rgba(196,121,255,0.4)] animate-pulse"
             style={{
               fontFamily: '"Geist", sans-serif',
               animationDuration: '6s',
@@ -250,8 +250,8 @@ export default function FooterSection() {
           </span>
 
           {/* Intense neon bottom floor light that glows upwards */}
-          <div className="absolute bottom-0 left-1/4 right-1/4 h-[12px] bg-gradient-to-r from-transparent via-[#A855F7]/85 to-transparent blur-[8px] z-20" />
-          <div className="absolute bottom-1 left-1/3 right-1/3 h-[2px] bg-white/70 shadow-[0_0_20px_#A855F7] z-30" />
+          <div className="absolute bottom-0 left-1/4 right-1/4 h-[12px] bg-gradient-to-r from-transparent via-[#c479ff]/85 to-transparent blur-[8px] z-20" />
+          <div className="absolute bottom-1 left-1/3 right-1/3 h-[2px] bg-white/70 shadow-[0_0_20px_#c479ff] z-30" />
         </div>
 
       </div>

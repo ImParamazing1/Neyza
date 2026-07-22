@@ -99,9 +99,9 @@ export default function ProcessSection() {
       title: "DISCOVER",
       desc: "Understand your business, audience, competitors, and goals to build a strong strategic foundation.",
       align: "right" as const,
-      glowColor: "rgba(37, 99, 255, 0.25)", // Blue
-      numBg: "from-[#2563FF] to-[#1D4ED8]",
-      color: "#2563FF",
+      glowColor: "rgba(0,72,255, 0.25)", // Blue
+      numBg: "from-[#0048ff] to-[#1D4ED8]",
+      color: "#0048ff",
       icon: Search,
     },
     {
@@ -109,9 +109,9 @@ export default function ProcessSection() {
       title: "STRATEGIZE",
       desc: "Create a customized growth roadmap including branding, marketing, content, and advertising strategy.",
       align: "left" as const,
-      glowColor: "rgba(168, 85, 247, 0.25)", // Purple
-      numBg: "from-[#A855F7] to-[#7E22CE]",
-      color: "#A855F7",
+      glowColor: "rgba(196,121,255, 0.25)", // Purple
+      numBg: "from-[#c479ff] to-[#7E22CE]",
+      color: "#c479ff",
       icon: Compass,
     },
     {
@@ -119,7 +119,7 @@ export default function ProcessSection() {
       title: "DESIGN",
       desc: "Design premium visual identities, websites, creatives, and user experiences that build trust.",
       align: "right" as const,
-      glowColor: "rgba(0, 217, 255, 0.25)", // Cyan
+      glowColor: "rgba(0,217,255, 0.25)", // Cyan
       numBg: "from-[#00D9FF] to-[#00B4D8]",
       color: "#00D9FF",
       icon: Palette,
@@ -129,7 +129,7 @@ export default function ProcessSection() {
       title: "EXECUTE",
       desc: "Launch campaigns, websites, branding, and digital assets with precision and consistency.",
       align: "left" as const,
-      glowColor: "rgba(255, 45, 141, 0.25)", // Pink
+      glowColor: "rgba(255,45,141, 0.25)", // Pink
       numBg: "from-[#FF2D8D] to-[#BE185D]",
       color: "#FF2D8D",
       icon: Zap,
@@ -139,9 +139,9 @@ export default function ProcessSection() {
       title: "OPTIMIZE",
       desc: "Analyze performance, improve conversions, refine campaigns, and maximize ROI.",
       align: "right" as const,
-      glowColor: "rgba(37, 99, 255, 0.25)", // Blue
-      numBg: "from-[#2563FF] to-[#1D4ED8]",
-      color: "#2563FF",
+      glowColor: "rgba(0,72,255, 0.25)", // Blue
+      numBg: "from-[#0048ff] to-[#1D4ED8]",
+      color: "#0048ff",
       icon: Gauge,
     },
     {
@@ -149,9 +149,9 @@ export default function ProcessSection() {
       title: "SCALE",
       desc: "Expand your digital presence through continuous optimization, automation, and long-term growth.",
       align: "left" as const,
-      glowColor: "rgba(168, 85, 247, 0.25)", // Purple
-      numBg: "from-[#A855F7] to-[#7E22CE]",
-      color: "#A855F7",
+      glowColor: "rgba(196,121,255, 0.25)", // Purple
+      numBg: "from-[#c479ff] to-[#7E22CE]",
+      color: "#c479ff",
       icon: TrendingUp,
     },
   ];
@@ -163,8 +163,8 @@ export default function ProcessSection() {
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.012)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.012)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none" />
 
       {/* 2. Soft ambient lighting glows */}
-      <div className="absolute top-1/4 right-1/10 w-[600px] h-[600px] bg-[#A855F7]/3 rounded-full blur-[150px] pointer-events-none" />
-      <div className="absolute bottom-1/4 left-1/10 w-[650px] h-[650px] bg-[#2563FF]/3 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/4 right-1/10 w-[600px] h-[600px] bg-[#c479ff]/3 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute bottom-1/4 left-1/10 w-[650px] h-[650px] bg-[#0048ff]/3 rounded-full blur-[160px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
@@ -182,7 +182,7 @@ export default function ProcessSection() {
               className="inline-flex"
             >
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
-                <span className="text-xs font-semibold tracking-wider text-[#A855F7]">✦</span>
+                <span className="text-xs font-semibold tracking-wider text-[#c479ff]">✦</span>
                 <span className="text-[11px] font-bold tracking-[0.2em] text-zinc-300 uppercase">
                   OUR PROCESS
                 </span>
@@ -199,7 +199,7 @@ export default function ProcessSection() {
             >
               From Strategy<br />
               to{" "}
-              <span className="font-serif italic font-normal bg-gradient-to-r from-[#2563FF] via-[#6D28FF] to-[#A855F7] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_20px_rgba(109,40,255,0.25)]">
+              <span className="font-serif italic font-normal bg-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#c479ff] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_20px_rgba(158,61,255,0.25)]">
                 Growth.
               </span>
             </motion.h2>
@@ -233,14 +233,14 @@ export default function ProcessSection() {
               {/* Premium 3D floating wrapper */}
               <div className="relative group/logo w-[150px] h-[150px] sm:w-[160px] sm:h-[160px] rounded-[32px] overflow-hidden border border-white/10 bg-white/[0.01] backdrop-blur-xl flex items-center justify-center shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
                 {/* Internal gradient glows */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-[#2563FF]/15 via-[#A855F7]/10 to-transparent opacity-60 group-hover:opacity-100 group-data-[active=true]:opacity-100 transition-opacity duration-700" />
+                <div className="absolute inset-0 bg-gradient-to-tr from-[#0048ff]/15 via-[#c479ff]/10 to-transparent opacity-60 group-hover:opacity-100 group-data-[active=true]:opacity-100 transition-opacity duration-700" />
                 
                 {/* 3D Generated Image */}
                 <img
                   src={neyza3dLogo}
                   alt="NEYZA 3D Logo"
                   className="w-[85%] h-[85%] object-contain rounded-2xl animate-float pointer-events-none select-none"
-                  style={{ filter: 'drop-shadow(0 15px 25px rgba(109,40,255,0.4))' }}
+                  style={{ filter: 'drop-shadow(0 15px 25px rgba(158,61,255,0.4))' }}
                   referrerPolicy="no-referrer"
                 />
 
@@ -252,7 +252,7 @@ export default function ProcessSection() {
 
               {/* Subtitle / context description */}
               <div className="flex flex-col text-left lg:text-right mt-1">
-                <span className="text-[11px] font-bold tracking-[0.2em] text-[#A855F7] uppercase mb-1.5">
+                <span className="text-[11px] font-bold tracking-[0.2em] text-[#c479ff] uppercase mb-1.5">
                   NEYZA BLUEPRINT
                 </span>
                 <p className="text-zinc-400 text-xs leading-relaxed">
@@ -272,9 +272,9 @@ export default function ProcessSection() {
 
           {/* 2. Primary Glowing Neon Gradient Line (Styled exactly like the uploaded reference) */}
           <div 
-            className="absolute left-8 lg:left-1/2 top-6 bottom-0 w-[2px] -translate-x-[1px] bg-gradient-to-b from-[#8B5CF6]/10 via-[#A855F7]/85 to-[#A855F7] pointer-events-none"
+            className="absolute left-8 lg:left-1/2 top-6 bottom-0 w-[2px] -translate-x-[1px] bg-gradient-to-b from-[#8B5CF6]/10 via-[#c479ff]/85 to-[#c479ff] pointer-events-none"
             style={{
-              filter: 'drop-shadow(0 0 6px rgba(168, 85, 247, 0.7)) drop-shadow(0 0 16px rgba(168, 85, 247, 0.35))'
+              filter: 'drop-shadow(0 0 6px rgba(196,121,255, 0.7)) drop-shadow(0 0 16px rgba(196,121,255, 0.35))'
             }}
           />
 
@@ -301,16 +301,16 @@ export default function ProcessSection() {
             <div className="relative flex items-center justify-center">
               {/* Core intense bright violet sphere */}
               <motion.div 
-                className="w-3.5 h-3.5 rounded-full bg-[#A855F7] border border-white/30" 
+                className="w-3.5 h-3.5 rounded-full bg-[#c479ff] border border-white/30" 
                 animate={{
                   scale: [1, 1, 1.5, 1],
-                  boxShadow: ["0 0 12px #A855F7", "0 0 12px #A855F7", "0 0 35px 5px #D946EF", "0 0 12px #A855F7"]
+                  boxShadow: ["0 0 12px #c479ff", "0 0 12px #c479ff", "0 0 35px 5px #D946EF", "0 0 12px #c479ff"]
                 }}
                 transition={{ duration: 8, times: [0, 0.85, 0.92, 1], repeat: Infinity, ease: "easeInOut" }}
               />
               {/* Primary compact glow ring */}
               <motion.div 
-                className="absolute w-7 h-7 rounded-full bg-[#A855F7]/40 blur-[3px]" 
+                className="absolute w-7 h-7 rounded-full bg-[#c479ff]/40 blur-[3px]" 
                 animate={{
                   scale: [1, 1, 2, 1],
                   opacity: [1, 1, 0.9, 1]
@@ -319,7 +319,7 @@ export default function ProcessSection() {
               />
               {/* Wide ambient bloom halo */}
               <motion.div 
-                className="absolute w-14 h-14 rounded-full bg-[#A855F7]/25 blur-[10px]" 
+                className="absolute w-14 h-14 rounded-full bg-[#c479ff]/25 blur-[10px]" 
                 animate={{
                   scale: [1, 1, 1.6, 1],
                   opacity: [0.5, 0.5, 1, 0.5]
@@ -382,7 +382,7 @@ export default function ProcessSection() {
                       />
 
                       {/* Inner glowing core sphere */}
-                      <div className={`absolute inset-1 rounded-full bg-gradient-to-br ${step.numBg} opacity-85 group-hover:opacity-100 group-data-[active=true]:opacity-100 transition-opacity duration-300 shadow-[0_0_15px_rgba(109,40,255,0.4)] flex items-center justify-center`} />
+                      <div className={`absolute inset-1 rounded-full bg-gradient-to-br ${step.numBg} opacity-85 group-hover:opacity-100 group-data-[active=true]:opacity-100 transition-opacity duration-300 shadow-[0_0_15px_rgba(158,61,255,0.4)] flex items-center justify-center`} />
 
                       {/* Glass glare effect inside node */}
                       <div className="absolute inset-1.5 rounded-full bg-gradient-to-t from-white/0 via-white/5 to-white/15 opacity-60 pointer-events-none" />

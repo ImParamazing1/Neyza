@@ -11,7 +11,7 @@ export default function StatsColumn() {
       numGrad: "from-[#2F80FF] to-[#00F2FE]", // Electric Blue → Cyan
       subtitle: "Average Client Growth",
       caption: "In first 90 days",
-      glowColor: "rgba(47, 128, 255, 0.25)",
+      glowColor: "rgba(47,128,255, 0.25)",
       color: "#2F80FF"
     },
     {
@@ -21,7 +21,7 @@ export default function StatsColumn() {
       numGrad: "from-[#8A2EFF] to-[#FF3366]", // Purple → Pink
       subtitle: "Successful Projects",
       caption: "Across multiple industries",
-      glowColor: "rgba(138, 46, 255, 0.25)",
+      glowColor: "rgba(138,46,255, 0.25)",
       color: "#8A2EFF"
     },
     {
@@ -31,7 +31,7 @@ export default function StatsColumn() {
       numGrad: "from-[#00F2FE] to-[#2F80FF]", // Cyan → Blue
       subtitle: "Client Satisfaction",
       caption: "Long-term partnerships",
-      glowColor: "rgba(0, 242, 254, 0.25)",
+      glowColor: "rgba(0,242,254, 0.25)",
       color: "#00F2FE"
     }
   ];

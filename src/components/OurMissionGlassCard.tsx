@@ -137,7 +137,7 @@ export default function OurMissionGlassCard() {
           className="relative w-16 h-16 rounded-[18px] flex items-center justify-center backdrop-blur-xl border border-white/10 border-t-white/25 overflow-hidden"
         >
           {/* Glass Layers & Illumination */}
-          <div className="absolute inset-0 bg-gradient-to-br from-[#2F80FF]/10 to-[#A855F7]/10 opacity-50" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#2F80FF]/10 to-[#c479ff]/10 opacity-50" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/20 via-transparent to-transparent opacity-60" />
 
           {/* Premium Animated Icon */}
@@ -152,8 +152,8 @@ export default function OurMissionGlassCard() {
                 <stop offset="0%" stopColor="#22D3EE">
                   <animate attributeName="stop-color" values="#22D3EE;#6366F1;#22D3EE" dur="8s" repeatCount="indefinite" />
                 </stop>
-                <stop offset="100%" stopColor="#A855F7">
-                  <animate attributeName="stop-color" values="#A855F7;#22D3EE;#A855F7" dur="8s" repeatCount="indefinite" />
+                <stop offset="100%" stopColor="#c479ff">
+                  <animate attributeName="stop-color" values="#c479ff;#22D3EE;#c479ff" dur="8s" repeatCount="indefinite" />
                 </stop>
               </linearGradient>
               <linearGradient id="mission-grad-accent" x1="0" y1="64" x2="64" y2="0" gradientUnits="userSpaceOnUse">

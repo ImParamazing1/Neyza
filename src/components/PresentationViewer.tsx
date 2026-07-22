@@ -20,7 +20,7 @@ interface PresentationViewerProps {
 export default function PresentationViewer({ 
   images, 
   projectTitle, 
-  accentColor = "#2563FF",
+  accentColor = "#0048ff",
   technologies = []
 }: PresentationViewerProps) {
   const [currentIndex, setCurrentIndex] = useState(0);

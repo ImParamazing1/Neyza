@@ -17,7 +17,7 @@ export default function ProcessTimeline({ service }: { service: ServiceData }) {
           <MobileHorizontalScroller mobileItemWidth="w-[85vw] sm:w-[60vw]" mobileGap="gap-4">
             {service.process.map((step, idx) => (
               <div key={idx} className="flex flex-col bg-white/5 border border-white/10 rounded-2xl p-6 min-h-[200px]">
-                <div className="w-10 h-10 rounded-full border border-[#A855F7]/30 bg-black text-[#A855F7] font-bold flex items-center justify-center mb-4 shadow-[0_0_15px_rgba(168,85,247,0.4)]">
+                <div className="w-10 h-10 rounded-full border border-[#c479ff]/30 bg-black text-[#c479ff] font-bold flex items-center justify-center mb-4 shadow-[0_0_15px_rgba(196,121,255,0.4)]">
                   {step.step}
                 </div>
                 <h3 className="text-xl font-bold text-white mb-2">{step.title}</h3>
@@ -38,7 +38,7 @@ export default function ProcessTimeline({ service }: { service: ServiceData }) {
               transition={{ duration: 0.5, delay: idx * 0.1 }}
               className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active"
             >
-              <div className="flex items-center justify-center w-10 h-10 rounded-full border border-white/20 bg-black text-brand-purple font-bold shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-[0_0_15px_rgba(168,85,247,0.4)] z-10">
+              <div className="flex items-center justify-center w-10 h-10 rounded-full border border-white/20 bg-black text-brand-purple font-bold shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-[0_0_15px_rgba(196,121,255,0.4)] z-10">
                 {step.step}
               </div>
               <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 data-[active=true]:bg-white/10 transition-colors">

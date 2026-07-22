@@ -110,7 +110,7 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
             className="inline-flex mb-6"
           >
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
-              <span className="text-xs font-semibold tracking-wider text-[#2563FF]">✦</span>
+              <span className="text-xs font-semibold tracking-wider text-[#0048ff]">✦</span>
               <span className="text-[11px] font-bold tracking-[0.2em] text-zinc-300 uppercase">
                 FEATURED WORK
               </span>
@@ -124,7 +124,7 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
             transition={{ duration: 0.6 }}
             className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold text-white mb-6 tracking-tight"
           >
-            {service.title} <span className="font-serif italic font-normal bg-gradient-to-r from-[#2563FF] to-[#A855F7] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent">Excellence</span>
+            {service.title} <span className="font-serif italic font-normal bg-gradient-to-r from-[#0048ff] to-[#c479ff] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent">Excellence</span>
           </motion.h2>
 
           <motion.div

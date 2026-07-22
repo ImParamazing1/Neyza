@@ -93,7 +93,7 @@ export default function ServiceHero({ service }: { service: ServiceData }) {
               transition={{ duration: 0.6 }}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md mb-8 w-fit"
             >
-              <service.icon className="w-4 h-4 text-[#A855F7]" />
+              <service.icon className="w-4 h-4 text-[#c479ff]" />
               <span className="text-[12px] font-bold tracking-[0.2em] text-zinc-300 uppercase">
                 {service.subtitle}
               </span>
@@ -106,7 +106,7 @@ export default function ServiceHero({ service }: { service: ServiceData }) {
               className="text-5xl sm:text-6xl lg:text-[72px] font-extrabold font-display tracking-[-0.03em] text-white leading-[1.05] mb-6"
             >
               {service.heroTitle.split(' ').map((word, idx, arr) => (
-                <span key={idx} className={idx === arr.length - 1 ? "font-serif italic font-normal bg-gradient-to-r from-[#2563FF] via-[#6D28FF] to-[#A855F7] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent drop-shadow-[0_0_15px_rgba(109,40,255,0.15)]" : ""}>
+                <span key={idx} className={idx === arr.length - 1 ? "font-serif italic font-normal bg-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#c479ff] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent drop-shadow-[0_0_15px_rgba(158,61,255,0.15)]" : ""}>
                   {word}{" "}
                 </span>
               ))}
@@ -128,7 +128,7 @@ export default function ServiceHero({ service }: { service: ServiceData }) {
               className="flex flex-wrap items-center gap-6"
             >
               <MagneticButton>
-                <button onClick={() => { document.getElementById("cta-section")?.scrollIntoView({ behavior: "smooth" }); }} className="relative group h-[56px] px-8 rounded-full flex items-center justify-center gap-3 overflow-hidden select-none cursor-pointer transition-all duration-300 bg-[linear-gradient(135deg,#2563FF_0%,#6D28FF_50%,#A855F7_100%)] shadow-[0_0_0_1px_rgba(109,40,255,0.2),inset_0_2px_3px_rgba(255,255,255,0.3),0_10px_30px_rgba(37,99,255,0.4)] hover:shadow-[0_0_0_1px_rgba data-[active=true]:shadow-[0_0_0_1px_rgba(168,85,247,0.4),inset_0_2px_4px_rgba(255,255,255,0.4),0_15px_45px_rgba(109,40,255,0.6)]">
+                <button onClick={() => { document.getElementById("cta-section")?.scrollIntoView({ behavior: "smooth" }); }} className="relative group h-[56px] px-8 rounded-full flex items-center justify-center gap-3 overflow-hidden select-none cursor-pointer transition-all duration-300 bg-[linear-gradient(135deg,#0048ff_0%,#9e3dff_50%,#c479ff_100%)] shadow-[0_0_0_1px_rgba(158,61,255,0.2),inset_0_2px_3px_rgba(255,255,255,0.3),0_10px_30px_rgba(0,72,255,0.4)] hover:shadow-[0_0_0_1px_rgba data-[active=true]:shadow-[0_0_0_1px_rgba(196,121,255,0.4),inset_0_2px_4px_rgba(255,255,255,0.4),0_15px_45px_rgba(158,61,255,0.6)]">
                   <div className="absolute inset-0 rounded-full shadow-[inset_0_0_20px_rgba(255,255,255,0.15)] pointer-events-none" />
                   <div className="absolute top-0 bottom-0 w-24 bg-gradient-to-r from-transparent via-white/40 to-transparent skew-x-12 -left-[120%] group-hover:left-[200 group-data-[active=true]:left-[200%] transition-all duration-1000 ease-in-out z-0 pointer-events-none" />
                   <span className="relative z-10 text-white font-sans text-[16px] font-semibold tracking-wide drop-shadow-sm">
@@ -158,7 +158,7 @@ export default function ServiceHero({ service }: { service: ServiceData }) {
               initial={{ opacity: 0, scale: 0.9, rotateY: 10 }}
               animate={{ opacity: 1, scale: 1, rotateY: 0 }}
               transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 w-full max-w-md aspect-[4/5] rounded-3xl overflow-hidden shadow-[0_30px_70px_rgba(0,0,0,0.8),0_0_40px_rgba(109,40,255,0.3)] border border-white/10"
+              className="relative z-10 w-full max-w-md aspect-[4/5] rounded-3xl overflow-hidden shadow-[0_30px_70px_rgba(0,0,0,0.8),0_0_40px_rgba(158,61,255,0.3)] border border-white/10"
             >
               <img src={service.heroImage} alt={service.title} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#030303] via-[#030303]/40 to-transparent opacity-80" />

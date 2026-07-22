@@ -13,19 +13,19 @@ export default function AboutSection() {
       title: "Our Mission",
       desc: "To create brands that inspire trust and growth.",
       icon: Target,
-      glow: "shadow-[0_0_15px_rgba(37,99,255,0.4)] border-[#2563FF]/30 text-[#2563FF]",
+      glow: "shadow-[0_0_15px_rgba(0,72,255,0.4)] border-[#0048ff]/30 text-[#0048ff]",
     },
     {
       title: "Our Vision",
       desc: "To become India's most trusted creative growth agency.",
       icon: Eye,
-      glow: "shadow-[0_0_15px_rgba(109,40,255,0.4)] border-[#6D28FF]/30 text-[#6D28FF]",
+      glow: "shadow-[0_0_15px_rgba(158,61,255,0.4)] border-[#9e3dff]/30 text-[#9e3dff]",
     },
     {
       title: "Our Approach",
       desc: "Strategy first. Design second. Performance always.",
       icon: Zap,
-      glow: "shadow-[0_0_15px_rgba(168,85,247,0.4)] border-[#A855F7]/30 text-[#A855F7]",
+      glow: "shadow-[0_0_15px_rgba(196,121,255,0.4)] border-[#c479ff]/30 text-[#c479ff]",
     },
     {
       title: "Our Values",
@@ -42,8 +42,8 @@ export default function AboutSection() {
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none" />
 
       {/* 2. Soft purple and electric blue ambient lighting & lens blooms */}
-      <div className="absolute top-1/4 left-1/10 w-[500px] h-[500px] bg-[#6D28FF]/8 rounded-full blur-[130px] pointer-events-none" />
-      <div className="absolute bottom-1/3 right-1/10 w-[600px] h-[600px] bg-[#2563FF]/6 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/10 w-[500px] h-[500px] bg-[#9e3dff]/8 rounded-full blur-[130px] pointer-events-none" />
+      <div className="absolute bottom-1/3 right-1/10 w-[600px] h-[600px] bg-[#0048ff]/6 rounded-full blur-[150px] pointer-events-none" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#00D9FF]/3 rounded-full blur-[180px] pointer-events-none" />
 
       {/* 3. Subtle floating stars/particles */}
@@ -51,7 +51,7 @@ export default function AboutSection() {
         <div className="absolute top-12 left-1/4 w-1 h-1 bg-white/40 rounded-full animate-pulse" />
         <div className="absolute top-1/3 left-1/12 w-1.5 h-1.5 bg-[#00D9FF]/50 rounded-full blur-[1px] animate-pulse" />
         <div className="absolute top-2/3 right-1/4 w-1 h-1 bg-white/30 rounded-full" />
-        <div className="absolute bottom-20 left-1/3 w-1.5 h-1.5 bg-[#A855F7]/40 rounded-full blur-[1px] animate-pulse" />
+        <div className="absolute bottom-20 left-1/3 w-1.5 h-1.5 bg-[#c479ff]/40 rounded-full blur-[1px] animate-pulse" />
         <div className="absolute top-1/4 right-1/12 w-2 h-2 bg-white/20 rounded-full" />
       </div>
 
@@ -72,7 +72,7 @@ export default function AboutSection() {
               className="inline-flex"
             >
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
-                <span className="text-xs font-semibold tracking-wider text-[#A855F7] animate-pulse">✦</span>
+                <span className="text-xs font-semibold tracking-wider text-[#c479ff] animate-pulse">✦</span>
                 <span className="text-[11px] font-bold tracking-[0.2em] text-zinc-300 uppercase">
                   ABOUT NEYZA
                 </span>
@@ -88,7 +88,7 @@ export default function AboutSection() {
               className="mt-8 font-display text-[44px] sm:text-[60px] lg:text-[68px] font-extrabold tracking-tight leading-[1.1] text-white"
             >
               We're More Than <br />
-              <span className="font-serif italic font-normal bg-gradient-to-r from-[#2563FF] via-[#6D28FF] to-[#A855F7] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_20px_rgba(109,40,255,0.2)]">
+              <span className="font-serif italic font-normal bg-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#c479ff] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_20px_rgba(158,61,255,0.2)]">
                 An Agency.
               </span>
             </motion.h2>
@@ -113,12 +113,12 @@ export default function AboutSection() {
               className="mt-12 p-6 sm:p-8 rounded-2xl border border-white/5 bg-[#0B0B14]/60 backdrop-blur-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative overflow-hidden group/infocard"
             >
               {/* Highlight line overlay on top border */}
-              <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#6D28FF]/40 to-transparent" />
+              <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#9e3dff]/40 to-transparent" />
 
               <div className="flex items-center gap-4">
                 {/* Left: Circular glowing icon containing the NEYZA logo */}
                 <div className="relative w-14 h-14 rounded-full flex items-center justify-center shrink-0">
-                  <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#2563FF]/30 to-[#A855F7]/30 blur-md group-hover/infocard:scale-110 group-data-[active=true]/infocard:scale-110 transition-transform duration-300" />
+                  <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#0048ff]/30 to-[#c479ff]/30 blur-md group-hover/infocard:scale-110 group-data-[active=true]/infocard:scale-110 transition-transform duration-300" />
                   <div className="relative w-12 h-12 rounded-full bg-black border border-white/10 flex items-center justify-center overflow-hidden">
                     <img 
                       src="https://lh3.googleusercontent.com/d/1sqYV5xz-wdWNkiiCjMrRAnTV8ldl5ocT" 
@@ -137,10 +137,10 @@ export default function AboutSection() {
               </div>
 
               {/* Premium rounded CTA button next to it */}
-              <a href="#cta-section" className="group relative w-full sm:w-auto justify-center px-6 py-3.5 rounded-full bg-[#050505] border border-[#6D28FF]/30 text-white text-[14px] font-bold flex items-center gap-2 overflow-hidden hover:border-[#A855F7] data-[active=true]:border-[#A855F7] shadow-[0_0_15px_rgba(109,40,255,0.15)] hover:shadow-[0_0_25px_rgba data-[active=true]:shadow-[0_0_25px_rgba(168,85,247,0.35)] transition-all duration-300 shrink-0">
-                <div className="absolute inset-0 bg-gradient-to-r from-[#2563FF]/10 to-[#A855F7]/10 opacity-0 group-hover:opacity-100 group-data-[active=true]:opacity-100 transition-opacity duration-300" />
+              <a href="#cta-section" className="group relative w-full sm:w-auto justify-center px-6 py-3.5 rounded-full bg-[#050505] border border-[#9e3dff]/30 text-white text-[14px] font-bold flex items-center gap-2 overflow-hidden hover:border-[#c479ff] data-[active=true]:border-[#c479ff] shadow-[0_0_15px_rgba(158,61,255,0.15)] hover:shadow-[0_0_25px_rgba data-[active=true]:shadow-[0_0_25px_rgba(196,121,255,0.35)] transition-all duration-300 shrink-0">
+                <div className="absolute inset-0 bg-gradient-to-r from-[#0048ff]/10 to-[#c479ff]/10 opacity-0 group-hover:opacity-100 group-data-[active=true]:opacity-100 transition-opacity duration-300" />
                 <span className="whitespace-nowrap">Let's Build Together</span>
-                <ArrowRight className="w-4 h-4 text-[#A855F7] shrink-0 group-hover:translate-x-1 group-data-[active=true]:translate-x-1.5 transition-transform duration-200" />
+                <ArrowRight className="w-4 h-4 text-[#c479ff] shrink-0 group-hover:translate-x-1 group-data-[active=true]:translate-x-1.5 transition-transform duration-200" />
               </a>
             </motion.div>
 
@@ -151,10 +151,10 @@ export default function AboutSection() {
             
             {/* Background elements behind image */}
             {/* 1. Large semi-transparent abstract circular ring */}
-            <div className="absolute -top-12 -right-12 w-[450px] h-[450px] sm:w-[550px] sm:h-[550px] rounded-full border border-gradient-to-r from-[#2563FF] via-[#6D28FF] to-[#00D9FF] opacity-8 animate-spin-slow pointer-events-none" 
+            <div className="absolute -top-12 -right-12 w-[450px] h-[450px] sm:w-[550px] sm:h-[550px] rounded-full border border-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#00D9FF] opacity-8 animate-spin-slow pointer-events-none" 
               style={{
                 borderWidth: '1.5px',
-                backgroundImage: 'linear-gradient(#050505, #050505), linear-gradient(135deg, #2563FF 0%, #6D28FF 50%, #00D9FF 100%)',
+                backgroundImage: 'linear-gradient(#050505, #050505), linear-gradient(135deg, #0048ff 0%, #9e3dff 50%, #00D9FF 100%)',
                 backgroundOrigin: 'border-box',
                 backgroundClip: 'content-box, border-box',
                 animationDuration: '25s'
@@ -170,14 +170,14 @@ export default function AboutSection() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, ease: "easeOut" }}
-              className="relative w-full max-w-[560px] aspect-[4/3] rounded-[32px] overflow-hidden border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.8),0_0_30px_rgba(109,40,255,0.05)] group/imgcontainer"
+              className="relative w-full max-w-[560px] aspect-[4/3] rounded-[32px] overflow-hidden border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.8),0_0_30px_rgba(158,61,255,0.05)] group/imgcontainer"
             >
               {/* Overlay visual gloss */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent z-10" />
               <div className="absolute inset-0 bg-gradient-to-r from-black/10 via-transparent to-black/10 z-10" />
               
               <img
-                src={neyzaTeamImage}
+                src="https://lh3.googleusercontent.com/d/1ML9jr0p8kRwFHXqXMzYddzdGUJR1KUDi"
                 alt="NEYZA Creative Team in Luxury Office"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover/imgcontainer:scale-105 group-data-[active=true]/imgcontainer:scale-105"
                 referrerPolicy="no-referrer"
@@ -194,7 +194,7 @@ export default function AboutSection() {
             >
               {/* Highlight shine */}
               <div className="absolute -inset-px bg-gradient-to-br from-white/8 to-transparent rounded-2xl pointer-events-none" />
-              <div className="absolute -top-12 -right-12 w-24 h-24 bg-[#6D28FF]/15 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute -top-12 -right-12 w-24 h-24 bg-[#9e3dff]/15 rounded-full blur-2xl pointer-events-none" />
 
               <div className="flex flex-col gap-3.5 relative z-10">
                 {/* Metric 1 */}
@@ -211,7 +211,7 @@ export default function AboutSection() {
 
                 {/* Metric 2 */}
                 <div className="flex items-center gap-3">
-                  <div className="w-2 h-2 rounded-full bg-[#6D28FF] shadow-[0_0_8px_#6D28FF]" />
+                  <div className="w-2 h-2 rounded-full bg-[#9e3dff] shadow-[0_0_8px_#9e3dff]" />
                   <div className="flex flex-col">
                     <span className="text-2xl font-display font-extrabold text-white tracking-tight leading-none">50+</span>
                     <span className="text-[10px] font-semibold text-zinc-400 mt-0.5 uppercase tracking-wider">Brands Scaled</span>

@@ -110,7 +110,7 @@ export default function BlogDetailPage() {
     <div className={`flex flex-col ${isMobile ? '' : 'pl-6 border-l border-white/10'}`}>
       {!isMobile && (
         <h4 className="text-sm font-bold text-white uppercase tracking-widest mb-6 flex items-center gap-2">
-          <AlignLeft className="w-4 h-4 text-[#A855F7]" />
+          <AlignLeft className="w-4 h-4 text-[#c479ff]" />
           Table of Contents
         </h4>
       )}
@@ -122,7 +122,7 @@ export default function BlogDetailPage() {
             onClick={() => scrollToHeading(h.id)}
             className={`text-left text-sm transition-all duration-300 ${
               activeId === h.id 
-                ? 'text-[#A855F7] font-bold translate-x-1' 
+                ? 'text-[#c479ff] font-bold translate-x-1' 
                 : 'text-zinc-400 hover:text-white data-[active=true]:text-white'
             } ${h.level === 3 ? 'ml-4 text-xs' : ''}`}
           >
@@ -200,7 +200,7 @@ export default function BlogDetailPage() {
   ];
 
   return (
-    <div className="bg-[#050505] min-h-screen text-white font-sans selection:bg-[#A855F7]/30 selection:text-white">
+    <div className="bg-[#050505] min-h-screen text-white font-sans selection:bg-[#c479ff]/30 selection:text-white">
       <Helmet>
         <title>{post.title} | NEYZA</title>
         <meta name="description" content={post.description} />
@@ -227,7 +227,7 @@ export default function BlogDetailPage() {
 
       <motion.div
         style={{ scaleX, opacity, transformOrigin: '0%' }}
-        className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#2563FF] to-[#A855F7] z-[100]"
+        className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0048ff] to-[#c479ff] z-[100]"
       />
 
       <CursorGlow />
@@ -235,8 +235,8 @@ export default function BlogDetailPage() {
 
       <main ref={articleRef} className="relative pt-32 pb-24 overflow-hidden">
         {/* Background Gradients */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-[#A855F7]/10 rounded-full blur-[150px] pointer-events-none opacity-50" />
-        <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-[#2563FF]/10 rounded-full blur-[120px] pointer-events-none opacity-40" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-[#c479ff]/10 rounded-full blur-[150px] pointer-events-none opacity-50" />
+        <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-[#0048ff]/10 rounded-full blur-[120px] pointer-events-none opacity-40" />
 
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col lg:flex-row lg:justify-center gap-12 lg:gap-16 items-start">
           
@@ -283,7 +283,7 @@ export default function BlogDetailPage() {
             <ChevronRight className="w-3.5 h-3.5 text-zinc-700" />
             <span className="text-zinc-400">Blog</span>
             <ChevronRight className="w-3.5 h-3.5 text-zinc-700" />
-            <span className="text-[#A855F7] truncate max-w-[200px] sm:max-w-xs">{post.title}</span>
+            <span className="text-[#c479ff] truncate max-w-[200px] sm:max-w-xs">{post.title}</span>
           </motion.nav>
 
           {/* Article Header */}
@@ -294,7 +294,7 @@ export default function BlogDetailPage() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="flex items-center gap-4 mb-6"
             >
-              <span className="px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-xs font-bold tracking-widest text-[#A855F7] uppercase shadow-[0_0_20px_rgba(168,85,247,0.15)]">
+              <span className="px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-xs font-bold tracking-widest text-[#c479ff] uppercase shadow-[0_0_20px_rgba(196,121,255,0.15)]">
                 {post.category}
               </span>
               <span className="text-zinc-400 text-sm font-semibold tracking-wide flex items-center gap-1.5">
@@ -319,7 +319,7 @@ export default function BlogDetailPage() {
               className="flex items-center gap-6 py-6 border-y border-white/10 mb-12"
             >
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#2563FF] to-[#A855F7] p-[1.5px] shadow-[0_0_20px_rgba(37,99,255,0.2)]">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#0048ff] to-[#c479ff] p-[1.5px] shadow-[0_0_20px_rgba(0,72,255,0.2)]">
                    <div className="w-full h-full bg-[#0B0B14] rounded-full flex items-center justify-center">
                      <span className="font-display font-bold text-white text-lg">N</span>
                    </div>
@@ -359,7 +359,7 @@ export default function BlogDetailPage() {
                 className="w-full flex items-center justify-between px-6 py-4 text-white font-semibold"
               >
                 <div className="flex items-center gap-2">
-                  <AlignLeft className="w-5 h-5 text-[#A855F7]" />
+                  <AlignLeft className="w-5 h-5 text-[#c479ff]" />
                   Table of Contents
                 </div>
                 <ChevronDown className={`w-5 h-5 transition-transform duration-300 ${isMobileTocOpen ? 'rotate-180' : ''}`} />
@@ -388,7 +388,7 @@ export default function BlogDetailPage() {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8, delay: 0.2 }}
             ref={contentRef}
-            className="prose prose-invert prose-lg md:prose-xl max-w-none prose-headings:font-display prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-white prose-h2:text-3xl sm:prose-h2:text-4xl prose-h2:mt-16 prose-h2:mb-6 prose-h3:text-2xl sm:prose-h3:text-3xl prose-h3:mt-12 prose-h3:mb-4 prose-p:text-zinc-300 prose-p:leading-[1.8] prose-p:mb-8 prose-a:text-[#A855F7] hover:prose-a data-[active=true]:prose-a:text-white prose-a:transition-colors prose-a:underline-offset-4 prose-strong:text-white prose-strong:font-bold prose-ul:list-disc prose-ul:pl-6 prose-ul:mb-8 prose-li:text-zinc-300 prose-li:mb-2 prose-li:marker:text-[#A855F7] prose-ol:list-decimal prose-ol:pl-6 prose-ol:mb-8 prose-li:marker:text-[#A855F7] prose-blockquote:border-l-4 prose-blockquote:border-[#A855F7] prose-blockquote:bg-white/[0.02] prose-blockquote:py-6 prose-blockquote:px-8 prose-blockquote:rounded-r-2xl prose-blockquote:text-xl prose-blockquote:italic prose-blockquote:text-zinc-300 prose-blockquote:my-10 prose-blockquote:shadow-[inset_0_0_20px_rgba(255,255,255,0.02)] prose-img:rounded-3xl prose-img:w-full prose-img:shadow-[0_20px_40px_rgba(0,0,0,0.4)] prose-img:my-12 prose-img:border prose-img:border-white/10 prose-figcaption:text-center prose-figcaption:text-sm prose-figcaption:text-zinc-500 prose-figcaption:mt-4 prose-figcaption:font-medium prose-table:w-full prose-table:text-left prose-table:border-collapse prose-table:my-10 prose-th:bg-white/5 prose-th:p-4 prose-th:border-b prose-th:border-white/10 prose-th:font-bold prose-th:text-white prose-td:p-4 prose-td:border-b prose-td:border-white/5 prose-td:text-zinc-300 prose-code:bg-white/10 prose-code:px-2 prose-code:py-1 prose-code:rounded-md prose-code:text-[#A855F7] prose-code:text-sm prose-code:font-mono prose-pre:bg-[#08080C] prose-pre:border prose-pre:border-white/10 prose-pre:p-6 prose-pre:rounded-2xl prose-pre:overflow-x-auto prose-pre:shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+            className="prose prose-invert prose-lg md:prose-xl max-w-none prose-headings:font-display prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-white prose-h2:text-3xl sm:prose-h2:text-4xl prose-h2:mt-16 prose-h2:mb-6 prose-h3:text-2xl sm:prose-h3:text-3xl prose-h3:mt-12 prose-h3:mb-4 prose-p:text-zinc-300 prose-p:leading-[1.8] prose-p:mb-8 prose-a:text-[#c479ff] hover:prose-a data-[active=true]:prose-a:text-white prose-a:transition-colors prose-a:underline-offset-4 prose-strong:text-white prose-strong:font-bold prose-ul:list-disc prose-ul:pl-6 prose-ul:mb-8 prose-li:text-zinc-300 prose-li:mb-2 prose-li:marker:text-[#c479ff] prose-ol:list-decimal prose-ol:pl-6 prose-ol:mb-8 prose-li:marker:text-[#c479ff] prose-blockquote:border-l-4 prose-blockquote:border-[#c479ff] prose-blockquote:bg-white/[0.02] prose-blockquote:py-6 prose-blockquote:px-8 prose-blockquote:rounded-r-2xl prose-blockquote:text-xl prose-blockquote:italic prose-blockquote:text-zinc-300 prose-blockquote:my-10 prose-blockquote:shadow-[inset_0_0_20px_rgba(255,255,255,0.02)] prose-img:rounded-3xl prose-img:w-full prose-img:shadow-[0_20px_40px_rgba(0,0,0,0.4)] prose-img:my-12 prose-img:border prose-img:border-white/10 prose-figcaption:text-center prose-figcaption:text-sm prose-figcaption:text-zinc-500 prose-figcaption:mt-4 prose-figcaption:font-medium prose-table:w-full prose-table:text-left prose-table:border-collapse prose-table:my-10 prose-th:bg-white/5 prose-th:p-4 prose-th:border-b prose-th:border-white/10 prose-th:font-bold prose-th:text-white prose-td:p-4 prose-td:border-b prose-td:border-white/5 prose-td:text-zinc-300 prose-code:bg-white/10 prose-code:px-2 prose-code:py-1 prose-code:rounded-md prose-code:text-[#c479ff] prose-code:text-sm prose-code:font-mono prose-pre:bg-[#08080C] prose-pre:border prose-pre:border-white/10 prose-pre:p-6 prose-pre:rounded-2xl prose-pre:overflow-x-auto prose-pre:shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
             dangerouslySetInnerHTML={{ __html: post.content }}
           />
 
@@ -423,11 +423,11 @@ export default function BlogDetailPage() {
             className="mt-16 group relative rounded-[2rem] bg-white/[0.02] border border-white/10 p-8 sm:p-10 overflow-hidden hover:bg-white/[0 data-[active=true]:bg-white/[0.04] hover:border-white/20 data-[active=true]:border-white/20 transition-all duration-500 shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
           >
             {/* Ambient hover glowing backdrop */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#2563FF]/5 to-[#A855F7]/5 opacity-0 group-hover:opacity-100 group-data-[active=true]:opacity-100 transition-opacity duration-500 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0048ff]/5 to-[#c479ff]/5 opacity-0 group-hover:opacity-100 group-data-[active=true]:opacity-100 transition-opacity duration-500 pointer-events-none" />
             
             <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-8">
               {/* Logo */}
-              <div className="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-2xl bg-gradient-to-br from-[#2563FF] to-[#A855F7] p-[2px] shadow-[0_0_30px_rgba(168,85,247,0.3)] group-hover:shadow-[0_0_40px_rgba group-data-[active=true]:shadow-[0_0_40px_rgba(37,99,255,0.4)] transition-shadow duration-500">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-2xl bg-gradient-to-br from-[#0048ff] to-[#c479ff] p-[2px] shadow-[0_0_30px_rgba(196,121,255,0.3)] group-hover:shadow-[0_0_40px_rgba group-data-[active=true]:shadow-[0_0_40px_rgba(0,72,255,0.4)] transition-shadow duration-500">
                 <div className="w-full h-full bg-[#0B0B14] rounded-2xl flex items-center justify-center">
                   <span className="font-display font-black text-white text-3xl sm:text-4xl tracking-tighter">N</span>
                 </div>
@@ -445,13 +445,13 @@ export default function BlogDetailPage() {
                 {/* Social/Contact Links */}
                 <div className="flex flex-wrap items-center gap-4">
                   <a href="#" className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-zinc-400 hover:text-white data-[active=true]:text-white transition-colors group/link">
-                    <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover/link:bg-[ group-data-[active=true]/link:bg-[#A855F7] transition-colors group-hover/link:shadow-[0_0_15px_rgba group-data-[active=true]/link:shadow-[0_0_15px_rgba(168,85,247,0.4)]">
+                    <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover/link:bg-[ group-data-[active=true]/link:bg-[#c479ff] transition-colors group-hover/link:shadow-[0_0_15px_rgba group-data-[active=true]/link:shadow-[0_0_15px_rgba(196,121,255,0.4)]">
                       <Globe className="w-4 h-4" />
                     </div>
                     <span>Website</span>
                   </a>
                   <a href="#" className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-zinc-400 hover:text-white data-[active=true]:text-white transition-colors group/link">
-                    <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover/link:bg-[ group-data-[active=true]/link:bg-[#2563FF] transition-colors group-hover/link:shadow-[0_0_15px_rgba group-data-[active=true]/link:shadow-[0_0_15px_rgba(37,99,255,0.4)]">
+                    <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover/link:bg-[ group-data-[active=true]/link:bg-[#0048ff] transition-colors group-hover/link:shadow-[0_0_15px_rgba group-data-[active=true]/link:shadow-[0_0_15px_rgba(0,72,255,0.4)]">
                       <Linkedin className="w-4 h-4" />
                     </div>
                     <span>LinkedIn</span>
@@ -489,7 +489,7 @@ export default function BlogDetailPage() {
 
       {/* Read Next Section */}
       <section className="py-24 bg-[#08080C] border-t border-white/5 relative overflow-hidden">
-        <div className="absolute bottom-0 left-1/4 w-[600px] h-[600px] bg-[#2563FF]/5 rounded-full blur-[150px] pointer-events-none" />
+        <div className="absolute bottom-0 left-1/4 w-[600px] h-[600px] bg-[#0048ff]/5 rounded-full blur-[150px] pointer-events-none" />
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div
@@ -500,7 +500,7 @@ export default function BlogDetailPage() {
             className="flex flex-col items-center text-center mb-16"
           >
             <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-white mb-4">Read Next</h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-[#2563FF] to-[#A855F7] rounded-full" />
+            <div className="w-24 h-1 bg-gradient-to-r from-[#0048ff] to-[#c479ff] rounded-full" />
           </motion.div>
 
           <motion.div
@@ -511,21 +511,21 @@ export default function BlogDetailPage() {
             className="max-w-3xl mx-auto"
           >
             <Link to={`/blog/${nextPost.slug}`} className="block group">
-              <div className="relative rounded-[2rem] bg-white/5 border border-white/10 p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-8 overflow-hidden hover:bg-white/10 data-[active=true]:bg-white/10 transition-colors duration-500 hover:shadow-[0_20px_50px_rgba data-[active=true]:shadow-[0_20px_50px_rgba(168,85,247,0.15)]">
+              <div className="relative rounded-[2rem] bg-white/5 border border-white/10 p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-8 overflow-hidden hover:bg-white/10 data-[active=true]:bg-white/10 transition-colors duration-500 hover:shadow-[0_20px_50px_rgba data-[active=true]:shadow-[0_20px_50px_rgba(196,121,255,0.15)]">
                 <div className="w-full sm:w-1/3 aspect-[4/3] rounded-2xl overflow-hidden shrink-0 relative">
                   <img src={nextPost.coverImage} alt={nextPost.title} loading="lazy" className="w-full h-full object-cover transform group-hover:scale-105 group-data-[active=true]:scale-105 transition-transform duration-700" referrerPolicy="no-referrer" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 </div>
                 
                 <div className="flex-grow flex flex-col justify-center">
-                  <span className="text-xs font-bold tracking-widest text-[#A855F7] uppercase mb-3">
+                  <span className="text-xs font-bold tracking-widest text-[#c479ff] uppercase mb-3">
                     {nextPost.category}
                   </span>
                   <h3 className="text-2xl font-display font-bold text-white leading-snug mb-6 group-hover:text-transparent group-data-[active=true]:text-transparent group-hover:bg-clip-text group-hover:animate-aurora-text group-hover:bg-[length:250%_250%] group-data-[active=true]:bg-clip-text group-data-[active=true]:animate-aurora-text group-data-[active=true]:bg-[length:250%_250%] group-hover:bg-gradient-to-r group-data-[active=true]:bg-gradient-to-r group-hover:from-white group-data-[active=true]:from-white group-hover:to-zinc-400 group-data-[active=true]:to-zinc-400 transition-all">
                     {nextPost.title}
                   </h3>
                   <div className="flex items-center gap-2 text-sm font-bold text-white">
-                    Read Article <ArrowRight className="w-4 h-4 text-[#A855F7] transform group-hover:translate-x-1 group-data-[active=true]:translate-x-1.5 transition-transform" />
+                    Read Article <ArrowRight className="w-4 h-4 text-[#c479ff] transform group-hover:translate-x-1 group-data-[active=true]:translate-x-1.5 transition-transform" />
                   </div>
                 </div>
               </div>
@@ -545,7 +545,7 @@ export default function BlogDetailPage() {
               rotate: [0, 90, 0]
             }}
             transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-r from-[#2563FF]/20 to-[#A855F7]/20 rounded-full blur-[100px] pointer-events-none"
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-r from-[#0048ff]/20 to-[#c479ff]/20 rounded-full blur-[100px] pointer-events-none"
           />
           <motion.div
             animate={{ 
@@ -554,7 +554,7 @@ export default function BlogDetailPage() {
               x: [0, 100, 0]
             }}
             transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-            className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#A855F7]/20 rounded-full blur-[120px] pointer-events-none"
+            className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#c479ff]/20 rounded-full blur-[120px] pointer-events-none"
           />
         </div>
 
@@ -571,8 +571,8 @@ export default function BlogDetailPage() {
             <div className="relative backdrop-blur-2xl bg-white/[0.02] border border-white/10 rounded-[3rem] p-12 sm:p-20 text-center overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
               {/* Floating particles inside card */}
               <div className="absolute inset-0 overflow-hidden pointer-events-none rounded-[3rem]">
-                 <div className="absolute top-10 left-10 w-32 h-32 bg-[#2563FF]/20 rounded-full blur-[40px]" />
-                 <div className="absolute bottom-10 right-10 w-32 h-32 bg-[#A855F7]/20 rounded-full blur-[40px]" />
+                 <div className="absolute top-10 left-10 w-32 h-32 bg-[#0048ff]/20 rounded-full blur-[40px]" />
+                 <div className="absolute bottom-10 right-10 w-32 h-32 bg-[#c479ff]/20 rounded-full blur-[40px]" />
               </div>
 
               <motion.h2 

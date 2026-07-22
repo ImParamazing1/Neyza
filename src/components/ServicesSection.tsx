@@ -15,9 +15,9 @@ export default function ServicesSection() {
       desc: "Build memorable brands with premium logo design, visual identity, brand strategy, and complete brand systems.",
       icon: PenTool,
       isFeatured: false,
-      color: "#2563FF", // Primary Blue
-      glowColor: "rgba(37, 99, 255, 0.2)",
-      borderColor: "hover:border-[#2563FF] data-[active=true]:border-[#2563FF]/30",
+      color: "#0048ff", // Primary Blue
+      glowColor: "rgba(0,72,255, 0.2)",
+      borderColor: "hover:border-[#0048ff] data-[active=true]:border-[#0048ff]/30",
       tag: "STRATEGY & DESIGN",
       features: ["Custom Logo Design", "Brand Guidelines", "Visual Identity", "Typography & Color Palette", "Brand Strategy"],
     },
@@ -28,8 +28,8 @@ export default function ServicesSection() {
       desc: "Premium content strategy, content creation, account management, and consistent brand growth across every platform.",
       icon: Instagram,
       isFeatured: true,
-      color: "#A855F7", // Purple
-      glowColor: "rgba(168, 85, 247, 0.3)",
+      color: "#c479ff", // Purple
+      glowColor: "rgba(196,121,255, 0.3)",
       borderColor: "border-transparent",
       tag: "ORGANIC GROWTH",
       features: ["Content Strategy", "Creative Post Design", "Community Management", "Reels & Video Content", "Analytics & Reporting"],
@@ -41,9 +41,9 @@ export default function ServicesSection() {
       desc: "ROI-driven Meta Ads and Google Ads campaigns that generate qualified leads, sales, and measurable business growth.",
       icon: Target,
       isFeatured: false,
-      color: "#A855F7", // Purple
-      glowColor: "rgba(168, 85, 247, 0.2)",
-      borderColor: "hover:border-[#A855F7] data-[active=true]:border-[#A855F7]/30",
+      color: "#c479ff", // Purple
+      glowColor: "rgba(196,121,255, 0.2)",
+      borderColor: "hover:border-[#c479ff] data-[active=true]:border-[#c479ff]/30",
       tag: "PAID MARKETING",
       features: ["Meta (Facebook/IG) Ads", "Google Search Ads", "Retargeting Campaigns", "A/B Testing", "Conversion Tracking"],
     },
@@ -55,7 +55,7 @@ export default function ServicesSection() {
       icon: Monitor,
       isFeatured: false,
       color: "#00D9FF", // Cyan
-      glowColor: "rgba(0, 217, 255, 0.2)",
+      glowColor: "rgba(0,217,255, 0.2)",
       borderColor: "hover:border-[#00D9FF] data-[active=true]:border-[#00D9FF]/30",
       tag: "FULLSTACK WEB",
       features: ["Responsive Web Design", "UI/UX Prototyping", "E-commerce Solutions", "Performance Optimization", "SEO-Ready Architecture"],
@@ -68,7 +68,7 @@ export default function ServicesSection() {
       icon: Video,
       isFeatured: false,
       color: "#FF2D8D", // Pink
-      glowColor: "rgba(255, 45, 141, 0.2)",
+      glowColor: "rgba(255,45,141, 0.2)",
       borderColor: "hover:border-[#FF2D8D] data-[active=true]:border-[#FF2D8D]/30",
       tag: "VIDEO & GRAPHICS",
       features: ["Short-form Video Editing", "Motion Graphics", "Custom Ad Creatives", "Infographics", "Social Media Banners"],
@@ -81,7 +81,7 @@ export default function ServicesSection() {
       icon: Store,
       isFeatured: false,
       color: "#3B82F6", // Light Blue
-      glowColor: "rgba(59, 130, 246, 0.2)",
+      glowColor: "rgba(59,130,246, 0.2)",
       borderColor: "hover:border-[#3B82F6] data-[active=true]:border-[#3B82F6]/30",
       tag: "LOCAL SEARCH SEO",
       features: ["Profile Setup & Verification", "Local SEO Optimization", "Review Management", "Post Updates", "Performance Insights"],
@@ -95,8 +95,8 @@ export default function ServicesSection() {
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none" />
 
       {/* 2. Soft blue and purple ambient lighting */}
-      <div className="absolute top-1/3 right-1/10 w-[550px] h-[550px] bg-[#2563FF]/5 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-1/4 left-1/10 w-[600px] h-[600px] bg-[#A855F7]/6 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/3 right-1/10 w-[550px] h-[550px] bg-[#0048ff]/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-1/4 left-1/10 w-[600px] h-[600px] bg-[#c479ff]/6 rounded-full blur-[160px] pointer-events-none" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-[#00D9FF]/3 rounded-full blur-[180px] pointer-events-none" />
 
       {/* 3. Subtle floating particles & stars */}
@@ -104,7 +104,7 @@ export default function ServicesSection() {
         <div className="absolute top-24 right-1/4 w-1 h-1 bg-white/40 rounded-full animate-pulse" />
         <div className="absolute top-1/2 left-1/12 w-1.5 h-1.5 bg-[#00D9FF]/30 rounded-full blur-[1px] animate-pulse" />
         <div className="absolute bottom-1/3 right-1/12 w-1 h-1 bg-white/30 rounded-full" />
-        <div className="absolute bottom-12 left-1/4 w-1.5 h-1.5 bg-[#A855F7]/30 rounded-full blur-[1px] animate-pulse" />
+        <div className="absolute bottom-12 left-1/4 w-1.5 h-1.5 bg-[#c479ff]/30 rounded-full blur-[1px] animate-pulse" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -121,7 +121,7 @@ export default function ServicesSection() {
             className="inline-flex"
           >
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
-              <span className="text-xs font-semibold tracking-wider text-[#A855F7] animate-pulse">✦</span>
+              <span className="text-xs font-semibold tracking-wider text-[#c479ff] animate-pulse">✦</span>
               <span className="text-[11px] font-bold tracking-[0.2em] text-zinc-300 uppercase">
                 OUR SERVICES
               </span>
@@ -137,7 +137,7 @@ export default function ServicesSection() {
             className="mt-8 font-display text-[44px] sm:text-[60px] lg:text-[68px] font-extrabold tracking-tight leading-[1.1] text-white"
           >
             Create Brands.<br />
-            <span className="font-serif italic font-normal bg-gradient-to-r from-[#2563FF] via-[#6D28FF] to-[#A855F7] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_20px_rgba(109,40,255,0.25)]">
+            <span className="font-serif italic font-normal bg-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#c479ff] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_20px_rgba(158,61,255,0.25)]">
               Drive Growth.
             </span>
           </motion.h2>
@@ -179,7 +179,7 @@ export default function ServicesSection() {
                   {/* === FRONT FACE === */}
                   <div className={`absolute inset-0 [backface-visibility:hidden] rounded-[28px] overflow-hidden p-8 sm:p-10 flex flex-col justify-between ${
                     svc.isFeatured 
-                      ? "bg-gradient-to-br from-[#4F46E5] via-[#6D28FF] to-[#A855F7] shadow-[0_30px_60px_rgba(109,40,255,0.35),inset_0_1px_1px_rgba(255,255,255,0.2)] border border-white/20" 
+                      ? "bg-gradient-to-br from-[#4F46E5] via-[#9e3dff] to-[#c479ff] shadow-[0_30px_60px_rgba(158,61,255,0.35),inset_0_1px_1px_rgba(255,255,255,0.2)] border border-white/20" 
                       : "bg-[#07070F]/80 backdrop-blur-xl border border-white/[0.06]"
                   }`}>
                     {/* Front Background Details */}
@@ -235,7 +235,7 @@ export default function ServicesSection() {
                   {/* === BACK FACE === */}
                   <div className={`absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-[28px] overflow-hidden p-8 sm:p-10 flex flex-col justify-between ${
                     svc.isFeatured 
-                      ? "bg-[#090915]/95 shadow-[0_30px_60px_rgba(0,0,0,0.85)] border border-[#A855F7]/40" 
+                      ? "bg-[#090915]/95 shadow-[0_30px_60px_rgba(0,0,0,0.85)] border border-[#c479ff]/40" 
                       : "bg-[#090915]/95 shadow-[0_30px_60px_rgba(0,0,0,0.85)] border"
                   }`} style={!svc.isFeatured ? { borderColor: 'rgba(255,255,255,0.15)' } : {}}>
                     {/* Back Background Details */}
@@ -283,7 +283,7 @@ export default function ServicesSection() {
             transition={{ duration: 0.6 }}
             className="flex flex-col items-center"
           >
-            <span className="text-sm font-semibold text-[#A855F7] tracking-wider uppercase">
+            <span className="text-sm font-semibold text-[#c479ff] tracking-wider uppercase">
               Need a custom solution?
             </span>
             <span className="mt-3 text-base sm:text-lg text-zinc-400 font-medium max-w-md">
@@ -291,7 +291,7 @@ export default function ServicesSection() {
             </span>
 
             {/* Premium rounded gradient button */}
-            <a href="#cta-section" className="group mt-8 relative px-5 sm:px-8 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-[#2563FF] to-[#A855F7] text-white text-[13px] sm:text-[15px] font-bold flex justify-center items-center gap-2 sm:gap-2.5 overflow-hidden shadow-[0_10px_30px_rgba(109,40,255,0.3)] hover:shadow-[0_15px_40px_rgba(168,85,247,0.5)] data-[active=true]:shadow-[0_15px_40px_rgba(168,85,247,0.5)] hover:scale-[1.03] data-[active=true]:scale-[1.03] transition-all duration-300 w-[90vw] sm:w-auto max-w-[300px] sm:max-w-none">
+            <a href="#cta-section" className="group mt-8 relative px-5 sm:px-8 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-[#0048ff] to-[#c479ff] text-white text-[13px] sm:text-[15px] font-bold flex justify-center items-center gap-2 sm:gap-2.5 overflow-hidden shadow-[0_10px_30px_rgba(158,61,255,0.3)] hover:shadow-[0_15px_40px_rgba(196,121,255,0.5)] data-[active=true]:shadow-[0_15px_40px_rgba(196,121,255,0.5)] hover:scale-[1.03] data-[active=true]:scale-[1.03] transition-all duration-300 w-[90vw] sm:w-auto max-w-[300px] sm:max-w-none">
               <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 group-data-[active=true]:opacity-100 transition-opacity duration-300" />
               <span>Let's Build Your Brand</span>
               <ArrowUpRight className="w-4.5 h-4.5 group-hover:translate-x-1 group-data-[active=true]:translate-x-1 group-hover:-translate-y-1 group-data-[active=true]:-translate-y-1 transition-transform duration-200" />

@@ -21,20 +21,20 @@ export default function CtaSection() {
       {/* Layer 1 & 2: Large glowing circular arcs (Top-Left entering) */}
       <div className="absolute -top-[20%] -left-[15%] w-[80vw] h-[80vw] max-w-[1000px] max-h-[1000px] rounded-full border-[1.5px] border-solid border-transparent pointer-events-none select-none z-0 opacity-80"
         style={{
-          background: 'linear-gradient(#050505, #050505) padding-box, linear-gradient(135deg, rgba(37, 99, 255, 0.6) 0%, rgba(168, 85, 247, 0.4) 50%, transparent 100%) border-box',
-          boxShadow: 'inset 0 0 80px rgba(168, 85, 247, 0.15), 0 0 120px rgba(37, 99, 255, 0.2)',
+          background: 'linear-gradient(#050505, #050505) padding-box, linear-gradient(135deg, rgba(0,72,255, 0.6) 0%, rgba(196,121,255, 0.4) 50%, transparent 100%) border-box',
+          boxShadow: 'inset 0 0 80px rgba(196,121,255, 0.15), 0 0 120px rgba(0,72,255, 0.2)',
           filter: 'blur(1px)'
         }}
       />
       <div className="absolute -top-[10%] -left-[5%] w-[60vw] h-[60vw] max-w-[700px] max-h-[700px] rounded-full border border-solid border-white/5 pointer-events-none select-none z-0 opacity-40 blur-[4px]" />
 
       {/* Layer 3: Behind headline subtle light beams */}
-      <div className="absolute top-[20%] left-[25%] w-[400px] h-[400px] bg-[#A855F7]/5 rounded-full blur-[140px] pointer-events-none select-none z-0" />
+      <div className="absolute top-[20%] left-[25%] w-[400px] h-[400px] bg-[#c479ff]/5 rounded-full blur-[140px] pointer-events-none select-none z-0" />
 
       {/* Layer 4 & 5: Right Side Vertical Glass Bars & Soft Blue Light */}
       <div className="absolute top-0 right-0 bottom-0 w-[35%] hidden xl:flex justify-end gap-2.5 pr-8 pointer-events-none select-none z-0">
         {/* Soft blue lighting under bars */}
-        <div className="absolute right-0 top-1/4 w-[400px] h-[400px] bg-[#2563FF]/8 rounded-full blur-[120px]" />
+        <div className="absolute right-0 top-1/4 w-[400px] h-[400px] bg-[#0048ff]/8 rounded-full blur-[120px]" />
         
         {Array.from({ length: 18 }).map((_, i) => {
           // Alternating heights and random look
@@ -46,7 +46,7 @@ export default function CtaSection() {
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 0.06, y: 0 }}
               transition={{ duration: 1.5, delay: delays[i % delays.length], ease: "easeOut" }}
-              className={`w-[1px] bg-white rounded-full ${heights[i % heights.length]} self-center shadow-[0_0_8px_rgba(37,99,255,0.4)]`}
+              className={`w-[1px] bg-white rounded-full ${heights[i % heights.length]} self-center shadow-[0_0_8px_rgba(0,72,255,0.4)]`}
             />
           );
         })}
@@ -55,7 +55,7 @@ export default function CtaSection() {
       {/* Layer 6: Soft floating particles / tiny stars */}
       <div className="absolute inset-0 pointer-events-none select-none z-0">
         <div className="absolute top-1/4 left-1/3 w-1 h-1 bg-white/40 rounded-full animate-pulse" />
-        <div className="absolute bottom-1/3 left-1/4 w-1.5 h-1.5 bg-[#2563FF]/30 rounded-full blur-[1px]" />
+        <div className="absolute bottom-1/3 left-1/4 w-1.5 h-1.5 bg-[#0048ff]/30 rounded-full blur-[1px]" />
         <div className="absolute top-1/2 right-1/4 w-1 h-1 bg-white/30 rounded-full" />
       </div>
 
@@ -71,7 +71,7 @@ export default function CtaSection() {
             className="inline-flex"
           >
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
-              <span className="text-xs font-semibold tracking-wider text-[#A855F7]">✦</span>
+              <span className="text-xs font-semibold tracking-wider text-[#c479ff]">✦</span>
               <span className="text-[11px] font-bold tracking-[0.2em] text-zinc-300 uppercase">
                 LET'S TALK
               </span>
@@ -91,7 +91,7 @@ export default function CtaSection() {
               <span className="relative inline-flex items-center">
                 W
                 {/* Glowing O replacement */}
-                <span className="relative mx-1 sm:mx-2 w-[45px] h-[45px] sm:w-[75px] sm:h-[75px] lg:w-[95px] lg:h-[95px] rounded-full bg-gradient-to-tr from-[#2563FF] via-[#6D28FF] to-[#A855F7] p-[1.5px] shadow-[0_0_35px_rgba(109,40,255,0.6)] flex items-center justify-center group/o cursor-pointer">
+                <span className="relative mx-1 sm:mx-2 w-[45px] h-[45px] sm:w-[75px] sm:h-[75px] lg:w-[95px] lg:h-[95px] rounded-full bg-gradient-to-tr from-[#0048ff] via-[#9e3dff] to-[#c479ff] p-[1.5px] shadow-[0_0_35px_rgba(158,61,255,0.6)] flex items-center justify-center group/o cursor-pointer">
                   {/* Subtle rim reflections */}
                   <span className="absolute inset-0 rounded-full border border-white/20 pointer-events-none" />
                   {/* Inner circle with neon styling */}
@@ -137,7 +137,7 @@ export default function CtaSection() {
           <div className="lg:col-span-4 flex flex-col justify-center items-start lg:items-center">
             <button
               onClick={() => setIsModalOpen(true)}
-              className="group relative flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-[#2563FF] to-[#A855F7] text-white font-bold tracking-wide shadow-[0_0_20px_rgba(109,40,255,0.4)] hover:shadow-[0_0_35px_rgba data-[active=true]:shadow-[0_0_35px_rgba(109,40,255,0.7)] hover:scale-[1 data-[active=true]:scale-[1.03] transition-all duration-300"
+              className="group relative flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-[#0048ff] to-[#c479ff] text-white font-bold tracking-wide shadow-[0_0_20px_rgba(158,61,255,0.4)] hover:shadow-[0_0_35px_rgba data-[active=true]:shadow-[0_0_35px_rgba(158,61,255,0.7)] hover:scale-[1 data-[active=true]:scale-[1.03] transition-all duration-300"
             >
               <span>Fill Contact Form</span>
               <div className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center group-hover:bg-white group-data-[active=true]:bg-white group-hover:text-black group-data-[active=true]:text-black transition-colors duration-300">
@@ -156,7 +156,7 @@ export default function CtaSection() {
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.02 }}
-              className="group w-full relative rounded-[28px] bg-[#0B0B14]/80 backdrop-blur-xl border border-white/8 p-6 flex items-center justify-between gap-4 cursor-pointer hover:border-[#A855F7] data-[active=true]:border-[#A855F7]/30 hover:bg-[#0B0B14] data-[active=true]:bg-[#0B0B14]/90 shadow-[0_15px_35px_rgba(0,0,0,0.5)] transition-all duration-500"
+              className="group w-full relative rounded-[28px] bg-[#0B0B14]/80 backdrop-blur-xl border border-white/8 p-6 flex items-center justify-between gap-4 cursor-pointer hover:border-[#c479ff] data-[active=true]:border-[#c479ff]/30 hover:bg-[#0B0B14] data-[active=true]:bg-[#0B0B14]/90 shadow-[0_15px_35px_rgba(0,0,0,0.5)] transition-all duration-500"
             >
               {/* Highlight overlay */}
               <div className="absolute inset-0 rounded-[28px] bg-gradient-to-br from-white/[0.02] to-transparent pointer-events-none" />
@@ -205,7 +205,7 @@ export default function CtaSection() {
             {/* Item 1 */}
             <div className="flex items-start gap-4">
               <div className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/8 flex items-center justify-center text-zinc-300 shadow-sm">
-                <Clock className="w-5 h-5 text-[#A855F7]" />
+                <Clock className="w-5 h-5 text-[#c479ff]" />
               </div>
               <div className="flex flex-col text-left">
                 <span className="text-sm font-bold text-white">Quick Response</span>
@@ -219,7 +219,7 @@ export default function CtaSection() {
             {/* Item 2 */}
             <div className="flex items-start gap-4 lg:pl-6">
               <div className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/8 flex items-center justify-center text-zinc-300 shadow-sm">
-                <Shield className="w-5 h-5 text-[#2563FF]" />
+                <Shield className="w-5 h-5 text-[#0048ff]" />
               </div>
               <div className="flex flex-col text-left">
                 <span className="text-sm font-bold text-white">Secure & Reliable</span>
@@ -233,7 +233,7 @@ export default function CtaSection() {
             {/* Item 3 */}
             <div className="flex items-start gap-4 lg:pl-6">
               <div className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/8 flex items-center justify-center text-zinc-300 shadow-sm">
-                <Users className="w-5 h-5 text-[#A855F7]" />
+                <Users className="w-5 h-5 text-[#c479ff]" />
               </div>
               <div className="flex flex-col text-left">
                 <span className="text-sm font-bold text-white">Expert Support</span>
@@ -247,7 +247,7 @@ export default function CtaSection() {
             {/* Item 4 */}
             <div className="flex items-start gap-4 lg:pl-6">
               <div className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/8 flex items-center justify-center text-zinc-300 shadow-sm">
-                <Sparkles className="w-5 h-5 text-[#2563FF]" />
+                <Sparkles className="w-5 h-5 text-[#0048ff]" />
               </div>
               <div className="flex flex-col text-left">
                 <span className="text-sm font-bold text-white">Trusted by Clients</span>

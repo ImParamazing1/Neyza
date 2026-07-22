@@ -86,7 +86,7 @@ export default function PricingSection() {
 
       {/* 2. Soft luxury ambient glows behind heading and cards */}
       <div className="absolute top-12 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-brand-purple/5 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute top-[40%] -left-[10%] w-[450px] h-[450px] bg-[#2563FF]/3 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-[40%] -left-[10%] w-[450px] h-[450px] bg-[#0048ff]/3 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-[20%] -right-[10%] w-[500px] h-[500px] bg-[#D946EF]/3 rounded-full blur-[150px] pointer-events-none" />
 
       {/* Subtle floating particles */}
@@ -110,7 +110,7 @@ export default function PricingSection() {
             className="inline-flex mb-6"
           >
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
-              <span className="text-xs font-semibold tracking-wider text-[#A855F7] animate-pulse">✦</span>
+              <span className="text-xs font-semibold tracking-wider text-[#c479ff] animate-pulse">✦</span>
               <span className="text-[11px] font-bold tracking-[0.2em] text-zinc-300 uppercase">
                 OUR PRICING PLAN
               </span>
@@ -127,7 +127,7 @@ export default function PricingSection() {
           >
             Scale Your Business <br />
             With the{' '}
-            <span className="font-serif italic font-normal bg-gradient-to-r from-[#2563FF] via-[#6D28FF] to-[#A855F7] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_20px_rgba(109,40,255,0.25)]">
+            <span className="font-serif italic font-normal bg-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#c479ff] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_20px_rgba(158,61,255,0.25)]">
               Right Plan
             </span>
           </motion.h2>
@@ -172,7 +172,7 @@ export default function PricingSection() {
 
               {/* Slider highlight background */}
               <motion.div
-                className="absolute top-1.5 bottom-1.5 rounded-full bg-gradient-to-r from-[#2563FF] via-[#6D28FF] to-[#A855F7] shadow-[0_2px_10px_rgba(109,40,255,0.4)]"
+                className="absolute top-1.5 bottom-1.5 rounded-full bg-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#c479ff] shadow-[0_2px_10px_rgba(158,61,255,0.4)]"
                 layout
                 animate={{
                   left: billingPeriod === 'monthly' ? '6px' : 'calc(50% + 1.5px)',
@@ -194,7 +194,7 @@ export default function PricingSection() {
                 />
               </svg>
               <div className="flex flex-col items-start leading-none text-left">
-                <span className="text-[11px] text-[#A855F7] font-semibold tracking-wider">Save up to 20%</span>
+                <span className="text-[11px] text-[#c479ff] font-semibold tracking-wider">Save up to 20%</span>
                 <span className="text-[10px] text-zinc-500 font-sans font-medium mt-0.5">Yearly Billing</span>
               </div>
             </div>
@@ -219,14 +219,14 @@ export default function PricingSection() {
                 whileHover={{ y: -8, scale: 1.015 }}
                 className={`relative flex flex-col rounded-[28px] p-8 sm:p-10 transition-all duration-500 overflow-hidden ${
                   plan.isPopular
-                    ? 'bg-zinc-900/40 border-2 border-brand-purple shadow-[0_24px_60px_rgba(109,40,255,0.15)]'
+                    ? 'bg-zinc-900/40 border-2 border-brand-purple shadow-[0_24px_60px_rgba(158,61,255,0.15)]'
                     : 'bg-[#12121E]/60 border border-white/[0.08] hover:border-white/20 data-[active=true]:border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.4)]'
                 }`}
               >
                 {/* Popular Badge */}
                 {plan.badge && (
                   <div className="absolute top-6 right-6">
-                    <span className="px-3 py-1 rounded-full text-[10px] font-sans font-bold tracking-wider uppercase bg-gradient-to-r from-[#2563FF] to-[#A855F7] text-white shadow-[0_2px_10px_rgba(109,40,255,0.3)]">
+                    <span className="px-3 py-1 rounded-full text-[10px] font-sans font-bold tracking-wider uppercase bg-gradient-to-r from-[#0048ff] to-[#c479ff] text-white shadow-[0_2px_10px_rgba(158,61,255,0.3)]">
                       {plan.badge}
                     </span>
                   </div>
@@ -234,7 +234,7 @@ export default function PricingSection() {
 
                 {/* Left/Top Decor Gradient for Popular Card */}
                 {plan.isPopular && (
-                  <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#2563FF] via-[#6D28FF] to-[#A855F7]" />
+                  <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#c479ff]" />
                 )}
 
                 {/* Plan Icon */}
@@ -265,7 +265,7 @@ export default function PricingSection() {
                   onClick={() => { document.getElementById("cta-section")?.scrollIntoView({ behavior: "smooth" }); }}
                   className={`w-full group/btn py-4 rounded-[18px] text-sm font-semibold flex items-center justify-center gap-2 transition-all duration-300 relative overflow-hidden ${
                     plan.isPopular
-                      ? 'bg-gradient-to-r from-[#2563FF] to-[#A855F7] text-white shadow-[0_10px_25px_-5px_rgba(109,40,255,0.4)] hover:shadow-[0_15px_30px_rgba data-[active=true]:shadow-[0_15px_30px_rgba(109,40,255,0.6)]'
+                      ? 'bg-gradient-to-r from-[#0048ff] to-[#c479ff] text-white shadow-[0_10px_25px_-5px_rgba(158,61,255,0.4)] hover:shadow-[0_15px_30px_rgba data-[active=true]:shadow-[0_15px_30px_rgba(158,61,255,0.6)]'
                       : 'bg-white/5 hover:bg-white/10 data-[active=true]:bg-white/10 text-white border border-white/10 hover:border-white/20 data-[active=true]:border-white/20'
                   }`}
                 >
@@ -277,11 +277,11 @@ export default function PricingSection() {
 
                 {/* What's Included */}
                 <div className="mt-8 flex-1">
-                  <p className="text-xs font-sans font-semibold tracking-widest text-[#A855F7] uppercase mb-4">What's Included</p>
+                  <p className="text-xs font-sans font-semibold tracking-widest text-[#c479ff] uppercase mb-4">What's Included</p>
                   <ul className="space-y-3.5">
                     {plan.features.map((feature, idx) => (
                       <li key={idx} className="flex items-start gap-3 text-sm text-zinc-300">
-                        <div className="mt-0.5 flex-shrink-0 w-4 h-4 rounded-full bg-brand-purple/10 border border-brand-purple/30 flex items-center justify-center shadow-[0_0_8px_rgba(155,81,224,0.15)]">
+                        <div className="mt-0.5 flex-shrink-0 w-4 h-4 rounded-full bg-brand-purple/10 border border-brand-purple/30 flex items-center justify-center shadow-[0_0_8px_rgba(158,61,255,0.15)]">
                           <Check className="w-2.5 h-2.5 text-brand-purple" />
                         </div>
                         <span className="leading-tight">{feature}</span>

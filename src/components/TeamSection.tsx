@@ -67,13 +67,13 @@ export default function TeamSection() {
       num: "10+",
       label: "Creative Experts",
       icon: Users,
-      color: "#2563FF",
+      color: "#0048ff",
     },
     {
       num: "5+",
       label: "Years Experience",
       icon: Award,
-      color: "#A855F7",
+      color: "#c479ff",
     },
     {
       num: "500+",
@@ -112,8 +112,8 @@ export default function TeamSection() {
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.012)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.012)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none" />
 
       {/* 2. Soft background lightings */}
-      <div className="absolute top-1/4 left-1/10 w-[600px] h-[600px] bg-[#2563FF]/3 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-1/3 right-1/10 w-[650px] h-[650px] bg-[#A855F7]/3 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/10 w-[600px] h-[600px] bg-[#0048ff]/3 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-1/3 right-1/10 w-[650px] h-[650px] bg-[#c479ff]/3 rounded-full blur-[150px] pointer-events-none" />
 
       {/* 3. Huge transparent typography background */}
       <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-between px-12 select-none pointer-events-none z-0 overflow-hidden">
@@ -141,7 +141,7 @@ export default function TeamSection() {
               className="inline-flex"
             >
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
-                <span className="text-xs font-semibold tracking-wider text-[#A855F7]">✦</span>
+                <span className="text-xs font-semibold tracking-wider text-[#c479ff]">✦</span>
                 <span className="text-[11px] font-bold tracking-[0.2em] text-zinc-300 uppercase">
                   OUR TEAM
                 </span>
@@ -157,12 +157,12 @@ export default function TeamSection() {
               className="mt-6 font-display text-[44px] sm:text-[56px] lg:text-[64px] font-extrabold tracking-tight leading-[1.1] text-white"
             >
               Driven by{" "}
-              <span className="font-serif italic font-normal bg-gradient-to-r from-[#2563FF] via-[#6D28FF] to-[#A855F7] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_20px_rgba(109,40,255,0.25)]">
+              <span className="font-serif italic font-normal bg-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#c479ff] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_20px_rgba(158,61,255,0.25)]">
                 People,
               </span>
               <br />
               Built for{" "}
-              <span className="font-serif italic font-normal bg-gradient-to-r from-[#A855F7] via-[#D846EF] to-[#2563FF] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_20px_rgba(168,85,247,0.25)]">
+              <span className="font-serif italic font-normal bg-gradient-to-r from-[#c479ff] via-[#D846EF] to-[#0048ff] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_20px_rgba(196,121,255,0.25)]">
                 Growth.
               </span>
             </motion.h2>
@@ -250,13 +250,13 @@ export default function TeamSection() {
                   transition={{ type: "spring", stiffness: 300, damping: 30 }}
                   className={`flex-shrink-0 flex flex-col relative rounded-[30px] border transition-all duration-500 overflow-hidden ${cardWidthClass} ${visibleClass} ${
                     isActive 
-                      ? "border-[#A855F7]/40 bg-[#0B0B14]/85 shadow-[0_25px_60px_rgba(168,85,247,0.18)]" 
+                      ? "border-[#c479ff]/40 bg-[#0B0B14]/85 shadow-[0_25px_60px_rgba(196,121,255,0.18)]" 
                       : "border-white/5 bg-[#0B0B14]/60 shadow-[0_15px_35px_rgba(0,0,0,0.5)]"
                   }`}
                 >
                   {/* Glowing card border overlay for featured slide */}
                   {isActive && (
-                    <div className="absolute inset-0 border border-[#A855F7]/30 rounded-[30px] pointer-events-none" />
+                    <div className="absolute inset-0 border border-[#c479ff]/30 rounded-[30px] pointer-events-none" />
                   )}
 
                   {/* Card Highlight reflection */}
@@ -281,7 +281,7 @@ export default function TeamSection() {
                           href={member.linkedin} aria-label={`${member.name} on LinkedIn`}
                           target="_blank"
                           rel="noreferrer"
-                          className="w-9 h-9 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-zinc-300 hover:text-[#A855F7] data-[active=true]:text-[#A855F7] hover:border-[#A855F7] data-[active=true]:border-[#A855F7]/50 hover:bg-[#A855F7] data-[active=true]:bg-[#A855F7]/10 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
+                          className="w-9 h-9 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-zinc-300 hover:text-[#c479ff] data-[active=true]:text-[#c479ff] hover:border-[#c479ff] data-[active=true]:border-[#c479ff]/50 hover:bg-[#c479ff] data-[active=true]:bg-[#c479ff]/10 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
                         >
                           <Linkedin className="w-4 h-4" />
                         </a>
@@ -289,7 +289,7 @@ export default function TeamSection() {
                           href={member.instagram} aria-label={`${member.name} on Instagram`}
                           target="_blank"
                           rel="noreferrer"
-                          className="w-9 h-9 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-zinc-300 hover:text-[#A855F7] data-[active=true]:text-[#A855F7] hover:border-[#A855F7] data-[active=true]:border-[#A855F7]/50 hover:bg-[#A855F7] data-[active=true]:bg-[#A855F7]/10 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
+                          className="w-9 h-9 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-zinc-300 hover:text-[#c479ff] data-[active=true]:text-[#c479ff] hover:border-[#c479ff] data-[active=true]:border-[#c479ff]/50 hover:bg-[#c479ff] data-[active=true]:bg-[#c479ff]/10 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
                         >
                           <Instagram className="w-4 h-4" />
                         </a>
@@ -297,7 +297,7 @@ export default function TeamSection() {
                           href={member.twitter} aria-label={`${member.name} on Twitter`}
                           target="_blank"
                           rel="noreferrer"
-                          className="w-9 h-9 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-zinc-300 hover:text-[#A855F7] data-[active=true]:text-[#A855F7] hover:border-[#A855F7] data-[active=true]:border-[#A855F7]/50 hover:bg-[#A855F7] data-[active=true]:bg-[#A855F7]/10 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
+                          className="w-9 h-9 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-zinc-300 hover:text-[#c479ff] data-[active=true]:text-[#c479ff] hover:border-[#c479ff] data-[active=true]:border-[#c479ff]/50 hover:bg-[#c479ff] data-[active=true]:bg-[#c479ff]/10 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
                         >
                           <Twitter className="w-4 h-4" />
                         </a>
@@ -310,7 +310,7 @@ export default function TeamSection() {
                     <h3 className="text-xl sm:text-2xl font-extrabold font-display tracking-tight text-white leading-none">
                       {member.name}
                     </h3>
-                    <span className="text-xs sm:text-sm font-semibold tracking-wider text-[#A855F7] mt-2 uppercase">
+                    <span className="text-xs sm:text-sm font-semibold tracking-wider text-[#c479ff] mt-2 uppercase">
                       {member.role}
                     </span>
 
@@ -363,10 +363,10 @@ export default function TeamSection() {
           
           {/* Accent glow on top and bottom border */}
           <div className="absolute top-0 left-12 right-12 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent pointer-events-none" />
-          <div className="absolute bottom-0 left-12 right-12 h-px bg-gradient-to-r from-transparent via-[#A855F7]/15 to-transparent pointer-events-none" />
+          <div className="absolute bottom-0 left-12 right-12 h-px bg-gradient-to-r from-transparent via-[#c479ff]/15 to-transparent pointer-events-none" />
 
           {/* Glowing center orb backdrop */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-[#A855F7]/5 rounded-full blur-[90px] pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-[#c479ff]/5 rounded-full blur-[90px] pointer-events-none" />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-2 relative z-10">
             {stats.map((stat, idx) => {
@@ -416,7 +416,7 @@ export default function TeamSection() {
                       <Icon 
                         className="w-5 h-5 relative z-10 transition-all duration-300 group-hover:scale-110 group-data-[active=true]:scale-110 text-zinc-400 group-hover:text-white group-data-[active=true]:text-white"
                         style={{
-                          filter: 'drop-shadow(0 0 6px rgba(255, 255, 255, 0.1))'
+                          filter: 'drop-shadow(0 0 6px rgba(255,255,255, 0.1))'
                         }}
                       />
                     </div>

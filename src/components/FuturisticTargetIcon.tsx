@@ -5,11 +5,11 @@ export default function FuturisticTargetIcon() {
   const containerVariants = {
     initial: { 
       scale: 1,
-      boxShadow: '0 4px 12px rgba(0, 0, 0, 0.9), 0 0 8px rgba(30, 144, 255, 0.1)'
+      boxShadow: '0 4px 12px rgba(0,0,0, 0.9), 0 0 8px rgba(30,144,255, 0.1)'
     },
     hover: { 
       scale: 1.05, 
-      boxShadow: '0 8px 24px rgba(0, 0, 0, 0.95), 0 0 16px rgba(30, 144, 255, 0.4)',
+      boxShadow: '0 8px 24px rgba(0,0,0, 0.95), 0 0 16px rgba(30,144,255, 0.4)',
       transition: { duration: 0.3, ease: "easeOut" }
     }
   };

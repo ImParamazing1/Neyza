@@ -95,7 +95,7 @@ export default function Header() {
               <span className="font-sans font-bold text-[18px] lg:text-xl tracking-[0.25em] text-white leading-none mt-1 group-hover:text-transparent group-data-[active=true]:text-transparent group-hover:bg-clip-text group-hover:animate-aurora-text group-hover:bg-[length:250%_250%] group-data-[active=true]:bg-clip-text group-data-[active=true]:animate-aurora-text group-data-[active=true]:bg-[length:250%_250%] group-hover:bg-gradient-to-r group-data-[active=true]:bg-gradient-to-r group-hover:from-white group-data-[active=true]:from-white group-hover:to-brand-purple group-data-[active=true]:to-brand-purple transition-all duration-300">
                 NEYZA
               </span>
-              <span className="text-[7px] lg:text-[7.5px] font-semibold tracking-[0.22em] text-zinc-400 mt-1 leading-none group-hover:text-[#1e50ff] group-data-[active=true]:text-[#1e50ff] transition-all duration-300">
+              <span className="text-[7px] lg:text-[7.5px] font-semibold tracking-[0.22em] text-zinc-400 mt-1 leading-none group-hover:text-[#0048ff] group-data-[active=true]:text-[#0048ff] transition-all duration-300">
                 CREATIVE GROWTH AGENCY
               </span>
             </div>
@@ -124,7 +124,7 @@ export default function Header() {
                   {activeTab === item.label && (
                     <motion.span 
                       layoutId="nav-dot"
-                      className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-8 h-[3.5px] rounded-full bg-gradient-to-r from-[#2563FF] via-[#6D28FF] to-[#A855F7] shadow-[0_2px_12px_rgba(109,40,255,0.8)]"
+                      className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-8 h-[3.5px] rounded-full bg-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#c479ff] shadow-[0_2px_12px_rgba(158,61,255,0.8)]"
                       transition={{ type: "spring", stiffness: 380, damping: 26 }}
                     />
                   )}
@@ -188,7 +188,7 @@ export default function Header() {
             
             <button 
               onClick={(e) => handleNavigation(e, '#pricing')}
-              className="relative group h-[36px] lg:h-[44px] px-3 lg:px-6 rounded-full flex items-center justify-center overflow-hidden select-none cursor-pointer transition-all duration-300 bg-[linear-gradient(135deg,#2563FF_0%,#6D28FF_50%,#A855F7_100%)] shadow-[0_0_0_1px_rgba(109,40,255,0.2),inset_0_2px_3px_rgba(255,255,255,0.3),0_10px_30px_rgba(37,99,255,0.4)] hover:shadow-[0_0_0_1px_rgba data-[active=true]:shadow-[0_0_0_1px_rgba(168,85,247,0.4),inset_0_2px_4px_rgba(255,255,255,0.4),0_15px_45px_rgba(109,40,255,0.6)] hover:-translate-y-1 data-[active=true]:-translate-y-1 hover:scale-[1 data-[active=true]:scale-[1.02] whitespace-nowrap"
+              className="relative group h-[36px] lg:h-[44px] px-3 lg:px-6 rounded-full flex items-center justify-center overflow-hidden select-none cursor-pointer transition-all duration-300 bg-[linear-gradient(135deg,#0048ff_0%,#9e3dff_50%,#c479ff_100%)] shadow-[0_0_0_1px_rgba(158,61,255,0.2),inset_0_2px_3px_rgba(255,255,255,0.3),0_10px_30px_rgba(0,72,255,0.4)] hover:shadow-[0_0_0_1px_rgba data-[active=true]:shadow-[0_0_0_1px_rgba(196,121,255,0.4),inset_0_2px_4px_rgba(255,255,255,0.4),0_15px_45px_rgba(158,61,255,0.6)] hover:-translate-y-1 data-[active=true]:-translate-y-1 hover:scale-[1 data-[active=true]:scale-[1.02] whitespace-nowrap"
             >
               {/* Inner glowing shadow ring */}
               <div className="absolute inset-0 rounded-full shadow-[inset_0_0_20px_rgba(255,255,255,0.15)] pointer-events-none" />

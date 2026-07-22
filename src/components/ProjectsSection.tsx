@@ -60,8 +60,8 @@ export default function ProjectsSection() {
       
       {/* 1. Subtle background grid & glowing orbs */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.012)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.012)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none" />
-      <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-[#2563FF]/5 rounded-full blur-[150px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-[#A855F7]/5 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-[#0048ff]/5 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-[#c479ff]/5 rounded-full blur-[150px] pointer-events-none" />
 
       <div className="w-full mx-auto relative z-10">
         
@@ -77,7 +77,7 @@ export default function ProjectsSection() {
                 className="inline-flex mb-8"
               >
                 <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md">
-                  <span className="text-xs font-semibold tracking-wider text-[#2563FF]">✦</span>
+                  <span className="text-xs font-semibold tracking-wider text-[#0048ff]">✦</span>
                   <span className="text-[11px] font-bold tracking-[0.2em] text-zinc-300 uppercase">
                     SELECTED WORKS
                   </span>
@@ -92,7 +92,7 @@ export default function ProjectsSection() {
                 className="font-display text-[50px] sm:text-[70px] lg:text-[85px] font-extrabold tracking-tight leading-[1.05] text-white"
               >
                 Creating {" "}
-                <span className="font-serif italic font-normal bg-gradient-to-r from-[#2563FF] via-[#6D28FF] to-[#A855F7] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_20px_rgba(109,40,255,0.25)]">
+                <span className="font-serif italic font-normal bg-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#c479ff] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_20px_rgba(158,61,255,0.25)]">
                   Digital
                 </span>
                 <br />

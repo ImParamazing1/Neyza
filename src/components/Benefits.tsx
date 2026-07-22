@@ -18,8 +18,8 @@ export default function Benefits({ service }: { service: ServiceData }) {
           <MobileHorizontalScroller mobileItemWidth="w-[85vw] sm:w-[60vw]" mobileGap="gap-4">
             {service.benefits.map((benefit, idx) => (
               <div key={idx} className="flex flex-col items-start gap-4 bg-white/5 border border-white/10 rounded-2xl p-6 min-h-[160px]">
-                <div className="w-10 h-10 rounded-full bg-[#A855F7]/20 border border-[#A855F7]/30 flex items-center justify-center flex-shrink-0">
-                  <Check className="w-5 h-5 text-[#A855F7]" />
+                <div className="w-10 h-10 rounded-full bg-[#c479ff]/20 border border-[#c479ff]/30 flex items-center justify-center flex-shrink-0">
+                  <Check className="w-5 h-5 text-[#c479ff]" />
                 </div>
                 <p className="text-zinc-300 pt-1 leading-relaxed">{benefit}</p>
               </div>

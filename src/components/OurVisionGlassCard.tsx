@@ -214,7 +214,7 @@ export default function OurVisionGlassCard() {
               animate={{ opacity: isHovered ? [0, 1, 0] : [0, 0.5, 0], scale: isHovered ? [0.5, 1.5, 0.5] : 1 }}
               transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 0.1 }}
             />
-            <motion.circle cx="48" cy="14" r="2" fill="#A855F7" filter="url(#vision-glow-heavy)"
+            <motion.circle cx="48" cy="14" r="2" fill="#c479ff" filter="url(#vision-glow-heavy)"
               animate={{ opacity: isHovered ? [0, 1, 0] : [0, 0.5, 0], scale: isHovered ? [0.5, 1.5, 0.5] : 1 }}
               transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 0.7 }}
             />

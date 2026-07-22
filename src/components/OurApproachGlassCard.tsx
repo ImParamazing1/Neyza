@@ -128,15 +128,15 @@ export default function OurApproachGlassCard() {
             scale: isHovered ? 1.05 : 1.0,
             y: isHovered ? -4 : 0,
             boxShadow: isHovered 
-              ? '0 10px 30px rgba(168,85,247,0.3), inset 0 0 20px rgba(255,255,255,0.1), inset 0 1px 1px rgba(255,255,255,0.2)'
-              : '0 0 20px rgba(168,85,247,0.15), inset 0 0 15px rgba(255,255,255,0.05), inset 0 1px 1px rgba(255,255,255,0.15)',
+              ? '0 10px 30px rgba(196,121,255,0.3), inset 0 0 20px rgba(255,255,255,0.1), inset 0 1px 1px rgba(255,255,255,0.2)'
+              : '0 0 20px rgba(196,121,255,0.15), inset 0 0 15px rgba(255,255,255,0.05), inset 0 1px 1px rgba(255,255,255,0.15)',
             backgroundColor: isHovered ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.03)',
           }}
           transition={{ duration: 0.4, ease: "easeOut" }}
           className="relative w-16 h-16 rounded-[18px] flex items-center justify-center backdrop-blur-xl border border-white/10 border-t-white/25 overflow-hidden"
         >
           {/* Glass Layers & Illumination */}
-          <div className="absolute inset-0 bg-gradient-to-br from-[#A855F7]/10 to-[#EC4899]/10 opacity-50" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#c479ff]/10 to-[#EC4899]/10 opacity-50" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/20 via-transparent to-transparent opacity-60" />
 
           {/* Premium Animated Icon */}
@@ -148,11 +148,11 @@ export default function OurApproachGlassCard() {
           >
             <defs>
               <linearGradient id="approach-grad-main" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#A855F7">
-                  <animate attributeName="stop-color" values="#A855F7;#EC4899;#A855F7" dur="6s" repeatCount="indefinite" />
+                <stop offset="0%" stopColor="#c479ff">
+                  <animate attributeName="stop-color" values="#c479ff;#EC4899;#c479ff" dur="6s" repeatCount="indefinite" />
                 </stop>
                 <stop offset="100%" stopColor="#EC4899">
-                  <animate attributeName="stop-color" values="#EC4899;#A855F7;#EC4899" dur="6s" repeatCount="indefinite" />
+                  <animate attributeName="stop-color" values="#EC4899;#c479ff;#EC4899" dur="6s" repeatCount="indefinite" />
                 </stop>
               </linearGradient>
               <filter id="approach-glow-heavy" x="-50%" y="-50%" width="200%" height="200%">

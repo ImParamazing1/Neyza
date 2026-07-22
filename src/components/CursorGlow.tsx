@@ -63,7 +63,7 @@ export default function CursorGlow() {
             opacity: isHovering ? 0.4 : 0.15,
           }}
           transition={{ type: "spring", stiffness: 150, damping: 15 }}
-          className="rounded-full bg-gradient-to-r from-[#2563FF] to-[#A855F7] blur-xl"
+          className="rounded-full bg-gradient-to-r from-[#0048ff] to-[#c479ff] blur-xl"
         />
       </motion.div>
       

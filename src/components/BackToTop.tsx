@@ -36,7 +36,7 @@ export default function BackToTop() {
           onClick={scrollToTop}
           type="button"
           aria-label="Back to top"
-          className="fixed bottom-6 right-6 sm:bottom-10 sm:right-10 z-50 p-3 sm:p-4 rounded-full bg-gradient-to-r from-[#2563FF] to-[#A855F7] text-white shadow-[0_0_20px_rgba(109,40,255,0.4)] hover:shadow-[0_0_30px_rgba data-[active=true]:shadow-[0_0_30px_rgba(109,40,255,0.6)] hover:scale-110 data-[active=true]:scale-110 active:scale-95 transition-all duration-300 cursor-pointer"
+          className="fixed bottom-6 right-6 sm:bottom-10 sm:right-10 z-50 p-3 sm:p-4 rounded-full bg-gradient-to-r from-[#0048ff] to-[#c479ff] text-white shadow-[0_0_20px_rgba(158,61,255,0.4)] hover:shadow-[0_0_30px_rgba data-[active=true]:shadow-[0_0_30px_rgba(158,61,255,0.6)] hover:scale-110 data-[active=true]:scale-110 active:scale-95 transition-all duration-300 cursor-pointer"
         >
           <ArrowUp className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={2.5} />
         </motion.button>

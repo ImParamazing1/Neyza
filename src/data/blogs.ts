@@ -33,7 +33,7 @@ export const blogPosts: BlogPost[] = [
     },
     date: "2023-07-24",
     readingTime: "5 min read",
-    coverImage: blogBrandingImg,
+    coverImage: "https://lh3.googleusercontent.com/d/1wWwQiR37uwBnMJpBp8lPBXyl1LhpJuOq",
     description: "Learn how consistent and emotional branding sets the foundation for your business's success.",
     content: `
       <h2>The Power of First Impressions</h2>
@@ -70,7 +70,7 @@ export const blogPosts: BlogPost[] = [
     },
     date: "2023-06-18",
     readingTime: "7 min read",
-    coverImage: blogSocialImg,
+    coverImage: "https://lh3.googleusercontent.com/d/1iDYf913xZn93hLJ4IZqfLshDSMjZCQPS",
     description: "Discover actionable social media strategies to move beyond vanity metrics and drive real business growth.",
     content: `
       <h2>Beyond Vanity Metrics</h2>
@@ -111,7 +111,7 @@ export const blogPosts: BlogPost[] = [
     },
     date: "2023-06-10",
     readingTime: "6 min read",
-    coverImage: blogAdsImg,
+    coverImage: "https://lh3.googleusercontent.com/d/1lXcIv9zvBxyAJc9dHP2o2DRaLPQtWUIl",
     description: "Learn how data-driven performance marketing creates a scalable revenue engine for your business.",
     content: `
       <h2>The Shift to Data-Driven Marketing</h2>

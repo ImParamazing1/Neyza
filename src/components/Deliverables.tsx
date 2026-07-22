@@ -1,32 +1,36 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Sparkles } from 'lucide-react';
 import { ServiceData } from '../data/services';
+import { MagicBentoGrid } from './MagicBento';
 
 export default function Deliverables({ service }: { service: ServiceData }) {
   return (
-    <section className="py-24 bg-[#050505] border-t border-white/5">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-24 bg-[#030303] relative border-t border-white/5 overflow-hidden">
+      <div className="absolute inset-0 z-0">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full opacity-[0.03] blur-[100px] mix-blend-screen pointer-events-none" style={{ backgroundColor: '#9e3dff' }} />
+      </div>
+      
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-display font-bold text-white">
-            What You Get
-          </h2>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <span className="inline-block py-1 px-3 rounded-full bg-white/5 border border-white/10 text-xs font-semibold tracking-wider text-zinc-300 uppercase mb-4">
+              Premium Assets
+            </span>
+            <h2 className="text-4xl sm:text-5xl font-display font-bold text-white mb-4">
+              What You Get
+            </h2>
+            <p className="text-zinc-400 max-w-2xl mx-auto">
+              Everything you need to launch and scale. Our comprehensive deliverables ensure you have every asset required for success.
+            </p>
+          </motion.div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {service.deliverables.map((item, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="bg-gradient-to-br from-white/5 to-white/10 border border-white/10 rounded-2xl p-6 flex flex-col items-center text-center hover:border-brand-purple/50 data-[active=true]:border-brand-purple/50 transition-colors"
-            >
-              <Sparkles className="w-8 h-8 text-brand-purple mb-4" />
-              <h3 className="text-xl font-semibold text-white">{item}</h3>
-            </motion.div>
-          ))}
-        </div>
+        
+        <MagicBentoGrid items={service.deliverables} color="#9e3dff" />
       </div>
     </section>
   );

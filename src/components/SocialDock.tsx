@@ -58,7 +58,7 @@ export function SocialDock() {
         mouseX={mouseX}
         href="https://www.instagram.com/neyza.xyz?igsh=MTd0bnY5Mm5udDU5MQ=="
         ariaLabel="Visit our Instagram page"
-        className="text-[#A7A7A7] hover:text-white hover:border-[#A855F7] hover:bg-[#A855F7] hover:shadow-[0_0_12px_rgba(168,85,247,0.4)]"
+        className="text-[#A7A7A7] hover:text-white hover:border-[#c479ff] hover:bg-[#c479ff] hover:shadow-[0_0_12px_rgba(196,121,255,0.4)]"
       >
         {(scale) => (
           <motion.div style={{ scale }}>
@@ -71,7 +71,7 @@ export function SocialDock() {
         mouseX={mouseX}
         href="https://www.linkedin.com/company/neyza.xyz/?viewAsMember=true"
         ariaLabel="Visit our LinkedIn page"
-        className="text-[#A7A7A7] hover:text-white hover:border-[#2563FF] hover:bg-[#2563FF] hover:shadow-[0_0_12px_rgba(37,99,255,0.4)]"
+        className="text-[#A7A7A7] hover:text-white hover:border-[#0048ff] hover:bg-[#0048ff] hover:shadow-[0_0_12px_rgba(0,72,255,0.4)]"
       >
         {(scale) => (
           <motion.div style={{ scale }}>
