@@ -106,7 +106,7 @@ export default function ServiceHero({ service }: { service: ServiceData }) {
               className="text-5xl sm:text-6xl lg:text-[72px] font-extrabold font-display tracking-[-0.03em] text-white leading-[1.05] mb-6"
             >
               {service.heroTitle.split(' ').map((word, idx, arr) => (
-                <span key={idx} className={idx === arr.length - 1 ? "font-serif italic font-normal bg-gradient-to-r from-[#2563FF] via-[#6D28FF] to-[#A855F7] bg-clip-text text-transparent drop-shadow-[0_0_15px_rgba(109,40,255,0.15)]" : ""}>
+                <span key={idx} className={idx === arr.length - 1 ? "font-serif italic font-normal bg-gradient-to-r from-[#2563FF] via-[#6D28FF] to-[#A855F7] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent drop-shadow-[0_0_15px_rgba(109,40,255,0.15)]" : ""}>
                   {word}{" "}
                 </span>
               ))}

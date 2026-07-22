@@ -157,12 +157,12 @@ export default function TeamSection() {
               className="mt-6 font-display text-[44px] sm:text-[56px] lg:text-[64px] font-extrabold tracking-tight leading-[1.1] text-white"
             >
               Driven by{" "}
-              <span className="font-serif italic font-normal bg-gradient-to-r from-[#2563FF] via-[#6D28FF] to-[#A855F7] bg-clip-text text-transparent select-none drop-shadow-[0_0_20px_rgba(109,40,255,0.25)]">
+              <span className="font-serif italic font-normal bg-gradient-to-r from-[#2563FF] via-[#6D28FF] to-[#A855F7] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_20px_rgba(109,40,255,0.25)]">
                 People,
               </span>
               <br />
               Built for{" "}
-              <span className="font-serif italic font-normal bg-gradient-to-r from-[#A855F7] via-[#D846EF] to-[#2563FF] bg-clip-text text-transparent select-none drop-shadow-[0_0_20px_rgba(168,85,247,0.25)]">
+              <span className="font-serif italic font-normal bg-gradient-to-r from-[#A855F7] via-[#D846EF] to-[#2563FF] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_20px_rgba(168,85,247,0.25)]">
                 Growth.
               </span>
             </motion.h2>

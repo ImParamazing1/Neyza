@@ -146,7 +146,7 @@ export default function StatsColumn() {
 
                 {/* Main Large Gradient Number */}
                 <div className="mt-2 pl-[62px] select-none">
-                  <span className={`text-[48px] sm:text-[54px] font-black font-display leading-none tracking-tighter bg-gradient-to-r ${block.numGrad} bg-clip-text text-transparent origin-left inline-block drop-shadow-[0_0_10px_rgba(255,255,255,0.1)]`}>
+                  <span className={`text-[48px] sm:text-[54px] font-black font-display leading-none tracking-tighter bg-gradient-to-r ${block.numGrad} bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent origin-left inline-block drop-shadow-[0_0_10px_rgba(255,255,255,0.1)]`}>
                     {block.num}
                   </span>
                 </div>

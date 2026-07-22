@@ -73,7 +73,7 @@ export default function TrustedBanner() {
                  <div className="absolute inset-0 rounded-full animate-ping bg-[#A855F7]/20 opacity-75 duration-1000" />
                  <Sparkles className="w-4 h-4 text-[#A855F7]" />
               </div>
-              <h3 className="text-[13px] font-bold text-white tracking-[0.2em] uppercase bg-gradient-to-r from-white to-white/40 bg-clip-text text-transparent">
+              <h3 className="text-[13px] font-bold text-white tracking-[0.2em] uppercase bg-gradient-to-r from-white to-white/40 bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent">
                 Trusted by Visionaries
               </h3>
             </div>

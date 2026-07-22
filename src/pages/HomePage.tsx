@@ -9,7 +9,6 @@ import AboutSection from '../components/AboutSection';
 import ServicesSection from '../components/ServicesSection';
 import ProjectsSection from '../components/ProjectsSection';
 import ProcessSection from '../components/ProcessSection';
-import TeamSection from '../components/TeamSection';
 import BlogSection from '../components/BlogSection';
 import PricingSection from '../components/PricingSection';
 import CtaSection from '../components/CtaSection';
@@ -77,7 +76,7 @@ export default function App() {
                 transition={{ duration: 0.6 }}
                 className="inline-block"
               >
-                <span className="text-[11px] sm:text-[13px] font-bold tracking-[0.25em] bg-gradient-to-r from-brand-blue to-brand-purple bg-clip-text text-transparent uppercase select-none">
+                <span className="text-[11px] sm:text-[13px] font-bold tracking-[0.25em] bg-gradient-to-r from-brand-blue to-brand-purple bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent uppercase select-none">
                   STRATEGY. DESIGN. GROWTH.
                 </span>
               </motion.div>
@@ -91,7 +90,7 @@ export default function App() {
               >
                 We Build Brands <br />
                 That Grow &amp; <br />
-                <span className="font-serif italic font-normal bg-gradient-to-r from-[#2563FF] via-[#6D28FF] to-[#A855F7] bg-clip-text text-transparent select-none drop-shadow-[0_0_15px_rgba(109,40,255,0.15)]">
+                <span className="font-serif italic font-normal bg-gradient-to-r from-[#2563FF] via-[#6D28FF] to-[#A855F7] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_15px_rgba(109,40,255,0.15)]">
                   Create Impact.
                 </span>
               </motion.h1>
@@ -205,14 +204,11 @@ export default function App() {
       {/* Premium Process timeline section */}
       <ProcessSection />
 
-      {/* Premium Team carousel slider section */}
-      <TeamSection />
+      {/* Premium Pricing section */}
+      <PricingSection />
 
       {/* Premium Blog/Insights section */}
       <BlogSection />
-
-      {/* Premium Pricing section */}
-      <PricingSection />
 
       {/* Premium CTA section */}
       <CtaSection />

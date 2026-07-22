@@ -65,7 +65,7 @@ export default function ProblemSolutionSection({ service }: { service: ServiceDa
               transition={{ duration: 0.8, delay: 0.2 }}
               className="bg-[#07070F]/80 backdrop-blur-xl border border-white/10 p-8 rounded-3xl shadow-[0_20px_40px_rgba(0,0,0,0.5)] relative z-20 mb-8 ml-auto w-full max-w-sm right-0 lg:right-4"
             >
-              <div className="text-5xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#2563FF] to-[#A855F7] mb-2">
+              <div className="text-5xl font-display font-bold text-transparent bg-clip-text animate-aurora-text bg-[length:250%_250%] bg-gradient-to-r from-[#2563FF] to-[#A855F7] mb-2">
                 94%
               </div>
               <p className="text-zinc-300 font-medium">of first impressions are design-related.</p>
@@ -78,7 +78,7 @@ export default function ProblemSolutionSection({ service }: { service: ServiceDa
               transition={{ duration: 0.8, delay: 0.4 }}
               className="bg-[#07070F]/80 backdrop-blur-xl border border-white/10 p-8 rounded-3xl shadow-[0_20px_40px_rgba(0,0,0,0.5)] relative z-10 w-full max-w-sm -mt-16 sm:mr-auto sm:ml-0 ml-auto left-0 lg:-left-4"
             >
-              <div className="text-5xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-[#A855F7] mb-2">
+              <div className="text-5xl font-display font-bold text-transparent bg-clip-text animate-aurora-text bg-[length:250%_250%] bg-gradient-to-r from-pink-500 to-[#A855F7] mb-2">
                 75%
               </div>
               <p className="text-zinc-300 font-medium">judge a company's credibility based on visual design.</p>

@@ -124,7 +124,7 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
             transition={{ duration: 0.6 }}
             className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold text-white mb-6 tracking-tight"
           >
-            {service.title} <span className="font-serif italic font-normal bg-gradient-to-r from-[#2563FF] to-[#A855F7] bg-clip-text text-transparent">Excellence</span>
+            {service.title} <span className="font-serif italic font-normal bg-gradient-to-r from-[#2563FF] to-[#A855F7] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent">Excellence</span>
           </motion.h2>
 
           <motion.div
@@ -247,7 +247,7 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
 
                   {/* Bottom: Title & Details */}
                   <div className="translate-y-4 group-hover:translate-y-0 group-data-[active=true]:translate-y-0 transition-transform duration-700 ease-out">
-                    <h3 className="font-display font-extrabold tracking-tight text-white text-3xl sm:text-4xl lg:text-5xl mb-4 group-hover:text-transparent group-data-[active=true]:text-transparent group-hover:bg-clip-text group-data-[active=true]:bg-clip-text group-hover:bg-gradient-to-r group-data-[active=true]:bg-gradient-to-r group-hover:from-white group-data-[active=true]:from-white group-hover:to-zinc-400 group-data-[active=true]:to-zinc-400 transition-all duration-500">
+                    <h3 className="font-display font-extrabold tracking-tight text-white text-3xl sm:text-4xl lg:text-5xl mb-4 group-hover:text-transparent group-data-[active=true]:text-transparent group-hover:bg-clip-text group-hover:animate-aurora-text group-hover:bg-[length:250%_250%] group-data-[active=true]:bg-clip-text group-data-[active=true]:animate-aurora-text group-data-[active=true]:bg-[length:250%_250%] group-hover:bg-gradient-to-r group-data-[active=true]:bg-gradient-to-r group-hover:from-white group-data-[active=true]:from-white group-hover:to-zinc-400 group-data-[active=true]:to-zinc-400 transition-all duration-500">
                       {item.title}
                     </h3>
                     

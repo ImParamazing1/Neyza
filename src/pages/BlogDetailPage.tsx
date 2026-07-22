@@ -521,7 +521,7 @@ export default function BlogDetailPage() {
                   <span className="text-xs font-bold tracking-widest text-[#A855F7] uppercase mb-3">
                     {nextPost.category}
                   </span>
-                  <h3 className="text-2xl font-display font-bold text-white leading-snug mb-6 group-hover:text-transparent group-data-[active=true]:text-transparent group-hover:bg-clip-text group-data-[active=true]:bg-clip-text group-hover:bg-gradient-to-r group-data-[active=true]:bg-gradient-to-r group-hover:from-white group-data-[active=true]:from-white group-hover:to-zinc-400 group-data-[active=true]:to-zinc-400 transition-all">
+                  <h3 className="text-2xl font-display font-bold text-white leading-snug mb-6 group-hover:text-transparent group-data-[active=true]:text-transparent group-hover:bg-clip-text group-hover:animate-aurora-text group-hover:bg-[length:250%_250%] group-data-[active=true]:bg-clip-text group-data-[active=true]:animate-aurora-text group-data-[active=true]:bg-[length:250%_250%] group-hover:bg-gradient-to-r group-data-[active=true]:bg-gradient-to-r group-hover:from-white group-data-[active=true]:from-white group-hover:to-zinc-400 group-data-[active=true]:to-zinc-400 transition-all">
                     {nextPost.title}
                   </h3>
                   <div className="flex items-center gap-2 text-sm font-bold text-white">

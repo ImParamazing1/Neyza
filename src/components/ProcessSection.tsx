@@ -199,7 +199,7 @@ export default function ProcessSection() {
             >
               From Strategy<br />
               to{" "}
-              <span className="font-serif italic font-normal bg-gradient-to-r from-[#2563FF] via-[#6D28FF] to-[#A855F7] bg-clip-text text-transparent select-none drop-shadow-[0_0_20px_rgba(109,40,255,0.25)]">
+              <span className="font-serif italic font-normal bg-gradient-to-r from-[#2563FF] via-[#6D28FF] to-[#A855F7] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_20px_rgba(109,40,255,0.25)]">
                 Growth.
               </span>
             </motion.h2>
@@ -282,10 +282,12 @@ export default function ProcessSection() {
           <motion.div
             className="absolute left-8 lg:left-1/2 w-[2px] h-36 -translate-x-[1px] bg-gradient-to-b from-transparent via-[#D946EF] to-transparent pointer-events-none"
             animate={{
-              top: ["0px", "100%"],
+              top: ["0%", "calc(100% - 144px)", "calc(100% - 144px)"],
+              opacity: [0, 1, 1, 0, 0]
             }}
             transition={{
               duration: 8,
+              times: [0, 0.1, 0.9, 0.95, 1],
               repeat: Infinity,
               ease: "linear",
             }}
@@ -298,11 +300,32 @@ export default function ProcessSection() {
           <div className="absolute left-8 lg:left-1/2 bottom-0 -translate-x-1/2 z-20 pointer-events-none">
             <div className="relative flex items-center justify-center">
               {/* Core intense bright violet sphere */}
-              <div className="w-3.5 h-3.5 rounded-full bg-[#A855F7] border border-white/30 shadow-[0_0_12px_#A855F7]" />
+              <motion.div 
+                className="w-3.5 h-3.5 rounded-full bg-[#A855F7] border border-white/30" 
+                animate={{
+                  scale: [1, 1, 1.5, 1],
+                  boxShadow: ["0 0 12px #A855F7", "0 0 12px #A855F7", "0 0 35px 5px #D946EF", "0 0 12px #A855F7"]
+                }}
+                transition={{ duration: 8, times: [0, 0.85, 0.92, 1], repeat: Infinity, ease: "easeInOut" }}
+              />
               {/* Primary compact glow ring */}
-              <div className="absolute w-7 h-7 rounded-full bg-[#A855F7]/40 blur-[3px]" />
+              <motion.div 
+                className="absolute w-7 h-7 rounded-full bg-[#A855F7]/40 blur-[3px]" 
+                animate={{
+                  scale: [1, 1, 2, 1],
+                  opacity: [1, 1, 0.9, 1]
+                }}
+                transition={{ duration: 8, times: [0, 0.85, 0.92, 1], repeat: Infinity, ease: "easeInOut" }}
+              />
               {/* Wide ambient bloom halo */}
-              <div className="absolute w-14 h-14 rounded-full bg-[#A855F7]/25 blur-[10px] animate-pulse" />
+              <motion.div 
+                className="absolute w-14 h-14 rounded-full bg-[#A855F7]/25 blur-[10px]" 
+                animate={{
+                  scale: [1, 1, 1.6, 1],
+                  opacity: [0.5, 0.5, 1, 0.5]
+                }}
+                transition={{ duration: 8, times: [0, 0.85, 0.92, 1], repeat: Infinity, ease: "easeInOut" }}
+              />
             </div>
           </div>
 

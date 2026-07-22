@@ -221,7 +221,7 @@ export default function CaseStudyPage() {
                   >
                     <div className="absolute top-0 left-0 -translate-y-1/2 w-4 h-4 rounded-full bg-[#0A0A0A] border-2 border-white/20 group-hover:border-white group-hover:scale-125 transition-all duration-300" />
                     <div className="text-xs font-mono font-bold tracking-widest text-zinc-500 mb-4 group-hover:text-white transition-colors">PHASE 0{i + 1}</div>
-                    <h4 className="text-xl font-bold text-white mb-3 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-zinc-500 transition-all">{step}</h4>
+                    <h4 className="text-xl font-bold text-white mb-3 group-hover:text-transparent group-hover:bg-clip-text group-hover:animate-aurora-text group-hover:bg-[length:250%_250%] group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-zinc-500 transition-all">{step}</h4>
                     <p className="text-zinc-400 text-sm leading-relaxed">
                       Rigorous execution and collaborative refinement to ensure the highest quality output for the client.
                     </p>
@@ -331,7 +331,7 @@ export default function CaseStudyPage() {
             </div>
             <div className="relative z-10 w-full h-full flex flex-col items-center justify-center text-center p-6">
               <span className="text-sm font-bold tracking-[0.3em] uppercase text-zinc-400 mb-6 group-hover:text-white transition-colors duration-500">Next Project</span>
-              <h2 className="text-5xl lg:text-7xl font-display font-extrabold text-white mb-8 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-zinc-500 transition-all duration-500">
+              <h2 className="text-5xl lg:text-7xl font-display font-extrabold text-white mb-8 group-hover:text-transparent group-hover:bg-clip-text group-hover:animate-aurora-text group-hover:bg-[length:250%_250%] group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-zinc-500 transition-all duration-500">
                 {nextProject.title}
               </h2>
               <div className="w-16 h-16 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all duration-500">

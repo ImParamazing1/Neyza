@@ -102,7 +102,7 @@ export default function CtaSection() {
                 RK
               </span>
             </div>
-            <div className="mt-2 sm:mt-4 select-none bg-gradient-to-r from-white via-zinc-200 to-zinc-400 bg-clip-text text-transparent">
+            <div className="mt-2 sm:mt-4 select-none bg-gradient-to-r from-white via-zinc-200 to-zinc-400 bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent">
               TOGETHER
             </div>
           </motion.h2>

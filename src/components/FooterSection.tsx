@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { Mail, Phone, MapPin, Clock, Linkedin, Instagram, Facebook, MessageCircle, ArrowUpRight } from 'lucide-react';
+import { SocialDock } from './SocialDock';
 
 export default function FooterSection() {
   const quickLinks = [
@@ -92,49 +93,7 @@ export default function FooterSection() {
             </p>
 
             {/* Social Icons List */}
-            <div className="flex items-center gap-3.5">
-              {/* Instagram */}
-              <a
-                href="#" aria-label="Visit our Instagram page"
-                className="w-10 h-10 rounded-full border border-white/8 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-[#A7A7A7] hover:text-white data-[active=true]:text-white hover:border-[#A855F7] data-[active=true]:border-[#A855F7]/50 hover:bg-[#A855F7] data-[active=true]:bg-[#A855F7]/10 hover:shadow-[0_0_12px_rgba data-[active=true]:shadow-[0_0_12px_rgba(168,85,247,0.4)] transition-all duration-300"
-              >
-                <Instagram className="w-4.5 h-4.5" />
-              </a>
-
-              {/* LinkedIn */}
-              <a
-                href="#" aria-label="Visit our LinkedIn page"
-                className="w-10 h-10 rounded-full border border-white/8 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-[#A7A7A7] hover:text-white data-[active=true]:text-white hover:border-[#2563FF] data-[active=true]:border-[#2563FF]/50 hover:bg-[#2563FF] data-[active=true]:bg-[#2563FF]/10 hover:shadow-[0_0_12px_rgba data-[active=true]:shadow-[0_0_12px_rgba(37,99,255,0.4)] transition-all duration-300"
-              >
-                <Linkedin className="w-4.5 h-4.5" />
-              </a>
-
-              {/* Facebook */}
-              <a
-                href="#" aria-label="Visit our Facebook page"
-                className="w-10 h-10 rounded-full border border-white/8 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-[#A7A7A7] hover:text-white data-[active=true]:text-white hover:border-[#1877F2] data-[active=true]:border-[#1877F2]/50 hover:bg-[#1877F2] data-[active=true]:bg-[#1877F2]/10 hover:shadow-[0_0_12px_rgba data-[active=true]:shadow-[0_0_12px_rgba(24,119,242,0.4)] transition-all duration-300"
-              >
-                <Facebook className="w-4.5 h-4.5" />
-              </a>
-
-              {/* X.com */}
-              <a
-                href="#" aria-label="Visit our X page"
-                className="w-10 h-10 rounded-full border border-white/8 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-[#A7A7A7] hover:text-white data-[active=true]:text-white hover:border-white/50 data-[active=true]:border-white/50 hover:bg-white/10 data-[active=true]:bg-white/10 hover:shadow-[0_0_12px_rgba data-[active=true]:shadow-[0_0_12px_rgba(255,255,255,0.4)] transition-all duration-300"
-              >
-                <svg className="w-4.5 h-4.5 fill-current" viewBox="0 0 24 24">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-              </a>
-
-              {/* WhatsApp */}
-              <a
-                href="#" aria-label="Chat with us on WhatsApp"
-                className="w-10 h-10 rounded-full border border-white/8 bg-white/[0.02] backdrop-blur-sm flex items-center justify-center text-[#A7A7A7] hover:text-white data-[active=true]:text-white hover:border-[#25D366] data-[active=true]:border-[#25D366]/50 hover:bg-[#25D366] data-[active=true]:bg-[#25D366]/10 hover:shadow-[0_0_12px_rgba data-[active=true]:shadow-[0_0_12px_rgba(37,211,102,0.4)] transition-all duration-300"
-              >
-                <MessageCircle className="w-4.5 h-4.5" />
-              </a>
-            </div>
+            <SocialDock />
           </div>
 
           {/* COLUMN 2: Quick Links (Span 2) */}

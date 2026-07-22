@@ -46,7 +46,7 @@ export default function BlogSection() {
               className="mt-6 font-display text-[44px] sm:text-[56px] lg:text-[64px] font-extrabold tracking-tight leading-[1.1] text-white"
             >
               Latest<br />
-              <span className="font-serif italic font-normal bg-gradient-to-r from-[#2563FF] via-[#6D28FF] to-[#A855F7] bg-clip-text text-transparent select-none drop-shadow-[0_0_20px_rgba(109,40,255,0.25)]">
+              <span className="font-serif italic font-normal bg-gradient-to-r from-[#2563FF] via-[#6D28FF] to-[#A855F7] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_20px_rgba(109,40,255,0.25)]">
                 Growth Insights
               </span>
             </motion.h2>
@@ -114,7 +114,7 @@ export default function BlogSection() {
                   </span>
 
                   {/* Article Title */}
-                  <h3 className="mt-3.5 text-lg sm:text-xl font-extrabold font-display tracking-tight text-white leading-snug flex-grow group-hover:text-transparent group-data-[active=true]:text-transparent group-hover:bg-clip-text group-data-[active=true]:bg-clip-text group-hover:bg-gradient-to-r group-data-[active=true]:bg-gradient-to-r group-hover:from-white group-data-[active=true]:from-white group-hover:to-zinc-300 group-data-[active=true]:to-zinc-300 transition-colors duration-300">
+                  <h3 className="mt-3.5 text-lg sm:text-xl font-extrabold font-display tracking-tight text-white leading-snug flex-grow group-hover:text-transparent group-data-[active=true]:text-transparent group-hover:bg-clip-text group-hover:animate-aurora-text group-hover:bg-[length:250%_250%] group-data-[active=true]:bg-clip-text group-data-[active=true]:animate-aurora-text group-data-[active=true]:bg-[length:250%_250%] group-hover:bg-gradient-to-r group-data-[active=true]:bg-gradient-to-r group-hover:from-white group-data-[active=true]:from-white group-hover:to-zinc-300 group-data-[active=true]:to-zinc-300 transition-colors duration-300">
                     {article.title}
                   </h3>
 

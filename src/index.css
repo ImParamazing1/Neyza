@@ -11,6 +11,12 @@
   --color-brand-purple: #9b51e0;
   --color-brand-blue: #2f80ed;
   --color-brand-magenta: #ff007a;
+
+  --animate-aurora-text: aurora-text 4s ease infinite;
+  @keyframes aurora-text {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
 }
 
 html {

@@ -92,7 +92,7 @@ export default function Header() {
             
             {/* Title & Subtitle with custom styling from the brand identity */}
             <div className="flex flex-col relative justify-center">
-              <span className="font-sans font-bold text-[18px] lg:text-xl tracking-[0.25em] text-white leading-none mt-1 group-hover:text-transparent group-data-[active=true]:text-transparent group-hover:bg-clip-text group-data-[active=true]:bg-clip-text group-hover:bg-gradient-to-r group-data-[active=true]:bg-gradient-to-r group-hover:from-white group-data-[active=true]:from-white group-hover:to-brand-purple group-data-[active=true]:to-brand-purple transition-all duration-300">
+              <span className="font-sans font-bold text-[18px] lg:text-xl tracking-[0.25em] text-white leading-none mt-1 group-hover:text-transparent group-data-[active=true]:text-transparent group-hover:bg-clip-text group-hover:animate-aurora-text group-hover:bg-[length:250%_250%] group-data-[active=true]:bg-clip-text group-data-[active=true]:animate-aurora-text group-data-[active=true]:bg-[length:250%_250%] group-hover:bg-gradient-to-r group-data-[active=true]:bg-gradient-to-r group-hover:from-white group-data-[active=true]:from-white group-hover:to-brand-purple group-data-[active=true]:to-brand-purple transition-all duration-300">
                 NEYZA
               </span>
               <span className="text-[7px] lg:text-[7.5px] font-semibold tracking-[0.22em] text-zinc-400 mt-1 leading-none group-hover:text-[#1e50ff] group-data-[active=true]:text-[#1e50ff] transition-all duration-300">

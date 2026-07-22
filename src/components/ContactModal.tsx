@@ -129,7 +129,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
               <div className="p-8 sm:p-10 lg:p-12 relative z-10">
                 <div className="mb-10 text-center">
                   <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight">
-                    Let's <span className="bg-gradient-to-r from-[#2563FF] to-[#A855F7] bg-clip-text text-transparent">Connect</span>
+                    Let's <span className="bg-gradient-to-r from-[#2563FF] to-[#A855F7] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent">Connect</span>
                   </h2>
                   <p className="mt-3 text-zinc-400 text-sm sm:text-base">
                     Fill out the information below and we'll get back to you shortly.
