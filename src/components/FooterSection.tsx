@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Mail, Phone, MapPin, Clock, Linkedin, Instagram, Facebook, MessageCircle, ArrowUpRight } from 'lucide-react';
 import { SocialDock } from './SocialDock';
+import LineSidebar from './LineSidebar';
 
 export default function FooterSection() {
   const quickLinks = [
@@ -97,47 +98,49 @@ export default function FooterSection() {
           </div>
 
           {/* COLUMN 2: Quick Links (Span 2) */}
-          <div className="lg:col-span-2 flex flex-col items-start text-left lg:pl-4">
+          <div className="lg:col-span-2 flex flex-col items-start text-left lg:pl-4 mt-6 lg:mt-0">
             <h4 className="text-sm font-extrabold font-display tracking-widest text-white uppercase mb-6 relative">
               Quick Links
               <span className="absolute -bottom-1.5 left-0 w-8 h-[2px] bg-[#A855F7]" />
             </h4>
-            <ul className="space-y-4">
-              {quickLinks.map((link) => (
-                <li key={link.name} className="flex items-center group/link">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#A855F7] mr-3 opacity-60 group-hover/link:opacity-100 group-data-[active=true]/link:opacity-100 group-hover/link:scale-125 group-data-[active=true]/link:scale-125 transition-all duration-300" />
-                  <a
-                    href={link.href}
-                    className="text-sm text-[#A7A7A7] hover:text-white data-[active=true]:text-white transition-colors duration-300 relative py-0.5"
-                  >
-                    {link.name}
-                    <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[#A855F7] group-hover/link:w-full group-data-[active=true]/link:w-full transition-all duration-300" />
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <div className="-ml-6">
+              <LineSidebar
+                items={quickLinks.map(l => l.name)}
+                accentColor="#A855F7"
+                textColor="#A7A7A7"
+                showIndex={false}
+                markerLength={35}
+                maxShift={25}
+                itemGap={18}
+                proximityRadius={140}
+                onItemClick={(i) => {
+                  window.location.href = quickLinks[i].href;
+                }}
+              />
+            </div>
           </div>
 
           {/* COLUMN 3: Our Services (Span 3) */}
-          <div className="lg:col-span-3 flex flex-col items-start text-left lg:pl-4">
+          <div className="lg:col-span-3 flex flex-col items-start text-left lg:pl-4 mt-6 lg:mt-0">
             <h4 className="text-sm font-extrabold font-display tracking-widest text-white uppercase mb-6 relative">
               Our Services
               <span className="absolute -bottom-1.5 left-0 w-8 h-[2px] bg-[#2563FF]" />
             </h4>
-            <ul className="space-y-4">
-              {services.map((svc) => (
-                <li key={svc.name} className="flex items-center group/link">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#2563FF] mr-3 opacity-60 group-hover/link:opacity-100 group-data-[active=true]/link:opacity-100 group-hover/link:scale-125 group-data-[active=true]/link:scale-125 transition-all duration-300" />
-                  <a
-                    href="#services-section"
-                    className="text-sm text-[#A7A7A7] hover:text-white data-[active=true]:text-white transition-colors duration-300 relative py-0.5"
-                  >
-                    {svc.name}
-                    <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[#2563FF] group-hover/link:w-full group-data-[active=true]/link:w-full transition-all duration-300" />
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <div className="-ml-6">
+              <LineSidebar
+                items={services.map(s => s.name)}
+                accentColor="#2563FF"
+                textColor="#A7A7A7"
+                showIndex={false}
+                markerLength={35}
+                maxShift={25}
+                itemGap={18}
+                proximityRadius={140}
+                onItemClick={() => {
+                  window.location.href = "#services-section";
+                }}
+              />
+            </div>
           </div>
 
           {/* COLUMN 4: Contact Us Cards (Span 3) */}
