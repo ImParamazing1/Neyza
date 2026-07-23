@@ -1,11 +1,12 @@
 import { motion } from 'motion/react';
-import { Target, Eye, Zap, Shield, ArrowRight } from 'lucide-react';
+import { Target, Eye, Zap, Shield, ArrowRight, Globe, BarChart2, ArrowUp } from 'lucide-react';
 import neyzaTeamImage from '../assets/images/neyza_team_office_1782669863170.jpg';
 import FuturisticTargetIcon from './FuturisticTargetIcon';
 import OurVisionGlassCard from './OurVisionGlassCard';
 import OurMissionGlassCard from './OurMissionGlassCard';
 import OurApproachGlassCard from './OurApproachGlassCard';
 import OurValuesGlassCard from './OurValuesGlassCard';
+import { MagicCard } from './MagicBento';
 
 export default function AboutSection() {
   const features = [
@@ -190,7 +191,7 @@ export default function AboutSection() {
               whileInView={{ opacity: 1, x: 0, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-              className="absolute -bottom-10 left-0 sm:-left-6 md:-left-8 w-[221px] rounded-2xl border border-white/12 bg-white/[0.02] backdrop-blur-2xl p-4 sm:p-5 shadow-[0_20px_50px_rgba(0,0,0,0.6)] z-20 group/statscard"
+              className="hidden absolute -bottom-10 left-0 sm:-left-6 md:-left-8 w-[221px] rounded-2xl border border-white/12 bg-white/[0.02] backdrop-blur-2xl p-4 sm:p-5 shadow-[0_20px_50px_rgba(0,0,0,0.6)] z-20 group/statscard"
             >
               {/* Highlight shine */}
               <div className="absolute -inset-px bg-gradient-to-br from-white/8 to-transparent rounded-2xl pointer-events-none" />
@@ -236,8 +237,124 @@ export default function AboutSection() {
 
         </div>
 
+        {/* ================= PREMIUM STATS ROW ================= */}
+        <motion.div 
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="mt-20 lg:mt-28 w-full relative z-20 max-w-[1400px] mx-auto"
+        >
+          {/* subtle ambient glow */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0048ff]/5 via-[#9e3dff]/5 to-[#c479ff]/5 blur-3xl pointer-events-none" />
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 auto-rows-[280px] gap-4 sm:gap-6 relative">
+            
+            {/* Box 1 (Top Left) - 150+ Projects (Marketplace Synergy) */}
+            <div className="md:col-span-2 md:row-span-1 relative group h-full">
+              <MagicCard color="#0048ff" className="p-8 sm:p-10 border border-white/10 bg-white/[0.02] shadow-2xl overflow-hidden flex flex-col justify-between">
+                <div className="flex flex-col relative z-20 w-full sm:w-[60%]">
+                  <span className="text-[11px] sm:text-xs font-semibold text-zinc-400 uppercase tracking-[0.2em] mb-3">Creative Delivery</span>
+                  <h3 className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-white mb-4">
+                    150<span className="text-[#0048ff]">+</span> Projects
+                  </h3>
+                  <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
+                    Effortlessly manage and launch digital products with detailed profiles, driving unprecedented growth globally.
+                  </p>
+                </div>
+                
+                {/* Globe Illustration */}
+                <div className="absolute right-[-20%] bottom-[-20%] sm:right-[-5%] sm:bottom-[-20%] opacity-80 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none z-10 scale-[0.6] sm:scale-[0.8] lg:scale-100 transform origin-bottom-right">
+                  <div className="relative w-[350px] h-[350px]">
+                    <div className="absolute inset-0 rounded-full border border-white/10 bg-gradient-to-br from-[#0048ff]/20 to-transparent backdrop-blur-sm"></div>
+                    <Globe className="w-full h-full text-[#0048ff]/40 absolute inset-0" strokeWidth={0.5} />
+                    <div className="absolute top-[30%] left-[20%] w-3 h-3 bg-white rounded-full shadow-[0_0_15px_#fff]" />
+                    <div className="absolute top-[60%] right-[30%] w-4 h-4 bg-[#00D9FF] rounded-full shadow-[0_0_20px_#00D9FF]" />
+                    {/* Pill */}
+                    <div className="absolute top-[40%] left-[-10%] px-3 py-1.5 rounded-full border border-white/20 bg-white/5 backdrop-blur-md flex items-center gap-2 shadow-xl">
+                      <div className="w-1.5 h-1.5 rounded-full bg-[#0048ff]" />
+                      <span className="text-[10px] font-semibold text-white">Global Reach</span>
+                    </div>
+                  </div>
+                </div>
+              </MagicCard>
+            </div>
+
+            {/* Box 2 (Top Right) - 50+ Global Brands (Advance Analytics) */}
+            <div className="md:col-span-1 md:row-span-1 relative group h-full">
+              <MagicCard color="#c479ff" className="p-8 border border-white/10 bg-white/[0.02] shadow-2xl overflow-hidden flex flex-col justify-between">
+                <div className="relative z-20 flex justify-end mb-4">
+                  {/* Bar Chart Illustration */}
+                  <div className="flex items-end gap-2 h-16 bg-white/5 border border-white/10 p-3 rounded-2xl backdrop-blur-md shadow-xl">
+                    <div className="w-4 h-8 rounded-full bg-white/10 border border-white/20" />
+                    <div className="w-4 h-12 rounded-full bg-gradient-to-t from-[#c479ff]/40 to-[#c479ff] shadow-[0_0_15px_rgba(196,121,255,0.4)]" />
+                    <div className="w-4 h-6 rounded-full bg-white/10 border border-white/20" />
+                  </div>
+                </div>
+                <div className="flex flex-col relative z-20 mt-auto">
+                  <h3 className="text-3xl font-display font-bold text-white mb-2">50<span className="text-[#c479ff]">+</span> Brands</h3>
+                  <p className="text-zinc-400 text-sm leading-relaxed">
+                    Gain insights into brand performance and growth metrics globally.
+                  </p>
+                </div>
+              </MagicCard>
+            </div>
+
+            {/* Box 3 (Bottom Left) - 7+ Years (Integrated Management Tools) */}
+            <div className="md:col-span-1 md:row-span-1 relative group h-full">
+              <MagicCard color="#FF2D8D" className="p-8 border border-white/10 bg-white/[0.02] shadow-2xl overflow-hidden flex flex-col justify-between">
+                <div className="relative z-20 mb-4">
+                  {/* Arrow Up Illustration */}
+                  <div className="w-16 h-16 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md shadow-xl flex items-center justify-center">
+                    <ArrowUp className="w-8 h-8 text-[#FF2D8D] drop-shadow-[0_0_10px_rgba(255,45,141,0.6)]" strokeWidth={3} />
+                  </div>
+                </div>
+                <div className="flex flex-col relative z-20 mt-auto">
+                  <h3 className="text-3xl font-display font-bold text-white mb-2">7<span className="text-[#FF2D8D]">+</span> Years</h3>
+                  <p className="text-zinc-400 text-sm leading-relaxed">
+                    Manage all aspects of digital growth and transformation in one place.
+                  </p>
+                </div>
+              </MagicCard>
+            </div>
+
+            {/* Box 4 (Bottom Right) - 98% Success (Quick Property Listings) */}
+            <div className="md:col-span-2 md:row-span-1 relative group h-full">
+              <MagicCard color="#00D9FF" className="p-8 sm:p-10 border border-white/10 bg-white/[0.02] shadow-2xl overflow-hidden flex flex-col sm:flex-row items-start sm:items-center justify-between relative">
+                <div className="flex flex-col relative z-20 w-full sm:w-[50%]">
+                  <span className="text-[11px] sm:text-xs font-semibold text-zinc-400 uppercase tracking-[0.2em] mb-3">High Performance</span>
+                  <h3 className="text-4xl sm:text-5xl font-display font-extrabold tracking-tight text-white mb-3">
+                    98<span className="text-[#00D9FF]">%</span> Success
+                  </h3>
+                  <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
+                    Effortlessly scale campaigns and creative strategies that consistently deliver exceptional ROI.
+                  </p>
+                </div>
+                
+                {/* Lightning Bolt Illustration */}
+                <div className="absolute right-0 bottom-[-20%] sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 opacity-80 group-hover:opacity-100 transition-opacity pointer-events-none z-10 scale-[0.6] sm:scale-[0.8] lg:scale-100 transform origin-bottom-right sm:origin-center">
+                  <div className="relative w-48 h-48 flex items-center justify-center">
+                    {/* Glowing background blob */}
+                    <div className="absolute inset-0 bg-[#00D9FF]/10 rounded-full blur-3xl"></div>
+                    {/* Glassmorphic Lightning bolt */}
+                    <div className="relative z-10 rotate-[15deg] p-6 rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md shadow-2xl">
+                      <Zap className="w-20 h-20 text-[#00D9FF] drop-shadow-[0_0_20px_rgba(0,217,255,0.8)] fill-[#00D9FF]/20" strokeWidth={1} />
+                    </div>
+                    {/* Pill */}
+                    <div className="absolute bottom-4 right-[-10%] px-3 py-1.5 rounded-full border border-white/20 bg-white/5 backdrop-blur-md flex items-center gap-2 shadow-xl">
+                      <div className="w-1.5 h-1.5 rounded-full bg-white" />
+                      <span className="text-[10px] font-semibold text-white">High Speed</span>
+                    </div>
+                  </div>
+                </div>
+              </MagicCard>
+            </div>
+
+          </div>
+        </motion.div>
+
         {/* ================= FOUR FEATURE CARDS WITH SEPARATING DIVIDERS ================= */}
-        <div className="mt-28 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-y-12 gap-x-6 relative items-stretch">
+        <div className="hidden mt-28 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-y-12 gap-x-6 relative items-stretch">
           
           {/* Subtle horizontal baseline line anchor */}
           <div className="absolute top-0 left-0 right-0 h-px bg-white/5 pointer-events-none hidden lg:block" />

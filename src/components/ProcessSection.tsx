@@ -237,9 +237,9 @@ export default function ProcessSection() {
                 
                 {/* 3D Generated Image */}
                 <img
-                  src={neyza3dLogo}
+                  src="https://lh3.googleusercontent.com/d/15Quy-qfjDusnFwojtBBf4BlaOXVki9GH"
                   alt="NEYZA 3D Logo"
-                  className="w-[85%] h-[85%] object-contain rounded-2xl animate-float pointer-events-none select-none"
+                  className="w-[85%] h-[85%] object-contain rounded-2xl pointer-events-none select-none"
                   style={{ filter: 'drop-shadow(0 15px 25px rgba(158,61,255,0.4))' }}
                   referrerPolicy="no-referrer"
                 />

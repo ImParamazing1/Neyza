@@ -19,13 +19,6 @@ import HeroSpinningText from '../components/HeroSpinningText';
 import { PrimaryPremiumButton, SecondaryPremiumButton } from '../components/PremiumHeroButtons';
 
 export default function App() {
-  const avatars = [
-    { src: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80', alt: 'Jane Doe - Marketing Lead' },
-    { src: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&auto=format&fit=crop&q=80', alt: 'Alex Smith - Operations Director' },
-    { src: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&auto=format&fit=crop&q=80', alt: 'Sarah Connor - Brand Strategist' },
-    { src: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&auto=format&fit=crop&q=80', alt: 'Marcus Aurelius - Technology Officer' },
-  ];
-
   const handleScroll = (href: string) => {
     const element = document.querySelector(href);
     if (element) {
