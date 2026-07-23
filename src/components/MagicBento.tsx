@@ -83,7 +83,7 @@ export function MagicCard({
           padding: '1px',
         }}
       />
-      <div className="relative z-10 h-full w-full flex flex-col p-8">
+      <div className="relative z-10 h-full w-full flex flex-col">
         {children}
       </div>
     </div>
@@ -125,7 +125,7 @@ export function MagicBentoGrid({ items, color = '#9e3dff' }: { items: string[]; 
             transition={{ duration: 0.6, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
             className={getBentoClass(i)}
           >
-            <MagicCard color={color} className="flex flex-col justify-between group">
+            <MagicCard color={color} className="flex flex-col justify-between group p-8">
               <div 
                 className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3"
                 style={{ backgroundColor: `${color}20`, color: color }}

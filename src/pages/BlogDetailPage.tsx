@@ -348,7 +348,7 @@ export default function BlogDetailPage() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="w-full aspect-video sm:aspect-[21/9] rounded-[2.5rem] overflow-hidden mb-16 border border-white/10 shadow-[0_30px_60px_rgba(0,0,0,0.6)]"
           >
-            <motion.img style={{ y: heroY }} src={post.coverImage} alt={post.title} loading="lazy" className="w-full h-[120%] object-cover -mt-[10%]" referrerPolicy="no-referrer" />
+            <img src={post.coverImage} alt={post.title} loading="lazy" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
           </motion.div>
 
           {/* Mobile TOC */}
@@ -415,63 +415,7 @@ export default function BlogDetailPage() {
             </div>
           </motion.div>
 
-          {/* Author Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mt-16 group relative rounded-[2rem] bg-white/[0.02] border border-white/10 p-8 sm:p-10 overflow-hidden hover:bg-white/[0 data-[active=true]:bg-white/[0.04] hover:border-white/20 data-[active=true]:border-white/20 transition-all duration-500 shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
-          >
-            {/* Ambient hover glowing backdrop */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0048ff]/5 to-[#c479ff]/5 opacity-0 group-hover:opacity-100 group-data-[active=true]:opacity-100 transition-opacity duration-500 pointer-events-none" />
-            
-            <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-8">
-              {/* Logo */}
-              <div className="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-2xl bg-gradient-to-br from-[#0048ff] to-[#c479ff] p-[2px] shadow-[0_0_30px_rgba(196,121,255,0.3)] group-hover:shadow-[0_0_40px_rgba group-data-[active=true]:shadow-[0_0_40px_rgba(0,72,255,0.4)] transition-shadow duration-500">
-                <div className="w-full h-full bg-[#0B0B14] rounded-2xl flex items-center justify-center">
-                  <span className="font-display font-black text-white text-3xl sm:text-4xl tracking-tighter">N</span>
-                </div>
-              </div>
 
-              {/* Content */}
-              <div className="flex-grow">
-                <h3 className="text-xl sm:text-2xl font-display font-extrabold text-white mb-2">
-                  NEYZA Creative Growth Agency
-                </h3>
-                <p className="text-zinc-400 text-sm sm:text-base leading-relaxed mb-6">
-                  Helping ambitious businesses grow through branding, design, websites and digital marketing.
-                </p>
-
-                {/* Social/Contact Links */}
-                <div className="flex flex-wrap items-center gap-4">
-                  <a href="#" className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-zinc-400 hover:text-white data-[active=true]:text-white transition-colors group/link">
-                    <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover/link:bg-[ group-data-[active=true]/link:bg-[#c479ff] transition-colors group-hover/link:shadow-[0_0_15px_rgba group-data-[active=true]/link:shadow-[0_0_15px_rgba(196,121,255,0.4)]">
-                      <Globe className="w-4 h-4" />
-                    </div>
-                    <span>Website</span>
-                  </a>
-                  <a href="#" className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-zinc-400 hover:text-white data-[active=true]:text-white transition-colors group/link">
-                    <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover/link:bg-[ group-data-[active=true]/link:bg-[#0048ff] transition-colors group-hover/link:shadow-[0_0_15px_rgba group-data-[active=true]/link:shadow-[0_0_15px_rgba(0,72,255,0.4)]">
-                      <Linkedin className="w-4 h-4" />
-                    </div>
-                    <span>LinkedIn</span>
-                  </a>
-                  <a href="#" className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-zinc-400 hover:text-white data-[active=true]:text-white transition-colors group/link">
-                    <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover/link:bg-[ group-data-[active=true]/link:bg-[#FF2D8D] transition-colors group-hover/link:shadow-[0_0_15px_rgba group-data-[active=true]/link:shadow-[0_0_15px_rgba(255,45,141,0.4)]">
-                      <Instagram className="w-4 h-4" />
-                    </div>
-                    <span>Instagram</span>
-                  </a>
-                  <a href="mailto:hello@neyza.com" className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-zinc-400 hover:text-white data-[active=true]:text-white transition-colors group/link">
-                    <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover/link:bg-[ group-data-[active=true]/link:bg-[#00E5FF] group-hover/link:text-black group-data-[active=true]/link:text-black transition-colors group-hover/link:shadow-[0_0_15px_rgba group-data-[active=true]/link:shadow-[0_0_15px_rgba(0,229,255,0.4)]">
-                      <Mail className="w-4 h-4" />
-                    </div>
-                    <span>Email</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </motion.div>
 
                        </motion.article>
             )}
@@ -568,7 +512,7 @@ export default function BlogDetailPage() {
           >
             {/* Glass Card */}
             <div className="absolute inset-0 bg-gradient-to-b from-white/10 to-transparent opacity-0 group-hover:opacity-100 group-data-[active=true]:opacity-100 transition-opacity duration-700 rounded-[3rem] pointer-events-none" />
-            <div className="relative backdrop-blur-2xl bg-white/[0.02] border border-white/10 rounded-[3rem] p-12 sm:p-20 text-center overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+            <div className="relative backdrop-blur-2xl bg-white/[0.02] border border-white/10 rounded-[3rem] p-12 sm:p-20 text-center shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
               {/* Floating particles inside card */}
               <div className="absolute inset-0 overflow-hidden pointer-events-none rounded-[3rem]">
                  <div className="absolute top-10 left-10 w-32 h-32 bg-[#0048ff]/20 rounded-full blur-[40px]" />
@@ -599,14 +543,18 @@ export default function BlogDetailPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.4 }}
-                className="flex flex-col sm:flex-row items-center justify-center gap-6"
+                className="flex flex-col sm:flex-row items-center justify-center gap-6 w-full relative z-20"
               >
-                <motion.div whileTap={{ scale: 0.95 }} whileHover={{ scale: 1.05 }} className="w-full sm:w-auto"><a href="/#cta-section" className="w-full sm:w-auto px-8 py-4 bg-white text-black font-bold tracking-wide rounded-full hover:scale-105 data-[active=true]:scale-105 transition-transform duration-300 shadow-[0_0_20px_rgba(255,255,255,0.2)] shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_0_30px_rgba data-[active=true]:shadow-[0_0_30px_rgba(255,255,255,0.4)]">
-                  Book a Free Consultation
-                </a></motion.div>
-                <motion.div whileTap={{ scale: 0.95 }} whileHover={{ scale: 1.05 }} className="w-full sm:w-auto"><a href="/#services-section" className="w-full sm:w-auto px-8 py-4 bg-white/5 border border-white/10 text-white font-bold tracking-wide rounded-full hover:bg-white/10 data-[active=true]:bg-white/10 transition-colors duration-300">
-                  View Our Services
-                </a></motion.div>
+                <motion.div whileTap={{ scale: 0.95 }} whileHover={{ scale: 1.05 }} className="w-full sm:w-[280px]">
+                  <a href="/#cta-section" className="flex items-center justify-center w-full px-4 sm:px-8 py-4 bg-white text-black text-[15px] sm:text-base font-bold tracking-wide rounded-full transition-shadow duration-300 shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_0_30px_rgba(255,255,255,0.4)] whitespace-nowrap text-center">
+                    Book a Free Consultation
+                  </a>
+                </motion.div>
+                <motion.div whileTap={{ scale: 0.95 }} whileHover={{ scale: 1.05 }} className="w-full sm:w-[280px]">
+                  <a href="/#services-section" className="flex items-center justify-center w-full px-4 sm:px-8 py-4 bg-white/5 border border-white/10 text-white text-[15px] sm:text-base font-bold tracking-wide rounded-full transition-colors duration-300 hover:bg-white/10 whitespace-nowrap text-center">
+                    View Our Services
+                  </a>
+                </motion.div>
               </motion.div>
             </div>
           </motion.div>

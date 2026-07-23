@@ -248,10 +248,10 @@ export default function AboutSection() {
           {/* subtle ambient glow */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#0048ff]/5 via-[#9e3dff]/5 to-[#c479ff]/5 blur-3xl pointer-events-none" />
           
-          <div className="grid grid-cols-1 md:grid-cols-3 auto-rows-[280px] gap-4 sm:gap-6 relative">
+          <div className="grid grid-cols-1 md:grid-cols-3 auto-rows-auto md:auto-rows-[280px] gap-4 sm:gap-6 relative">
             
             {/* Box 1 (Top Left) - 150+ Projects (Marketplace Synergy) */}
-            <div className="md:col-span-2 md:row-span-1 relative group h-full">
+            <div className="md:col-span-2 md:row-span-1 relative group h-full min-h-[320px] md:min-h-0">
               <MagicCard color="#0048ff" className="p-8 sm:p-10 border border-white/10 bg-white/[0.02] shadow-2xl overflow-hidden flex flex-col justify-between">
                 <div className="flex flex-col relative z-20 w-full sm:w-[60%]">
                   <span className="text-[11px] sm:text-xs font-semibold text-zinc-400 uppercase tracking-[0.2em] mb-3">Creative Delivery</span>
@@ -264,7 +264,7 @@ export default function AboutSection() {
                 </div>
                 
                 {/* Globe Illustration */}
-                <div className="absolute right-[-20%] bottom-[-20%] sm:right-[-5%] sm:bottom-[-20%] opacity-80 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none z-10 scale-[0.6] sm:scale-[0.8] lg:scale-100 transform origin-bottom-right">
+                <div className="absolute right-[-10%] bottom-[-10%] sm:right-[-5%] sm:bottom-[-20%] opacity-80 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none z-10 scale-[0.6] sm:scale-[0.8] lg:scale-100 transform origin-bottom-right">
                   <div className="relative w-[350px] h-[350px]">
                     <div className="absolute inset-0 rounded-full border border-white/10 bg-gradient-to-br from-[#0048ff]/20 to-transparent backdrop-blur-sm"></div>
                     <Globe className="w-full h-full text-[#0048ff]/40 absolute inset-0" strokeWidth={0.5} />
@@ -281,7 +281,7 @@ export default function AboutSection() {
             </div>
 
             {/* Box 2 (Top Right) - 50+ Global Brands (Advance Analytics) */}
-            <div className="md:col-span-1 md:row-span-1 relative group h-full">
+            <div className="md:col-span-1 md:row-span-1 relative group h-full min-h-[280px] md:min-h-0">
               <MagicCard color="#c479ff" className="p-8 border border-white/10 bg-white/[0.02] shadow-2xl overflow-hidden flex flex-col justify-between">
                 <div className="relative z-20 flex justify-end mb-4">
                   {/* Bar Chart Illustration */}
@@ -301,7 +301,7 @@ export default function AboutSection() {
             </div>
 
             {/* Box 3 (Bottom Left) - 7+ Years (Integrated Management Tools) */}
-            <div className="md:col-span-1 md:row-span-1 relative group h-full">
+            <div className="md:col-span-1 md:row-span-1 relative group h-full min-h-[280px] md:min-h-0">
               <MagicCard color="#FF2D8D" className="p-8 border border-white/10 bg-white/[0.02] shadow-2xl overflow-hidden flex flex-col justify-between">
                 <div className="relative z-20 mb-4">
                   {/* Arrow Up Illustration */}
@@ -319,7 +319,7 @@ export default function AboutSection() {
             </div>
 
             {/* Box 4 (Bottom Right) - 98% Success (Quick Property Listings) */}
-            <div className="md:col-span-2 md:row-span-1 relative group h-full">
+            <div className="md:col-span-2 md:row-span-1 relative group h-full min-h-[320px] md:min-h-0">
               <MagicCard color="#00D9FF" className="p-8 sm:p-10 border border-white/10 bg-white/[0.02] shadow-2xl overflow-hidden flex flex-col sm:flex-row items-start sm:items-center justify-between relative">
                 <div className="flex flex-col relative z-20 w-full sm:w-[50%]">
                   <span className="text-[11px] sm:text-xs font-semibold text-zinc-400 uppercase tracking-[0.2em] mb-3">High Performance</span>
@@ -332,7 +332,7 @@ export default function AboutSection() {
                 </div>
                 
                 {/* Lightning Bolt Illustration */}
-                <div className="absolute right-0 bottom-[-20%] sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 opacity-80 group-hover:opacity-100 transition-opacity pointer-events-none z-10 scale-[0.6] sm:scale-[0.8] lg:scale-100 transform origin-bottom-right sm:origin-center">
+                <div className="absolute right-0 bottom-[-10%] sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 opacity-80 group-hover:opacity-100 transition-opacity pointer-events-none z-10 scale-[0.6] sm:scale-[0.8] lg:scale-100 transform origin-bottom-right sm:origin-center">
                   <div className="relative w-48 h-48 flex items-center justify-center">
                     {/* Glowing background blob */}
                     <div className="absolute inset-0 bg-[#00D9FF]/10 rounded-full blur-3xl"></div>

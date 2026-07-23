@@ -291,7 +291,7 @@ export default function ServicesSection() {
             </span>
 
             {/* Premium rounded gradient button */}
-            <a href="#cta-section" className="group mt-8 relative px-5 sm:px-8 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-[#0048ff] to-[#c479ff] text-white text-[13px] sm:text-[15px] font-bold flex justify-center items-center gap-2 sm:gap-2.5 overflow-hidden shadow-[0_10px_30px_rgba(158,61,255,0.3)] hover:shadow-[0_15px_40px_rgba(196,121,255,0.5)] data-[active=true]:shadow-[0_15px_40px_rgba(196,121,255,0.5)] hover:scale-[1.03] data-[active=true]:scale-[1.03] transition-all duration-300 w-[90vw] sm:w-auto max-w-[300px] sm:max-w-none">
+            <a href="#cta-section" className="group mt-8 relative px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-[#0048ff] to-[#c479ff] text-white text-[13px] sm:text-[15px] font-bold flex justify-center items-center gap-2 sm:gap-2.5 overflow-hidden shadow-[0_10px_30px_rgba(158,61,255,0.3)] hover:shadow-[0_15px_40px_rgba(196,121,255,0.5)] data-[active=true]:shadow-[0_15px_40px_rgba(196,121,255,0.5)] hover:scale-[1.03] data-[active=true]:scale-[1.03] transition-all duration-300 w-fit whitespace-nowrap mx-auto">
               <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 group-data-[active=true]:opacity-100 transition-opacity duration-300" />
               <span>Let's Build Your Brand</span>
               <ArrowUpRight className="w-4.5 h-4.5 group-hover:translate-x-1 group-data-[active=true]:translate-x-1 group-hover:-translate-y-1 group-data-[active=true]:-translate-y-1 transition-transform duration-200" />
