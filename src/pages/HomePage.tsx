@@ -94,7 +94,7 @@ export default function App() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.25 }}
-                className="mt-3 sm:mt-6 text-zinc-400 text-[15px] sm:text-[17px] leading-relaxed w-[548px] max-w-full font-normal"
+                className="mt-3 sm:mt-6 text-[#cdcdcd] text-[15px] sm:text-[17px] leading-relaxed w-[548px] max-w-full font-normal"
               >
                 From powerful branding to performance marketing, we help businesses stand out, connect deeply, and grow consistently.
               </motion.p>

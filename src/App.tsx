@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import React, { useEffect, Suspense } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
 import HomePage from './pages/HomePage';
@@ -33,6 +33,7 @@ export default function App() {
             <Route path="/blog/:slug" element={<BlogDetailPage />} />
             <Route path="/work/propify" element={<PropifyCaseStudyPage />} />
             <Route path="/work/:slug" element={<CaseStudyPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
       </Router>

@@ -1,2 +1,2 @@
 #!/bin/bash
-echo "Ready to reply"
+echo "Finished"
