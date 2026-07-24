@@ -63,10 +63,10 @@ export default function CaseStudyPage() {
           </motion.div>
 
           <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 lg:px-20 pb-16 lg:pb-24">
-            <Link to="/" className="inline-flex items-center gap-2 text-zinc-400 hover:text-white transition-colors mb-12">
+            <button onClick={() => navigate(-1)} className="inline-flex items-center gap-2 text-zinc-400 hover:text-white transition-colors mb-12 cursor-pointer focus:outline-none">
               <ArrowLeft className="w-4 h-4" />
               <span className="text-sm font-semibold tracking-widest uppercase">Back to Work</span>
-            </Link>
+            </button>
 
             <motion.div 
               initial={{ opacity: 0, y: 30 }}

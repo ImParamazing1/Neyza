@@ -137,7 +137,7 @@ export default function ProjectsSection() {
                 className="group relative shrink-0 snap-center w-full aspect-[4/5] sm:aspect-[3/4] rounded-3xl sm:rounded-[40px] bg-[#0A0A0A] overflow-hidden cursor-pointer shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
               >
                 <div className="absolute inset-0 w-full h-full overflow-hidden bg-[#111]">
-                  <img src={proj.image} alt={proj.title} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+                  <img src={(proj as any).coverImage || proj.image} alt={proj.title} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
                   <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/90 opacity-90" />
                   <div className="absolute inset-0 bg-black/20 mix-blend-overlay" />
                 </div>
@@ -163,15 +163,11 @@ export default function ProjectsSection() {
 
         {/* Desktop Framer Motion Gallery */}
         <div className="hidden md:block w-full relative">
-          {/* Edge Gradients for smooth fade out */}
-          <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-32 bg-gradient-to-r from-[#030303] to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-32 bg-gradient-to-l from-[#030303] to-transparent z-10 pointer-events-none" />
+          {/* Edge Blurs for smooth fade out */}
+          <div className="absolute left-0 top-0 bottom-0 w-24 sm:w-64 z-10 pointer-events-none backdrop-blur-[20px] bg-gradient-to-r from-[#030303]/90 to-transparent" style={{ maskImage: 'linear-gradient(to right, black 10%, transparent 90%)', WebkitMaskImage: 'linear-gradient(to right, black 10%, transparent 90%)' }} />
+          <div className="absolute right-0 top-0 bottom-0 w-24 sm:w-64 z-10 pointer-events-none backdrop-blur-[20px] bg-gradient-to-l from-[#030303]/90 to-transparent" style={{ maskImage: 'linear-gradient(to left, black 10%, transparent 90%)', WebkitMaskImage: 'linear-gradient(to left, black 10%, transparent 90%)' }} />
 
           <div ref={carouselRef} className="w-full relative overflow-hidden">
-          {/* Edge Gradients for smooth fade out */}
-          <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-32 bg-gradient-to-r from-[#030303] to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-32 bg-gradient-to-l from-[#030303] to-transparent z-10 pointer-events-none" />
-
           <motion.div 
             ref={trackRef}
             drag="x"
@@ -197,7 +193,7 @@ export default function ProjectsSection() {
                 {/* Image Background */}
                 <div className="absolute inset-0 w-full h-full overflow-hidden bg-[#111]">
                   <img
-                    src={proj.image}
+                    src={(proj as any).coverImage || proj.image}
                     alt={proj.title}
                     className="w-full h-full object-cover transition-transform duration-[2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-data-[active=true]:scale-110"
                     referrerPolicy="no-referrer"
