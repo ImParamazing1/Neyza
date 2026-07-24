@@ -208,6 +208,7 @@ export default function PresentationViewer({
               alt={`Slide ${currentIndex + 1}`}
               className="w-full h-full object-contain drop-shadow-[0_0_30px_rgba(0,0,0,0.8)] relative z-10"
               draggable={false}
+              referrerPolicy="no-referrer"
             />
           </motion.div>
         </AnimatePresence>
@@ -283,7 +284,7 @@ export default function PresentationViewer({
                   }`}
                   style={{ borderColor: currentIndex === idx ? accentColor : 'transparent' }}
                 >
-                  <img src={img} alt={`Thumb ${idx + 1}`} className="w-full h-full object-cover"   />
+                  <img src={img} alt={`Thumb ${idx + 1}`} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
                   <div className="absolute top-1 left-2 px-1.5 py-0.5 rounded bg-black/50 backdrop-blur-md text-[9px] font-mono text-white">
                     {idx + 1}
                   </div>

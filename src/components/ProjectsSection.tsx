@@ -137,7 +137,7 @@ export default function ProjectsSection() {
                 className="group relative shrink-0 snap-center w-full aspect-[4/5] sm:aspect-[3/4] rounded-3xl sm:rounded-[40px] bg-[#0A0A0A] overflow-hidden cursor-pointer shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
               >
                 <div className="absolute inset-0 w-full h-full overflow-hidden bg-[#111]">
-                  <img src={proj.image} alt={proj.title} className="w-full h-full object-cover"  />
+                  <img src={proj.image} alt={proj.title} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
                   <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/90 opacity-90" />
                   <div className="absolute inset-0 bg-black/20 mix-blend-overlay" />
                 </div>
@@ -200,8 +200,7 @@ export default function ProjectsSection() {
                     src={proj.image}
                     alt={proj.title}
                     className="w-full h-full object-cover transition-transform duration-[2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-data-[active=true]:scale-110"
-                    
-                    
+                    referrerPolicy="no-referrer"
                   />
                   {/* Premium Gradient Overlays */}
                   <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/90 opacity-90 transition-opacity duration-700 group-hover:opacity-70 group-data-[active=true]:opacity-70" />

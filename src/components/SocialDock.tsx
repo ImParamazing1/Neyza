@@ -1,6 +1,18 @@
 import React, { useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform, MotionValue } from 'motion/react';
-import { Instagram, Linkedin, Facebook, MessageCircle } from 'lucide-react';
+import { Camera, MessageCircle } from 'lucide-react';
+
+const LinkedinIcon = (props: any) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+  </svg>
+);
+
+const FacebookIcon = (props: any) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+    <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
+  </svg>
+);
 
 function DockIcon({
   mouseX,
@@ -62,7 +74,7 @@ export function SocialDock() {
       >
         {(scale) => (
           <motion.div style={{ scale }}>
-            <Instagram className="w-4.5 h-4.5" />
+            <Camera className="w-4.5 h-4.5" />
           </motion.div>
         )}
       </DockIcon>
@@ -75,7 +87,7 @@ export function SocialDock() {
       >
         {(scale) => (
           <motion.div style={{ scale }}>
-            <Linkedin className="w-4.5 h-4.5" />
+            <LinkedinIcon className="w-4.5 h-4.5" />
           </motion.div>
         )}
       </DockIcon>
@@ -88,7 +100,7 @@ export function SocialDock() {
       >
         {(scale) => (
           <motion.div style={{ scale }}>
-            <Facebook className="w-4.5 h-4.5" />
+            <FacebookIcon className="w-4.5 h-4.5" />
           </motion.div>
         )}
       </DockIcon>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { PenTool, Instagram, Target, Monitor, Video, Store, ArrowUpRight } from 'lucide-react';
+import { PenTool, Camera, Target, Monitor, Video, Store, ArrowUpRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { MobileHorizontalScroller } from './MobileHorizontalScroller';
 
@@ -26,10 +26,10 @@ export default function ServicesSection() {
       slug: "social-media-management",
       title: "Social Media Management",
       desc: "Premium content strategy, content creation, account management, and consistent brand growth across every platform.",
-      icon: Instagram,
+      icon: Camera,
       isFeatured: true,
-      color: "#c479ff", // Purple
-      glowColor: "rgba(196,121,255, 0.3)",
+      color: "#9e3dff", // Purple
+      glowColor: "rgba(158,61,255, 0.3)",
       borderColor: "border-transparent",
       tag: "ORGANIC GROWTH",
       features: ["Content Strategy", "Creative Post Design", "Community Management", "Reels & Video Content", "Analytics & Reporting"],
@@ -235,9 +235,9 @@ export default function ServicesSection() {
                   {/* === BACK FACE === */}
                   <div className={`absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-[28px] overflow-hidden p-8 sm:p-10 flex flex-col justify-between ${
                     svc.isFeatured 
-                      ? "bg-[#090915]/95 shadow-[0_30px_60px_rgba(0,0,0,0.85)] border border-[#c479ff]/40" 
+                      ? "bg-[#090915]/95 shadow-[0_30px_60px_rgba(0,0,0,0.85)] border" 
                       : "bg-[#090915]/95 shadow-[0_30px_60px_rgba(0,0,0,0.85)] border"
-                  }`} style={!svc.isFeatured ? { borderColor: 'rgba(255,255,255,0.15)' } : {}}>
+                  }`} style={{ borderColor: svc.isFeatured ? `${svc.color}66` : 'rgba(255,255,255,0.15)' }}>
                     {/* Back Background Details */}
                     <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.002)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.002)_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none opacity-45 rounded-[28px]" />
                     <div className="absolute top-0 left-8 right-8 h-[1px] opacity-100" style={{ background: `linear-gradient(90deg, transparent, ${svc.color}, transparent)` }} />

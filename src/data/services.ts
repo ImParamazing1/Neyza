@@ -1,4 +1,4 @@
-import { PenTool, Instagram, Target, Monitor, Video, Store, LucideIcon } from 'lucide-react';
+import { PenTool, Camera, Target, Monitor, Video, Store, LucideIcon } from 'lucide-react';
 
 
 export interface ServiceData {
@@ -75,7 +75,7 @@ export const servicesData: Record<string, ServiceData> = {
     heroTitle: 'Dominate Your Social Presence',
     description: 'Premium content strategy, content creation, account management, and consistent brand growth across every platform.',
     category: 'Marketing',
-    icon: Instagram,
+    icon: Camera,
     color: '#c479ff',
     heroImage: 'https://i.pinimg.com/736x/93/87/a5/9387a5a8052f50738ade23f4f9d266b7.jpg',
     overviewImage: 'https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?q=80&w=1200&auto=format&fit=crop',

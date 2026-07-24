@@ -1,8 +1,26 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useSpring, useTransform } from 'motion/react';
-import { ArrowLeft, ArrowRight, Share2, Twitter, Linkedin, Facebook, ChevronRight, Clock, Calendar, AlignLeft, ChevronDown, Instagram, Globe, Mail } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Share2, ChevronRight, Clock, Calendar, AlignLeft, ChevronDown, Globe, Mail } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
+
+const TwitterIcon = (props: any) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  </svg>
+);
+
+const LinkedinIcon = (props: any) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+  </svg>
+);
+
+const FacebookIcon = (props: any) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+    <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
+  </svg>
+);
 
 interface Heading {
   id: string;
@@ -404,9 +422,9 @@ export default function BlogDetailPage() {
             </div>
             <div className="flex items-center gap-4">
               {[
-                { Icon: Twitter, name: 'Twitter' },
-                { Icon: Linkedin, name: 'LinkedIn' },
-                { Icon: Facebook, name: 'Facebook' }
+                { Icon: TwitterIcon, name: 'Twitter' },
+                { Icon: LinkedinIcon, name: 'LinkedIn' },
+                { Icon: FacebookIcon, name: 'Facebook' }
               ].map(({ Icon, name }, idx) => (
                 <motion.button whileTap={{ scale: 0.95 }} key={idx} aria-label={`Share on ${name}`} className="w-12 h-12 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-zinc-400 hover:text-white data-[active=true]:text-white hover:bg-white/10 data-[active=true]:bg-white/10 transition-all hover:scale-110 data-[active=true]:scale-110">
                   <Icon className="w-5 h-5" />

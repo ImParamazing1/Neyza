@@ -12,6 +12,32 @@ import blymoSlide10 from '../assets/images/blymo_slide_10.jpg';
 
 export const projects = [
   {
+    id: "propify",
+    year: "2026",
+    services: ["UI Design", "UX Design", "Brand Identity", "Development"],
+    category: "SaaS Design",
+    name: "PROPIFY",
+    title: "Propify",
+    desc: "A handcrafted cinematic case study for a modern Real Estate SaaS platform, designed to maximize conversions.",
+    image: "https://images.unsplash.com/photo-1784912084015-3da140007fc4?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb",
+    overview: "Propify came to us with a vision to disrupt the legacy real estate CRM space. They needed a brand and platform that exuded trust while delivering a lightning-fast, conversion-optimized user experience.",
+    challenge: "Designing a robust platform that remains intuitive. We isolated core user flows to reduce friction and maximize conversion rates.",
+    solution: "We engineered a growth machine that instantly elevated their brand equity in a crowded SaaS market, featuring high-contrast UI and a seamless user journey.",
+    results: [
+      { label: "Website Sections", value: "18+" },
+      { label: "Conversion-First", value: "100%" },
+      { label: "Render Speed", value: "0.1s" }
+    ],
+    technologies: ["React", "Tailwind", "Framer Motion", "Next.js"],
+    clientFeedback: "The attention to detail in the UI is astounding. They didn't just design a website; they engineered a growth machine that instantly elevated our brand equity in a crowded SaaS market.",
+    accentColor: "#0048ff",
+    badgeBg: "rgba(0,72,255, 0.1)",
+    badgeText: "text-[#0048ff]",
+    gallery: [
+      "https://images.unsplash.com/photo-1784912084015-3da140007fc4?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb"
+    ]
+  },
+  {
     id: "blymo",
     year: "2024",
     services: ["Influencer Marketing", "PR", "Crisis Management"],
@@ -19,7 +45,7 @@ export const projects = [
     name: "BLYMO",
     title: "BLYMO",
     desc: "A premium deck design and showcase for a Web3 growth consultancy focused on unlocking massive growth opportunities in Asian markets.",
-    image: "https://lh3.googleusercontent.com/d/1pvfQ2qf8W_veoG52kRDIpYHM3jJJ2oii",
+    image: "https://images.unsplash.com/photo-1639762681485-074b7f4ecfc0?q=80&w=1600&auto=format&fit=crop",
     overview: "Blymo is a premier growth consultancy for Web3 businesses, founded by Sai Poorna and Harman Puri. Recognizing that Asia is a global hub for Web3 with 30% of the global blockchain developer base, Blymo helps businesses navigate diverse markets.",
     challenge: "Web3 businesses struggle to enter diverse and highly localized Asian markets. Blymo needed a world-class pitch deck that established their authority, deep network, and comprehensive services to global founders.",
     solution: "We designed a highly polished, professional pitch deck that highlights Blymo's unique value proposition. The presentation focuses on their extensive network, impressive track record, and core offerings in a cinematic format.",
@@ -34,16 +60,9 @@ export const projects = [
     badgeBg: "rgba(196,121,255, 0.1)",
     badgeText: "text-[#c479ff]",
     gallery: [
-      "https://lh3.googleusercontent.com/d/1EZDAMNWczH32OfqLfZJPe-OOEv_-9gzQ",
-      "https://lh3.googleusercontent.com/d/1W3ukZ9kquJGfG8mZxELC_rg0X4Xl-r_y",
-      "https://lh3.googleusercontent.com/d/1SQ_0u0blvs5mi9JlzKS_rUCuvfePCvRT",
-      "https://lh3.googleusercontent.com/d/1xjJfHaITNxygV6KBl3OumdzPJBqpiEqv",
-      "https://lh3.googleusercontent.com/d/1-6ZvOqiUJUMZJmu-_LcWilGbBwAzeOHs",
-      "https://lh3.googleusercontent.com/d/1lMhWv17CsIHlxJLQJzk7mPAd4ZUuwvFq",
-      "https://lh3.googleusercontent.com/d/1GJmEvgjFmGn_hzFe_Q3FM2CcbwQq0uEc",
-      "https://lh3.googleusercontent.com/d/1XnVAAUAr9HfgPrW88PUkWWWTuOcbOuj2",
-      "https://lh3.googleusercontent.com/d/12UQVk9idSNmtd2bDNXfYOzNQq7ARGfku",
-      "https://lh3.googleusercontent.com/d/1Z-gGnxMiqVVQmK1uegJnyI7FnNzBmm05"
+      "https://images.unsplash.com/photo-1639762681485-074b7f4ecfc0?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1642104704074-907c0698cbd9?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1644361566696-3d442b5b482a?q=80&w=1600&auto=format&fit=crop"
     ]
   },
   {
