@@ -1,2 +1,2 @@
 #!/bin/bash
-echo "Everything looks good."
+echo "Ready to reply"
