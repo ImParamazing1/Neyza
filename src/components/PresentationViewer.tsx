@@ -63,7 +63,7 @@ export default function PresentationViewer({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'ArrowRight') handleNext();
       if (e.key === 'ArrowLeft') handlePrev();
-      if (e.key === 'Escape' && isFullscreen) toggleFullscreen();
+      if (e.key === 'Escape' && isFullscreen) setIsFullscreen(false);
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
@@ -71,22 +71,8 @@ export default function PresentationViewer({
 
   // Fullscreen toggle
   const toggleFullscreen = () => {
-    if (!document.fullscreenElement) {
-      containerRef.current?.requestFullscreen().catch(err => {
-        console.error(`Error attempting to enable fullscreen: ${err.message}`);
-      });
-    } else {
-      document.exitFullscreen();
-    }
+    setIsFullscreen(!isFullscreen);
   };
-
-  useEffect(() => {
-    const handleFullscreenChange = () => {
-      setIsFullscreen(!!document.fullscreenElement);
-    };
-    document.addEventListener('fullscreenchange', handleFullscreenChange);
-    return () => document.removeEventListener('fullscreenchange', handleFullscreenChange);
-  }, []);
 
   const handleWheel = useCallback((e: WheelEvent) => {
     // Only handle horizontal scrolling to not break vertical page scroll
@@ -141,15 +127,22 @@ export default function PresentationViewer({
 
       {/* Top Header Bar */}
       <div className="absolute top-0 left-0 right-0 z-30 flex items-center justify-between p-4 md:p-6 bg-gradient-to-b from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 -translate-y-2 group-hover:translate-y-0">
-        <div className="flex flex-col">
-          <span className="text-[10px] md:text-xs font-mono font-bold tracking-[0.2em] uppercase text-white/50 mb-1">
-            {projectTitle} / {slideInfo.title}
-          </span>
-          <div className="flex items-center gap-2">
-            <div className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: accentColor, boxShadow: `0 0 10px ${accentColor}` }} />
-            <span className="text-white text-xs md:text-sm font-medium tracking-wide">
-              Slide {currentIndex + 1} of {images.length}
+        <div className="flex items-center gap-4 md:gap-6">
+          <div className="flex items-center gap-2 hidden sm:flex">
+            <div className="w-3 h-3 rounded-full bg-[#ff5f56]" />
+            <div className="w-3 h-3 rounded-full bg-[#ffbd2e]" />
+            <div className="w-3 h-3 rounded-full bg-[#27c93f]" />
+          </div>
+          <div className="flex flex-col sm:border-l border-white/10 sm:pl-6">
+            <span className="text-[10px] md:text-xs font-mono font-bold tracking-[0.2em] uppercase text-white/50 mb-1">
+              {projectTitle} / {slideInfo.title}
             </span>
+            <div className="flex items-center gap-2">
+              <div className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: accentColor, boxShadow: `0 0 10px ${accentColor}` }} />
+              <span className="text-white text-xs md:text-sm font-medium tracking-wide">
+                Slide {currentIndex + 1} of {images.length}
+              </span>
+            </div>
           </div>
         </div>
         

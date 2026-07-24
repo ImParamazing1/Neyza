@@ -192,10 +192,25 @@ export default function CaseStudyPage() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                className="relative rounded-[2.5rem] overflow-hidden aspect-[4/5] lg:aspect-video group shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
+                className="relative rounded-[2.5rem] overflow-hidden aspect-[4/5] lg:aspect-video group shadow-[0_20px_50px_rgba(0,0,0,0.5)] bg-black"
               >
-                <img src={project.gallery[0]} alt="Solution Preview" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[2s] ease-[cubic-bezier(0.16,1,0.3,1)]" referrerPolicy="no-referrer" />
-                <div className="absolute inset-0 bg-black/20 mix-blend-overlay group-hover:bg-transparent transition-colors duration-1000" />
+                {/* Browser Chrome */}
+                <div className="absolute top-0 left-0 right-0 h-10 bg-white/5 border-b border-white/10 backdrop-blur-xl flex items-center px-4 gap-2 z-20">
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
+                </div>
+                
+                <div className="relative w-full h-full pt-10 overflow-hidden">
+                  <img 
+                    src={project.gallery[0]} 
+                    alt="Solution Preview" 
+                    className="w-full object-cover object-top transition-transform duration-[10s] ease-linear group-hover:-translate-y-[20%]" 
+                    style={{ minHeight: '120%' }}
+                    referrerPolicy="no-referrer" 
+                  />
+                  <div className="absolute inset-0 bg-black/20 mix-blend-overlay group-hover:bg-transparent transition-colors duration-1000 z-10 pointer-events-none" />
+                </div>
               </motion.div>
             </div>
 

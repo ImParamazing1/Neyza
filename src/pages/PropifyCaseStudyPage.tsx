@@ -7,7 +7,7 @@ import Header from '../components/Header';
 import FooterSection from '../components/FooterSection';
 import CursorGlow from '../components/CursorGlow';
 
-const PROPIFY_IMG = "https://images.unsplash.com/photo-1784912084015-3da140007fc4?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb";
+const PROPIFY_IMG = "https://i.ibb.co/prMFr8Xr/Propify-Cover.png";
 
 // A utility component for cropping the long image
 const CroppedImage = ({ 

@@ -19,7 +19,7 @@ export const projects = [
     name: "PROPIFY",
     title: "Propify",
     desc: "A handcrafted cinematic case study for a modern Real Estate SaaS platform, designed to maximize conversions.",
-    image: "https://images.unsplash.com/photo-1784912084015-3da140007fc4?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb",
+    image: "https://i.ibb.co/prMFr8Xr/Propify-Cover.png",
     overview: "Propify came to us with a vision to disrupt the legacy real estate CRM space. They needed a brand and platform that exuded trust while delivering a lightning-fast, conversion-optimized user experience.",
     challenge: "Designing a robust platform that remains intuitive. We isolated core user flows to reduce friction and maximize conversion rates.",
     solution: "We engineered a growth machine that instantly elevated their brand equity in a crowded SaaS market, featuring high-contrast UI and a seamless user journey.",
@@ -45,7 +45,7 @@ export const projects = [
     name: "BLYMO",
     title: "BLYMO",
     desc: "A premium deck design and showcase for a Web3 growth consultancy focused on unlocking massive growth opportunities in Asian markets.",
-    image: "https://images.unsplash.com/photo-1639762681485-074b7f4ecfc0?q=80&w=1600&auto=format&fit=crop",
+    image: "https://i.ibb.co/YBcpwSBq/Blymo-Cover.png",
     overview: "Blymo is a premier growth consultancy for Web3 businesses, founded by Sai Poorna and Harman Puri. Recognizing that Asia is a global hub for Web3 with 30% of the global blockchain developer base, Blymo helps businesses navigate diverse markets.",
     challenge: "Web3 businesses struggle to enter diverse and highly localized Asian markets. Blymo needed a world-class pitch deck that established their authority, deep network, and comprehensive services to global founders.",
     solution: "We designed a highly polished, professional pitch deck that highlights Blymo's unique value proposition. The presentation focuses on their extensive network, impressive track record, and core offerings in a cinematic format.",
@@ -60,9 +60,17 @@ export const projects = [
     badgeBg: "rgba(196,121,255, 0.1)",
     badgeText: "text-[#c479ff]",
     gallery: [
-      "https://images.unsplash.com/photo-1639762681485-074b7f4ecfc0?q=80&w=1600&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1642104704074-907c0698cbd9?q=80&w=1600&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1644361566696-3d442b5b482a?q=80&w=1600&auto=format&fit=crop"
+      "https://i.ibb.co/YBcpwSBq/Blymo-Cover.png",
+      "https://i.ibb.co/VPfnp2j/Demo-1.jpg",
+      "https://i.ibb.co/S46f4pzy/Demo-2.jpg",
+      "https://i.ibb.co/d4pF0VQT/Demo-3.jpg",
+      "https://i.ibb.co/TB75h4tj/Demo-4.jpg",
+      "https://i.ibb.co/NnJT6Wts/Demo-5.jpg",
+      "https://i.ibb.co/PsJ39bvT/Demo-6.jpg",
+      "https://i.ibb.co/Df6wJ5rL/Demo-7.jpg",
+      "https://i.ibb.co/sJ6vqmP9/Demo-8.jpg",
+      "https://i.ibb.co/fdLQZq8B/Demo-9.jpg",
+      "https://i.ibb.co/j9jxC1FK/Demo-10.jpg"
     ]
   },
   {
