@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Mail, Phone, MapPin, Clock, Linkedin, Instagram, Facebook, MessageCircle, ArrowUpRight } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, Globe, Camera, Users, MessageCircle, ArrowUpRight } from 'lucide-react';
 import { SocialDock } from './SocialDock';
 import LineSidebar from './LineSidebar';
 

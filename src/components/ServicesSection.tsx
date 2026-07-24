@@ -173,101 +173,109 @@ export default function ServicesSection() {
                 className="group relative h-[380px] w-full [perspective:1500px] cursor-pointer"
                 style={{ '--hover-color': svc.color } as React.CSSProperties}
               >
-                <motion.div 
-                  className="w-full h-full relative transition-all duration-[800ms] [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] ease-[cubic-bezier(0.175,0.885,0.32,1.1)]"
+                
+                <div 
+                  className="w-full h-full relative rounded-[32px] flex flex-col p-8 sm:p-10 transition-all duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:shadow-[0_20px_80px_-20px_rgba(var(--hover-color-rgb),0.3)]"
+                  onMouseMove={(e) => {
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    e.currentTarget.style.setProperty('--mouse-x', `${x}px`);
+                    e.currentTarget.style.setProperty('--mouse-y', `${y}px`);
+                  }}
                 >
-                  {/* === FRONT FACE === */}
-                  <div className={`absolute inset-0 [backface-visibility:hidden] rounded-[28px] overflow-hidden p-8 sm:p-10 flex flex-col justify-between ${
-                    svc.isFeatured 
-                      ? "bg-gradient-to-br from-[#4F46E5] via-[#9e3dff] to-[#c479ff] shadow-[0_30px_60px_rgba(158,61,255,0.35),inset_0_1px_1px_rgba(255,255,255,0.2)] border border-white/20" 
-                      : "bg-[#07070F]/80 backdrop-blur-xl border border-white/[0.06]"
-                  }`}>
-                    {/* Front Background Details */}
-                    {svc.isFeatured ? (
-                      <>
-                        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:16px_16px] opacity-40 pointer-events-none rounded-[28px]" />
-                        <div className="absolute -top-12 -right-12 w-40 h-40 bg-white/25 rounded-full blur-3xl pointer-events-none" />
-                      </>
-                    ) : (
-                      <>
-                        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.002)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.002)_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none opacity-45 rounded-[28px]" />
-                        <div className="absolute -bottom-24 -right-24 w-52 h-52 rounded-full blur-3xl pointer-events-none opacity-20" style={{ backgroundColor: svc.color }} />
-                      </>
-                    )}
+                  {/* Mouse-following Gradient Border Layer */}
+                  <div className="absolute inset-0 rounded-[32px] overflow-hidden pointer-events-none">
+                    {/* Glow effect tracking mouse */}
+                    <div 
+                      className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                      style={{ 
+                        background: `radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), ${svc.color}, transparent 40%)`
+                      }}
+                    />
+                    {/* Subtle static border */}
+                    <div className="absolute inset-0 rounded-[32px] border" style={{ borderColor: 'rgba(255,255,255,0.1)' }} />
+                  </div>
+                  
+                  {/* Inner Card Background (acts as a mask to create the border glow) */}
+                  <div 
+                    className="absolute inset-[1.5px] rounded-[30.5px] pointer-events-none transition-colors duration-700" 
+                    style={{ backgroundColor: svc.isFeatured ? '#090915' : '#07070F' }} 
+                  />
 
-                    {/* Front Header */}
-                    <div className="flex justify-between items-start relative z-10">
-                      <div className="flex items-center gap-3">
-                        {svc.isFeatured ? (
-                          <div className="w-13 h-13 rounded-2xl bg-white/15 backdrop-blur-md flex items-center justify-center text-white border border-white/25 shadow-[0_10px_20px_rgba(255,255,255,0.08)] relative overflow-hidden group/icon">
-                            <motion.div className="absolute inset-1 rounded-[12px] border border-dashed border-white/30 pointer-events-none" animate={{ rotate: 360 }} transition={{ duration: 12, repeat: Infinity, ease: "linear" }} />
-                            <Icon className="w-5.5 h-5.5 relative z-10 text-white" />
-                          </div>
-                        ) : (
-                          <div className="w-13 h-13 rounded-2xl bg-white/[0.01] border border-white/[0.06] flex items-center justify-center text-zinc-400 relative overflow-hidden" style={{ boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.03)' }}>
-                            <Icon className="w-5.5 h-5.5 relative z-10 text-zinc-400" />
-                          </div>
-                        )}
-                        <div className="flex flex-col">
-                          <span className={`text-[9px] font-mono font-extrabold tracking-widest ${svc.isFeatured ? 'text-white/60' : 'text-zinc-500'}`}>{svc.isFeatured ? 'POPULAR' : 'SERVICE'}</span>
-                          <span className={`text-[10px] font-bold tracking-wide ${svc.isFeatured ? 'text-white' : 'text-zinc-400'}`}>{svc.tag}</span>
-                        </div>
+                  {/* Inner Content Wrapper */}
+                  <div className="absolute inset-[1.5px] rounded-[30.5px] overflow-hidden pointer-events-none">
+                    {/* Subtle Grid Background */}
+                    <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:24px_24px] opacity-30" />
+                    
+                    {/* Mouse-following Radial Gradient Hover Glow inside the card */}
+                    <div 
+                      className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 mix-blend-screen"
+                      style={{ background: `radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), ${svc.color}15, transparent 40%)` }} 
+                    />
+                    
+                    {/* Premium Matte Edge Glow on hover */}
+                    <div 
+                      className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 mix-blend-screen"
+                      style={{ 
+                        boxShadow: `inset 0 0 40px -10px ${svc.color}60, inset 0 0 10px -2px ${svc.color}80`,
+                      }}
+                    />
+                  </div>
+
+                  {/* Top Header Row */}
+                  <div className="flex justify-between items-start relative z-10 mb-auto">
+                    <div className="flex items-center gap-4">
+                      {/* Icon Container with subtle scale on hover */}
+                      <div className="w-14 h-14 rounded-[18px] flex items-center justify-center relative overflow-hidden transition-transform duration-500 group-hover:scale-105 bg-white/[0.02] border border-white/[0.05]">
+                        <Icon className="w-6 h-6 relative z-10 text-zinc-400 group-hover:text-white transition-colors duration-500" />
                       </div>
-                      <div className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center text-zinc-400">
-                        <ArrowUpRight className="w-4 h-4 opacity-50" />
+                      
+                      <div className="flex flex-col">
+                        <span className={`text-[9px] font-mono font-extrabold tracking-widest ${svc.isFeatured ? 'text-white/60' : 'text-zinc-500'}`}>
+                          {svc.isFeatured ? 'POPULAR' : 'SERVICE'}
+                        </span>
+                        <span className="text-[11px] font-bold tracking-wide text-zinc-300">
+                          {svc.tag}
+                        </span>
                       </div>
                     </div>
-
-                    {/* Front Title */}
-                    <div className="relative z-10 mt-auto">
-                      <div className={`text-[12px] font-mono font-bold tracking-widest mb-1.5 ${svc.isFeatured ? 'text-white/50' : 'text-white/25'}`} style={!svc.isFeatured ? { color: 'rgba(255,255,255,0.25)' } : {}}>
-                        {svc.num} // SERVICE
-                      </div>
-                      <h3 className={`text-[25px] sm:text-[27px] font-black font-display tracking-tight text-white leading-tight`}>
-                        {svc.title}
-                      </h3>
-                      <p className={`mt-3.5 text-sm sm:text-[14.5px] leading-relaxed font-normal line-clamp-3 ${svc.isFeatured ? 'text-white/90' : 'text-[#A7A7B5]'}`}>
-                        {svc.desc}
-                      </p>
+                    
+                    {/* Animated Arrow Button */}
+                    <div className="w-11 h-11 rounded-full border border-white/10 bg-white/[0.02] flex items-center justify-center text-zinc-400 transition-all duration-500 group-hover:bg-white group-hover:text-black group-hover:rotate-45 group-hover:shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+                      <ArrowUpRight className="w-4.5 h-4.5 transition-transform duration-500 group-hover:translate-x-[1px] group-hover:-translate-y-[1px]" />
                     </div>
                   </div>
 
-                  {/* === BACK FACE === */}
-                  <div className={`absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-[28px] overflow-hidden p-8 sm:p-10 flex flex-col justify-between ${
-                    svc.isFeatured 
-                      ? "bg-[#090915]/95 shadow-[0_30px_60px_rgba(0,0,0,0.85)] border" 
-                      : "bg-[#090915]/95 shadow-[0_30px_60px_rgba(0,0,0,0.85)] border"
-                  }`} style={{ borderColor: svc.isFeatured ? `${svc.color}66` : 'rgba(255,255,255,0.15)' }}>
-                    {/* Back Background Details */}
-                    <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.002)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.002)_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none opacity-45 rounded-[28px]" />
-                    <div className="absolute top-0 left-8 right-8 h-[1px] opacity-100" style={{ background: `linear-gradient(90deg, transparent, ${svc.color}, transparent)` }} />
-                    <div className="absolute -bottom-24 -right-24 w-52 h-52 rounded-full blur-3xl pointer-events-none opacity-60 scale-125" style={{ backgroundColor: svc.color }} />
-
-                    {/* Back Description */}
-                    <div className="relative z-10 h-full flex flex-col justify-start pt-2">
-                      <h3 className="text-[20px] font-bold font-display tracking-tight text-[var(--hover-color)] leading-tight mb-4">
-                        What's Included
-                      </h3>
-                      <ul className="space-y-3">
-                        {svc.features?.map((feature, i) => (
-                          <li key={i} className="flex items-start gap-2.5 text-zinc-200 text-[13px] sm:text-[13.5px] leading-snug">
-                            <span className="text-[var(--hover-color)] mt-[2px] opacity-80 text-[10px]">✦</span>
-                            <span>{feature}</span>
-                          </li>
-                        ))}
-                      </ul>
+                  
+                  {/* Content (Title & Desc) */}
+                  <div className="relative z-10 mt-auto transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-0 group-hover:blur-md group-hover:-translate-y-4">
+                    <div className="text-[11px] font-mono font-bold tracking-widest mb-3 text-white/30 transition-colors duration-500">
+                      {svc.num} // SERVICE
                     </div>
-
-                    {/* Call to action button */}
-                    <div className="relative z-10 flex justify-between items-center mt-auto">
-                      <span className="text-[11px] font-bold tracking-widest uppercase text-white/50">Explore Service</span>
-                      <div className="w-12 h-12 rounded-full bg-white text-black flex items-center justify-center rotate-45 shadow-[0_0_20px_rgba(255,255,255,0.3)]">
-                        <ArrowUpRight className="w-4.5 h-4.5" />
-                      </div>
-                    </div>
+                    <h3 className="text-[26px] sm:text-[28px] font-black font-display tracking-tight text-white leading-tight mb-3 transition-colors duration-500">
+                      {svc.title}
+                    </h3>
+                    <p className="text-[#A7A7B5] text-[14px] leading-relaxed font-normal line-clamp-2 transition-colors duration-500">
+                      {svc.desc}
+                    </p>
                   </div>
 
-                </motion.div>
+                  {/* Hidden Features List that reveals on hover */}
+                  <div className="absolute top-[100px] left-8 right-8 sm:left-10 sm:right-10 bottom-8 sm:bottom-10 z-10 opacity-0 translate-y-8 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-none group-hover:pointer-events-auto flex flex-col justify-end">
+                    <div className="text-[14px] font-bold font-display tracking-widest mb-4 text-white/90 uppercase">
+                      What's Included
+                    </div>
+                    <ul className="space-y-3">
+                      {svc.features?.map((feature, i) => (
+                        <li key={i} className="flex items-start gap-3 text-zinc-200 text-[14px] leading-snug">
+                          <span className="opacity-100 text-[12px] mt-0.5 shadow-sm" style={{ color: svc.color, textShadow: `0 0 10px ${svc.color}` }}>✦</span>
+                          <span className="">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+</div>
               </motion.div>
             );
           })}

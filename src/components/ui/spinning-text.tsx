@@ -3,7 +3,9 @@ import { motion, Transition, Variants } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
-interface SpinningTextProps extends ComponentPropsWithoutRef<"div"> {
+interface SpinningTextProps extends Omit<ComponentPropsWithoutRef<"div">, "children"> {
+  className?: string;
+  style?: React.CSSProperties;
   children: string | string[]
   duration?: number
   reverse?: boolean

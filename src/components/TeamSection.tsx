@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { MobileHorizontalScroller } from './MobileHorizontalScroller';
-import { ChevronLeft, ChevronRight, Linkedin, Instagram, Twitter, Users, Award, Rocket, Heart } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Globe, Camera, MessageSquare, Users, Award, Rocket, Heart } from 'lucide-react';
 
 import snehaPortrait from '../assets/images/sneha_sharma_portrait_1782673477953.jpg';
 import manishPortrait from '../assets/images/manish_dubey_portrait_1782673444173.jpg';
@@ -283,23 +283,23 @@ export default function TeamSection() {
                           rel="noreferrer"
                           className="w-9 h-9 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-zinc-300 hover:text-[#c479ff] data-[active=true]:text-[#c479ff] hover:border-[#c479ff] data-[active=true]:border-[#c479ff]/50 hover:bg-[#c479ff] data-[active=true]:bg-[#c479ff]/10 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
                         >
-                          <Linkedin className="w-4 h-4" />
+                          <Globe className="w-4 h-4" />
                         </a>
                         <a 
-                          href={member.instagram} aria-label={`${member.name} on Instagram`}
+                          href={member.instagram} aria-label={`${member.name} on Camera`}
                           target="_blank"
                           rel="noreferrer"
                           className="w-9 h-9 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-zinc-300 hover:text-[#c479ff] data-[active=true]:text-[#c479ff] hover:border-[#c479ff] data-[active=true]:border-[#c479ff]/50 hover:bg-[#c479ff] data-[active=true]:bg-[#c479ff]/10 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
                         >
-                          <Instagram className="w-4 h-4" />
+                          <Camera className="w-4 h-4" />
                         </a>
                         <a 
-                          href={member.twitter} aria-label={`${member.name} on Twitter`}
+                          href={member.twitter} aria-label={`${member.name} on MessageSquare`}
                           target="_blank"
                           rel="noreferrer"
                           className="w-9 h-9 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center text-zinc-300 hover:text-[#c479ff] data-[active=true]:text-[#c479ff] hover:border-[#c479ff] data-[active=true]:border-[#c479ff]/50 hover:bg-[#c479ff] data-[active=true]:bg-[#c479ff]/10 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
                         >
-                          <Twitter className="w-4 h-4" />
+                          <MessageSquare className="w-4 h-4" />
                         </a>
                       </div>
                     )}
