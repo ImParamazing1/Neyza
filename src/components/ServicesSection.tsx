@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { PenTool, Camera, Target, Monitor, Video, Store, ArrowUpRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { MobileHorizontalScroller } from './MobileHorizontalScroller';
+import LineSidebar from './LineSidebar';
 
 export default function ServicesSection() {
   const navigate = useNavigate();
@@ -175,7 +176,7 @@ export default function ServicesSection() {
               >
                 
                 <div 
-                  className="w-full h-full relative rounded-[32px] flex flex-col p-8 sm:p-10 transition-all duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:shadow-[0_20px_80px_-20px_rgba(var(--hover-color-rgb),0.3)]"
+                  className="w-full h-full relative rounded-[28px] flex flex-col p-8 sm:p-10 transition-all duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2 bg-white/[0.01] backdrop-blur-2xl"
                   onMouseMove={(e) => {
                     const rect = e.currentTarget.getBoundingClientRect();
                     const x = e.clientX - rect.left;
@@ -183,48 +184,49 @@ export default function ServicesSection() {
                     e.currentTarget.style.setProperty('--mouse-x', `${x}px`);
                     e.currentTarget.style.setProperty('--mouse-y', `${y}px`);
                   }}
+                  style={{
+                    backgroundColor: svc.isFeatured ? 'rgba(12, 12, 18, 0.4)' : 'rgba(8, 8, 12, 0.3)'
+                  }}
                 >
-                  {/* Mouse-following Gradient Border Layer */}
-                  <div className="absolute inset-0 rounded-[32px] overflow-hidden pointer-events-none">
-                    {/* Glow effect tracking mouse */}
-                    <div 
-                      className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                      style={{ 
-                        background: `radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), ${svc.color}, transparent 40%)`
-                      }}
-                    />
-                    {/* Subtle static border */}
-                    <div className="absolute inset-0 rounded-[32px] border" style={{ borderColor: 'rgba(255,255,255,0.1)' }} />
-                  </div>
-                  
-                  {/* Inner Card Background (acts as a mask to create the border glow) */}
+                  {/* Outer Hover Shadow */}
                   <div 
-                    className="absolute inset-[1.5px] rounded-[30.5px] pointer-events-none transition-colors duration-700" 
-                    style={{ backgroundColor: svc.isFeatured ? '#090915' : '#07070F' }} 
+                    className="absolute inset-0 rounded-[28px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none -z-10"
+                    style={{ boxShadow: `0 30px 100px -30px ${svc.color}50` }}
                   />
 
+                  {/* 1px Inner Gradient Border via Mask-Image Trick */}
+                  <div 
+                    className="absolute inset-0 rounded-[28px] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700 p-[1px]"
+                    style={{
+                      background: `radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), ${svc.color}ff, transparent 40%)`,
+                      WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+                      WebkitMaskComposite: 'xor',
+                      maskComposite: 'exclude'
+                    }}
+                  />
+                  
+                  {/* Subtle Static Border */}
+                  <div className="absolute inset-0 rounded-[28px] pointer-events-none border border-white/[0.06] transition-colors duration-500 group-hover:border-transparent" />
+
                   {/* Inner Content Wrapper */}
-                  <div className="absolute inset-[1.5px] rounded-[30.5px] overflow-hidden pointer-events-none">
+                  <div className="absolute inset-0 rounded-[28px] overflow-hidden pointer-events-none">
                     {/* Subtle Grid Background */}
-                    <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:24px_24px] opacity-30" />
+                    <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:32px_32px] opacity-20" />
                     
-                    {/* Static Bottom-Right Glow (visible before hover) */}
+                    {/* Subtle noise overlay */}
+                    <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.02] mix-blend-overlay" />
+                    
+                    {/* Premium Ambient Background Glow (Always present but intensifies slightly on hover) */}
                     <div 
-                      className="absolute -bottom-20 -right-20 w-64 h-64 opacity-20 group-hover:opacity-0 transition-opacity duration-500 blur-3xl rounded-full"
+                      className="absolute -bottom-20 -right-20 w-80 h-80 opacity-30 group-hover:opacity-[0.45] transition-opacity duration-700 blur-[100px] rounded-full"
                       style={{ backgroundColor: svc.color }}
                     />
                     
-                    {/* Mouse-following Radial Gradient Hover Glow inside the card */}
+                    {/* Inner Hover Radial Glow (Restored with subtle intensity) */}
                     <div 
-                      className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 mix-blend-screen"
-                      style={{ background: `radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), ${svc.color}15, transparent 40%)` }} 
-                    />
-                    
-                    {/* Premium Matte Edge Glow on hover */}
-                    <div 
-                      className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 mix-blend-screen"
+                      className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 mix-blend-screen"
                       style={{ 
-                        boxShadow: `inset 0 0 40px -10px ${svc.color}60, inset 0 0 10px -2px ${svc.color}80`,
+                        background: `radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), ${svc.color}25, transparent 45%)`
                       }}
                     />
                   </div>
@@ -232,54 +234,59 @@ export default function ServicesSection() {
                   {/* Top Header Row */}
                   <div className="flex justify-between items-start relative z-10 mb-auto">
                     <div className="flex items-center gap-4">
-                      {/* Icon Container with subtle scale on hover */}
-                      <div className="w-14 h-14 rounded-[18px] flex items-center justify-center relative overflow-hidden transition-transform duration-500 group-hover:scale-105 bg-white/[0.02] border border-white/[0.05]">
-                        <Icon className="w-6 h-6 relative z-10 text-zinc-400 group-hover:text-white transition-colors duration-500" />
+                      {/* Icon Container */}
+                      <div className="w-12 h-12 rounded-[14px] flex items-center justify-center relative overflow-hidden transition-all duration-500 group-hover:scale-105 bg-white/[0.02] border border-white/[0.04]">
+                        <Icon className="w-5 h-5 relative z-10 text-zinc-400 group-hover:text-white transition-colors duration-500" />
                       </div>
                       
                       <div className="flex flex-col">
-                        <span className={`text-[9px] font-mono font-extrabold tracking-widest ${svc.isFeatured ? 'text-white/60' : 'text-zinc-500'}`}>
+                        <span className={`text-[9px] font-mono font-extrabold tracking-[0.2em] uppercase ${svc.isFeatured ? 'text-white/60' : 'text-zinc-600'}`}>
                           {svc.isFeatured ? 'POPULAR' : 'SERVICE'}
                         </span>
-                        <span className="text-[11px] font-bold tracking-wide text-zinc-300">
+                        <span className="text-[11px] font-bold tracking-[0.05em] text-zinc-300 uppercase mt-0.5">
                           {svc.tag}
                         </span>
                       </div>
                     </div>
                     
                     {/* Animated Arrow Button */}
-                    <div className="w-11 h-11 rounded-full border border-white/10 bg-white/[0.02] flex items-center justify-center text-zinc-400 transition-all duration-500 group-hover:bg-white group-hover:text-black group-hover:rotate-45 group-hover:shadow-[0_0_20px_rgba(255,255,255,0.2)]">
-                      <ArrowUpRight className="w-4.5 h-4.5 transition-transform duration-500 group-hover:translate-x-[1px] group-hover:-translate-y-[1px]" />
+                    <div className="w-10 h-10 rounded-full border border-white/5 bg-white/[0.01] flex items-center justify-center text-zinc-500 transition-all duration-500 group-hover:bg-white group-hover:text-black group-hover:rotate-45 group-hover:shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+                      <ArrowUpRight className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-[1px] group-hover:-translate-y-[1px]" />
                     </div>
                   </div>
-
                   
                   {/* Content (Title & Desc) */}
-                  <div className="relative z-10 mt-auto transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-0 group-hover:blur-md group-hover:-translate-y-4">
-                    <div className="text-[11px] font-mono font-bold tracking-widest mb-3 text-white/30 transition-colors duration-500">
-                      {svc.num} // SERVICE
+                  <div className="relative z-10 mt-auto transition-all duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-0 group-hover:blur-md group-hover:-translate-y-4">
+                    <div className="text-[10px] font-mono font-bold tracking-[0.15em] mb-4 text-white/30 transition-colors duration-500">
+                      {svc.num} <span className="mx-2 opacity-40">//</span> SERVICE
                     </div>
-                    <h3 className="text-[26px] sm:text-[28px] font-black font-display tracking-tight text-white leading-tight mb-3 transition-colors duration-500">
+                    <h3 className="text-[24px] sm:text-[28px] font-bold font-display tracking-tight text-white leading-[1.1] mb-3 transition-colors duration-500">
                       {svc.title}
                     </h3>
-                    <p className="text-[#A7A7B5] text-[14px] leading-relaxed font-normal line-clamp-2 transition-colors duration-500">
+                    <p className="text-[#888896] text-[14px] leading-[1.6] font-normal line-clamp-2 transition-colors duration-500">
                       {svc.desc}
                     </p>
                   </div>
-
+                  
                   {/* Hidden Features List that reveals on hover */}
                   <div className="absolute top-[100px] left-8 right-8 sm:left-10 sm:right-10 bottom-8 sm:bottom-10 z-10 opacity-0 translate-y-8 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-none group-hover:pointer-events-auto flex flex-col justify-end">
                     <div className="text-[14px] font-bold font-display tracking-widest mb-4 text-white/90 uppercase">
                       What's Included
                     </div>
-                    <ul className="space-y-3">
-                      {svc.features?.map((feature, i) => (
-                        <li key={i} className="flex items-start gap-3 text-zinc-200 text-[14px] leading-snug">
-                          <span className="opacity-100 text-[12px] mt-0.5 shadow-sm" style={{ color: svc.color, textShadow: `0 0 10px ${svc.color}` }}>✦</span>
-                          <span className="">{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    <div className="pointer-events-auto">
+                      <LineSidebar 
+                        items={svc.features}
+                        accentColor={svc.color}
+                        textColor="#d4d4d8"
+                        showIndex={false}
+                        markerLength={20}
+                        markerGap={12}
+                        maxShift={8}
+                        itemGap={12}
+                        fontSize={0.875}
+                        className="!m-0"
+                      />
+                    </div>
                   </div>
 </div>
               </motion.div>

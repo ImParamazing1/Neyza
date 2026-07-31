@@ -30,14 +30,18 @@ export default function ServicePage() {
   return (
     <div className="relative min-h-screen bg-black text-white flex flex-col font-sans overflow-x-hidden">
       <Helmet>
-        <title>{service.seo.title} | Neyza Studio</title>
+        <title>{service.seo.title} | NEYZA</title>
         <meta name="description" content={service.seo.description} />
-        <meta property="og:title" content={`${service.seo.title} | Neyza Studio`} />
+        <meta property="og:title" content={`${service.seo.title} | NEYZA`} />
         <meta property="og:description" content={service.seo.description} />
         <meta property="og:type" content="article" />
+        <meta property="og:url" content={`https://neyza.com/services/${slug}`} />
+        <meta property="og:image" content={service.heroImage} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={`${service.seo.title} | Neyza Studio`} />
+        <meta name="twitter:title" content={`${service.seo.title} | NEYZA`} />
         <meta name="twitter:description" content={service.seo.description} />
+        <meta name="twitter:image" content={service.heroImage} />
+        <link rel="canonical" href={`https://neyza.com/services/${slug}`} />
       </Helmet>
 
       <BackgroundGlows />
