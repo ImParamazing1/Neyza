@@ -72,15 +72,9 @@ export default function FooterSection() {
           <div className="lg:col-span-4 flex flex-col items-start text-left">
             {/* Brand Logo Wrapper */}
             <div className="flex items-center gap-4 group/logo cursor-pointer select-none mb-6">
-              <img
-                src="https://lh3.googleusercontent.com/d/1sqYV5xz-wdWNkiiCjMrRAnTV8ldl5ocT"
-                alt="NEYZA Logo Glyph"
-                className="w-18 h-18 object-contain pointer-events-none"
-                referrerPolicy="no-referrer"
-              />
               <div className="flex flex-col">
-                <span className="text-xl font-bold font-display tracking-widest text-white leading-none">
-                  NEYZA
+                <span className="text-[26px] font-semibold tracking-tight text-white leading-none" style={{ fontFamily: '"SF Pro Display", "SF Pro", -apple-system, BlinkMacSystemFont, sans-serif' }}>
+                  neyza<span className="text-[#0048ff]">.</span>
                 </span>
                 <span className="text-[10px] font-bold text-[#c479ff] tracking-[0.15em] uppercase mt-1">
                   Creative Growth Agency
@@ -210,7 +204,7 @@ export default function FooterSection() {
 
           {/* Left copyright info */}
           <span className="text-xs text-[#A7A7A7] font-normal text-center md:text-left">
-            © 2026 <span className="font-extrabold text-white">NEYZA</span> Creative Growth Agency. All Rights Reserved.
+            © 2026 <span className="font-extrabold text-white">neyza.</span> Creative Growth Agency. All Rights Reserved.
           </span>
 
           {/* Centered/Right privacy navigations */}
@@ -230,7 +224,7 @@ export default function FooterSection() {
 
         {/* ================= GIGANTIC BACKDROP TYPOGRAPHY ================= */}
         {/* Generates a stunning cinematic footer ending with horizontal lines crossing */}
-        <div className="relative w-full h-[180px] sm:h-[280px] lg:h-[350px] mt-12 flex items-center justify-center select-none pointer-events-none z-10 overflow-hidden">
+        <div className="relative w-full h-[220px] sm:h-[320px] lg:h-[420px] mt-12 flex items-center justify-center select-none pointer-events-none z-10 overflow-hidden">
           
           {/* Horizontal glowing violet scan lines */}
           <div className="absolute inset-x-0 top-[35%] h-[1px] bg-gradient-to-r from-transparent via-[#c479ff]/45 to-transparent shadow-[0_0_15px_rgba(196,121,255,0.5)] z-20" />
@@ -239,14 +233,14 @@ export default function FooterSection() {
 
           {/* Giant typography */}
           <span 
-            className="text-[110px] sm:text-[190px] lg:text-[270px] font-display font-black tracking-tight text-center leading-none text-transparent bg-clip-text bg-gradient-to-b from-[#1a1c29]/10 via-[#272a42]/35 to-white/95 filter drop-shadow-[0_0_40px_rgba(196,121,255,0.4)] animate-pulse"
+            className="text-[110px] sm:text-[190px] lg:text-[270px] font-black tracking-tight text-center leading-none text-transparent bg-clip-text bg-gradient-to-b from-[#1a1c29]/10 via-[#272a42]/35 to-white/95 filter drop-shadow-[0_0_40px_rgba(196,121,255,0.4)] animate-pulse pb-4"
             style={{
-              fontFamily: '"Geist", sans-serif',
+              fontFamily: '"SF Pro Display", "SF Pro", -apple-system, BlinkMacSystemFont, sans-serif',
               animationDuration: '6s',
               letterSpacing: '-0.04em'
             }}
           >
-            Neyza
+            neyza<span className="text-[#0048ff]">.</span>
           </span>
 
           {/* Intense neon bottom floor light that glows upwards */}
