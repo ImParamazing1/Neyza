@@ -73,7 +73,7 @@ export default function FooterSection() {
             {/* Brand Logo Wrapper */}
             <div className="flex items-center gap-4 group/logo cursor-pointer select-none mb-6">
               <div className="flex flex-col">
-                <span className="text-[26px] font-semibold tracking-tight text-white leading-none" style={{ fontFamily: '"SF Pro Display", "SF Pro", -apple-system, BlinkMacSystemFont, sans-serif' }}>
+                <span className="text-[26px] font-semibold tracking-tight text-white leading-none" style={{ fontFamily: '"SF Pro Display", "SF Pro", Inter, -apple-system, BlinkMacSystemFont, sans-serif' }}>
                   neyza<span className="text-[#0048ff]">.</span>
                 </span>
                 <span className="text-[10px] font-bold text-[#c479ff] tracking-[0.15em] uppercase mt-1">
@@ -235,7 +235,7 @@ export default function FooterSection() {
           <span 
             className="text-[130px] sm:text-[220px] lg:text-[320px] font-black tracking-tight text-center leading-none text-transparent bg-clip-text bg-gradient-to-b from-[#1a1c29]/10 via-[#272a42]/35 to-white/95 filter drop-shadow-[0_0_60px_rgba(196,121,255,0.8)] animate-pulse pb-8"
             style={{
-              fontFamily: '"SF Pro Display", "SF Pro", -apple-system, BlinkMacSystemFont, sans-serif',
+              fontFamily: '"SF Pro Display", "SF Pro", Inter, -apple-system, BlinkMacSystemFont, sans-serif',
               animationDuration: '6s',
               letterSpacing: '-0.04em'
             }}
