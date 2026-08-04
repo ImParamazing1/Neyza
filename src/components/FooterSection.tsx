@@ -224,7 +224,7 @@ export default function FooterSection() {
 
         {/* ================= GIGANTIC BACKDROP TYPOGRAPHY ================= */}
         {/* Generates a stunning cinematic footer ending with horizontal lines crossing */}
-        <div className="relative w-full h-[220px] sm:h-[320px] lg:h-[420px] mt-12 flex items-center justify-center select-none pointer-events-none z-10 overflow-hidden">
+        <div className="relative w-full h-[250px] sm:h-[350px] lg:h-[450px] mt-12 flex items-center justify-center select-none pointer-events-none z-10 overflow-hidden">
           
           {/* Horizontal glowing violet scan lines */}
           <div className="absolute inset-x-0 top-[35%] h-[1px] bg-gradient-to-r from-transparent via-[#c479ff]/45 to-transparent shadow-[0_0_15px_rgba(196,121,255,0.5)] z-20" />
@@ -233,7 +233,7 @@ export default function FooterSection() {
 
           {/* Giant typography */}
           <span 
-            className="text-[110px] sm:text-[190px] lg:text-[270px] font-black tracking-tight text-center leading-none text-transparent bg-clip-text bg-gradient-to-b from-[#1a1c29]/10 via-[#272a42]/35 to-white/95 filter drop-shadow-[0_0_40px_rgba(196,121,255,0.4)] animate-pulse pb-4"
+            className="text-[130px] sm:text-[220px] lg:text-[320px] font-black tracking-tight text-center leading-none text-transparent bg-clip-text bg-gradient-to-b from-[#1a1c29]/10 via-[#272a42]/35 to-white/95 filter drop-shadow-[0_0_60px_rgba(196,121,255,0.8)] animate-pulse pb-8"
             style={{
               fontFamily: '"SF Pro Display", "SF Pro", -apple-system, BlinkMacSystemFont, sans-serif',
               animationDuration: '6s',
