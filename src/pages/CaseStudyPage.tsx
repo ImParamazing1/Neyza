@@ -37,12 +37,12 @@ export default function CaseStudyPage() {
         <meta property="og:description" content={project.overview} />
         <meta property="og:image" content={project.image} />
         <meta property="og:type" content="article" />
-        <meta property="og:url" content={`https://neyza.com/work/${slug}`} />
+        <meta property="og:url" content={`https://www.neyza.com/work/${slug}`} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`${project.title} | NEYZA`} />
         <meta name="twitter:description" content={project.overview} />
         <meta name="twitter:image" content={project.image} />
-        <link rel="canonical" href={`https://neyza.com/work/${slug}`} />
+        <link rel="canonical" href={`https://www.neyza.com/work/${slug}`} />
       </Helmet>
       <CursorGlow />
       <Header />

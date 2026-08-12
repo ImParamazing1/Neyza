@@ -80,19 +80,16 @@ export default function Header() {
           
           {/* Logo / Brand */}
           <div className="flex items-center gap-2 lg:gap-3 cursor-pointer group" onClick={(e) => handleNavigation(e, '#root')} role="button" tabIndex={0} aria-label="Go to homepage">
-            {/* Title & Subtitle with custom styling from the brand identity */}
+            {/* Title with custom styling from the brand identity */}
             <div className="flex flex-col relative justify-center">
-              <span className="font-semibold text-[22px] lg:text-[26px] tracking-tight text-white leading-none mt-1 group-hover:text-transparent group-data-[active=true]:text-transparent group-hover:bg-clip-text group-hover:animate-aurora-text group-hover:bg-[length:250%_250%] group-data-[active=true]:bg-clip-text group-data-[active=true]:animate-aurora-text group-data-[active=true]:bg-[length:250%_250%] group-hover:bg-gradient-to-r group-data-[active=true]:bg-gradient-to-r group-hover:from-white group-data-[active=true]:from-white group-hover:to-[#0048ff] group-data-[active=true]:to-[#0048ff] transition-all duration-300" style={{ fontFamily: '"SF Pro Display", "SF Pro", Inter, -apple-system, BlinkMacSystemFont, sans-serif' }}>
+              <span className="font-bold text-[32px] lg:text-[40px] tracking-tight text-white leading-none group-hover:text-transparent group-data-[active=true]:text-transparent group-hover:bg-clip-text group-hover:animate-aurora-text group-hover:bg-[length:250%_250%] group-data-[active=true]:bg-clip-text group-data-[active=true]:animate-aurora-text group-data-[active=true]:bg-[length:250%_250%] group-hover:bg-gradient-to-r group-data-[active=true]:bg-gradient-to-r group-hover:from-white group-data-[active=true]:from-white group-hover:to-[#0048ff] group-data-[active=true]:to-[#0048ff] transition-all duration-300" style={{ fontFamily: '"SF Pro Display", "SF Pro", Inter, -apple-system, BlinkMacSystemFont, sans-serif' }}>
                 neyza<span className="text-[#0048ff]">.</span>
-              </span>
-              <span className="text-[7px] lg:text-[7.5px] font-semibold tracking-[0.22em] text-zinc-400 mt-1 leading-none group-hover:text-[#0048ff] group-data-[active=true]:text-[#0048ff] transition-all duration-300">
-                CREATIVE GROWTH AGENCY
               </span>
             </div>
           </div>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1.5 lg:gap-8">
+          <nav className="hidden md:flex items-center gap-8 lg:gap-12">
             {navItems.map((item) => (
               <div
                 key={item.label}
@@ -106,16 +103,17 @@ export default function Header() {
                     handleNavigation(e, item.href);
                     setActiveTab(item.label);
                   }}
-                  className="relative py-2 text-[11px] lg:text-[14px] font-medium text-zinc-400 hover:text-white data-[active=true]:text-white transition-colors duration-200 flex items-center gap-1 group/item"
+                  className={`relative py-2 text-[13px] font-medium transition-colors duration-300 flex items-center gap-1 group/item ${
+                    activeTab === item.label ? "text-white" : "text-zinc-500 hover:text-zinc-200"
+                  }`}
                 >
-                  <span className={activeTab === item.label ? "text-white" : ""}>{item.label}</span>
+                  <span className="relative z-10">{item.label}</span>
                   
-                  {/* Active Underline Gradient Rounded Line */}
                   {activeTab === item.label && (
-                    <motion.span 
-                      layoutId="nav-dot"
-                      className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-8 h-[3.5px] rounded-full bg-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#c479ff] shadow-[0_2px_12px_rgba(158,61,255,0.8)]"
-                      transition={{ type: "spring", stiffness: 380, damping: 26 }}
+                    <motion.div 
+                      layoutId="nav-indicator"
+                      className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-white"
+                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   )}
                 </a>

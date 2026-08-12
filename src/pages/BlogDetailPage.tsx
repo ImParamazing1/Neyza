@@ -166,25 +166,25 @@ export default function BlogDetailPage() {
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://neyza.com/"
+          "item": "https://www.neyza.com/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Resources",
-          "item": "https://neyza.com/#blog-section"
+          "item": "https://www.neyza.com/#blog-section"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "Blog",
-          "item": "https://neyza.com/blog"
+          "item": "https://www.neyza.com/blog"
         },
         {
           "@type": "ListItem",
           "position": 4,
           "name": post.title,
-          "item": `https://neyza.com/blog/${post.slug}`
+          "item": `https://www.neyza.com/blog/${post.slug}`
         }
       ]
     },
@@ -193,11 +193,11 @@ export default function BlogDetailPage() {
       "@type": "BlogPosting",
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": `https://neyza.com/blog/${post.slug}`
+        "@id": `https://www.neyza.com/blog/${post.slug}`
       },
       "headline": post.title,
       "image": [
-        `https://neyza.com${post.coverImage}`
+        `https://www.neyza.com${post.coverImage}`
       ],
       "datePublished": new Date(post.date).toISOString(),
       "dateModified": new Date(post.date).toISOString(),
@@ -210,7 +210,7 @@ export default function BlogDetailPage() {
         "name": "NEYZA Creative Growth Agency",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://neyza.com/logo.png"
+          "url": "https://www.neyza.com/logo.png"
         }
       },
       "description": post.description
@@ -222,21 +222,21 @@ export default function BlogDetailPage() {
       <Helmet>
         <title>{post.title} | NEYZA</title>
         <meta name="description" content={post.description} />
-        <link rel="canonical" href={`https://neyza.com/blog/${post.slug}`} />
+        <link rel="canonical" href={`https://www.neyza.com/blog/${post.slug}`} />
         
         {/* Open Graph / Facebook */}
         <meta property="og:type" content="article" />
-        <meta property="og:url" content={`https://neyza.com/blog/${post.slug}`} />
+        <meta property="og:url" content={`https://www.neyza.com/blog/${post.slug}`} />
         <meta property="og:title" content={post.title} />
         <meta property="og:description" content={post.description} />
-        <meta property="og:image" content={`https://neyza.com${post.coverImage}`} />
+        <meta property="og:image" content={`https://www.neyza.com${post.coverImage}`} />
         
         {/* Twitter */}
         <meta property="twitter:card" content="summary_large_image" />
-        <meta property="twitter:url" content={`https://neyza.com/blog/${post.slug}`} />
+        <meta property="twitter:url" content={`https://www.neyza.com/blog/${post.slug}`} />
         <meta property="twitter:title" content={post.title} />
         <meta property="twitter:description" content={post.description} />
-        <meta property="twitter:image" content={`https://neyza.com${post.coverImage}`} />
+        <meta property="twitter:image" content={`https://www.neyza.com${post.coverImage}`} />
 
         <script type="application/ld+json">
           {JSON.stringify(schemaOrgJSONLD)}

@@ -88,12 +88,12 @@ export default function PropifyCaseStudyPage() {
         <meta property="og:description" content="A comprehensive case study of Propify, a modern property management platform revolutionizing real estate operations with smart automation." />
         <meta property="og:image" content={PROPIFY_IMG} />
         <meta property="og:type" content="article" />
-        <meta property="og:url" content="https://neyza.com/work/propify" />
+        <meta property="og:url" content="https://www.neyza.com/work/propify" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Propify Case Study | NEYZA" />
         <meta name="twitter:description" content="A comprehensive case study of Propify, a modern property management platform revolutionizing real estate operations with smart automation." />
         <meta name="twitter:image" content={PROPIFY_IMG} />
-        <link rel="canonical" href="https://neyza.com/work/propify" />
+        <link rel="canonical" href="https://www.neyza.com/work/propify" />
       </Helmet>
       
       <CursorGlow />
