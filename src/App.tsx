@@ -1,8 +1,10 @@
 import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import React, { useEffect, Suspense } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
+
 import HomePage from './pages/HomePage';
 import MobileHoverObserver from './components/MobileHoverObserver';
+import Chatbot from './components/Chatbot';
 
 const ServicePage = React.lazy(() => import('./pages/ServicePage'));
 const BlogDetailPage = React.lazy(() => import('./pages/BlogDetailPage'));
@@ -11,12 +13,21 @@ const PropifyCaseStudyPage = React.lazy(() => import('./pages/PropifyCaseStudyPa
 const PrivacyPolicyPage = React.lazy(() => import('./pages/PrivacyPolicyPage'));
 
 function ScrollToTop() {
-
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (hash) {
+      setTimeout(() => {
+        const element = document.querySelector(hash);
+        if (element) {
+          const top = element.getBoundingClientRect().top + window.scrollY - 80;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      }, 100);
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash]);
 
   return null;
 }
@@ -38,6 +49,7 @@ export default function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
+        <Chatbot />
       </Router>
     </HelmetProvider>
   );

@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { ServiceData } from '../data/services';
+import Breadcrumbs from './Breadcrumbs';
 
 export default function ServiceHero({ service }: { service: ServiceData }) {
   // Parallax setup
@@ -87,6 +88,14 @@ export default function ServiceHero({ service }: { service: ServiceData }) {
           
           {/* Left Side Content */}
           <div className="flex flex-col text-left">
+            <Breadcrumbs 
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Services", href: "/#services-section" },
+                { label: service.title }
+              ]} 
+              className="mb-8"
+            />
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}

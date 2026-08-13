@@ -6,6 +6,7 @@ import { Helmet } from 'react-helmet-async';
 import Header from '../components/Header';
 import FooterSection from '../components/FooterSection';
 import CursorGlow from '../components/CursorGlow';
+import Breadcrumbs from '../components/Breadcrumbs';
 
 const PROPIFY_IMG = "https://images.unsplash.com/photo-1784912084015-3da140007fc4?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb";
 
@@ -113,12 +114,15 @@ export default function PropifyCaseStudyPage() {
         <section className="relative w-full min-h-[90vh] flex flex-col items-center justify-center px-6 lg:px-20 pt-10">
           <div className="max-w-7xl w-full mx-auto flex flex-col items-center text-center">
             
-            <button onClick={() => navigate(-1)} className="absolute top-32 left-6 lg:left-20 flex items-center gap-2 text-zinc-500 hover:text-white transition-colors group z-20 focus:outline-none cursor-pointer">
-              <div className="w-8 h-8 rounded-full border border-zinc-800 flex items-center justify-center group-hover:border-[#0048ff] group-hover:bg-[#0048ff]/10 transition-colors">
-                <ArrowLeft className="w-4 h-4" />
-              </div>
-              <span className="text-xs font-semibold tracking-widest uppercase">Back</span>
-            </button>
+            <div className="absolute top-28 left-6 lg:left-20 z-20">
+              <Breadcrumbs 
+                items={[
+                  { label: "Home", href: "/" },
+                  { label: "Work", href: "/#projects-section" },
+                  { label: "Propify" }
+                ]} 
+              />
+            </div>
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}

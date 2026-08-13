@@ -15,7 +15,6 @@ import PricingSection from '../components/PricingSection';
 import ServiceFAQSection from '../components/ServiceFAQSection';
 import CtaSection from '../components/CtaSection';
 import BackgroundGlows from '../components/BackgroundGlows';
-import BackToTop from '../components/BackToTop';
 import CursorGlow from '../components/CursorGlow';
 
 export default function ServicePage() {
@@ -61,7 +60,6 @@ export default function ServicePage() {
       </main>
 
       <FooterSection />
-      <BackToTop />
       <CursorGlow />
     </div>
   );

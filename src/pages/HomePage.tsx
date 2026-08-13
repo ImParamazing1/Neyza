@@ -11,9 +11,9 @@ import ProjectsSection from '../components/ProjectsSection';
 import ProcessSection from '../components/ProcessSection';
 import BlogSection from '../components/BlogSection';
 import PricingSection from '../components/PricingSection';
+import FAQSection from '../components/FAQSection';
 import CtaSection from '../components/CtaSection';
 import FooterSection from '../components/FooterSection';
-import BackToTop from '../components/BackToTop';
 import CursorGlow from '../components/CursorGlow';
 import HeroSpinningText from '../components/HeroSpinningText';
 import { PrimaryPremiumButton, SecondaryPremiumButton } from '../components/PremiumHeroButtons';
@@ -31,12 +31,16 @@ export default function App() {
       <Helmet>
         <title>Neyza Studio | Premium Strategy, Design & Growth Agency</title>
         <meta name="description" content="From powerful branding to performance marketing, we help businesses stand out, connect deeply, and grow consistently. Partner with Neyza Studio for strategy, design, and growth." />
+        <link rel="canonical" href="https://www.neyza.com/" />
         <meta property="og:title" content="Neyza Studio | Premium Strategy, Design & Growth Agency" />
         <meta property="og:description" content="From powerful branding to performance marketing, we help businesses stand out, connect deeply, and grow consistently." />
         <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://www.neyza.com/" />
+        <meta property="og:image" content="https://www.neyza.com/og-image.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Neyza Studio | Premium Strategy, Design & Growth Agency" />
         <meta name="twitter:description" content="From powerful branding to performance marketing, we help businesses stand out, connect deeply, and grow consistently." />
+        <meta name="twitter:image" content="https://www.neyza.com/og-image.jpg" />
       </Helmet>
 
       {/* Background neon visual ambient glows */}
@@ -143,6 +147,9 @@ export default function App() {
       {/* Premium Blog/Insights section */}
       <BlogSection />
 
+      {/* Frequently Asked Questions */}
+      <FAQSection />
+
       {/* Premium CTA section */}
       <CtaSection />
 
@@ -150,7 +157,6 @@ export default function App() {
       <FooterSection />
 
       {/* Back to top floating button */}
-      <BackToTop />
       
       {/* Custom Global Follow Cursor Glow */}
       <CursorGlow />

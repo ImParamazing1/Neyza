@@ -4,6 +4,8 @@ import { motion, AnimatePresence, useScroll, useSpring, useTransform } from 'mot
 import { ArrowLeft, ArrowRight, Share2, ChevronRight, Clock, Calendar, AlignLeft, ChevronDown, Globe, Mail } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 
+import Breadcrumbs from '../components/Breadcrumbs';
+
 const TwitterIcon = (props: any) => (
   <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -31,7 +33,6 @@ import { blogPosts } from '../data/blogs';
 import Header from '../components/Header';
 import FooterSection from '../components/FooterSection';
 import CursorGlow from '../components/CursorGlow';
-import BackToTop from '../components/BackToTop';
 
 export default function BlogDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -288,21 +289,14 @@ export default function BlogDetailPage() {
   
           
           {/* Breadcrumb */}
-          <motion.nav
-            aria-label="Breadcrumb"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="flex items-center gap-2 text-[11px] sm:text-xs font-bold tracking-widest text-zinc-500 uppercase mb-10 flex-wrap"
-          >
-            <Link to="/" className="hover:text-white data-[active=true]:text-white transition-colors">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5 text-zinc-700" />
-            <a href="/#blog-section" className="hover:text-white data-[active=true]:text-white transition-colors">Resources</a>
-            <ChevronRight className="w-3.5 h-3.5 text-zinc-700" />
-            <span className="text-zinc-400">Blog</span>
-            <ChevronRight className="w-3.5 h-3.5 text-zinc-700" />
-            <span className="text-[#c479ff] truncate max-w-[200px] sm:max-w-xs">{post.title}</span>
-          </motion.nav>
+          <Breadcrumbs 
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Resources", href: "/#blog-section" },
+              { label: post.title }
+            ]} 
+            className="mb-10 uppercase tracking-widest text-[11px] sm:text-xs"
+          />
 
           {/* Article Header */}
           <header className="mb-12">
@@ -580,7 +574,6 @@ export default function BlogDetailPage() {
       </section>
 
       <FooterSection />
-      <BackToTop />
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 import Header from '../components/Header';
 import FooterSection from '../components/FooterSection';
 import BackgroundGlows from '../components/BackgroundGlows';
+import Breadcrumbs from '../components/Breadcrumbs';
 
 export default function PrivacyPolicyPage() {
   useEffect(() => {
@@ -15,6 +16,13 @@ export default function PrivacyPolicyPage() {
       <Helmet>
         <title>Privacy Policy | neyza.</title>
         <meta name="description" content="Privacy Policy for neyza. Creative Growth Agency" />
+        <meta property="og:title" content="Privacy Policy | neyza." />
+        <meta property="og:description" content="Privacy Policy for neyza. Creative Growth Agency" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://www.neyza.com/privacy-policy" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="Privacy Policy | neyza." />
+        <meta name="twitter:description" content="Privacy Policy for neyza. Creative Growth Agency" />
       </Helmet>
 
       <BackgroundGlows />
@@ -22,6 +30,13 @@ export default function PrivacyPolicyPage() {
 
       <main className="relative pt-40 pb-32 z-10">
         <div className="max-w-4xl mx-auto px-6 sm:px-12 lg:px-20">
+          <Breadcrumbs 
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Privacy Policy" }
+            ]} 
+            className="justify-center mb-8"
+          />
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
