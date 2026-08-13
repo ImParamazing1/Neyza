@@ -5,23 +5,23 @@ import { LogoMarquee } from './LogoMarquee';
 export default function TrustedBanner() {
   const brands = [
     { 
-      name: "Supa Blox", 
-      icon: <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="4" />, 
+      name: "Blymo", 
+      icon: <path d="M12 2L2 7l10 5 10-5-10-5zm0 10l-10-5v10l10 5 10-5V7l-10 5z" fill="currentColor" />, 
       textClass: "font-bold font-sans tracking-tight" 
     },
     { 
-      name: "Hype Blox", 
-      icon: <path d="M6 3h12v4l-5 5 5 5v4H6v-4l5-5-5-5V3z" fill="currentColor" />, 
+      name: "Propify", 
+      icon: <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />, 
       textClass: "font-bold font-sans tracking-tight" 
     },
     { 
-      name: "Frame Blox", 
-      icon: <><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" /></>, 
+      name: "Biogut", 
+      icon: <path d="M11 20A7 7 0 0 1 4 13C4 7 11 2 11 2S18 7 18 13A7 7 0 0 1 11 20Z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />, 
       textClass: "font-bold font-sans tracking-tight" 
     },
     { 
-      name: "Ultra Blox", 
-      icon: <><circle cx="10" cy="12" r="6" fill="none" stroke="currentColor" strokeWidth="3" /><circle cx="16" cy="12" r="6" fill="currentColor" /></>, 
+      name: "Chronix", 
+      icon: <><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M12 7v5l3 3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></>, 
       textClass: "font-bold font-sans tracking-tight" 
     }
   ];

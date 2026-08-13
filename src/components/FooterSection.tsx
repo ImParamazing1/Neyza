@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { Mail, Phone, MapPin, Clock, Globe, Camera, Users, MessageCircle, ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { SocialDock } from './SocialDock';
 import LineSidebar from './LineSidebar';
 
@@ -209,15 +210,22 @@ export default function FooterSection() {
 
           {/* Centered/Right privacy navigations */}
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-            {["Privacy Policy", "Terms & Conditions", "Cookie Policy", "Refund Policy", "Careers", "Sitemap"].map((nav) => (
-              <a
-                key={nav}
-                href="#" 
+            {[
+              { label: "Privacy Policy", href: "/privacy-policy" },
+              { label: "Terms & Conditions", href: "#" },
+              { label: "Cookie Policy", href: "#" },
+              { label: "Refund Policy", href: "#" },
+              { label: "Careers", href: "#" },
+              { label: "Sitemap", href: "#" }
+            ].map((nav) => (
+              <Link
+                key={nav.label}
+                to={nav.href} 
                 className="text-xs text-[#A7A7A7] hover:text-white data-[active=true]:text-white transition-colors duration-300 relative py-0.5 group/nav"
               >
-                {nav}
+                {nav.label}
                 <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-[#c479ff] group-hover/nav:w-full group-data-[active=true]/nav:w-full transition-all duration-300" />
-              </a>
+              </Link>
             ))}
           </div>
         </motion.div>
