@@ -34,8 +34,10 @@ export default function FAQSection() {
 
   return (
     <section className="relative w-full py-24 lg:py-32 bg-[#030303] border-t border-white/5 overflow-hidden">
-      {/* Background subtleties */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#0048ff]/5 rounded-full blur-[120px] pointer-events-none" />
+      {/* Background subtleties & Premium Ambient Glows */}
+      <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-[#0048ff]/10 rounded-full blur-[150px] pointer-events-none mix-blend-screen" />
+      <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-[#c479ff]/10 rounded-full blur-[150px] pointer-events-none mix-blend-screen" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100%] h-[100%] bg-[radial-gradient(ellipse_at_center,rgba(0,72,255,0.03)_0%,rgba(0,0,0,0)_80%)] pointer-events-none" />
       
       <div className="max-w-3xl mx-auto px-6 sm:px-12 relative z-10">
         <div className="text-center mb-16 lg:mb-24">
