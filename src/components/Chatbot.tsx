@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { MessageSquare, X, Send, Loader2 } from 'lucide-react';
-import botAvatar from '../assets/bot-avatar.png';
 
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
@@ -73,7 +72,7 @@ export default function Chatbot() {
         aria-label="Open Neyza Chat"
       >
         <div className="w-full h-full rounded-full overflow-hidden bg-[#0a0a0a]">
-          <img src={botAvatar} alt="Chat with Neyza AI" className="w-full h-full object-cover transition-transform duration-300 hover:scale-110" />
+          <img src="https://i.ibb.co/6cRbSgd0/image-53.png" alt="Chat with Neyza AI" className="w-full h-full object-cover transition-transform duration-300 hover:scale-110" />
         </div>
       </motion.button>
 
