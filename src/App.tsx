@@ -1,10 +1,11 @@
 import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
-import React, { useEffect, Suspense } from 'react';
+import React, { useEffect, Suspense, useState } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
-
+import { AnimatePresence } from 'motion/react';
 import HomePage from './pages/HomePage';
 import MobileHoverObserver from './components/MobileHoverObserver';
 import Chatbot from './components/Chatbot';
+import Preloader from './components/Preloader';
 
 const ServicePage = React.lazy(() => import('./pages/ServicePage'));
 const BlogDetailPage = React.lazy(() => import('./pages/BlogDetailPage'));
@@ -33,11 +34,17 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const [isPreloading, setIsPreloading] = useState(true);
+
   return (
     <HelmetProvider>
       <MobileHoverObserver />
       <Router>
         <ScrollToTop />
+        <AnimatePresence mode="wait">
+          {isPreloading && <Preloader key="preloader" onComplete={() => setIsPreloading(false)} />}
+        </AnimatePresence>
+        
         <Suspense fallback={<div className="min-h-screen bg-black flex items-center justify-center text-white">Loading...</div>}>
           <Routes>
             <Route path="/" element={<HomePage />} />

@@ -33,6 +33,7 @@ export default function Chatbot() {
 
     try {
       // Send to server API
+      console.log("[Chatbot] Sending message to /api/chat:", userMessage);
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: {
@@ -44,16 +45,20 @@ export default function Chatbot() {
         }),
       });
 
+      console.log(`[Chatbot] API Response Status: ${response.status} ${response.statusText}`);
+
       const data = await response.json();
+      console.log("[Chatbot] API Response Data:", data);
       
       if (response.ok && data.reply) {
         setMessages(prev => [...prev, { role: 'model', text: data.reply }]);
       } else {
-        setMessages(prev => [...prev, { role: 'model', text: 'Sorry, I encountered an error connecting to the server.' }]);
+        console.warn("[Chatbot] Server returned an error or missing reply:", data);
+        setMessages(prev => [...prev, { role: 'model', text: `Sorry, I encountered an error connecting to the server. (Status: ${response.status})` }]);
       }
     } catch (error) {
-      console.error("Chat error:", error);
-      setMessages(prev => [...prev, { role: 'model', text: 'Sorry, something went wrong. Please try again.' }]);
+      console.error("[Chatbot] Network or parsing error:", error);
+      setMessages(prev => [...prev, { role: 'model', text: `Sorry, something went wrong. (${error instanceof Error ? error.message : 'Unknown error'})` }]);
     } finally {
       setIsLoading(false);
     }
