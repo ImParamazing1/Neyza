@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 
 const periods = ["", ".", "..", "...", "..", "."];
 
-export default function Preloader({ onComplete }: { onComplete: () => void }) {
+export default function Preloader({ onComplete }: { onComplete: () => void; key?: React.Key }) {
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState<'cycling' | 'revealing' | 'done'>('cycling');
 

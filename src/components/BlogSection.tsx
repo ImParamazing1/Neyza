@@ -17,53 +17,48 @@ export default function BlogSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* ================= TOP HEADER BAR ================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-20">
+        <div className="flex flex-col items-start mb-12 max-w-3xl">
           
-          {/* Left Column: Badge & Main Title */}
-          <div className="lg:col-span-7 flex flex-col items-start">
-            {/* Pill Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: -15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex"
-            >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
-                <span className="text-xs font-semibold tracking-wider text-[#c479ff]">✦</span>
-                <span className="text-[11px] font-bold tracking-[0.2em] text-zinc-300 uppercase">
-                  INSIGHTS & BLOG
-                </span>
-              </div>
-            </motion.div>
-
-            {/* Main Heading */}
-            <motion.h2
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.1 }}
-              className="mt-6 font-display text-[44px] sm:text-[56px] lg:text-[64px] font-extrabold tracking-tight leading-[1.1] text-white"
-            >
-              Latest<br />
-              <span className="font-serif italic font-normal bg-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#c479ff] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_20px_rgba(158,61,255,0.25)]">
-                Growth Insights
+          {/* Pill Badge */}
+          <motion.div
+            initial={{ opacity: 0, y: -15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="inline-flex"
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
+              <span className="text-xs font-semibold tracking-wider text-[#c479ff]">✦</span>
+              <span className="text-[11px] font-bold tracking-[0.2em] text-zinc-300 uppercase">
+                INSIGHTS & BLOG
               </span>
-            </motion.h2>
-          </div>
+            </div>
+          </motion.div>
 
-          {/* Right Column: Description Text */}
-          <div className="lg:col-span-5 lg:mt-16 flex justify-start lg:justify-end">
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              className="text-[#A8A8B3] text-sm sm:text-[15px] leading-relaxed max-w-[500px]"
-            >
-              Stay ahead with expert insights on branding, design, marketing, websites, AI, and business growth. Discover actionable strategies, industry trends, and creative ideas that help ambitious brands scale faster.
-            </motion.p>
-          </div>
+          {/* Main Heading */}
+          <motion.h2
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="mt-6 font-display text-[40px] sm:text-[54px] lg:text-[62px] font-extrabold tracking-tight leading-[1.1] text-white text-left"
+          >
+            Latest{" "}
+            <span className="font-serif italic font-normal bg-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#c479ff] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_20px_rgba(158,61,255,0.25)]">
+              Growth Insights.
+            </span>
+          </motion.h2>
+
+          {/* Description Text */}
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="mt-3 text-[#A8A8B3] text-[15px] sm:text-[16px] leading-relaxed max-w-[620px] font-normal"
+          >
+            Stay ahead with expert insights on branding, design, marketing, websites, AI, and business growth to help ambitious brands scale faster.
+          </motion.p>
         </div>
 
         {/* ================= BLOG ARTICLES GRID ================= */}

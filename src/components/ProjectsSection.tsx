@@ -66,61 +66,47 @@ export default function ProjectsSection() {
       <div className="w-full mx-auto relative z-10">
         
         {/* ================= TOP HEADER ================= */}
-        <div className="flex flex-col px-4 sm:px-6 lg:px-12 xl:px-20 mb-16 lg:mb-24">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
-            <div className="max-w-3xl">
-              <motion.div
-                initial={{ opacity: 0, y: -15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-                className="inline-flex mb-8"
-              >
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md">
-                  <span className="text-xs font-semibold tracking-wider text-[#0048ff]">✦</span>
-                  <span className="text-[11px] font-bold tracking-[0.2em] text-zinc-300 uppercase">
-                    SELECTED WORKS
-                  </span>
-                </div>
-              </motion.div>
-
-              <motion.h2
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.7, delay: 0.1 }}
-                className="font-display text-[50px] sm:text-[70px] lg:text-[85px] font-extrabold tracking-tight leading-[1.05] text-white"
-              >
-                Creating {" "}
-                <span className="font-serif italic font-normal bg-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#c479ff] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_20px_rgba(158,61,255,0.25)]">
-                  Digital
-                </span>
-                <br />
-                Masterpieces.
-              </motion.h2>
+        <div className="flex flex-col px-4 sm:px-6 lg:px-12 xl:px-20 mb-12 max-w-3xl">
+          {/* Glass pill badge */}
+          <motion.div
+            initial={{ opacity: 0, y: -15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="inline-flex"
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
+              <span className="text-xs font-semibold tracking-wider text-[#c479ff]">✦</span>
+              <span className="text-[11px] font-bold tracking-[0.2em] text-zinc-300 uppercase">
+                SELECTED WORKS
+              </span>
             </div>
+          </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              className="flex items-center gap-4"
-            >
-              <button 
-                onClick={scrollLeft} aria-label="Scroll left"
-                className="group w-14 h-14 rounded-full border border-white/20 bg-transparent flex items-center justify-center text-white hover:bg-white data-[active=true]:bg-white hover:text-black data-[active=true]:text-black transition-all duration-300"
-              >
-                <ChevronLeft className="w-6 h-6 group-hover:-translate-x-1 group-data-[active=true]:-translate-x-1 transition-transform duration-300" />
-              </button>
-              <button 
-                onClick={scrollRight} aria-label="Scroll right"
-                className="group w-14 h-14 rounded-full border border-white/20 bg-transparent flex items-center justify-center text-white hover:bg-white data-[active=true]:bg-white hover:text-black data-[active=true]:text-black transition-all duration-300"
-              >
-                <ChevronRight className="w-6 h-6 group-hover:translate-x-1 group-data-[active=true]:translate-x-1 transition-transform duration-300" />
-              </button>
-            </motion.div>
-          </div>
+          {/* Main Heading */}
+          <motion.h2
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="mt-6 font-display text-[40px] sm:text-[54px] lg:text-[62px] font-extrabold tracking-tight leading-[1.1] text-white text-left"
+          >
+            Creating{" "}
+            <span className="font-serif italic font-normal bg-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#c479ff] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_20px_rgba(158,61,255,0.25)]">
+              Digital
+            </span>{" "}
+            Masterpieces.
+          </motion.h2>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="mt-3 text-[#A8A8B3] text-[15px] sm:text-[16px] leading-relaxed max-w-[620px] font-normal"
+          >
+            Explore our curated portfolio of high-impact brand identities, bespoke digital experiences, and growth engines built for visionary founders.
+          </motion.p>
         </div>
 
         {/* ================= HORIZONTAL SCROLL GRID (AWWWARDS STYLE) ================= */}
@@ -166,6 +152,23 @@ export default function ProjectsSection() {
           {/* Edge Blurs for smooth fade out */}
           <div className="absolute left-0 top-0 bottom-0 w-24 sm:w-64 z-10 pointer-events-none backdrop-blur-[20px] bg-gradient-to-r from-[#030303]/90 to-transparent" style={{ maskImage: 'linear-gradient(to right, black 10%, transparent 90%)', WebkitMaskImage: 'linear-gradient(to right, black 10%, transparent 90%)' }} />
           <div className="absolute right-0 top-0 bottom-0 w-24 sm:w-64 z-10 pointer-events-none backdrop-blur-[20px] bg-gradient-to-l from-[#030303]/90 to-transparent" style={{ maskImage: 'linear-gradient(to left, black 10%, transparent 90%)', WebkitMaskImage: 'linear-gradient(to left, black 10%, transparent 90%)' }} />
+
+          {/* Floating Side Scroll Buttons */}
+          <button 
+            onClick={scrollLeft} 
+            aria-label="Scroll projects left"
+            className="group absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-30 w-14 h-14 rounded-full border border-white/20 bg-black/50 backdrop-blur-xl flex items-center justify-center text-white shadow-[0_8px_32px_rgba(0,0,0,0.6)] hover:bg-white hover:text-black hover:border-white hover:scale-110 active:scale-95 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0048ff]"
+          >
+            <ChevronLeft className="w-6 h-6 group-hover:-translate-x-0.5 transition-transform duration-300" />
+          </button>
+          
+          <button 
+            onClick={scrollRight} 
+            aria-label="Scroll projects right"
+            className="group absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-30 w-14 h-14 rounded-full border border-white/20 bg-black/50 backdrop-blur-xl flex items-center justify-center text-white shadow-[0_8px_32px_rgba(0,0,0,0.6)] hover:bg-white hover:text-black hover:border-white hover:scale-110 active:scale-95 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0048ff]"
+          >
+            <ChevronRight className="w-6 h-6 group-hover:translate-x-0.5 transition-transform duration-300" />
+          </button>
 
           <div ref={carouselRef} className="w-full relative overflow-hidden">
           <motion.div 
