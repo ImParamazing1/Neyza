@@ -33,9 +33,9 @@ export default function TrustedBanner() {
       transition={{ duration: 0.8, delay: 0.6 }}
       className="mt-16 lg:mt-24 w-full"
     >
-      <div className="flex flex-col md:flex-row items-center gap-8 md:gap-16 pt-8 border-t border-zinc-200/80 dark:border-white/5">
+      <div className="flex flex-col md:flex-row items-center gap-8 md:gap-16 pt-8 border-t border-white/5">
         <div className="shrink-0 flex items-center h-full">
-          <p className="text-zinc-600 dark:text-zinc-400 text-[13px] sm:text-sm font-semibold tracking-wide leading-tight">
+          <p className="text-zinc-400 text-[13px] sm:text-sm font-semibold tracking-wide leading-tight">
             Trusted by Brands We've<br/>Helped Shape
           </p>
         </div>

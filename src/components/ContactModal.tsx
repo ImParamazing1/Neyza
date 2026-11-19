@@ -1,242 +1,491 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Send } from 'lucide-react';
+import { X, Send, CheckCircle2, AlertCircle, MessageCircle } from 'lucide-react';
+import { useEnquiry } from '../context/EnquiryContext';
+import { trackEvent } from '../utils/analytics';
 
-interface ContactModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-}
-
-const servicesList = [
-  "Creative & Designing",
-  "Performance Marketing",
-  "Branding",
-  "Video Shoot",
-  "Logo & Identity Creation",
-  "Video Development",
-  "Website",
-  "Influencer Marketing",
-  "Social Media Management",
-  "SEO",
-  "Online Reputation Management",
-  "Other"
+const SERVICES_LIST = [
+  'Brand Identity',
+  'Social Media & Content',
+  'Meta Ads / Paid Marketing',
+  'Website & Landing Page',
+  'Google Business Profile',
+  'Creative Video & Graphics',
+  'Other',
 ];
 
-export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
+const PLAN_OPTIONS = [
+  { id: 'starter', label: 'Starter — ₹4,999/month' },
+  { id: 'growth', label: 'Growth — ₹9,999/month' },
+  { id: 'premium', label: 'Premium — ₹24,999/month' },
+  { id: 'custom', label: 'Custom / One-Time Scope' },
+];
+
+const CONTACT_ENDPOINT = 'https://neyza-contact.imparamazing1.workers.dev/';
+
+function isValidEmail(value: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+}
+
+function isValidPhone(value: string): boolean {
+  const digits = value.replace(/\D/g, '');
+  return digits.length >= 7 && digits.length <= 15;
+}
+
+export default function ContactModal() {
+  const { isOpen, closeEnquiry, preselectedService, preselectedPlan, source } = useEnquiry();
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    subject: '',
+    plan: '',
     message: '',
-    services: [] as string[]
+    services: [] as string[],
   });
   const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<{ name?: string; contact?: string }>({});
+
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const nameInputRef = useRef<HTMLInputElement>(null);
+
+  // Sync preselected service or plan whenever modal opens
+  useEffect(() => {
+    if (!isOpen) return;
+    setStatus(null);
+    setFieldErrors({});
+    setFormData((prev) => ({
+      ...prev,
+      plan: preselectedPlan ?? prev.plan,
+      services:
+        preselectedService && !prev.services.includes(preselectedService)
+          ? [...prev.services, preselectedService]
+          : prev.services,
+    }));
+  }, [isOpen, preselectedService, preselectedPlan]);
+
+  // Body scroll lock & focus management + Escape key + Tab focus trap
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const focusTimer = window.setTimeout(() => {
+      nameInputRef.current?.focus();
+    }, 60);
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeEnquiry();
+        return;
+      }
+
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isOpen, closeEnquiry]);
 
   const handleServiceToggle = (service: string) => {
-    setFormData(prev => {
-      if (prev.services.includes(service)) {
-        return { ...prev, services: prev.services.filter(s => s !== service) };
-      } else {
-        return { ...prev, services: [...prev.services, service] };
+    setFormData((prev) => ({
+      ...prev,
+      services: prev.services.includes(service)
+        ? prev.services.filter((s) => s !== service)
+        : [...prev.services, service],
+    }));
+  };
+
+  const validate = (): boolean => {
+    const errors: { name?: string; contact?: string } = {};
+
+    if (!formData.name.trim()) {
+      errors.name = 'Please enter your name.';
+    }
+
+    const hasEmail = formData.email.trim().length > 0;
+    const hasPhone = formData.phone.trim().length > 0;
+
+    if (!hasEmail && !hasPhone) {
+      errors.contact = 'Please enter an email address or phone / WhatsApp number so we can reply.';
+    } else {
+      if (hasEmail && !isValidEmail(formData.email)) {
+        errors.contact = 'Please enter a valid email address.';
+      } else if (hasPhone && !isValidPhone(formData.phone)) {
+        errors.contact = 'Please enter a valid phone number (7–15 digits).';
       }
-    });
+    }
+
+    setFieldErrors(errors);
+    return Object.keys(errors).length === 0;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
-  e.preventDefault();
+    e.preventDefault();
+    setStatus(null);
 
-  setLoading(true);
+    if (!validate()) return;
 
-  try {
-    const response = await fetch(
-      import.meta.env.DEV ? "/api/contact" : "https://neyza-contact.imparamazing1.workers.dev/",
-      {
-        method: "POST",
+    setLoading(true);
+
+    const selectedPlanLabel = PLAN_OPTIONS.find((p) => p.id === formData.plan)?.label;
+    const payload = {
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      phone: formData.phone.trim(),
+      subject: selectedPlanLabel
+        ? `Project Enquiry — ${selectedPlanLabel}`
+        : formData.services.length > 0
+          ? `Project Enquiry — ${formData.services.join(', ')}`
+          : 'New Project Enquiry',
+      services: selectedPlanLabel
+        ? [selectedPlanLabel, ...formData.services]
+        : formData.services,
+      message: formData.message.trim(),
+      source,
+    };
+
+    try {
+      const response = await fetch(CONTACT_ENDPOINT, {
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
+          'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
-      }
-    );
+        body: JSON.stringify(payload),
+      });
 
-    const result = await response.json();
+      const contentType = response.headers.get('content-type') || '';
+      const result = contentType.includes('application/json')
+        ? await response.json()
+        : null;
 
-    if (result.success) {
-      alert("✅ Thank you! We'll contact you shortly.");
-
-      onClose();
-
-      setTimeout(() => {
+      if (response.ok && result?.success) {
+        trackEvent('enquiry_submit_success', {
+          source,
+          plan: formData.plan || undefined,
+          service: formData.services[0] || undefined,
+        });
+        setStatus({
+          type: 'success',
+          message: 'Thank you. Your project enquiry has been sent and we will follow up via your contact details.',
+        });
         setFormData({
-          name: "",
-          email: "",
-          phone: "",
-          subject: "",
-          message: "",
+          name: '',
+          email: '',
+          phone: '',
+          plan: '',
+          message: '',
           services: [],
         });
-      }, 500);
-    } else {
-      alert(result.message || "Something went wrong.");
+      } else {
+        trackEvent('enquiry_submit_error', { source });
+        setStatus({
+          type: 'error',
+          message:
+            result?.message ||
+            'We could not submit the form right now. Please email contact@neyza.xyz or message us on WhatsApp below.',
+        });
+      }
+    } catch {
+      trackEvent('enquiry_submit_error', { source });
+      setStatus({
+        type: 'error',
+        message:
+          'Unable to reach the submission service right now. Please email contact@neyza.xyz or message us directly on WhatsApp.',
+      });
+    } finally {
+      setLoading(false);
     }
-  } catch (err) {
-    console.error(err);
-    alert("Server Error. Please try again.");
-  } finally {
-    setLoading(false);
-  }
-};
+  };
 
   const modalContent = (
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Overlay */}
+          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm"
-            onClick={onClose} aria-label="Close modal"
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm"
+            onClick={closeEnquiry}
+            aria-hidden="true"
           />
 
-          {/* Modal Container */}
-          <div className="fixed inset-0 z-[101] flex items-center justify-center p-4 sm:p-6 overflow-y-auto pointer-events-none">
+          {/* Modal Wrapper */}
+          <div className="fixed inset-0 z-[101] flex items-start sm:items-center justify-center p-3 sm:p-6 overflow-y-auto pointer-events-none">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              ref={dialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="enquiry-dialog-title"
+              aria-describedby="enquiry-dialog-desc"
+              initial={{ opacity: 0, scale: 0.97, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="w-full max-w-4xl bg-white/95 dark:bg-[#0B0B14]/90 backdrop-blur-xl border border-zinc-200 dark:border-white/10 rounded-[28px] shadow-[0_30px_100px_rgba(15,23,42,0.22)] dark:shadow-[0_30px_100px_rgba(0,0,0,0.8)] relative pointer-events-auto my-auto max-h-full overflow-y-auto custom-scrollbar"
+              exit={{ opacity: 0, scale: 0.97, y: 16 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              className="w-full max-w-2xl bg-white dark:bg-[#0B0B14] border border-zinc-200 dark:border-white/15 rounded-2xl sm:rounded-[28px] shadow-[0_30px_100px_rgba(15,23,42,0.28)] dark:shadow-[0_30px_100px_rgba(0,0,0,0.85)] relative pointer-events-auto my-auto max-h-[92vh] overflow-y-auto"
             >
-              {/* Decorative Background Elements */}
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#c479ff]" />
-              <div className="absolute top-0 right-0 w-64 h-64 bg-[#c479ff]/10 rounded-full blur-[80px] pointer-events-none" />
-              <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#0048ff]/10 rounded-full blur-[80px] pointer-events-none" />
+              <div className="h-1 w-full bg-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#c479ff]" />
 
-              {/* Close Button */}
               <button
                 type="button"
-                onClick={onClose} aria-label="Close modal"
-                className="absolute top-4 right-4 sm:top-6 sm:right-6 p-2.5 rounded-full bg-zinc-100 hover:bg-zinc-200 data-[active=true]:bg-zinc-200 dark:bg-white/10 dark:hover:bg-white/20 dark:data-[active=true]:bg-white/20 border border-zinc-200 dark:border-white/20 transition-all duration-200 z-[60]"
+                onClick={closeEnquiry}
+                aria-label="Close project enquiry form"
+                className="absolute top-4 right-4 sm:top-5 sm:right-5 w-10 h-10 rounded-full bg-zinc-100 hover:bg-zinc-200 dark:bg-white/10 dark:hover:bg-white/20 border border-zinc-200 dark:border-white/15 flex items-center justify-center text-zinc-700 dark:text-white transition-colors cursor-pointer z-20"
               >
-                <X className="w-5 h-5 text-zinc-700 dark:text-white" />
+                <X className="w-5 h-5" />
               </button>
 
-              <div className="p-8 sm:p-10 lg:p-12 relative z-10">
-                <div className="mb-10 text-center">
-                  <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-zinc-950 dark:text-white tracking-tight">
-                    Let's <span className="bg-gradient-to-r from-[#0048ff] to-[#c479ff] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent">Connect</span>
+              <div className="p-6 sm:p-8 lg:p-10">
+                <div className="mb-6 pr-10">
+                  <h2
+                    id="enquiry-dialog-title"
+                    className="text-2xl sm:text-3xl font-display font-extrabold text-zinc-950 dark:text-white tracking-tight"
+                  >
+                    Discuss Your Project
                   </h2>
-                  <p className="mt-3 text-zinc-600 dark:text-zinc-400 text-sm sm:text-base">
-                    Fill out the information below and we'll get back to you shortly.
+                  <p
+                    id="enquiry-dialog-desc"
+                    className="mt-2 text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed"
+                  >
+                    Share your name, one way to reach you, and what you need help with.
                   </p>
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  {/* Grid for basic inputs */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div className="space-y-1.5">
-                      <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300 ml-1">Your Name*</label>
-                      <input
-                        required
-                        type="text"
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 rounded-xl px-4 py-3.5 text-zinc-950 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-[#c479ff]/60 focus:bg-white dark:focus:bg-white/[0.05] transition-all duration-300"
-                        placeholder="John Doe"
-                      />
+                {status && (
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className={`mb-6 p-4 rounded-xl border flex items-start gap-3 text-sm ${
+                      status.type === 'success'
+                        ? 'bg-emerald-50 border-emerald-200 text-emerald-900 dark:bg-emerald-500/10 dark:border-emerald-500/30 dark:text-emerald-200'
+                        : 'bg-red-50 border-red-200 text-red-900 dark:bg-red-500/10 dark:border-red-500/30 dark:text-red-200'
+                    }`}
+                  >
+                    {status.type === 'success' ? (
+                      <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-emerald-600 dark:text-emerald-400" />
+                    ) : (
+                      <AlertCircle className="w-5 h-5 shrink-0 mt-0.5 text-red-600 dark:text-red-400" />
+                    )}
+                    <div className="space-y-2">
+                      <p>{status.message}</p>
+                      {status.type === 'error' && (
+                        <div className="flex flex-wrap gap-4 text-xs font-semibold">
+                          <a href="mailto:contact@neyza.xyz" className="underline hover:opacity-80">
+                            Email contact@neyza.xyz
+                          </a>
+                          <a
+                            href="https://wa.me/917857990713"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => trackEvent('whatsapp_click', { source: 'contact_modal_fallback' })}
+                            className="underline hover:opacity-80"
+                          >
+                            Message on WhatsApp
+                          </a>
+                        </div>
+                      )}
                     </div>
-                    <div className="space-y-1.5">
-                      <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300 ml-1">Your Email*</label>
+                  </div>
+                )}
+
+                <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                  <div>
+                    <label
+                      htmlFor="enquiry-name"
+                      className="block text-sm font-medium text-zinc-800 dark:text-zinc-200 mb-1.5"
+                    >
+                      Name <span className="text-red-500" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      ref={nameInputRef}
+                      id="enquiry-name"
+                      name="name"
+                      type="text"
+                      required
+                      autoComplete="name"
+                      value={formData.name}
+                      onChange={(e) => {
+                        setFormData({ ...formData, name: e.target.value });
+                        if (fieldErrors.name) setFieldErrors((prev) => ({ ...prev, name: undefined }));
+                      }}
+                      aria-invalid={Boolean(fieldErrors.name)}
+                      className="w-full bg-zinc-50 dark:bg-white/[0.04] border border-zinc-300 dark:border-white/15 rounded-xl px-4 py-3 text-sm sm:text-base text-zinc-950 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#0048ff] transition-colors"
+                      placeholder="Your full name"
+                    />
+                    {fieldErrors.name && (
+                      <p className="mt-1.5 text-xs text-red-600 dark:text-red-400">{fieldErrors.name}</p>
+                    )}
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        htmlFor="enquiry-email"
+                        className="block text-sm font-medium text-zinc-800 dark:text-zinc-200 mb-1.5"
+                      >
+                        Email
+                      </label>
                       <input
-                        required
+                        id="enquiry-email"
+                        name="email"
                         type="email"
+                        autoComplete="email"
                         value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 rounded-xl px-4 py-3.5 text-zinc-950 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-[#c479ff]/60 focus:bg-white dark:focus:bg-white/[0.05] transition-all duration-300"
-                        placeholder="john@example.com"
+                        onChange={(e) => {
+                          setFormData({ ...formData, email: e.target.value });
+                          if (fieldErrors.contact) setFieldErrors((prev) => ({ ...prev, contact: undefined }));
+                        }}
+                        aria-invalid={Boolean(fieldErrors.contact)}
+                        className="w-full bg-zinc-50 dark:bg-white/[0.04] border border-zinc-300 dark:border-white/15 rounded-xl px-4 py-3 text-sm sm:text-base text-zinc-950 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#0048ff] transition-colors"
+                        placeholder="you@company.com"
                       />
                     </div>
-                    <div className="space-y-1.5">
-                      <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300 ml-1">Your Phone*</label>
+                    <div>
+                      <label
+                        htmlFor="enquiry-phone"
+                        className="block text-sm font-medium text-zinc-800 dark:text-zinc-200 mb-1.5"
+                      >
+                        Phone or WhatsApp
+                      </label>
                       <input
-                        required
+                        id="enquiry-phone"
+                        name="phone"
                         type="tel"
+                        autoComplete="tel"
                         value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 rounded-xl px-4 py-3.5 text-zinc-950 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-[#c479ff]/60 focus:bg-white dark:focus:bg-white/[0.05] transition-all duration-300"
-                        placeholder="+1 (555) 000-0000"
-                      />
-                    </div>
-                    <div className="space-y-1.5">
-                      <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300 ml-1">Your Subject*</label>
-                      <input
-                        required
-                        type="text"
-                        value={formData.subject}
-                        onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        className="w-full bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 rounded-xl px-4 py-3.5 text-zinc-950 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-[#c479ff]/60 focus:bg-white dark:focus:bg-white/[0.05] transition-all duration-300"
-                        placeholder="How can we help?"
+                        onChange={(e) => {
+                          setFormData({ ...formData, phone: e.target.value });
+                          if (fieldErrors.contact) setFieldErrors((prev) => ({ ...prev, contact: undefined }));
+                        }}
+                        aria-invalid={Boolean(fieldErrors.contact)}
+                        className="w-full bg-zinc-50 dark:bg-white/[0.04] border border-zinc-300 dark:border-white/15 rounded-xl px-4 py-3 text-sm sm:text-base text-zinc-950 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#0048ff] transition-colors"
+                        placeholder="+91 98765 43210"
                       />
                     </div>
                   </div>
+                  <p className="-mt-2 text-xs text-zinc-500 dark:text-zinc-400">
+                    Provide at least an email address or a phone/WhatsApp number.
+                  </p>
+                  {fieldErrors.contact && (
+                    <p className="-mt-3 text-xs text-red-600 dark:text-red-400">{fieldErrors.contact}</p>
+                  )}
 
-                  {/* Services Checkboxes */}
-                  <div className="pt-4 pb-2">
-                    <label className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 mb-4 block">Select Services*</label>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                      {servicesList.map((service) => (
-                        <button
-                          key={service}
-                          type="button"
-                          onClick={() => handleServiceToggle(service)}
-                          className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all duration-300 select-none text-left ${
-                            formData.services.includes(service)
-                              ? 'bg-[#c479ff]/10 border-[#c479ff]/50 text-zinc-950 dark:text-white'
-                              : 'bg-zinc-50 dark:bg-white/[0.02] border-zinc-200 dark:border-white/5 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/[0.04] data-[active=true]:bg-zinc-100 dark:data-[active=true]:bg-white/[0.04] hover:border-zinc-300 dark:hover:border-white/10 data-[active=true]:border-zinc-300 dark:data-[active=true]:border-white/10'
-                          }`}
-                        >
-                          <div className={`w-4 h-4 rounded-sm flex items-center justify-center border transition-colors shrink-0 ${
-                            formData.services.includes(service)
-                              ? 'bg-[#c479ff] border-[#c479ff]'
-                              : 'bg-transparent border-zinc-400 dark:border-zinc-600'
-                          }`}>
-                            {formData.services.includes(service) && (
-                              <svg className="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                                <polyline points="20 6 9 17 4 12" />
-                              </svg>
-                            )}
-                          </div>
-                          <span className="text-sm font-medium leading-tight">{service}</span>
-                        </button>
+                  {/* Optional Plan */}
+                  <div>
+                    <label
+                      htmlFor="enquiry-plan"
+                      className="block text-sm font-medium text-zinc-800 dark:text-zinc-200 mb-1.5"
+                    >
+                      Plan (Optional)
+                    </label>
+                    <select
+                      id="enquiry-plan"
+                      name="plan"
+                      value={formData.plan}
+                      onChange={(e) => setFormData({ ...formData, plan: e.target.value })}
+                      className="w-full bg-zinc-50 dark:bg-[#141422] border border-zinc-300 dark:border-white/15 rounded-xl px-4 py-3 text-sm sm:text-base text-zinc-950 dark:text-white focus:outline-none focus:border-[#0048ff] transition-colors"
+                    >
+                      <option value="">Not sure yet / Let's discuss</option>
+                      {PLAN_OPTIONS.map((opt) => (
+                        <option key={opt.id} value={opt.id}>
+                          {opt.label}
+                        </option>
                       ))}
+                    </select>
+                  </div>
+
+                  {/* Services */}
+                  <div>
+                    <span className="block text-sm font-medium text-zinc-800 dark:text-zinc-200 mb-2">
+                      Services Needed (Optional)
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      {SERVICES_LIST.map((service) => {
+                        const selected = formData.services.includes(service);
+                        return (
+                          <button
+                            key={service}
+                            type="button"
+                            aria-pressed={selected}
+                            onClick={() => handleServiceToggle(service)}
+                            className={`px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-medium transition-colors cursor-pointer min-h-[40px] ${
+                              selected
+                                ? 'bg-[#0048ff]/12 border-[#0048ff] text-[#0048ff] dark:bg-[#c479ff]/15 dark:border-[#c479ff] dark:text-white'
+                                : 'bg-zinc-50 dark:bg-white/[0.03] border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-white/25'
+                            }`}
+                          >
+                            {service}
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
 
                   {/* Message */}
-                  <div className="space-y-1.5">
-                    <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300 ml-1">Your Message</label>
+                  <div>
+                    <label
+                      htmlFor="enquiry-message"
+                      className="block text-sm font-medium text-zinc-800 dark:text-zinc-200 mb-1.5"
+                    >
+                      What do you need help with?
+                    </label>
                     <textarea
-                      rows={4}
+                      id="enquiry-message"
+                      name="message"
+                      rows={3}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 rounded-xl px-4 py-3.5 text-zinc-950 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-[#c479ff]/60 focus:bg-white dark:focus:bg-white/[0.05] transition-all duration-300 resize-none"
-                      placeholder="Tell us more about your project..."
+                      className="w-full bg-zinc-50 dark:bg-white/[0.04] border border-zinc-300 dark:border-white/15 rounded-xl px-4 py-3 text-sm sm:text-base text-zinc-950 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#0048ff] transition-colors resize-none"
+                      placeholder="Briefly describe your business, goal, or timeline..."
                     />
                   </div>
 
-                  {/* Submit Button */}
-                  <div className="pt-4 flex justify-end">
+                  {/* Actions */}
+                  <div className="pt-2 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-4">
+                    <a
+                      href="https://wa.me/917857990713"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackEvent('whatsapp_click', { source: 'contact_modal_direct' })}
+                      className="inline-flex items-center justify-center gap-2 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white py-2 transition-colors"
+                    >
+                      <MessageCircle className="w-4 h-4 text-[#25D366]" />
+                      <span>Prefer WhatsApp? Message directly</span>
+                    </a>
+
                     <button
                       type="submit"
                       disabled={loading}
-                      className="flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#0048ff] to-[#c479ff] rounded-xl text-white font-bold tracking-wide shadow-[0_0_20px_rgba(158,61,255,0.4)] hover:shadow-[0_0_30px_rgba(158,61,255,0.6)] data-[active=true]:shadow-[0_0_30px_rgba(158,61,255,0.6)] hover:scale-[1.02] data-[active=true]:scale-[1.02] transition-all duration-300"
+                      className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#0048ff] to-[#9e3dff] text-white text-sm sm:text-base font-semibold shadow-md hover:opacity-95 disabled:opacity-60 transition-all cursor-pointer min-h-[48px]"
                     >
-                      {loading ? "Sending..." : "Send Message"}
+                      <span>{loading ? 'Sending...' : 'Send Enquiry'}</span>
                       <Send className="w-4 h-4" />
                     </button>
                   </div>
@@ -249,7 +498,5 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
     </AnimatePresence>
   );
 
-  return typeof document !== 'undefined'
-    ? createPortal(modalContent, document.body)
-    : null;
+  return typeof document !== 'undefined' ? createPortal(modalContent, document.body) : null;
 }

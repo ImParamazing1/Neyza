@@ -16,7 +16,7 @@ export interface BlogPost {
   readingTime: string;
   coverImage: string;
   description: string;
-  content: string; // HTML or Markdown
+  content: string;
   tags: string[];
   featured: boolean;
 }
@@ -25,36 +25,34 @@ export const blogPosts: BlogPost[] = [
   {
     id: "1",
     slug: "how-great-branding-creates-lasting-first-impressions",
-    title: "How Great Branding Creates Lasting First Impressions",
+    title: "How Clear Branding Builds Trust Before the First Call",
     category: "Branding",
     author: {
-      name: "Alex Rivera",
-      role: "Brand Strategist",
+      name: "NEYZA Editorial",
+      role: "Brand & Creative Team",
     },
-    date: "2023-07-24",
+    date: "2025-07-24",
     readingTime: "5 min read",
-    coverImage: "https://lh3.googleusercontent.com/d/1wWwQiR37uwBnMJpBp8lPBXyl1LhpJuOq",
-    description: "Learn how consistent and emotional branding sets the foundation for your business's success.",
+    coverImage: blogBrandingImg,
+    description: "Why consistent colors, typography, and plain-spoken positioning make it easier for prospective clients to choose you.",
     content: `
-      <h2>The Power of First Impressions</h2>
-      <p>In today's fast-paced digital world, your brand has only a fraction of a second to make an impression. Whether someone lands on your website, sees your social media post, or walks into your physical store, that initial interaction sets the tone for everything that follows.</p>
+      <h2>Why First Impressions Decide Who Enquires</h2>
+      <p>Before a prospect ever fills out a form or sends a WhatsApp message, they glance at your website, your Instagram grid, or your Google listing. In a few seconds, they decide whether your business looks clear, reliable, and worth contacting.</p>
       
-      <h3>Consistency is Key</h3>
-      <p>A strong brand isn't just a beautiful logo; it's a cohesive ecosystem. Your colors, typography, messaging, and customer service must all sing the same tune. When these elements align, they build trust. When they clash, they create confusion.</p>
+      <h3>Consistency Signals Reliability</h3>
+      <p>A strong brand is rarely about complicated graphics. It comes from using the same color system, typography, image style, and message across every touchpoint. When your website, social feed, and ad creatives match, visitors feel confident they are dealing with an organized team.</p>
 
-      <h3>Connecting on an Emotional Level</h3>
-      <p>People don't buy products; they buy better versions of themselves. Great branding taps into the emotional desires of your target audience. It makes them feel understood, valued, and part of a community. Think about the brands you love—chances are, they make you feel a certain way.</p>
+      <h3>Clarity Over Decoration</h3>
+      <p>Buyers want to know three things fast: what you do, who it is for, and how to get started. Good visual identity clears away clutter so your offer stands out cleanly.</p>
 
-      <blockquote>"Your brand is what other people say about you when you're not in the room." - Jeff Bezos</blockquote>
-
-      <h3>Actionable Steps for Better Branding</h3>
+      <h3>Practical Steps You Can Take Today</h3>
       <ul>
-        <li><strong>Define your core values:</strong> What does your company stand for beyond making money?</li>
-        <li><strong>Know your audience:</strong> Create detailed buyer personas and tailor your messaging to their specific needs.</li>
-        <li><strong>Audit your touchpoints:</strong> Ensure consistency across your website, social media, packaging, and email communications.</li>
+        <li><strong>Audit your public touchpoints:</strong> Compare your website header, Instagram bio, and Google Business Profile to make sure they tell the same story.</li>
+        <li><strong>Standardize fonts and colors:</strong> Stick to one primary accent and clear readable text weights rather than mixing styles on every post.</li>
+        <li><strong>Lead with your core offer:</strong> Replace vague slogans with specific outcomes and services clients actually ask for.</li>
       </ul>
       
-      <p>Investing in your brand is investing in your business's future. It's the foundation upon which all your marketing efforts are built.</p>
+      <p>Consistent branding lowers friction across every marketing channel you invest in next.</p>
     `,
     tags: ["Branding", "Design", "Strategy"],
     featured: true,
@@ -62,40 +60,40 @@ export const blogPosts: BlogPost[] = [
   {
     id: "2",
     slug: "7-social-media-strategies-that-actually-generate-leads",
-    title: "7 Social Media Strategies That Actually Generate Leads",
+    title: "7 Practical Social Media Habits That Turn Attention Into Enquiries",
     category: "Social Media",
     author: {
-      name: "Sam Chen",
-      role: "Social Media Director",
+      name: "NEYZA Editorial",
+      role: "Content & Social Team",
     },
-    date: "2023-06-18",
-    readingTime: "7 min read",
-    coverImage: "https://lh3.googleusercontent.com/d/1iDYf913xZn93hLJ4IZqfLshDSMjZCQPS",
-    description: "Discover actionable social media strategies to move beyond vanity metrics and drive real business growth.",
+    date: "2025-06-18",
+    readingTime: "6 min read",
+    coverImage: blogSocialImg,
+    description: "Practical ways to turn Instagram and Facebook content into consistent customer conversations instead of vanity likes.",
     content: `
-      <h2>Beyond Vanity Metrics</h2>
-      <p>Likes and followers are great, but they don't keep the lights on. If your social media efforts aren't translating into tangible leads and sales, it's time to rethink your strategy.</p>
+      <h2>Moving Beyond Vanity Metrics</h2>
+      <p>Likes and views help awareness, but businesses stay healthy on enquiries. If your social channels look active yet rarely bring leads, a few structural changes can make each post work harder.</p>
       
-      <h3>1. Optimize Your Profiles for Conversion</h3>
-      <p>Treat your social media profiles like landing pages. Ensure your bio clearly states what you do and includes a compelling call-to-action (CTA) with a link to a dedicated landing page, not just your homepage.</p>
+      <h3>1. Make Your Profile Bio Specific</h3>
+      <p>State what you offer, who you help, your location or service area, and give visitors one direct link to enquire or message you.</p>
 
-      <h3>2. Leverage Gated Content</h3>
-      <p>Offer valuable resources—like ebooks, templates, or webinars—in exchange for an email address. Promote these resources heavily across your social channels to capture high-quality leads.</p>
+      <h3>2. Answer Real Buyer Questions</h3>
+      <p>Turn the questions clients ask during sales calls—pricing ranges, timelines, deliverables, and common mistakes—into carousels and short reels.</p>
 
-      <h3>3. Run Targeted Lead Generation Ads</h3>
-      <p>Platforms like Facebook and LinkedIn offer ad formats specifically designed for lead generation, allowing users to submit their information without ever leaving the platform. These often convert higher than traditional ads that direct to an external site.</p>
+      <h3>3. Pair Organic Content With Targeted Meta Ads</h3>
+      <p>When a post or reel explains your offer well organically, structured Meta ad campaigns can put that message in front of local or regional buyers ready to act.</p>
 
-      <h3>4. Engage in Social Listening</h3>
-      <p>Monitor industry keywords and brand mentions to find people who are actively looking for solutions you provide. Jump into these conversations with helpful advice, establishing yourself as an authority before pitching your product.</p>
+      <h3>4. Keep Your Weekly Grid Consistent</h3>
+      <p>Use clean, repeatable templates for educational posts, project highlights, and offers so visitors recognize your brand immediately.</p>
       
-      <h3>5. Host Live Q&A Sessions</h3>
-      <p>Live video builds immediate trust. Host sessions answering common questions your prospects have, and end with a clear CTA on how they can take the next step with your business.</p>
+      <h3>5. Follow Up Promptly on DMs</h3>
+      <p>Social enquiries cool down quickly. Keep a clear response process ready so warm prospects move cleanly to a discovery chat or proposal.</p>
 
-      <h3>6. Partner with Micro-Influencers</h3>
-      <p>Micro-influencers often have highly engaged, niche audiences. Partnering with them for authentic reviews or takeovers can drive highly qualified traffic to your lead magnets.</p>
+      <h3>6. Show Real Process and Work</h3>
+      <p>Walkthroughs, before-and-after structure explanations, and deliverable breakdowns earn far more confidence than generic quotes.</p>
 
-      <h3>7. Utilize Chatbots for Instant Engagement</h3>
-      <p>Set up automated chatbots on platforms like Facebook Messenger or Instagram Direct to engage users immediately when they reach out. Use bots to ask qualifying questions and direct them to the appropriate lead capture form.</p>
+      <h3>7. Connect Every Campaign to One Next Step</h3>
+      <p>Avoid giving viewers five competing instructions in one caption. Point to one clear action: send an enquiry or message directly.</p>
     `,
     tags: ["Social Media", "Lead Generation", "Marketing"],
     featured: false,
@@ -103,40 +101,36 @@ export const blogPosts: BlogPost[] = [
   {
     id: "3",
     slug: "how-performance-marketing-turns-clicks-into-customers",
-    title: "How Performance Marketing Turns Clicks Into Customers",
+    title: "Connecting Meta Ads and Landing Pages Into One Enquiry System",
     category: "Performance Marketing",
     author: {
-      name: "Marcus Johnson",
-      role: "Growth Lead",
+      name: "NEYZA Editorial",
+      role: "Performance Marketing Team",
     },
-    date: "2023-06-10",
-    readingTime: "6 min read",
-    coverImage: "https://lh3.googleusercontent.com/d/1lXcIv9zvBxyAJc9dHP2o2DRaLPQtWUIl",
-    description: "Learn how data-driven performance marketing creates a scalable revenue engine for your business.",
+    date: "2025-06-10",
+    readingTime: "5 min read",
+    coverImage: blogAdsImg,
+    description: "Why ad performance depends as much on landing page clarity and tracking as on targeting inside Ads Manager.",
     content: `
-      <h2>The Shift to Data-Driven Marketing</h2>
-      <p>Gone are the days of "spray and pray" advertising. Today, performance marketing allows businesses to track every dollar spent and trace it back to a specific action, whether that's a click, a lead, or a sale.</p>
+      <h2>Why Ads Alone Rarely Fix a Leaky Website</h2>
+      <p>Running Meta Ads brings targeted people to your door, but what happens after the click determines whether your budget turns into real enquiries.</p>
       
-      <h3>What is Performance Marketing?</h3>
-      <p>At its core, performance marketing is a comprehensive term that refers to online marketing and advertising programs in which advertisers and marketing companies are paid when a specific action is completed, such as a sale, lead, or click.</p>
+      <h3>Match the Ad Promise to the Page Headline</h3>
+      <p>If your ad promotes a specific service or package, send clicks to a page that continues that exact conversation—not a cluttered general homepage.</p>
 
-      <h3>The Conversion Funnel</h3>
-      <p>Turning clicks into customers requires a deep understanding of the conversion funnel. You need strategies for every stage:</p>
+      <h3>Keep Forms Short and Honest</h3>
       <ul>
-        <li><strong>Top of Funnel (Awareness):</strong> Engaging video ads, educational blog posts, and broad targeting to attract new prospects.</li>
-        <li><strong>Middle of Funnel (Consideration):</strong> Retargeting ads, case studies, and webinars to nurture interest and build trust.</li>
-        <li><strong>Bottom of Funnel (Decision):</strong> Hard-hitting offers, free trials, and search intent campaigns to drive the final conversion.</li>
+        <li><strong>Ask only for essentials:</strong> Name, a preferred way to reply (email or phone), and a brief note on what they need.</li>
+        <li><strong>Keep mobile loading fast:</strong> Heavy unoptimized scripts and broken visuals cost paid clicks before the visitor reads a line.</li>
+        <li><strong>Track real outcomes:</strong> Measure form submissions and direct enquiries rather than just link clicks.</li>
       </ul>
 
-      <h3>The Power of A/B Testing</h3>
-      <p>You can't optimize what you don't measure. Performance marketing thrives on A/B testing. Test different ad creatives, headlines, audiences, and landing pages to constantly improve your cost per acquisition (CPA).</p>
+      <h3>Test Creatives Methodically</h3>
+      <p>Instead of changing everything at once, test clear hooks, straightforward offer copy, and different visual formats systematically each month.</p>
       
-      <h3>Attribution Modeling</h3>
-      <p>Understanding which touchpoints contributed to a sale is crucial. Don't just rely on last-click attribution. A customer might see a Facebook ad, read a blog post, and then finally convert via a Google Search ad. Multi-touch attribution gives you the full picture of your marketing ROI.</p>
-      
-      <p>When executed correctly, performance marketing is not an expense; it's a scalable revenue engine for your business.</p>
+      <p>When ad creative, landing page copy, and enquiry follow-up align, every rupee of ad spend works more predictably.</p>
     `,
-    tags: ["Performance Marketing", "Ads", "Conversion"],
+    tags: ["Performance Marketing", "Meta Ads", "Landing Pages"],
     featured: false,
   },
 ];

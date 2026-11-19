@@ -1,12 +1,12 @@
 import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
-import React, { useEffect, Suspense, useState } from 'react';
+import React, { useEffect, Suspense } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
-import { AnimatePresence } from 'motion/react';
 import HomePage from './pages/HomePage';
 import MobileHoverObserver from './components/MobileHoverObserver';
 import Chatbot from './components/Chatbot';
-import Preloader from './components/Preloader';
+import ContactModal from './components/ContactModal';
 import { ThemeProvider } from './context/ThemeContext';
+import { EnquiryProvider } from './context/EnquiryContext';
 
 const ServicePage = React.lazy(() => import('./pages/ServicePage'));
 const BlogDetailPage = React.lazy(() => import('./pages/BlogDetailPage'));
@@ -19,13 +19,20 @@ function ScrollToTop() {
 
   useEffect(() => {
     if (hash) {
-      setTimeout(() => {
+      let attempts = 0;
+      const tryScroll = () => {
         const element = document.querySelector(hash);
         if (element) {
-          const top = element.getBoundingClientRect().top + window.scrollY - 80;
-          window.scrollTo({ top, behavior: 'smooth' });
+          const top = element.getBoundingClientRect().top + window.scrollY - 88;
+          window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+          return;
         }
-      }, 100);
+        attempts += 1;
+        if (attempts < 12) {
+          window.setTimeout(tryScroll, 60);
+        }
+      };
+      window.setTimeout(tryScroll, 40);
     } else {
       window.scrollTo(0, 0);
     }
@@ -35,31 +42,34 @@ function ScrollToTop() {
 }
 
 export default function App() {
-  const [isPreloading, setIsPreloading] = useState(true);
-
   return (
     <ThemeProvider>
       <HelmetProvider>
-        <MobileHoverObserver />
-        <Router>
-          <ScrollToTop />
-          <AnimatePresence mode="wait">
-            {isPreloading && <Preloader key="preloader" onComplete={() => setIsPreloading(false)} />}
-          </AnimatePresence>
-          
-          <Suspense fallback={<div className="min-h-screen bg-[#FAFAFC] dark:bg-black flex items-center justify-center text-zinc-900 dark:text-white">Loading...</div>}>
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/services/:slug" element={<ServicePage />} />
-              <Route path="/blog/:slug" element={<BlogDetailPage />} />
-              <Route path="/work/propify" element={<PropifyCaseStudyPage />} />
-              <Route path="/work/:slug" element={<CaseStudyPage />} />
-              <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </Suspense>
-          <Chatbot />
-        </Router>
+        <EnquiryProvider>
+          <MobileHoverObserver />
+          <Router>
+            <ScrollToTop />
+            <Suspense
+              fallback={
+                <div className="min-h-screen bg-[#FAFAFC] dark:bg-black flex items-center justify-center text-zinc-900 dark:text-white text-sm">
+                  Loading...
+                </div>
+              }
+            >
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/services/:slug" element={<ServicePage />} />
+                <Route path="/blog/:slug" element={<BlogDetailPage />} />
+                <Route path="/work/propify" element={<PropifyCaseStudyPage />} />
+                <Route path="/work/:slug" element={<CaseStudyPage />} />
+                <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </Suspense>
+            <ContactModal />
+            <Chatbot />
+          </Router>
+        </EnquiryProvider>
       </HelmetProvider>
     </ThemeProvider>
   );

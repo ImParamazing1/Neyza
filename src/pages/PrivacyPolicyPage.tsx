@@ -19,7 +19,8 @@ export default function PrivacyPolicyPage() {
         <meta property="og:title" content="Privacy Policy | neyza." />
         <meta property="og:description" content="Privacy Policy for neyza. Creative Growth Agency" />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.neyza.com/privacy-policy" />
+        <meta property="og:url" content="https://neyza.xyz/privacy-policy" />
+        <link rel="canonical" href="https://neyza.xyz/privacy-policy" />
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content="Privacy Policy | neyza." />
         <meta name="twitter:description" content="Privacy Policy for neyza. Creative Growth Agency" />
