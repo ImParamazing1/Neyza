@@ -67,10 +67,10 @@ export default function OurApproachGlassCard() {
       ref={ref}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="relative w-full h-full rounded-[24px] border border-white/[0.08] bg-[#020204]/90 backdrop-blur-[20px] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.6),0_0_30px_rgba(139,92,246,0.03)] hover:shadow-[0_20px_50px_rgba data-[active=true]:shadow-[0_20px_50px_rgba(0,0,0,0.7),0_0_40px_rgba(139,92,246,0.12)] transition-shadow duration-500 overflow-hidden cursor-pointer flex flex-col items-start text-left select-none group/approach"
+      className="relative w-full h-full rounded-[24px] border border-zinc-200 dark:border-white/[0.08] bg-white/90 dark:bg-[#020204]/90 backdrop-blur-[20px] p-6 shadow-[0_20px_50px_rgba(15,23,42,0.08),0_0_30px_rgba(139,92,246,0.03)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.6),0_0_30px_rgba(139,92,246,0.03)] hover:shadow-[0_20px_50px_rgba(15,23,42,0.12),0_0_40px_rgba(139,92,246,0.12)] dark:hover:shadow-[0_20px_50px_rgba(0,0,0,0.7),0_0_40px_rgba(139,92,246,0.12)] data-[active=true]:shadow-[0_20px_50px_rgba(0,0,0,0.7),0_0_40px_rgba(139,92,246,0.12)] transition-shadow duration-500 overflow-hidden cursor-pointer flex flex-col items-start text-left select-none group/approach"
     >
       {/* 1. Subtle large luxury grid background */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.003)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.003)_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none rounded-[24px]" />
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(15,23,42,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.02)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(255,255,255,0.003)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.003)_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none rounded-[24px]" />
 
       {/* 2. Noise texture layer */}
       <div 
@@ -130,10 +130,9 @@ export default function OurApproachGlassCard() {
             boxShadow: isHovered 
               ? '0 10px 30px rgba(196,121,255,0.3), inset 0 0 20px rgba(255,255,255,0.1), inset 0 1px 1px rgba(255,255,255,0.2)'
               : '0 0 20px rgba(196,121,255,0.15), inset 0 0 15px rgba(255,255,255,0.05), inset 0 1px 1px rgba(255,255,255,0.15)',
-            backgroundColor: isHovered ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.03)',
           }}
           transition={{ duration: 0.4, ease: "easeOut" }}
-          className="relative w-16 h-16 rounded-[18px] flex items-center justify-center backdrop-blur-xl border border-white/10 border-t-white/25 overflow-hidden"
+          className="relative w-16 h-16 rounded-[18px] flex items-center justify-center backdrop-blur-xl bg-zinc-900 dark:bg-white/[0.03] border border-zinc-800/20 dark:border-white/10 dark:border-t-white/25 overflow-hidden"
         >
           {/* Glass Layers & Illumination */}
           <div className="absolute inset-0 bg-gradient-to-br from-[#c479ff]/10 to-[#EC4899]/10 opacity-50" />
@@ -195,11 +194,11 @@ export default function OurApproachGlassCard() {
       </motion.div>
 
       {/* ================= TEXT SECTION ================= */}
-      <h3 className="mt-6 text-[18px] sm:text-[20px] font-bold text-white tracking-wider font-display uppercase">
+      <h3 className="mt-6 text-[18px] sm:text-[20px] font-bold text-zinc-950 dark:text-white tracking-wider font-display uppercase">
         OUR APPROACH
       </h3>
 
-      <p className="mt-4 text-[14px] leading-[22.75px] text-white/75 font-normal transition-colors duration-300 group-hover/approach:text-white group-data-[active=true]/approach:text-white">
+      <p className="mt-4 text-[14px] leading-[22.75px] text-zinc-600 dark:text-white/75 font-normal transition-colors duration-300 group-hover/approach:text-zinc-950 dark:group-hover/approach:text-white group-data-[active=true]/approach:text-zinc-950 dark:group-data-[active=true]/approach:text-white">
         We synchronize Strategy, Creativity, Technology, and Growth around your goals. Every decision starts with the client and expands through a structured process.
       </p>
     </motion.div>

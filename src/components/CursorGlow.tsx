@@ -48,7 +48,7 @@ export default function CursorGlow() {
     <>
       {/* Outer glow aura */}
       <motion.div
-        className="pointer-events-none fixed top-0 left-0 z-[100] mix-blend-screen"
+        className="pointer-events-none fixed top-0 left-0 z-[100] mix-blend-multiply dark:mix-blend-screen"
         style={{
           x: cursorXSpring,
           y: cursorYSpring,
@@ -60,7 +60,7 @@ export default function CursorGlow() {
           animate={{
             width: isHovering ? 100 : 30,
             height: isHovering ? 100 : 30,
-            opacity: isHovering ? 0.4 : 0.15,
+            opacity: isHovering ? 0.35 : 0.15,
           }}
           transition={{ type: "spring", stiffness: 150, damping: 15 }}
           className="rounded-full bg-gradient-to-r from-[#0048ff] to-[#c479ff] blur-xl"
@@ -83,7 +83,7 @@ export default function CursorGlow() {
             height: isHovering ? 10 : 6,
             opacity: isHovering ? 0 : 0.9,
           }}
-          className="rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]"
+          className="rounded-full bg-[#0048ff] dark:bg-white shadow-[0_0_10px_rgba(0,72,255,0.5)] dark:shadow-[0_0_10px_rgba(255,255,255,0.8)]"
         />
       </motion.div>
     </>

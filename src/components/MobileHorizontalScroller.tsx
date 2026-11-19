@@ -44,8 +44,8 @@ export function MobileHorizontalScroller({
   return (
     <div className="relative w-full -mx-4 sm:-mx-6 md:mx-0 overflow-hidden md:overflow-visible" ref={containerRef}>
       {/* Mobile Edge Gradients */}
-      <div className="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-[#050505] to-transparent z-10 pointer-events-none md:hidden" />
-      <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-[#050505] to-transparent z-10 pointer-events-none md:hidden" />
+      <div className="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-[#FAFAFC] dark:from-[#050505] to-transparent z-10 pointer-events-none md:hidden" />
+      <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-[#FAFAFC] dark:from-[#050505] to-transparent z-10 pointer-events-none md:hidden" />
 
       {/* Mobile Framer Motion Drag Track */}
       <motion.div 

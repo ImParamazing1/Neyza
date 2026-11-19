@@ -50,11 +50,11 @@ export default function ServiceHero({ service }: { service: ServiceData }) {
     <section 
       ref={containerRef}
       onMouseMove={handleMouseMove}
-      className="relative min-h-[90vh] lg:min-h-screen pt-32 pb-20 flex flex-col justify-center overflow-hidden border-b border-white/5 bg-[#030303]"
+      className="relative min-h-[90vh] lg:min-h-screen pt-32 pb-20 flex flex-col justify-center overflow-hidden border-b border-zinc-200/80 dark:border-white/5 bg-[#FAFAFC] dark:bg-[#030303] transition-colors duration-300"
     >
       {/* Background Gradients & Grid */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:40px_40px] opacity-20 pointer-events-none" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.035)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:40px_40px] opacity-30 dark:opacity-20 pointer-events-none" />
         <div className="absolute top-0 right-0 w-full lg:w-[60%] h-full bg-gradient-to-l from-brand-purple/10 to-transparent blur-[120px] pointer-events-none opacity-50" />
         <div className="absolute top-1/2 left-0 w-full lg:w-[40%] h-[50%] bg-gradient-to-r from-brand-blue/10 to-transparent blur-[120px] pointer-events-none opacity-50" />
       </div>
@@ -74,11 +74,11 @@ export default function ServiceHero({ service }: { service: ServiceData }) {
             repeat: Infinity,
             delay: Math.random() * 5,
           }}
-          className="absolute z-0 w-1 h-1 rounded-full bg-white/30"
+          className="absolute z-0 w-1 h-1 rounded-full bg-zinc-400/50 dark:bg-white/30"
           style={{
             top: `${Math.random() * 100}%`,
             left: `${Math.random() * 100}%`,
-            boxShadow: '0 0 10px 2px rgba(255,255,255,0.2)'
+            boxShadow: '0 0 10px 2px rgba(158,61,255,0.2)'
           }}
         />
       ))}
@@ -100,10 +100,10 @@ export default function ServiceHero({ service }: { service: ServiceData }) {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md mb-8 w-fit"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-200 dark:border-white/10 bg-white/80 dark:bg-white/[0.03] backdrop-blur-md mb-8 w-fit shadow-sm dark:shadow-none"
             >
-              <service.icon className="w-4 h-4 text-[#c479ff]" />
-              <span className="text-[12px] font-bold tracking-[0.2em] text-zinc-300 uppercase">
+              <service.icon className="w-4 h-4 text-[#9e3dff] dark:text-[#c479ff]" />
+              <span className="text-[12px] font-bold tracking-[0.2em] text-zinc-700 dark:text-zinc-300 uppercase">
                 {service.subtitle}
               </span>
             </motion.div>
@@ -112,7 +112,7 @@ export default function ServiceHero({ service }: { service: ServiceData }) {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="text-5xl sm:text-6xl lg:text-[72px] font-extrabold font-display tracking-[-0.03em] text-white leading-[1.05] mb-6"
+              className="text-5xl sm:text-6xl lg:text-[72px] font-extrabold font-display tracking-[-0.03em] text-zinc-950 dark:text-white leading-[1.05] mb-6"
             >
               {service.heroTitle.split(' ').map((word, idx, arr) => (
                 <span key={idx} className={idx === arr.length - 1 ? "font-serif italic font-normal bg-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#c479ff] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent drop-shadow-[0_0_15px_rgba(158,61,255,0.15)]" : ""}>
@@ -125,7 +125,7 @@ export default function ServiceHero({ service }: { service: ServiceData }) {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="text-[17px] sm:text-[19px] text-zinc-400 max-w-xl leading-relaxed mb-10 font-normal"
+              className="text-[17px] sm:text-[19px] text-zinc-600 dark:text-zinc-400 max-w-xl leading-relaxed mb-10 font-normal"
             >
               {service.description}
             </motion.p>
@@ -137,9 +137,9 @@ export default function ServiceHero({ service }: { service: ServiceData }) {
               className="flex flex-wrap items-center gap-6"
             >
               <MagneticButton>
-                <button onClick={() => { document.getElementById("cta-section")?.scrollIntoView({ behavior: "smooth" }); }} className="relative group h-[56px] px-8 rounded-full flex items-center justify-center gap-3 overflow-hidden select-none cursor-pointer transition-all duration-300 bg-[linear-gradient(135deg,#0048ff_0%,#9e3dff_50%,#c479ff_100%)] shadow-[0_0_0_1px_rgba(158,61,255,0.2),inset_0_2px_3px_rgba(255,255,255,0.3),0_10px_30px_rgba(0,72,255,0.4)] hover:shadow-[0_0_0_1px_rgba data-[active=true]:shadow-[0_0_0_1px_rgba(196,121,255,0.4),inset_0_2px_4px_rgba(255,255,255,0.4),0_15px_45px_rgba(158,61,255,0.6)]">
+                <button onClick={() => { document.getElementById("cta-section")?.scrollIntoView({ behavior: "smooth" }); }} className="relative group h-[56px] px-8 rounded-full flex items-center justify-center gap-3 overflow-hidden select-none cursor-pointer transition-all duration-300 bg-[linear-gradient(135deg,#0048ff_0%,#9e3dff_50%,#c479ff_100%)] shadow-[0_0_0_1px_rgba(158,61,255,0.2),inset_0_2px_3px_rgba(255,255,255,0.3),0_10px_30px_rgba(0,72,255,0.4)] hover:shadow-[0_0_0_1px_rgba(196,121,255,0.4),inset_0_2px_4px_rgba(255,255,255,0.4),0_15px_45px_rgba(158,61,255,0.6)] data-[active=true]:shadow-[0_0_0_1px_rgba(196,121,255,0.4),inset_0_2px_4px_rgba(255,255,255,0.4),0_15px_45px_rgba(158,61,255,0.6)]">
                   <div className="absolute inset-0 rounded-full shadow-[inset_0_0_20px_rgba(255,255,255,0.15)] pointer-events-none" />
-                  <div className="absolute top-0 bottom-0 w-24 bg-gradient-to-r from-transparent via-white/40 to-transparent skew-x-12 -left-[120%] group-hover:left-[200 group-data-[active=true]:left-[200%] transition-all duration-1000 ease-in-out z-0 pointer-events-none" />
+                  <div className="absolute top-0 bottom-0 w-24 bg-gradient-to-r from-transparent via-white/40 to-transparent skew-x-12 -left-[120%] group-hover:left-[200%] group-data-[active=true]:left-[200%] transition-all duration-1000 ease-in-out z-0 pointer-events-none" />
                   <span className="relative z-10 text-white font-sans text-[16px] font-semibold tracking-wide drop-shadow-sm">
                     Book Strategy Call
                   </span>
@@ -147,12 +147,12 @@ export default function ServiceHero({ service }: { service: ServiceData }) {
               </MagneticButton>
 
               <MagneticButton>
-                <button onClick={() => { document.getElementById("portfolio-section")?.scrollIntoView({ behavior: "smooth" }); }} className="relative group h-[56px] px-8 rounded-full flex items-center justify-center gap-3 overflow-hidden select-none cursor-pointer transition-all duration-300 bg-white/5 border border-white/10 hover:bg-white/10 data-[active=true]:bg-white/10 hover:border-white/20 data-[active=true]:border-white/20">
-                  <span className="relative z-10 text-white font-sans text-[16px] font-semibold tracking-wide">
+                <button onClick={() => { document.getElementById("portfolio-section")?.scrollIntoView({ behavior: "smooth" }); }} className="relative group h-[56px] px-8 rounded-full flex items-center justify-center gap-3 overflow-hidden select-none cursor-pointer transition-all duration-300 bg-white/90 dark:bg-white/5 border border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-white/10 data-[active=true]:bg-zinc-100 dark:data-[active=true]:bg-white/10 hover:border-zinc-300 dark:hover:border-white/20 data-[active=true]:border-zinc-300 dark:data-[active=true]:border-white/20 shadow-sm dark:shadow-none">
+                  <span className="relative z-10 text-zinc-900 dark:text-white font-sans text-[16px] font-semibold tracking-wide">
                     View Portfolio
                   </span>
-                  <div className="relative z-10 flex items-center justify-center w-8 h-8 rounded-full bg-white/10 group-hover:bg-white/20 group-data-[active=true]:bg-white/20 transition-colors">
-                    <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 group-data-[active=true]:translate-x-1 transition-transform" />
+                  <div className="relative z-10 flex items-center justify-center w-8 h-8 rounded-full bg-zinc-900/5 dark:bg-white/10 group-hover:bg-zinc-900/10 dark:group-hover:bg-white/20 group-data-[active=true]:bg-zinc-900/10 dark:group-data-[active=true]:bg-white/20 transition-colors">
+                    <ArrowRight className="w-4 h-4 text-zinc-900 dark:text-white group-hover:translate-x-1 group-data-[active=true]:translate-x-1 transition-transform" />
                   </div>
                 </button>
               </MagneticButton>
@@ -167,10 +167,10 @@ export default function ServiceHero({ service }: { service: ServiceData }) {
               initial={{ opacity: 0, scale: 0.9, rotateY: 10 }}
               animate={{ opacity: 1, scale: 1, rotateY: 0 }}
               transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 w-full max-w-md aspect-[4/5] rounded-3xl overflow-hidden shadow-[0_30px_70px_rgba(0,0,0,0.8),0_0_40px_rgba(158,61,255,0.3)] border border-white/10"
+              className="relative z-10 w-full max-w-md aspect-[4/5] rounded-3xl overflow-hidden shadow-[0_24px_60px_rgba(15,23,42,0.16),0_0_30px_rgba(158,61,255,0.18)] dark:shadow-[0_30px_70px_rgba(0,0,0,0.8),0_0_40px_rgba(158,61,255,0.3)] border border-zinc-200 dark:border-white/10"
             >
               <img src={service.heroImage} alt={service.title} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#030303] via-[#030303]/40 to-transparent opacity-80" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 dark:from-[#030303] dark:via-[#030303]/40 to-transparent opacity-80" />
             </motion.div>
 
             {/* Floating Glass Card 1 */}
@@ -179,14 +179,14 @@ export default function ServiceHero({ service }: { service: ServiceData }) {
               initial={{ opacity: 0, x: -50, y: 50 }}
               animate={{ opacity: 1, x: 0, y: 0 }}
               transition={{ duration: 1, delay: 0.4 }}
-              className="absolute -left-10 bottom-20 z-20 bg-[#07070F]/60 backdrop-blur-xl border border-white/10 rounded-2xl p-5 shadow-2xl flex items-center gap-4"
+              className="absolute -left-10 bottom-20 z-20 bg-white/90 dark:bg-[#07070F]/60 backdrop-blur-xl border border-zinc-200 dark:border-white/10 rounded-2xl p-5 shadow-xl dark:shadow-2xl flex items-center gap-4"
             >
               <div className="w-12 h-12 rounded-full bg-gradient-to-br from-brand-blue to-brand-purple flex items-center justify-center shrink-0">
                 <Sparkles className="w-6 h-6 text-white" />
               </div>
               <div>
-                <p className="text-white font-bold text-lg leading-none">Premium</p>
-                <p className="text-zinc-400 text-sm">{service.category}</p>
+                <p className="text-zinc-950 dark:text-white font-bold text-lg leading-none">Premium</p>
+                <p className="text-zinc-600 dark:text-zinc-400 text-sm">{service.category}</p>
               </div>
             </motion.div>
 
@@ -196,19 +196,19 @@ export default function ServiceHero({ service }: { service: ServiceData }) {
               initial={{ opacity: 0, x: 50, y: -50 }}
               animate={{ opacity: 1, x: 0, y: 0 }}
               transition={{ duration: 1, delay: 0.5 }}
-              className="absolute -right-8 top-32 z-20 bg-[#07070F]/60 backdrop-blur-xl border border-white/10 rounded-2xl p-5 shadow-2xl"
+              className="absolute -right-8 top-32 z-20 bg-white/90 dark:bg-[#07070F]/60 backdrop-blur-xl border border-zinc-200 dark:border-white/10 rounded-2xl p-5 shadow-xl dark:shadow-2xl"
             >
               <div className="flex items-center gap-3 mb-2">
                 <div className="flex -space-x-2">
                   {avatars.map((src, i) => (
-                    <img key={i} src={src} alt="avatar" className="w-8 h-8 rounded-full border border-white/20 object-cover" referrerPolicy="no-referrer" />
+                    <img key={i} src={src} alt="avatar" className="w-8 h-8 rounded-full border border-white dark:border-white/20 object-cover" referrerPolicy="no-referrer" />
                   ))}
                 </div>
-                <div className="text-xs font-bold text-white bg-white/10 px-2 py-1 rounded-md">
+                <div className="text-xs font-bold text-zinc-900 dark:text-white bg-zinc-100 dark:bg-white/10 px-2 py-1 rounded-md">
                   +2.4k
                 </div>
               </div>
-              <p className="text-zinc-300 text-sm font-medium">Clients Gained</p>
+              <p className="text-zinc-700 dark:text-zinc-300 text-sm font-medium">Clients Gained</p>
             </motion.div>
             
             {/* Background Glow */}
@@ -225,11 +225,11 @@ export default function ServiceHero({ service }: { service: ServiceData }) {
         className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none"
       >
         <span className="text-[10px] uppercase tracking-widest text-zinc-500 font-semibold">Scroll</span>
-        <div className="w-[1px] h-12 bg-white/10 relative overflow-hidden">
+        <div className="w-[1px] h-12 bg-zinc-300 dark:bg-white/10 relative overflow-hidden">
           <motion.div 
             animate={{ y: [0, 48] }}
             transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
-            className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-transparent via-white to-transparent"
+            className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-transparent via-zinc-900 dark:via-white to-transparent"
           />
         </div>
       </motion.div>

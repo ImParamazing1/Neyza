@@ -56,7 +56,7 @@ function DockIcon({
       rel="noopener noreferrer"
       aria-label={ariaLabel}
       style={{ width, height: width }}
-      className={`relative flex items-center justify-center rounded-full border border-white/8 bg-white/[0.02] backdrop-blur-sm transition-colors duration-300 ${className}`}
+      className={`relative flex items-center justify-center rounded-full border border-zinc-200 dark:border-white/8 bg-white/85 dark:bg-white/[0.02] backdrop-blur-sm transition-colors duration-300 ${className}`}
     >
       {children(scale)}
     </motion.a>
@@ -76,7 +76,7 @@ export function SocialDock() {
         mouseX={mouseX}
         href="https://www.instagram.com/neyza.xyz?igsh=MTd0bnY5Mm5udDU5MQ=="
         ariaLabel="Visit our Instagram page"
-        className="text-[#A7A7A7] hover:text-white hover:border-[#c479ff] hover:bg-[#c479ff] hover:shadow-[0_0_12px_rgba(196,121,255,0.4)]"
+        className="text-zinc-600 dark:text-[#A7A7A7] hover:text-white hover:border-[#c479ff] hover:bg-[#c479ff] hover:shadow-[0_0_12px_rgba(196,121,255,0.4)]"
       >
         {(scale) => (
           <motion.div style={{ scale }}>
@@ -89,7 +89,7 @@ export function SocialDock() {
         mouseX={mouseX}
         href="https://www.linkedin.com/company/neyza.xyz/?viewAsMember=true"
         ariaLabel="Visit our LinkedIn page"
-        className="text-[#A7A7A7] hover:text-white hover:border-[#0048ff] hover:bg-[#0048ff] hover:shadow-[0_0_12px_rgba(0,72,255,0.4)]"
+        className="text-zinc-600 dark:text-[#A7A7A7] hover:text-white hover:border-[#0048ff] hover:bg-[#0048ff] hover:shadow-[0_0_12px_rgba(0,72,255,0.4)]"
       >
         {(scale) => (
           <motion.div style={{ scale }}>
@@ -102,7 +102,7 @@ export function SocialDock() {
         mouseX={mouseX}
         href="https://www.facebook.com/share/1Bo92Fw92E/"
         ariaLabel="Visit our Facebook page"
-        className="text-[#A7A7A7] hover:text-white hover:border-[#1877F2] hover:bg-[#1877F2] hover:shadow-[0_0_12px_rgba(24,119,242,0.4)]"
+        className="text-zinc-600 dark:text-[#A7A7A7] hover:text-white hover:border-[#1877F2] hover:bg-[#1877F2] hover:shadow-[0_0_12px_rgba(24,119,242,0.4)]"
       >
         {(scale) => (
           <motion.div style={{ scale }}>
@@ -115,7 +115,7 @@ export function SocialDock() {
         mouseX={mouseX}
         href="#"
         ariaLabel="Visit our X page"
-        className="text-[#A7A7A7] hover:text-white hover:border-white/50 hover:bg-white/10 hover:shadow-[0_0_12px_rgba(255,255,255,0.4)]"
+        className="text-zinc-600 dark:text-[#A7A7A7] hover:text-white hover:border-zinc-900 hover:bg-zinc-900 dark:hover:border-white/50 dark:hover:bg-white/10 hover:shadow-[0_0_12px_rgba(15,23,42,0.2)] dark:hover:shadow-[0_0_12px_rgba(255,255,255,0.4)]"
       >
         {(scale) => (
           <motion.div style={{ scale }}>
@@ -130,7 +130,7 @@ export function SocialDock() {
         mouseX={mouseX}
         href="https://wa.me/message/5NDBWD4SQBYEH1"
         ariaLabel="Chat with us on WhatsApp"
-        className="text-[#A7A7A7] hover:text-white hover:border-[#25D366] hover:bg-[#25D366] hover:shadow-[0_0_12px_rgba(37,211,102,0.4)]"
+        className="text-zinc-600 dark:text-[#A7A7A7] hover:text-white hover:border-[#25D366] hover:bg-[#25D366] hover:shadow-[0_0_12px_rgba(37,211,102,0.4)]"
       >
         {(scale) => (
           <motion.div style={{ scale }}>

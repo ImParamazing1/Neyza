@@ -56,10 +56,10 @@ export default function ProjectsSection() {
   };
 
   return (
-    <section id="projects-section" className="relative w-full bg-[#030303] text-white py-24 lg:py-32 overflow-hidden z-20 border-t border-white/5">
+    <section id="projects-section" className="relative w-full bg-zinc-50 dark:bg-[#030303] text-zinc-950 dark:text-white py-24 lg:py-32 overflow-hidden z-20 border-t border-zinc-200 dark:border-white/5 transition-colors duration-300">
       
       {/* 1. Subtle background grid & glowing orbs */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.012)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.012)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none" />
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(15,23,42,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.03)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(255,255,255,0.012)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.012)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none" />
       <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-[#0048ff]/5 rounded-full blur-[150px] pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-[#c479ff]/5 rounded-full blur-[150px] pointer-events-none" />
 
@@ -75,9 +75,9 @@ export default function ProjectsSection() {
             transition={{ duration: 0.5 }}
             className="inline-flex"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
-              <span className="text-xs font-semibold tracking-wider text-[#c479ff]">✦</span>
-              <span className="text-[11px] font-bold tracking-[0.2em] text-zinc-300 uppercase">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-200 dark:border-white/10 bg-white/80 dark:bg-white/[0.03] backdrop-blur-md shadow-[0_4px_20px_rgba(15,23,42,0.06)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
+              <span className="text-xs font-semibold tracking-wider text-[#9e3dff] dark:text-[#c479ff]">✦</span>
+              <span className="text-[11px] font-bold tracking-[0.2em] text-zinc-700 dark:text-zinc-300 uppercase">
                 SELECTED WORKS
               </span>
             </div>
@@ -89,7 +89,7 @@ export default function ProjectsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="mt-6 font-display text-[40px] sm:text-[54px] lg:text-[62px] font-extrabold tracking-tight leading-[1.1] text-white text-left"
+            className="mt-6 font-display text-[40px] sm:text-[54px] lg:text-[62px] font-extrabold tracking-tight leading-[1.1] text-zinc-950 dark:text-white text-left"
           >
             Creating{" "}
             <span className="font-serif italic font-normal bg-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#c479ff] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_20px_rgba(158,61,255,0.25)]">
@@ -103,7 +103,7 @@ export default function ProjectsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-3 text-[#A8A8B3] text-[15px] sm:text-[16px] leading-relaxed max-w-[620px] font-normal"
+            className="mt-3 text-zinc-600 dark:text-[#A8A8B3] text-[15px] sm:text-[16px] leading-relaxed max-w-[620px] font-normal"
           >
             Explore our curated portfolio of high-impact brand identities, bespoke digital experiences, and growth engines built for visionary founders.
           </motion.p>
@@ -150,14 +150,14 @@ export default function ProjectsSection() {
         {/* Desktop Framer Motion Gallery */}
         <div className="hidden md:block w-full relative">
           {/* Edge Blurs for smooth fade out */}
-          <div className="absolute left-0 top-0 bottom-0 w-24 sm:w-64 z-10 pointer-events-none backdrop-blur-[20px] bg-gradient-to-r from-[#030303]/90 to-transparent" style={{ maskImage: 'linear-gradient(to right, black 10%, transparent 90%)', WebkitMaskImage: 'linear-gradient(to right, black 10%, transparent 90%)' }} />
-          <div className="absolute right-0 top-0 bottom-0 w-24 sm:w-64 z-10 pointer-events-none backdrop-blur-[20px] bg-gradient-to-l from-[#030303]/90 to-transparent" style={{ maskImage: 'linear-gradient(to left, black 10%, transparent 90%)', WebkitMaskImage: 'linear-gradient(to left, black 10%, transparent 90%)' }} />
+          <div className="absolute left-0 top-0 bottom-0 w-24 sm:w-64 z-10 pointer-events-none backdrop-blur-[20px] bg-gradient-to-r from-zinc-50/90 dark:from-[#030303]/90 to-transparent" style={{ maskImage: 'linear-gradient(to right, black 10%, transparent 90%)', WebkitMaskImage: 'linear-gradient(to right, black 10%, transparent 90%)' }} />
+          <div className="absolute right-0 top-0 bottom-0 w-24 sm:w-64 z-10 pointer-events-none backdrop-blur-[20px] bg-gradient-to-l from-zinc-50/90 dark:from-[#030303]/90 to-transparent" style={{ maskImage: 'linear-gradient(to left, black 10%, transparent 90%)', WebkitMaskImage: 'linear-gradient(to left, black 10%, transparent 90%)' }} />
 
           {/* Floating Side Scroll Buttons */}
           <button 
             onClick={scrollLeft} 
             aria-label="Scroll projects left"
-            className="group absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-30 w-14 h-14 rounded-full border border-white/20 bg-black/50 backdrop-blur-xl flex items-center justify-center text-white shadow-[0_8px_32px_rgba(0,0,0,0.6)] hover:bg-white hover:text-black hover:border-white hover:scale-110 active:scale-95 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0048ff]"
+            className="group absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-30 w-14 h-14 rounded-full border border-zinc-200 dark:border-white/20 bg-white/85 dark:bg-black/50 backdrop-blur-xl flex items-center justify-center text-zinc-900 dark:text-white shadow-[0_8px_32px_rgba(15,23,42,0.12)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.6)] hover:bg-zinc-950 hover:text-white hover:border-zinc-950 dark:hover:bg-white dark:hover:text-black dark:hover:border-white hover:scale-110 active:scale-95 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0048ff]"
           >
             <ChevronLeft className="w-6 h-6 group-hover:-translate-x-0.5 transition-transform duration-300" />
           </button>
@@ -165,7 +165,7 @@ export default function ProjectsSection() {
           <button 
             onClick={scrollRight} 
             aria-label="Scroll projects right"
-            className="group absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-30 w-14 h-14 rounded-full border border-white/20 bg-black/50 backdrop-blur-xl flex items-center justify-center text-white shadow-[0_8px_32px_rgba(0,0,0,0.6)] hover:bg-white hover:text-black hover:border-white hover:scale-110 active:scale-95 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0048ff]"
+            className="group absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-30 w-14 h-14 rounded-full border border-zinc-200 dark:border-white/20 bg-white/85 dark:bg-black/50 backdrop-blur-xl flex items-center justify-center text-zinc-900 dark:text-white shadow-[0_8px_32px_rgba(15,23,42,0.12)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.6)] hover:bg-zinc-950 hover:text-white hover:border-zinc-950 dark:hover:bg-white dark:hover:text-black dark:hover:border-white hover:scale-110 active:scale-95 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0048ff]"
           >
             <ChevronRight className="w-6 h-6 group-hover:translate-x-0.5 transition-transform duration-300" />
           </button>

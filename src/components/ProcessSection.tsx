@@ -18,14 +18,14 @@ function ProcessStepCard({ step, isActive }: { step: StepData; isActive: boolean
     <motion.div
       whileHover={{ y: -4, scale: 1.02 }}
       style={{ '--hover-color': step.color } as React.CSSProperties}
-      className={`group relative rounded-[22px] p-5 sm:p-6 bg-[#07070F]/90 backdrop-blur-xl border transition-all duration-500 cursor-pointer overflow-hidden w-full ${
+      className={`group relative rounded-[22px] p-5 sm:p-6 bg-white/95 dark:bg-[#07070F]/90 backdrop-blur-xl border transition-all duration-500 cursor-pointer overflow-hidden w-full ${
         isActive 
-          ? 'border-white/25 bg-[#090915] shadow-[0_15px_40px_rgba(0,0,0,0.8),0_0_25px_rgba(196,121,255,0.15)]' 
-          : 'border-white/[0.08] hover:border-white/20 hover:bg-[#090915] hover:shadow-[0_15px_30px_rgba(0,0,0,0.7)]'
+          ? 'border-[#9e3dff]/50 dark:border-white/25 bg-white dark:bg-[#090915] shadow-[0_15px_40px_rgba(15,23,42,0.12),0_0_25px_rgba(196,121,255,0.18)] dark:shadow-[0_15px_40px_rgba(0,0,0,0.8),0_0_25px_rgba(196,121,255,0.15)]' 
+          : 'border-zinc-200 dark:border-white/[0.08] hover:border-zinc-300 dark:hover:border-white/20 hover:bg-white dark:hover:bg-[#090915] hover:shadow-[0_15px_30px_rgba(15,23,42,0.08)] dark:hover:shadow-[0_15px_30px_rgba(0,0,0,0.7)]'
       }`}
     >
       {/* Grid Pattern overlay */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.003)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.003)_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none opacity-40 rounded-[22px]" />
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(15,23,42,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.02)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(255,255,255,0.003)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.003)_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none opacity-40 rounded-[22px]" />
       
       {/* Top Edge Glow */}
       <div 
@@ -40,7 +40,7 @@ function ProcessStepCard({ step, isActive }: { step: StepData; isActive: boolean
       {/* Dynamic ambient spotlight */}
       <div 
         className={`absolute -bottom-16 -right-16 w-32 h-32 rounded-full blur-3xl pointer-events-none transition-all duration-700 ${
-          isActive ? 'opacity-35 scale-125' : 'opacity-10 group-hover:opacity-40 group-hover:scale-125'
+          isActive ? 'opacity-20 dark:opacity-35 scale-125' : 'opacity-5 dark:opacity-10 group-hover:opacity-25 dark:group-hover:opacity-40 group-hover:scale-125'
         }`}
         style={{ backgroundColor: step.color }}
       />
@@ -50,8 +50,7 @@ function ProcessStepCard({ step, isActive }: { step: StepData; isActive: boolean
         <div className="flex items-center gap-3">
           {/* Icon Container with glowing ring and spinning orbit */}
           <div 
-            className="w-10 h-10 rounded-xl bg-white/[0.02] border border-white/[0.08] flex items-center justify-center text-zinc-400 group-hover:text-white transition-all duration-300 relative overflow-hidden"
-            style={{ boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.03)' }}
+            className="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.08] flex items-center justify-center text-zinc-600 group-hover:text-zinc-950 dark:text-zinc-400 dark:group-hover:text-white transition-all duration-300 relative overflow-hidden"
           >
             <div 
               className={`absolute inset-0 transition-opacity duration-300 ${
@@ -64,19 +63,19 @@ function ProcessStepCard({ step, isActive }: { step: StepData; isActive: boolean
             
             {/* Spinning ring orbit */}
             <motion.div
-              className="absolute inset-1 rounded-[8px] border border-dashed border-white/[0.04] group-hover:border-white/[0.15] pointer-events-none"
+              className="absolute inset-1 rounded-[8px] border border-dashed border-zinc-300/60 dark:border-white/[0.04] group-hover:border-zinc-400 dark:group-hover:border-white/[0.15] pointer-events-none"
               animate={{ rotate: 360 }}
               transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
             />
 
             <Icon 
-              className="w-4 h-4 relative z-10 transition-all duration-300 group-hover:scale-110 text-zinc-400 group-hover:[color:var(--hover-color)] group-hover:[filter:drop-shadow(0_0_6px_var(--hover-color))]" 
+              className="w-4 h-4 relative z-10 transition-all duration-300 group-hover:scale-110 text-zinc-600 dark:text-zinc-400 group-hover:[color:var(--hover-color)] group-hover:[filter:drop-shadow(0_0_6px_var(--hover-color))]" 
             />
           </div>
 
           <div className="flex flex-col">
             <span className="text-[9px] font-mono font-bold tracking-widest text-zinc-500">STAGE</span>
-            <span className="text-[10px] font-bold tracking-wider text-zinc-300 group-hover:text-white transition-colors duration-300">
+            <span className="text-[10px] font-bold tracking-wider text-zinc-700 group-hover:text-zinc-950 dark:text-zinc-300 dark:group-hover:text-white transition-colors duration-300">
               PHASE {step.num}
             </span>
           </div>
@@ -85,8 +84,8 @@ function ProcessStepCard({ step, isActive }: { step: StepData; isActive: boolean
         {/* Status badge */}
         <span className={`text-[9px] font-mono font-semibold rounded-full px-2 py-0.5 border transition-all duration-300 ${
           isActive 
-            ? 'text-white border-white/20 bg-white/[0.06]' 
-            : 'text-zinc-500 bg-white/[0.02] border-white/[0.05] group-hover:border-white/10 group-hover:text-zinc-300'
+            ? 'text-zinc-950 border-zinc-300 bg-zinc-100 dark:text-white dark:border-white/20 dark:bg-white/[0.06]' 
+            : 'text-zinc-500 bg-zinc-100/70 dark:bg-white/[0.02] border-zinc-200 dark:border-white/[0.05] group-hover:border-zinc-300 dark:group-hover:border-white/10 group-hover:text-zinc-800 dark:group-hover:text-zinc-300'
         }`}>
           {isActive ? 'ACTIVE' : 'STEP ' + step.num}
         </span>
@@ -94,10 +93,10 @@ function ProcessStepCard({ step, isActive }: { step: StepData; isActive: boolean
 
       {/* Title & Description */}
       <div className="relative z-10">
-        <h3 className="text-[18px] sm:text-[19px] font-black font-display tracking-tight text-white group-hover:text-[var(--hover-color)] transition-colors duration-300">
+        <h3 className="text-[18px] sm:text-[19px] font-black font-display tracking-tight text-zinc-950 dark:text-white group-hover:text-[var(--hover-color)] transition-colors duration-300">
           {step.title}
         </h3>
-        <p className="mt-2 text-zinc-400 text-[13px] sm:text-[13.5px] leading-relaxed font-normal group-hover:text-zinc-200 transition-colors duration-300 line-clamp-3">
+        <p className="mt-2 text-zinc-600 dark:text-zinc-400 text-[13px] sm:text-[13.5px] leading-relaxed font-normal group-hover:text-zinc-900 dark:group-hover:text-zinc-200 transition-colors duration-300 line-clamp-3">
           {step.desc}
         </p>
       </div>
@@ -206,10 +205,10 @@ export default function ProcessSection() {
   };
 
   return (
-    <section id="process-section" className="relative w-full bg-[#050505] text-white py-20 lg:py-28 overflow-hidden z-20 border-t border-white/5">
+    <section id="process-section" className="relative w-full bg-[#FAFAFC] dark:bg-[#050505] text-zinc-950 dark:text-white py-20 lg:py-28 overflow-hidden z-20 border-t border-zinc-200 dark:border-white/5 transition-colors duration-300">
       
       {/* 1. Thin low-opacity square grid overlay */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.012)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.012)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none" />
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(15,23,42,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.03)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(255,255,255,0.012)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.012)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none" />
 
       {/* 2. Soft ambient lighting glows */}
       <div className="absolute top-1/4 right-1/10 w-[600px] h-[600px] bg-[#c479ff]/4 rounded-full blur-[150px] pointer-events-none" />
@@ -228,9 +227,9 @@ export default function ProcessSection() {
             transition={{ duration: 0.5 }}
             className="inline-flex"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
-              <span className="text-xs font-semibold tracking-wider text-[#c479ff]">✦</span>
-              <span className="text-[11px] font-bold tracking-[0.2em] text-zinc-300 uppercase">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-200 dark:border-white/10 bg-white/80 dark:bg-white/[0.03] backdrop-blur-md shadow-[0_4px_20px_rgba(15,23,42,0.06)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
+              <span className="text-xs font-semibold tracking-wider text-[#9e3dff] dark:text-[#c479ff]">✦</span>
+              <span className="text-[11px] font-bold tracking-[0.2em] text-zinc-700 dark:text-zinc-300 uppercase">
                 OUR PROCESS
               </span>
             </div>
@@ -242,7 +241,7 @@ export default function ProcessSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="mt-6 font-display text-[40px] sm:text-[54px] lg:text-[62px] font-extrabold tracking-tight leading-[1.1] text-white text-left"
+            className="mt-6 font-display text-[40px] sm:text-[54px] lg:text-[62px] font-extrabold tracking-tight leading-[1.1] text-zinc-950 dark:text-white text-left"
           >
             From Strategy to{" "}
             <span className="font-serif italic font-normal bg-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#c479ff] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_20px_rgba(158,61,255,0.25)]">
@@ -255,7 +254,7 @@ export default function ProcessSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-3 text-[#A8A8B3] text-[15px] sm:text-[16px] leading-relaxed max-w-[620px] font-normal"
+            className="mt-3 text-zinc-600 dark:text-[#A8A8B3] text-[15px] sm:text-[16px] leading-relaxed max-w-[620px] font-normal"
           >
             Every successful brand follows a clear process. At NEYZA, we combine creativity, strategy, and execution to deliver measurable business growth.
           </motion.p>
@@ -272,11 +271,11 @@ export default function ProcessSection() {
                 onClick={() => scrollToStep(idx)}
                 className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 whitespace-nowrap shrink-0 flex items-center gap-2 ${
                   isActive
-                    ? 'bg-white text-black shadow-[0_0_20px_rgba(255,255,255,0.4)] scale-105'
-                    : 'bg-white/[0.03] text-zinc-400 hover:text-white hover:bg-white/[0.07] border border-white/[0.08]'
+                    ? 'bg-zinc-950 text-white dark:bg-white dark:text-black shadow-[0_6px_20px_rgba(15,23,42,0.18)] dark:shadow-[0_0_20px_rgba(255,255,255,0.4)] scale-105'
+                    : 'bg-white dark:bg-white/[0.03] text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/[0.07] border border-zinc-200 dark:border-white/[0.08]'
                 }`}
               >
-                <span style={{ color: isActive ? '#000' : step.color }}>✦</span>
+                <span style={{ color: isActive ? '#c479ff' : step.color }}>✦</span>
                 <span>{step.num}. {step.title}</span>
               </button>
             );
@@ -291,7 +290,7 @@ export default function ProcessSection() {
           <button
             onClick={scrollLeft}
             aria-label="Scroll process steps left"
-            className="hidden md:flex group absolute -left-3 lg:-left-6 top-1/2 -translate-y-1/2 z-40 w-12 h-12 lg:w-14 lg:h-14 rounded-full border border-white/20 bg-black/80 backdrop-blur-xl items-center justify-center text-white shadow-[0_8px_32px_rgba(0,0,0,0.8)] hover:bg-white hover:text-black hover:scale-110 active:scale-95 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0048ff]"
+            className="hidden md:flex group absolute -left-3 lg:-left-6 top-1/2 -translate-y-1/2 z-40 w-12 h-12 lg:w-14 lg:h-14 rounded-full border border-zinc-200 dark:border-white/20 bg-white/90 dark:bg-black/80 backdrop-blur-xl items-center justify-center text-zinc-900 dark:text-white shadow-[0_8px_32px_rgba(15,23,42,0.12)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.8)] hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-black hover:scale-110 active:scale-95 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0048ff]"
           >
             <ChevronLeft className="w-6 h-6 group-hover:-translate-x-0.5 transition-transform duration-300" />
           </button>
@@ -299,14 +298,14 @@ export default function ProcessSection() {
           <button
             onClick={scrollRight}
             aria-label="Scroll process steps right"
-            className="hidden md:flex group absolute -right-3 lg:-right-6 top-1/2 -translate-y-1/2 z-40 w-12 h-12 lg:w-14 lg:h-14 rounded-full border border-white/20 bg-black/80 backdrop-blur-xl items-center justify-center text-white shadow-[0_8px_32px_rgba(0,0,0,0.8)] hover:bg-white hover:text-black hover:scale-110 active:scale-95 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0048ff]"
+            className="hidden md:flex group absolute -right-3 lg:-right-6 top-1/2 -translate-y-1/2 z-40 w-12 h-12 lg:w-14 lg:h-14 rounded-full border border-zinc-200 dark:border-white/20 bg-white/90 dark:bg-black/80 backdrop-blur-xl items-center justify-center text-zinc-900 dark:text-white shadow-[0_8px_32px_rgba(15,23,42,0.12)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.8)] hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-black hover:scale-110 active:scale-95 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0048ff]"
           >
             <ChevronRight className="w-6 h-6 group-hover:translate-x-0.5 transition-transform duration-300" />
           </button>
 
           {/* Edge Blur Gradients */}
-          <div className="absolute left-0 top-0 bottom-0 w-8 sm:w-16 z-20 pointer-events-none bg-gradient-to-r from-[#050505] to-transparent" />
-          <div className="absolute right-0 top-0 bottom-0 w-8 sm:w-16 z-20 pointer-events-none bg-gradient-to-l from-[#050505] to-transparent" />
+          <div className="absolute left-0 top-0 bottom-0 w-8 sm:w-16 z-20 pointer-events-none bg-gradient-to-r from-[#FAFAFC] dark:from-[#050505] to-transparent" />
+          <div className="absolute right-0 top-0 bottom-0 w-8 sm:w-16 z-20 pointer-events-none bg-gradient-to-l from-[#FAFAFC] dark:from-[#050505] to-transparent" />
 
           {/* Scrollable Track Container */}
           <div
@@ -361,7 +360,7 @@ export default function ProcessSection() {
                           <ProcessStepCard step={step} isActive={isActive} />
                           {/* Vertical connector stem from card bottom down to central node */}
                           <div 
-                            className="w-[2px] h-6 bg-gradient-to-b from-white/20 to-[#c479ff] pointer-events-none mt-2"
+                            className="w-[2px] h-6 bg-gradient-to-b from-zinc-300 to-[#c479ff] dark:from-white/20 dark:to-[#c479ff] pointer-events-none mt-2"
                             style={{ filter: 'drop-shadow(0 0 4px rgba(196,121,255,0.6))' }}
                           />
                         </div>
@@ -376,7 +375,7 @@ export default function ProcessSection() {
                         onClick={() => scrollToStep(idx)}
                         className="relative z-30 cursor-pointer select-none group"
                       >
-                        <div className="relative w-12 h-12 rounded-full flex items-center justify-center bg-[#050505] border border-white/20 shadow-[0_8px_20px_rgba(0,0,0,0.9)] group-hover:scale-110 transition-transform duration-300">
+                        <div className="relative w-12 h-12 rounded-full flex items-center justify-center bg-white dark:bg-[#050505] border border-zinc-300 dark:border-white/20 shadow-[0_6px_18px_rgba(15,23,42,0.15)] dark:shadow-[0_8px_20px_rgba(0,0,0,0.9)] group-hover:scale-110 transition-transform duration-300">
                           {/* Active / hover halo */}
                           <div 
                             className={`absolute inset-0 rounded-full blur-[8px] transition-opacity duration-300 ${
@@ -385,7 +384,7 @@ export default function ProcessSection() {
                             style={{ backgroundColor: step.glowColor }} 
                           />
                           {/* Inner gradient core */}
-                          <div className={`absolute inset-1 rounded-full bg-gradient-to-br ${step.numBg} opacity-85 group-hover:opacity-100 transition-opacity flex items-center justify-center`} />
+                          <div className={`absolute inset-1 rounded-full bg-gradient-to-br ${step.numBg} opacity-90 group-hover:opacity-100 transition-opacity flex items-center justify-center`} />
                           <span className="relative z-10 text-sm font-black font-display text-white tracking-tight">
                             {step.num}
                           </span>
@@ -399,7 +398,7 @@ export default function ProcessSection() {
                         <div className="w-full flex flex-col items-center">
                           {/* Vertical connector stem from central node down to card top */}
                           <div 
-                            className="w-[2px] h-6 bg-gradient-to-b from-[#c479ff] to-white/20 pointer-events-none mb-2"
+                            className="w-[2px] h-6 bg-gradient-to-b from-[#c479ff] to-zinc-300 dark:from-[#c479ff] dark:to-white/20 pointer-events-none mb-2"
                             style={{ filter: 'drop-shadow(0 0 4px rgba(196,121,255,0.6))' }}
                           />
                           <ProcessStepCard step={step} isActive={isActive} />

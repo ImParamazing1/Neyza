@@ -15,16 +15,16 @@ export default function BackgroundGlows() {
         />
       </div>
 
-      {/* Sleek radial and linear dark gradients to ensure contrast/legibility of text elements on top */}
-      {/* Left-to-right gradient: darkens the left side for readability while leaving the right side (person) fully vibrant */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black via-black/85 via-[35%] to-transparent lg:from-black lg:via-black/75 lg:via-[45%] lg:to-transparent" />
+      {/* Sleek radial and linear gradients to ensure contrast/legibility of text elements on top */}
+      {/* Left-to-right gradient: ensures left hero typography stays ultra-readable in both light and dark modes */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#FAFAFC] via-[#FAFAFC]/90 via-[40%] to-transparent lg:from-[#FAFAFC] lg:via-[#FAFAFC]/80 lg:via-[48%] lg:to-transparent dark:from-black dark:via-black/85 dark:via-[35%] dark:to-transparent dark:lg:from-black dark:lg:via-black/75 dark:lg:via-[45%] dark:lg:to-transparent" />
       
       {/* Smooth bottom-to-top gradient to seamlessly fade into the page background */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/10 to-black/30" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#FAFAFC] via-[#FAFAFC]/20 to-[#FAFAFC]/40 dark:from-black dark:via-black/10 dark:to-black/30" />
 
       {/* High-end technical grid overlay on top of the image to reinforce the professional growth tech agency theme */}
       <div 
-        className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:40px_40px] opacity-60" 
+        className="absolute inset-0 bg-[linear-gradient(rgba(15,23,42,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.03)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:40px_40px] opacity-60" 
         style={{ 
           maskImage: 'radial-gradient(ellipse_60%_50%_at_50%_50%, #000_70%, transparent_100%)', 
           WebkitMaskImage: 'radial-gradient(ellipse_60%_50%_at_50%_50%, #000_70%, transparent_100%)' 

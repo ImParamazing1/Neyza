@@ -19,14 +19,14 @@ export default function HeroSpinningText() {
         <SpinningText
           radius={4.5}
           duration={12}
-          className="text-[12px] font-bold tracking-[0.2em] uppercase text-white/70"
+          className="text-[12px] font-bold tracking-[0.2em] uppercase text-zinc-800/80 dark:text-white/70"
         >
           AWARD WINNING DESIGN STUDIO • 
         </SpinningText>
         
         {/* Center Icon */}
-        <div className="absolute flex items-center justify-center w-10 h-10 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm shadow-[0_0_15px_rgba(196,121,255,0.3)]">
-          <Sparkles className="w-4 h-4 text-[#c479ff]" />
+        <div className="absolute flex items-center justify-center w-10 h-10 rounded-full bg-white/80 dark:bg-white/5 border border-zinc-200 dark:border-white/10 backdrop-blur-sm shadow-[0_0_15px_rgba(196,121,255,0.2)] dark:shadow-[0_0_15px_rgba(196,121,255,0.3)]">
+          <Sparkles className="w-4 h-4 text-[#9e3dff] dark:text-[#c479ff]" />
         </div>
       </div>
     </motion.div>

@@ -89,22 +89,22 @@ export default function Chatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="fixed bottom-6 right-6 w-[350px] sm:w-[400px] max-h-[600px] h-[80vh] bg-white/[0.02] backdrop-blur-xl border border-white/10 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.5)] z-50 flex flex-col overflow-hidden"
+            className="fixed bottom-6 right-6 w-[350px] sm:w-[400px] max-h-[600px] h-[80vh] bg-white/95 dark:bg-[#090910]/90 backdrop-blur-xl border border-zinc-200 dark:border-white/10 rounded-3xl shadow-[0_16px_48px_rgba(15,23,42,0.18)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.5)] z-50 flex flex-col overflow-hidden"
           >
             {/* Chat Header */}
-            <div className="flex items-center justify-between p-4 border-b border-white/10 bg-transparent">
+            <div className="flex items-center justify-between p-4 border-b border-zinc-200 dark:border-white/10 bg-transparent">
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-full bg-gradient-to-r from-[#0048ff] to-[#c479ff] flex items-center justify-center">
                   <span className="text-xs font-bold text-white">AI</span>
                 </div>
                 <div>
-                  <h3 className="text-white font-semibold text-sm">Neyza AI</h3>
-                  <p className="text-zinc-400 text-xs">Always here to help</p>
+                  <h3 className="text-zinc-950 dark:text-white font-semibold text-sm">Neyza AI</h3>
+                  <p className="text-zinc-500 dark:text-zinc-400 text-xs">Always here to help</p>
                 </div>
               </div>
               <button 
                 onClick={() => setIsOpen(false)}
-                className="text-zinc-400 hover:text-white transition-colors p-1"
+                className="text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-colors p-1 cursor-pointer"
                 aria-label="Close Chat"
               >
                 <X className="w-5 h-5" />
@@ -122,7 +122,7 @@ export default function Chatbot() {
                     className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                       msg.role === 'user' 
                         ? 'bg-gradient-to-r from-[#0048ff] to-[#c479ff] text-white rounded-br-none' 
-                        : 'bg-white/10 text-zinc-200 border border-white/5 rounded-bl-none'
+                        : 'bg-zinc-100 text-zinc-800 border border-zinc-200 dark:bg-white/10 dark:text-zinc-200 dark:border-white/5 rounded-bl-none'
                     }`}
                   >
                     {msg.text}
@@ -132,7 +132,7 @@ export default function Chatbot() {
               
               {isLoading && (
                 <div className="flex justify-start">
-                  <div className="bg-white/5 border border-white/5 rounded-2xl rounded-bl-none px-4 py-3 text-zinc-400 flex items-center gap-2">
+                  <div className="bg-zinc-100 border border-zinc-200 text-zinc-600 dark:bg-white/5 dark:border-white/5 dark:text-zinc-400 rounded-2xl rounded-bl-none px-4 py-3 flex items-center gap-2">
                     <Loader2 className="w-4 h-4 animate-spin" />
                     <span className="text-xs">Typing...</span>
                   </div>
@@ -142,19 +142,19 @@ export default function Chatbot() {
             </div>
 
             {/* Chat Input */}
-            <form onSubmit={handleSubmit} className="p-4 border-t border-white/10 bg-transparent">
+            <form onSubmit={handleSubmit} className="p-4 border-t border-zinc-200 dark:border-white/10 bg-transparent">
               <div className="relative flex items-center">
                 <input
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ask me anything..."
-                  className="w-full bg-white/5 border border-white/10 rounded-full pl-4 pr-12 py-3 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#c479ff]/50 transition-colors"
+                  className="w-full bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 rounded-full pl-4 pr-12 py-3 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#c479ff]/50 transition-colors"
                 />
                 <button
                   type="submit"
                   disabled={!input.trim() || isLoading}
-                  className="absolute right-2 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="absolute right-2 w-8 h-8 rounded-full bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-white/10 dark:hover:bg-white/20 flex items-center justify-center transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <Send className="w-4 h-4 ml-1" />
                 </button>

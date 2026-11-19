@@ -52,7 +52,7 @@ export function MagicCard({
     <div
       ref={cardRef}
       className={cn(
-        'group relative flex h-full w-full flex-col overflow-hidden rounded-3xl bg-[#09090b]/80 border border-white/10 backdrop-blur-md',
+        'group relative flex h-full w-full flex-col overflow-hidden rounded-3xl bg-white/90 dark:bg-[#09090b]/80 border border-zinc-200 dark:border-white/10 backdrop-blur-md shadow-[0_12px_35px_rgba(15,23,42,0.06)] dark:shadow-none',
         className
       )}
       {...props}
@@ -133,10 +133,10 @@ export function MagicBentoGrid({ items, color = '#9e3dff' }: { items: string[]; 
                 <Icon className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-xl md:text-2xl font-semibold text-white mb-2 leading-tight">
+                <h3 className="text-xl md:text-2xl font-semibold text-zinc-950 dark:text-white mb-2 leading-tight">
                   {item}
                 </h3>
-                <p className="text-zinc-400 text-sm">
+                <p className="text-zinc-600 dark:text-zinc-400 text-sm">
                   Premium delivery standard
                 </p>
               </div>

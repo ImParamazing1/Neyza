@@ -115,7 +115,7 @@ export default function PresentationViewer({
     <div 
       ref={containerRef}
       className={`relative group w-full bg-[#030303] flex flex-col overflow-hidden transition-all duration-500 ease-out ${
-        isFullscreen ? 'h-screen fixed inset-0 z-50' : 'aspect-video rounded-2xl md:rounded-[2.5rem] border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)]'
+        isFullscreen ? 'h-screen fixed inset-0 z-50' : 'aspect-video rounded-2xl md:rounded-[2.5rem] border border-zinc-200 dark:border-white/10 shadow-[0_20px_50px_rgba(15,23,42,0.18)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)]'
       }`}
       style={{ backgroundColor: isFullscreen ? '#000' : '#030303' }}
     >

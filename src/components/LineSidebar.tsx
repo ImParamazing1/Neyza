@@ -32,8 +32,8 @@ export interface LineSidebarProps {
 const LineSidebar = ({
   items = [],
   accentColor = '#c479ff',
-  textColor = '#A7A7A7',
-  markerColor = '#ffffff1a', // Using a translucent white matching the border color style
+  textColor = 'var(--line-sidebar-text)',
+  markerColor = 'var(--line-sidebar-marker)',
   showIndex = true,
   showMarker = true,
   proximityRadius = 100,

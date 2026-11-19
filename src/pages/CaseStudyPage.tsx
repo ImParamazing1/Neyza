@@ -30,7 +30,7 @@ export default function CaseStudyPage() {
   if (!project) return null;
 
   return (
-    <div className="bg-[#030303] min-h-screen text-white overflow-hidden selection:bg-white/30 selection:text-white">
+    <div className="bg-[#FAFAFC] dark:bg-[#030303] min-h-screen text-zinc-950 dark:text-white overflow-hidden selection:bg-[#0048ff]/20 dark:selection:bg-white/30 selection:text-zinc-950 dark:selection:text-white transition-colors duration-300">
       <Helmet>
         <title>{project.title} | NEYZA</title>
         <meta name="description" content={project.overview} />
@@ -55,14 +55,14 @@ export default function CaseStudyPage() {
             style={{ y: yBg }}
             className="absolute inset-0 w-full h-full"
           >
-            <div className="absolute inset-0 bg-[#111]">
+            <div className="absolute inset-0 bg-zinc-200 dark:bg-[#111]">
               <img 
                 src={project.image} 
                 alt={project.title} 
-                className="w-full h-full object-cover opacity-80 mix-blend-overlay"
+                className="w-full h-full object-cover opacity-75 dark:opacity-80 dark:mix-blend-overlay"
                 referrerPolicy="no-referrer"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#030303] via-[#030303]/60 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#FAFAFC] via-[#FAFAFC]/70 to-[#FAFAFC]/30 dark:from-[#030303] dark:via-[#030303]/60 dark:to-transparent" />
             </div>
           </motion.div>
 
@@ -83,12 +83,12 @@ export default function CaseStudyPage() {
               className="flex flex-col gap-6"
             >
               <div className="flex flex-wrap items-center gap-4">
-                <span className="px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md text-xs font-semibold tracking-widest uppercase" style={{ color: project.accentColor }}>
+                <span className="px-4 py-2 rounded-full border border-zinc-200 dark:border-white/10 bg-white/85 dark:bg-white/[0.03] backdrop-blur-md text-xs font-semibold tracking-widest uppercase shadow-sm dark:shadow-none" style={{ color: project.accentColor }}>
                   {project.category}
                 </span>
-                <span className="text-zinc-500 font-mono text-sm">{project.year}</span>
+                <span className="text-zinc-600 dark:text-zinc-500 font-mono text-sm">{project.year}</span>
               </div>
-              <h1 className="text-5xl sm:text-7xl lg:text-[7rem] font-display font-extrabold tracking-tighter leading-[0.9] text-white">
+              <h1 className="text-5xl sm:text-7xl lg:text-[7rem] font-display font-extrabold tracking-tighter leading-[0.9] text-zinc-950 dark:text-white">
                 {project.title}
               </h1>
             </motion.div>
@@ -111,7 +111,7 @@ export default function CaseStudyPage() {
                 className="space-y-4"
               >
                 <h4 className="text-sm font-bold tracking-[0.2em] uppercase text-zinc-500">Client</h4>
-                <p className="text-2xl font-bold text-white">{project.name}</p>
+                <p className="text-2xl font-bold text-zinc-950 dark:text-white">{project.name}</p>
               </motion.div>
 
               <motion.div 
@@ -124,7 +124,7 @@ export default function CaseStudyPage() {
                 <h4 className="text-sm font-bold tracking-[0.2em] uppercase text-zinc-500">Services</h4>
                 <ul className="space-y-2">
                   {project.services.map((service, i) => (
-                    <li key={i} className="text-lg text-zinc-300">{service}</li>
+                    <li key={i} className="text-lg text-zinc-700 dark:text-zinc-300">{service}</li>
                   ))}
                 </ul>
               </motion.div>
@@ -139,7 +139,7 @@ export default function CaseStudyPage() {
                 <h4 className="text-sm font-bold tracking-[0.2em] uppercase text-zinc-500">Technologies</h4>
                 <div className="flex flex-wrap gap-2">
                   {project.technologies.map((tech, i) => (
-                    <span key={i} className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-zinc-300">
+                    <span key={i} className="px-3 py-1.5 rounded-full bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 text-xs font-medium text-zinc-700 dark:text-zinc-300">
                       {tech}
                     </span>
                   ))}
@@ -154,8 +154,8 @@ export default function CaseStudyPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
               >
-                <h3 className="text-3xl lg:text-5xl font-display font-bold mb-8">Project Overview</h3>
-                <p className="text-xl lg:text-2xl text-zinc-400 leading-relaxed font-light">
+                <h3 className="text-3xl lg:text-5xl font-display font-bold text-zinc-950 dark:text-white mb-8">Project Overview</h3>
+                <p className="text-xl lg:text-2xl text-zinc-600 dark:text-zinc-400 leading-relaxed font-light">
                   {project.overview}
                 </p>
               </motion.div>
@@ -164,14 +164,14 @@ export default function CaseStudyPage() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="bg-white/[0.02] border border-white/10 rounded-[2.5rem] p-8 lg:p-12 relative overflow-hidden group"
+                className="bg-white dark:bg-white/[0.02] border border-zinc-200 dark:border-white/10 rounded-[2.5rem] p-8 lg:p-12 relative overflow-hidden group shadow-sm dark:shadow-none"
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                <h4 className="text-2xl font-bold mb-6 flex items-center gap-4">
-                  <span className="w-10 h-10 rounded-full flex items-center justify-center bg-white/10 text-white border border-white/20">01</span>
+                <div className="absolute inset-0 bg-gradient-to-br from-zinc-900/[0.03] dark:from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                <h4 className="text-2xl font-bold text-zinc-950 dark:text-white mb-6 flex items-center gap-4">
+                  <span className="w-10 h-10 rounded-full flex items-center justify-center bg-zinc-100 dark:bg-white/10 text-zinc-900 dark:text-white border border-zinc-200 dark:border-white/20">01</span>
                   The Challenge
                 </h4>
-                <p className="text-lg lg:text-xl text-zinc-400 leading-relaxed">
+                <p className="text-lg lg:text-xl text-zinc-600 dark:text-zinc-400 leading-relaxed">
                   {project.challenge}
                 </p>
               </motion.div>
@@ -181,7 +181,7 @@ export default function CaseStudyPage() {
         </section>
 
         {/* ================= SOLUTION & PROCESS ================= */}
-        <section className="relative w-full py-20 lg:py-32 bg-[#0A0A0A] border-y border-white/5">
+        <section className="relative w-full py-20 lg:py-32 bg-zinc-50 dark:bg-[#0A0A0A] border-y border-zinc-200 dark:border-white/5 transition-colors duration-300">
           <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-20 space-y-24">
             
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -190,8 +190,8 @@ export default function CaseStudyPage() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
               >
-                <h3 className="text-3xl lg:text-5xl font-display font-bold mb-8">Our Solution</h3>
-                <p className="text-lg lg:text-xl text-zinc-400 leading-relaxed">
+                <h3 className="text-3xl lg:text-5xl font-display font-bold text-zinc-950 dark:text-white mb-8">Our Solution</h3>
+                <p className="text-lg lg:text-xl text-zinc-600 dark:text-zinc-400 leading-relaxed">
                   {project.solution}
                 </p>
               </motion.div>
@@ -223,14 +223,14 @@ export default function CaseStudyPage() {
             </div>
 
             {/* Horizontal Timeline Process */}
-            <div className="pt-12 border-t border-white/5">
+            <div className="pt-12 border-t border-zinc-200 dark:border-white/5">
               <motion.div 
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 className="mb-12"
               >
-                <h3 className="text-2xl lg:text-4xl font-display font-bold">The Process</h3>
+                <h3 className="text-2xl lg:text-4xl font-display font-bold text-zinc-950 dark:text-white">The Process</h3>
               </motion.div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 {['Research & Strategy', 'Design & Prototyping', 'Development & QA'].map((step, i) => (
@@ -240,12 +240,12 @@ export default function CaseStudyPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.1 }}
-                    className="relative group pt-8 border-t border-white/10 hover:border-white/40 transition-colors"
+                    className="relative group pt-8 border-t border-zinc-200 dark:border-white/10 hover:border-zinc-400 dark:hover:border-white/40 transition-colors"
                   >
-                    <div className="absolute top-0 left-0 -translate-y-1/2 w-4 h-4 rounded-full bg-[#0A0A0A] border-2 border-white/20 group-hover:border-white group-hover:scale-125 transition-all duration-300" />
-                    <div className="text-xs font-mono font-bold tracking-widest text-zinc-500 mb-4 group-hover:text-white transition-colors">PHASE 0{i + 1}</div>
-                    <h4 className="text-xl font-bold text-white mb-3 group-hover:text-transparent group-hover:bg-clip-text group-hover:animate-aurora-text group-hover:bg-[length:250%_250%] group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-zinc-500 transition-all">{step}</h4>
-                    <p className="text-zinc-400 text-sm leading-relaxed">
+                    <div className="absolute top-0 left-0 -translate-y-1/2 w-4 h-4 rounded-full bg-zinc-50 dark:bg-[#0A0A0A] border-2 border-zinc-300 dark:border-white/20 group-hover:border-zinc-950 dark:group-hover:border-white group-hover:scale-125 transition-all duration-300" />
+                    <div className="text-xs font-mono font-bold tracking-widest text-zinc-500 mb-4 group-hover:text-zinc-950 dark:group-hover:text-white transition-colors">PHASE 0{i + 1}</div>
+                    <h4 className="text-xl font-bold text-zinc-950 dark:text-white mb-3 group-hover:text-transparent group-hover:bg-clip-text group-hover:animate-aurora-text group-hover:bg-[length:250%_250%] group-hover:bg-gradient-to-r group-hover:from-zinc-950 dark:group-hover:from-white group-hover:to-[#0048ff] dark:group-hover:to-zinc-500 transition-all">{step}</h4>
+                    <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
                       Rigorous execution and collaborative refinement to ensure the highest quality output for the client.
                     </p>
                   </motion.div>
@@ -265,8 +265,8 @@ export default function CaseStudyPage() {
               viewport={{ once: true }}
               className="text-center mb-16 lg:mb-24"
             >
-              <h3 className="text-3xl lg:text-5xl font-display font-bold mb-6">The Results</h3>
-              <p className="text-xl text-zinc-400 max-w-2xl mx-auto">Measurable impact delivered through strategic design and implementation.</p>
+              <h3 className="text-3xl lg:text-5xl font-display font-bold text-zinc-950 dark:text-white mb-6">The Results</h3>
+              <p className="text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto">Measurable impact delivered through strategic design and implementation.</p>
             </motion.div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 lg:gap-12">
@@ -277,12 +277,12 @@ export default function CaseStudyPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="bg-white/[0.02] border border-white/10 rounded-3xl p-8 lg:p-12 text-center group hover:bg-white/[0.04] transition-colors"
+                  className="bg-white dark:bg-white/[0.02] border border-zinc-200 dark:border-white/10 rounded-3xl p-8 lg:p-12 text-center group hover:bg-zinc-50 dark:hover:bg-white/[0.04] transition-colors shadow-sm dark:shadow-none"
                 >
                   <div className="text-5xl lg:text-7xl font-display font-extrabold mb-4 group-hover:scale-110 transition-transform duration-500" style={{ color: project.accentColor }}>
                     {result.value}
                   </div>
-                  <div className="text-lg font-medium text-zinc-300 uppercase tracking-widest">{result.label}</div>
+                  <div className="text-lg font-medium text-zinc-700 dark:text-zinc-300 uppercase tracking-widest">{result.label}</div>
                 </motion.div>
               ))}
             </div>
@@ -309,7 +309,7 @@ export default function CaseStudyPage() {
         </section>
 
         {/* ================= TESTIMONIAL ================= */}
-        <section className="relative w-full py-24 lg:py-32 bg-white/[0.02] border-t border-white/5">
+        <section className="relative w-full py-24 lg:py-32 bg-zinc-50 dark:bg-white/[0.02] border-t border-zinc-200 dark:border-white/5 transition-colors duration-300">
           <div className="max-w-4xl mx-auto px-6 text-center">
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
@@ -317,16 +317,16 @@ export default function CaseStudyPage() {
               viewport={{ once: true }}
               className="relative"
             >
-              <div className="text-[120px] lg:text-[180px] font-serif leading-none absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white/5 select-none">"</div>
-              <p className="relative z-10 text-2xl lg:text-4xl font-light italic leading-relaxed text-zinc-300 mb-12">
+              <div className="text-[120px] lg:text-[180px] font-serif leading-none absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 text-zinc-900/5 dark:text-white/5 select-none">"</div>
+              <p className="relative z-10 text-2xl lg:text-4xl font-light italic leading-relaxed text-zinc-700 dark:text-zinc-300 mb-12">
                 {project.clientFeedback}
               </p>
               <div className="inline-flex items-center gap-4">
-                <div className="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center border border-white/20 text-xl font-bold">
+                <div className="w-16 h-16 rounded-full bg-zinc-200 dark:bg-white/10 flex items-center justify-center border border-zinc-300 dark:border-white/20 text-xl font-bold text-zinc-950 dark:text-white">
                   {project.name.charAt(0)}
                 </div>
                 <div className="text-left">
-                  <p className="text-xl font-bold text-white">{project.name}</p>
+                  <p className="text-xl font-bold text-zinc-950 dark:text-white">{project.name}</p>
                   <p className="text-zinc-500 uppercase tracking-widest text-sm font-semibold">Client Partner</p>
                 </div>
               </div>

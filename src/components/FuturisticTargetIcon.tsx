@@ -46,7 +46,7 @@ export default function FuturisticTargetIcon() {
       variants={containerVariants}
       initial="initial"
       whileHover="hover"
-      className="relative w-12 h-12 rounded-xl flex items-center justify-center bg-[#000000] border border-white/10 overflow-hidden cursor-pointer select-none"
+      className="relative w-12 h-12 rounded-xl flex items-center justify-center bg-zinc-900 dark:bg-[#000000] border border-zinc-800 dark:border-white/10 overflow-hidden cursor-pointer select-none"
     >
       {/* Decorative subtle grid background on the icon */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:4px_4px] pointer-events-none" />

@@ -6,6 +6,7 @@ import HomePage from './pages/HomePage';
 import MobileHoverObserver from './components/MobileHoverObserver';
 import Chatbot from './components/Chatbot';
 import Preloader from './components/Preloader';
+import { ThemeProvider } from './context/ThemeContext';
 
 const ServicePage = React.lazy(() => import('./pages/ServicePage'));
 const BlogDetailPage = React.lazy(() => import('./pages/BlogDetailPage'));
@@ -37,27 +38,29 @@ export default function App() {
   const [isPreloading, setIsPreloading] = useState(true);
 
   return (
-    <HelmetProvider>
-      <MobileHoverObserver />
-      <Router>
-        <ScrollToTop />
-        <AnimatePresence mode="wait">
-          {isPreloading && <Preloader key="preloader" onComplete={() => setIsPreloading(false)} />}
-        </AnimatePresence>
-        
-        <Suspense fallback={<div className="min-h-screen bg-black flex items-center justify-center text-white">Loading...</div>}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/services/:slug" element={<ServicePage />} />
-            <Route path="/blog/:slug" element={<BlogDetailPage />} />
-            <Route path="/work/propify" element={<PropifyCaseStudyPage />} />
-            <Route path="/work/:slug" element={<CaseStudyPage />} />
-            <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </Suspense>
-        <Chatbot />
-      </Router>
-    </HelmetProvider>
+    <ThemeProvider>
+      <HelmetProvider>
+        <MobileHoverObserver />
+        <Router>
+          <ScrollToTop />
+          <AnimatePresence mode="wait">
+            {isPreloading && <Preloader key="preloader" onComplete={() => setIsPreloading(false)} />}
+          </AnimatePresence>
+          
+          <Suspense fallback={<div className="min-h-screen bg-[#FAFAFC] dark:bg-black flex items-center justify-center text-zinc-900 dark:text-white">Loading...</div>}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/services/:slug" element={<ServicePage />} />
+              <Route path="/blog/:slug" element={<BlogDetailPage />} />
+              <Route path="/work/propify" element={<PropifyCaseStudyPage />} />
+              <Route path="/work/:slug" element={<CaseStudyPage />} />
+              <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
+          <Chatbot />
+        </Router>
+      </HelmetProvider>
+    </ThemeProvider>
   );
 }

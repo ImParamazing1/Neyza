@@ -33,10 +33,10 @@ export default function FAQSection() {
   };
 
   return (
-    <section className="relative w-full py-24 lg:py-32 bg-[#030303] border-t border-white/5 overflow-hidden">
+    <section className="relative w-full py-24 lg:py-32 bg-zinc-50 dark:bg-[#030303] border-t border-zinc-200 dark:border-white/5 overflow-hidden transition-colors duration-300">
       {/* Background subtleties & Premium Ambient Glows */}
-      <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-[#0048ff]/10 rounded-full blur-[150px] pointer-events-none mix-blend-screen" />
-      <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-[#c479ff]/10 rounded-full blur-[150px] pointer-events-none mix-blend-screen" />
+      <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-[#0048ff]/10 rounded-full blur-[150px] pointer-events-none dark:mix-blend-screen" />
+      <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-[#c479ff]/10 rounded-full blur-[150px] pointer-events-none dark:mix-blend-screen" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[100%] h-[100%] bg-[radial-gradient(ellipse_at_center,rgba(0,72,255,0.03)_0%,rgba(0,0,0,0)_80%)] pointer-events-none" />
       
       <div className="max-w-3xl mx-auto px-6 sm:px-12 relative z-10">
@@ -45,16 +45,16 @@ export default function FAQSection() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl lg:text-5xl font-display font-bold text-white mb-4 tracking-tight"
+            className="text-3xl lg:text-5xl font-display font-bold text-zinc-950 dark:text-white mb-4 tracking-tight"
           >
-            Frequently Asked <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-[#c479ff]">Questions</span>
+            Frequently Asked <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-950 to-[#9e3dff] dark:from-white dark:to-[#c479ff]">Questions</span>
           </motion.h2>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-zinc-400 font-light text-sm lg:text-base max-w-xl mx-auto"
+            className="text-zinc-600 dark:text-zinc-400 font-light text-sm lg:text-base max-w-xl mx-auto"
           >
             Everything you need to know about our process, services, and how we work with our partners.
           </motion.p>
@@ -72,19 +72,19 @@ export default function FAQSection() {
                 transition={{ delay: index * 0.05 }}
                 className={`group border rounded-2xl overflow-hidden transition-all duration-500 backdrop-blur-md ${
                   isOpen 
-                    ? "bg-white/[0.04] border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.3)]" 
-                    : "bg-white/[0.01] border-white/[0.03] hover:border-white/10 hover:bg-white/[0.02]"
+                    ? "bg-white dark:bg-white/[0.04] border-zinc-300 dark:border-white/10 shadow-[0_8px_30px_rgba(15,23,42,0.08)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.3)]" 
+                    : "bg-white/70 dark:bg-white/[0.01] border-zinc-200/80 dark:border-white/[0.03] hover:border-zinc-300 dark:hover:border-white/10 hover:bg-white dark:hover:bg-white/[0.02]"
                 }`}
               >
                 <button
                   onClick={() => toggleFaq(index)}
-                  className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left focus:outline-none"
+                  className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left focus:outline-none cursor-pointer"
                   aria-expanded={isOpen}
                 >
-                  <span className={`text-sm lg:text-[15px] font-semibold tracking-tight transition-colors duration-300 ${isOpen ? "text-white" : "text-zinc-400 group-hover:text-white"}`}>
+                  <span className={`text-sm lg:text-[15px] font-semibold tracking-tight transition-colors duration-300 ${isOpen ? "text-zinc-950 dark:text-white" : "text-zinc-700 group-hover:text-zinc-950 dark:text-zinc-400 dark:group-hover:text-white"}`}>
                     {faq.question}
                   </span>
-                  <div className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center transition-all duration-500 ${isOpen ? "bg-[#c479ff] text-white rotate-45" : "bg-white/5 text-zinc-500 group-hover:bg-white/10 group-hover:text-white"}`}>
+                  <div className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center transition-all duration-500 ${isOpen ? "bg-[#9e3dff] dark:bg-[#c479ff] text-white rotate-45" : "bg-zinc-100 dark:bg-white/5 text-zinc-500 group-hover:bg-zinc-200 group-hover:text-zinc-950 dark:group-hover:bg-white/10 dark:group-hover:text-white"}`}>
                     <Plus className="w-3.5 h-3.5" />
                   </div>
                 </button>
@@ -97,7 +97,7 @@ export default function FAQSection() {
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                     >
-                      <div className="px-5 pb-5 text-[13px] lg:text-sm font-light leading-relaxed text-zinc-400 max-w-2xl">
+                      <div className="px-5 pb-5 text-[13px] lg:text-sm font-light leading-relaxed text-zinc-600 dark:text-zinc-400 max-w-2xl">
                         {faq.answer}
                       </div>
                     </motion.div>

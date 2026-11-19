@@ -27,7 +27,7 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-black text-white flex flex-col font-sans overflow-x-hidden">
+    <div className="relative min-h-screen bg-[#FAFAFC] dark:bg-black text-zinc-950 dark:text-white flex flex-col font-sans overflow-x-hidden transition-colors duration-300">
       <Helmet>
         <title>Neyza Studio | Premium Strategy, Design & Growth Agency</title>
         <meta name="description" content="From powerful branding to performance marketing, we help businesses stand out, connect deeply, and grow consistently. Partner with Neyza Studio for strategy, design, and growth." />
@@ -56,8 +56,8 @@ export default function App() {
           backgroundImage: 'url("https://lh3.googleusercontent.com/d/1sQWKpuSWWlv1CckFd_ox4UF_9v1tRhfF")' 
         }}
       >
-        {/* Responsive dark overlay - darker on mobile */}
-        <div className="absolute inset-0 bg-black/80 sm:bg-black/60 md:bg-black/50 lg:bg-black/40 pointer-events-none" />
+        {/* Responsive scrim overlay - frosted light veil in light mode, rich dark veil in dark mode */}
+        <div className="absolute inset-0 bg-white/70 sm:bg-white/55 md:bg-white/45 lg:bg-white/35 dark:bg-black/80 sm:dark:bg-black/60 md:dark:bg-black/50 lg:dark:bg-black/40 pointer-events-none transition-colors duration-300" />
         
         <div className="max-w-7xl mx-auto w-full flex flex-col justify-center relative z-10">
           
@@ -84,7 +84,7 @@ export default function App() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="mt-3 sm:mt-6 font-display text-[42px] sm:text-[56px] lg:text-[72px] font-extrabold tracking-[-0.03em] leading-[1.08] text-white"
+                className="mt-3 sm:mt-6 font-display text-[42px] sm:text-[56px] lg:text-[72px] font-extrabold tracking-[-0.03em] leading-[1.08] text-zinc-950 dark:text-white"
               >
                 We Build Brands <br />
                 That Grow &amp; <br />
@@ -98,7 +98,7 @@ export default function App() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.25 }}
-                className="mt-3 sm:mt-6 text-[#cdcdcd] text-[15px] sm:text-[17px] leading-relaxed w-[548px] max-w-full font-normal"
+                className="mt-3 sm:mt-6 text-zinc-700 dark:text-[#cdcdcd] text-[15px] sm:text-[17px] leading-relaxed w-[548px] max-w-full font-normal"
               >
                 From powerful branding to performance marketing, we help businesses stand out, connect deeply, and grow consistently.
               </motion.p>

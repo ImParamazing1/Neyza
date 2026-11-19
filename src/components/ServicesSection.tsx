@@ -90,10 +90,10 @@ export default function ServicesSection() {
   ];
 
   return (
-    <section id="services-section" className="relative w-full bg-[#050505] text-white py-24 lg:py-32 overflow-hidden z-20 border-t border-white/5">
+    <section id="services-section" className="relative w-full bg-[#FAFAFC] dark:bg-[#050505] text-zinc-950 dark:text-white py-24 lg:py-32 overflow-hidden z-20 border-t border-zinc-200 dark:border-white/5 transition-colors duration-300">
       
       {/* 1. Thin low-opacity square grid overlay */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none" />
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(15,23,42,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.03)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none" />
 
       {/* 2. Soft blue and purple ambient lighting */}
       <div className="absolute top-1/3 right-1/10 w-[550px] h-[550px] bg-[#0048ff]/5 rounded-full blur-[140px] pointer-events-none" />
@@ -102,9 +102,9 @@ export default function ServicesSection() {
 
       {/* 3. Subtle floating particles & stars */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-24 right-1/4 w-1 h-1 bg-white/40 rounded-full animate-pulse" />
+        <div className="absolute top-24 right-1/4 w-1 h-1 bg-zinc-400/40 dark:bg-white/40 rounded-full animate-pulse" />
         <div className="absolute top-1/2 left-1/12 w-1.5 h-1.5 bg-[#00D9FF]/30 rounded-full blur-[1px] animate-pulse" />
-        <div className="absolute bottom-1/3 right-1/12 w-1 h-1 bg-white/30 rounded-full" />
+        <div className="absolute bottom-1/3 right-1/12 w-1 h-1 bg-zinc-400/30 dark:bg-white/30 rounded-full" />
         <div className="absolute bottom-12 left-1/4 w-1.5 h-1.5 bg-[#c479ff]/30 rounded-full blur-[1px] animate-pulse" />
       </div>
 
@@ -121,9 +121,9 @@ export default function ServicesSection() {
             transition={{ duration: 0.5 }}
             className="inline-flex"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
-              <span className="text-xs font-semibold tracking-wider text-[#c479ff] animate-pulse">✦</span>
-              <span className="text-[11px] font-bold tracking-[0.2em] text-zinc-300 uppercase">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-200 dark:border-white/10 bg-white/80 dark:bg-white/[0.03] backdrop-blur-md shadow-[0_4px_20px_rgba(15,23,42,0.06)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
+              <span className="text-xs font-semibold tracking-wider text-[#9e3dff] dark:text-[#c479ff] animate-pulse">✦</span>
+              <span className="text-[11px] font-bold tracking-[0.2em] text-zinc-700 dark:text-zinc-300 uppercase">
                 OUR SERVICES
               </span>
             </div>
@@ -135,7 +135,7 @@ export default function ServicesSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="mt-8 font-display text-[44px] sm:text-[60px] lg:text-[68px] font-extrabold tracking-tight leading-[1.1] text-white"
+            className="mt-8 font-display text-[44px] sm:text-[60px] lg:text-[68px] font-extrabold tracking-tight leading-[1.1] text-zinc-950 dark:text-white"
           >
             Create Brands.<br />
             <span className="font-serif italic font-normal bg-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#c479ff] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_20px_rgba(158,61,255,0.25)]">
@@ -149,7 +149,7 @@ export default function ServicesSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-6 text-[#A7A7B5] text-[15px] sm:text-[17px] leading-relaxed max-w-[700px] font-normal"
+            className="mt-6 text-zinc-600 dark:text-[#A7A7B5] text-[15px] sm:text-[17px] leading-relaxed max-w-[700px] font-normal"
           >
             Everything your brand needs to build trust, attract customers, and scale consistently—all under one creative partner.
           </motion.p>
@@ -176,16 +176,17 @@ export default function ServicesSection() {
               >
                 
                 <div 
-                  className="w-full h-full relative rounded-[28px] flex flex-col p-8 sm:p-10 transition-all duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2 bg-white/[0.01] backdrop-blur-2xl"
+                  className={`w-full h-full relative rounded-[28px] flex flex-col p-8 sm:p-10 transition-all duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2 backdrop-blur-2xl ${
+                    svc.isFeatured
+                      ? 'bg-white/95 dark:bg-[#0C0C12]/45 shadow-[0_16px_40px_rgba(15,23,42,0.06)] dark:shadow-none'
+                      : 'bg-white/85 dark:bg-[#08080C]/35 shadow-[0_12px_30px_rgba(15,23,42,0.04)] dark:shadow-none'
+                  }`}
                   onMouseMove={(e) => {
                     const rect = e.currentTarget.getBoundingClientRect();
                     const x = e.clientX - rect.left;
                     const y = e.clientY - rect.top;
                     e.currentTarget.style.setProperty('--mouse-x', `${x}px`);
                     e.currentTarget.style.setProperty('--mouse-y', `${y}px`);
-                  }}
-                  style={{
-                    backgroundColor: svc.isFeatured ? 'rgba(12, 12, 18, 0.4)' : 'rgba(8, 8, 12, 0.3)'
                   }}
                 >
                   {/* Outer Hover Shadow */}
@@ -206,27 +207,27 @@ export default function ServicesSection() {
                   />
                   
                   {/* Subtle Static Border */}
-                  <div className="absolute inset-0 rounded-[28px] pointer-events-none border border-white/[0.06] transition-colors duration-500 group-hover:border-transparent" />
+                  <div className="absolute inset-0 rounded-[28px] pointer-events-none border border-zinc-200/90 dark:border-white/[0.06] transition-colors duration-500 group-hover:border-transparent" />
 
                   {/* Inner Content Wrapper */}
                   <div className="absolute inset-0 rounded-[28px] overflow-hidden pointer-events-none">
                     {/* Subtle Grid Background */}
-                    <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:32px_32px] opacity-20" />
+                    <div className="absolute inset-0 bg-[linear-gradient(rgba(15,23,42,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.03)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:32px_32px] opacity-20" />
                     
                     {/* Subtle noise overlay */}
                     <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.02] mix-blend-overlay" />
                     
                     {/* Premium Ambient Background Glow (Always present but intensifies slightly on hover) */}
                     <div 
-                      className="absolute -bottom-20 -right-20 w-80 h-80 opacity-30 group-hover:opacity-[0.45] transition-opacity duration-700 blur-[100px] rounded-full"
+                      className="absolute -bottom-20 -right-20 w-80 h-80 opacity-15 dark:opacity-30 group-hover:opacity-25 dark:group-hover:opacity-[0.45] transition-opacity duration-700 blur-[100px] rounded-full"
                       style={{ backgroundColor: svc.color }}
                     />
                     
-                    {/* Inner Hover Radial Glow (Restored with subtle intensity) */}
+                    {/* Inner Hover Radial Glow */}
                     <div 
-                      className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 mix-blend-screen"
+                      className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 dark:mix-blend-screen"
                       style={{ 
-                        background: `radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), ${svc.color}25, transparent 45%)`
+                        background: `radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), ${svc.color}20, transparent 45%)`
                       }}
                     />
                   </div>
@@ -235,49 +236,48 @@ export default function ServicesSection() {
                   <div className="flex justify-between items-start relative z-10 mb-auto">
                     <div className="flex items-center gap-4">
                       {/* Icon Container */}
-                      <div className="w-12 h-12 rounded-[14px] flex items-center justify-center relative overflow-hidden transition-all duration-500 group-hover:scale-105 bg-white/[0.02] border border-white/[0.04]">
-                        <Icon className="w-5 h-5 relative z-10 text-zinc-400 group-hover:text-white transition-colors duration-500" />
+                      <div className="w-12 h-12 rounded-[14px] flex items-center justify-center relative overflow-hidden transition-all duration-500 group-hover:scale-105 bg-zinc-100 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.04]">
+                        <Icon className="w-5 h-5 relative z-10 text-zinc-600 group-hover:text-zinc-950 dark:text-zinc-400 dark:group-hover:text-white transition-colors duration-500" />
                       </div>
                       
                       <div className="flex flex-col">
-                        <span className={`text-[9px] font-mono font-extrabold tracking-[0.2em] uppercase ${svc.isFeatured ? 'text-white/60' : 'text-zinc-600'}`}>
+                        <span className={`text-[9px] font-mono font-extrabold tracking-[0.2em] uppercase ${svc.isFeatured ? 'text-[#9e3dff] dark:text-white/60' : 'text-zinc-500 dark:text-zinc-600'}`}>
                           {svc.isFeatured ? 'POPULAR' : 'SERVICE'}
                         </span>
-                        <span className="text-[11px] font-bold tracking-[0.05em] text-zinc-300 uppercase mt-0.5">
+                        <span className="text-[11px] font-bold tracking-[0.05em] text-zinc-700 dark:text-zinc-300 uppercase mt-0.5">
                           {svc.tag}
                         </span>
                       </div>
                     </div>
                     
                     {/* Animated Arrow Button */}
-                    <div className="w-10 h-10 rounded-full border border-white/5 bg-white/[0.01] flex items-center justify-center text-zinc-500 transition-all duration-500 group-hover:bg-white group-hover:text-black group-hover:rotate-45 group-hover:shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+                    <div className="w-10 h-10 rounded-full border border-zinc-200 dark:border-white/5 bg-zinc-100/80 dark:bg-white/[0.01] flex items-center justify-center text-zinc-600 dark:text-zinc-500 transition-all duration-500 group-hover:bg-zinc-950 group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-black group-hover:rotate-45 group-hover:shadow-[0_0_20px_rgba(15,23,42,0.15)] dark:group-hover:shadow-[0_0_20px_rgba(255,255,255,0.2)]">
                       <ArrowUpRight className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-[1px] group-hover:-translate-y-[1px]" />
                     </div>
                   </div>
                   
                   {/* Content (Title & Desc) */}
                   <div className="relative z-10 mt-auto transition-all duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-0 group-hover:blur-md group-hover:-translate-y-4">
-                    <div className="text-[10px] font-mono font-bold tracking-[0.15em] mb-4 text-white/30 transition-colors duration-500">
-                      {svc.num} <span className="mx-2 opacity-40">//</span> SERVICE
+                    <div className="text-[10px] font-mono font-bold tracking-[0.15em] mb-4 text-zinc-400 dark:text-white/30 transition-colors duration-500">
+                      {svc.num} <span className="mx-2 opacity-40">·</span> SERVICE
                     </div>
-                    <h3 className="text-[24px] sm:text-[28px] font-bold font-display tracking-tight text-white leading-[1.1] mb-3 transition-colors duration-500">
+                    <h3 className="text-[24px] sm:text-[28px] font-bold font-display tracking-tight text-zinc-950 dark:text-white leading-[1.1] mb-3 transition-colors duration-500">
                       {svc.title}
                     </h3>
-                    <p className="text-[#888896] text-[14px] leading-[1.6] font-normal line-clamp-2 transition-colors duration-500">
+                    <p className="text-zinc-600 dark:text-[#888896] text-[14px] leading-[1.6] font-normal line-clamp-2 transition-colors duration-500">
                       {svc.desc}
                     </p>
                   </div>
                   
                   {/* Hidden Features List that reveals on hover */}
                   <div className="absolute top-[100px] left-8 right-8 sm:left-10 sm:right-10 bottom-8 sm:bottom-10 z-10 opacity-0 translate-y-8 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-none group-hover:pointer-events-auto flex flex-col justify-end">
-                    <div className="text-[14px] font-bold font-display tracking-widest mb-4 text-white/90 uppercase">
+                    <div className="text-[14px] font-bold font-display tracking-widest mb-4 text-zinc-900 dark:text-white/90 uppercase">
                       What's Included
                     </div>
                     <div className="pointer-events-auto">
                       <LineSidebar 
                         items={svc.features}
                         accentColor={svc.color}
-                        textColor="#d4d4d8"
                         showIndex={false}
                         markerLength={20}
                         markerGap={12}
@@ -288,7 +288,7 @@ export default function ServicesSection() {
                       />
                     </div>
                   </div>
-</div>
+                </div>
               </motion.div>
             );
           })}
@@ -304,10 +304,10 @@ export default function ServicesSection() {
             transition={{ duration: 0.6 }}
             className="flex flex-col items-center"
           >
-            <span className="text-sm font-semibold text-[#c479ff] tracking-wider uppercase">
+            <span className="text-sm font-semibold text-[#9e3dff] dark:text-[#c479ff] tracking-wider uppercase">
               Need a custom solution?
             </span>
-            <span className="mt-3 text-base sm:text-lg text-zinc-400 font-medium max-w-md">
+            <span className="mt-3 text-base sm:text-lg text-zinc-600 dark:text-zinc-400 font-medium max-w-md">
               Every successful brand starts with the right strategy.
             </span>
 

@@ -1,7 +1,8 @@
 .line-sidebar {
   --accent-color: #c479ff;
-  --text-color: #c4c4c4;
-  --marker-color: #6c6c6c;
+  --text-color: var(--line-sidebar-text, #c4c4c4);
+  --hover-color: var(--line-sidebar-hover, #ffffff);
+  --marker-color: var(--line-sidebar-marker, #6c6c6c);
   --marker-length: 40px;
   --marker-gap: 16px;
   --tick-scale: 0.5;
@@ -87,8 +88,8 @@
 }
 
 .line-sidebar__item:hover .line-sidebar__label {
-  color: #fff;
-  text-shadow: 0 0 25px color-mix(in srgb, var(--accent-color) 80%, transparent);
+  color: var(--hover-color);
+  text-shadow: 0 0 20px color-mix(in srgb, var(--accent-color) 45%, transparent);
   letter-spacing: 0.06em;
 }
 
@@ -128,7 +129,7 @@
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--accent-color);
   transform: translateY(-50%) scale(calc(var(--effect, 0) * 2));
   opacity: var(--effect, 0);
   box-shadow: 0 0 12px 3px var(--accent-color), 0 0 25px 6px var(--accent-color);

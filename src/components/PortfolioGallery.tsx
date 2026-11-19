@@ -92,7 +92,7 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
   if (!portfolio.length) return null;
 
   return (
-    <section id="portfolio-section" className="py-24 bg-[#030303] border-t border-white/5 relative z-20 overflow-hidden">
+    <section id="portfolio-section" className="py-24 bg-[#FAFAFC] dark:bg-[#030303] border-t border-zinc-200/80 dark:border-white/5 relative z-20 overflow-hidden transition-colors duration-300">
       
       {/* Background Gradients */}
       <div className="absolute top-1/2 left-1/4 w-[500px] h-[500px] bg-brand-blue/5 rounded-full blur-[120px] pointer-events-none" />
@@ -109,9 +109,9 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
             transition={{ duration: 0.5 }}
             className="inline-flex mb-6"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-200 dark:border-white/10 bg-white/80 dark:bg-white/[0.03] backdrop-blur-md shadow-[0_4px_20px_rgba(15,23,42,0.06)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
               <span className="text-xs font-semibold tracking-wider text-[#0048ff]">✦</span>
-              <span className="text-[11px] font-bold tracking-[0.2em] text-zinc-300 uppercase">
+              <span className="text-[11px] font-bold tracking-[0.2em] text-zinc-700 dark:text-zinc-300 uppercase">
                 FEATURED WORK
               </span>
             </div>
@@ -122,7 +122,7 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold text-white mb-6 tracking-tight"
+            className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold text-zinc-950 dark:text-white mb-6 tracking-tight"
           >
             {service.title} <span className="font-serif italic font-normal bg-gradient-to-r from-[#0048ff] to-[#c479ff] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent">Excellence</span>
           </motion.h2>
@@ -134,20 +134,20 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
             transition={{ duration: 0.6, delay: 0.1 }}
             className="mt-10 flex items-center justify-between w-full max-w-7xl mx-auto"
           >
-            <p className="text-zinc-400 text-lg max-w-2xl text-left hidden md:block">
+            <p className="text-zinc-600 dark:text-zinc-400 text-lg max-w-2xl text-left hidden md:block">
               A curated selection of our finest projects, crafted with precision and purpose.
             </p>
             
             <div className="flex items-center gap-3 ml-auto">
               <button 
                 onClick={scrollLeft} aria-label="Scroll left"
-                className="w-12 h-12 rounded-full border border-white/10 bg-white/5 backdrop-blur-md flex items-center justify-center text-white hover:bg-white/10 data-[active=true]:bg-white/10 hover:border-white/20 data-[active=true]:border-white/20 transition-all duration-300"
+                className="w-12 h-12 rounded-full border border-zinc-200 dark:border-white/10 bg-white/90 dark:bg-white/5 backdrop-blur-md flex items-center justify-center text-zinc-800 dark:text-white hover:bg-zinc-100 dark:hover:bg-white/10 data-[active=true]:bg-zinc-100 dark:data-[active=true]:bg-white/10 hover:border-zinc-300 dark:hover:border-white/20 data-[active=true]:border-zinc-300 dark:data-[active=true]:border-white/20 transition-all duration-300 shadow-sm dark:shadow-none cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <button 
                 onClick={scrollRight} aria-label="Scroll right"
-                className="w-12 h-12 rounded-full border border-white/10 bg-white/5 backdrop-blur-md flex items-center justify-center text-white hover:bg-white/10 data-[active=true]:bg-white/10 hover:border-white/20 data-[active=true]:border-white/20 transition-all duration-300"
+                className="w-12 h-12 rounded-full border border-zinc-200 dark:border-white/10 bg-white/90 dark:bg-white/5 backdrop-blur-md flex items-center justify-center text-zinc-800 dark:text-white hover:bg-zinc-100 dark:hover:bg-white/10 data-[active=true]:bg-zinc-100 dark:data-[active=true]:bg-white/10 hover:border-zinc-300 dark:hover:border-white/20 data-[active=true]:border-zinc-300 dark:data-[active=true]:border-white/20 transition-all duration-300 shadow-sm dark:shadow-none cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -192,13 +192,13 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
 
         {/* Desktop Framer Motion Gallery */}
         <div className="hidden md:block mt-12 w-full relative">
-          <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-24 bg-gradient-to-r from-[#030303] to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-24 bg-gradient-to-l from-[#030303] to-transparent z-10 pointer-events-none" />
+          <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-24 bg-gradient-to-r from-[#FAFAFC] dark:from-[#030303] to-transparent z-10 pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-24 bg-gradient-to-l from-[#FAFAFC] dark:from-[#030303] to-transparent z-10 pointer-events-none" />
 
           <div ref={carouselRef} className="w-full relative overflow-hidden">
           {/* Edge Gradients for smooth fade out */}
-          <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-32 bg-gradient-to-r from-[#030303] to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-32 bg-gradient-to-l from-[#030303] to-transparent z-10 pointer-events-none" />
+          <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-32 bg-gradient-to-r from-[#FAFAFC] dark:from-[#030303] to-transparent z-10 pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-32 bg-gradient-to-l from-[#FAFAFC] dark:from-[#030303] to-transparent z-10 pointer-events-none" />
 
           <motion.div 
             ref={trackRef}
@@ -217,7 +217,7 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.8, delay: idx * 0.1, ease: "easeOut" }}
                 onClick={() => setSelectedIndex(idx)}
-                className="group relative shrink-0 snap-center w-[80vw] md:w-[500px] lg:w-[600px] aspect-[4/5] rounded-[32px] bg-[#0A0A0A] border border-white/10 overflow-hidden cursor-pointer hover:border-white/30 data-[active=true]:border-white/30 hover:shadow-[0_30px_80px_rgba data-[active=true]:shadow-[0_30px_80px_rgba(0,0,0,0.8)] transition-all duration-700"
+                className="group relative shrink-0 snap-center w-[80vw] md:w-[500px] lg:w-[600px] aspect-[4/5] rounded-[32px] bg-[#0A0A0A] border border-zinc-200 dark:border-white/10 overflow-hidden cursor-pointer hover:border-zinc-400 dark:hover:border-white/30 data-[active=true]:border-zinc-400 dark:data-[active=true]:border-white/30 hover:shadow-[0_30px_80px_rgba(15,23,42,0.28)] dark:hover:shadow-[0_30px_80px_rgba(0,0,0,0.8)] data-[active=true]:shadow-[0_30px_80px_rgba(0,0,0,0.8)] transition-all duration-700"
               >
                 {/* Image Background */}
                 <div className="absolute inset-0 w-full h-full">
@@ -276,12 +276,12 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#030303]/95 backdrop-blur-2xl p-4 sm:p-6 lg:p-8"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-zinc-950/60 dark:bg-[#030303]/95 backdrop-blur-2xl p-4 sm:p-6 lg:p-8"
           >
             {/* Close Button */}
             <button 
               onClick={handleClose} aria-label="Close modal"
-              className="absolute top-6 right-6 lg:top-10 lg:right-10 z-[110] w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white hover:bg-white/20 data-[active=true]:bg-white/20 transition-colors"
+              className="absolute top-6 right-6 lg:top-10 lg:right-10 z-[110] w-12 h-12 rounded-full bg-white/90 dark:bg-white/10 border border-zinc-200 dark:border-white/20 flex items-center justify-center text-zinc-900 dark:text-white hover:bg-white dark:hover:bg-white/20 data-[active=true]:bg-white/20 transition-colors cursor-pointer"
             >
               <X className="w-6 h-6" />
             </button>
@@ -291,13 +291,13 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
               <>
                 <button 
                   onClick={(e) => { e.stopPropagation(); handlePrev(); }} aria-label="Previous image"
-                  className="absolute left-4 lg:left-10 top-1/2 -translate-y-1/2 z-[110] w-14 h-14 rounded-full bg-black/50 border border-white/10 flex items-center justify-center text-white hover:bg-white/10 data-[active=true]:bg-white/10 transition-colors backdrop-blur-md hidden sm:flex"
+                  className="absolute left-4 lg:left-10 top-1/2 -translate-y-1/2 z-[110] w-14 h-14 rounded-full bg-white/85 dark:bg-black/50 border border-zinc-200 dark:border-white/10 flex items-center justify-center text-zinc-900 dark:text-white hover:bg-white dark:hover:bg-white/10 data-[active=true]:bg-white/10 transition-colors backdrop-blur-md hidden sm:flex cursor-pointer"
                 >
                   <ChevronLeft className="w-8 h-8" />
                 </button>
                 <button 
                   onClick={(e) => { e.stopPropagation(); handleNext(); }} aria-label="Next image"
-                  className="absolute right-4 lg:right-10 top-1/2 -translate-y-1/2 z-[110] w-14 h-14 rounded-full bg-black/50 border border-white/10 flex items-center justify-center text-white hover:bg-white/10 data-[active=true]:bg-white/10 transition-colors backdrop-blur-md hidden sm:flex"
+                  className="absolute right-4 lg:right-10 top-1/2 -translate-y-1/2 z-[110] w-14 h-14 rounded-full bg-white/85 dark:bg-black/50 border border-zinc-200 dark:border-white/10 flex items-center justify-center text-zinc-900 dark:text-white hover:bg-white dark:hover:bg-white/10 data-[active=true]:bg-white/10 transition-colors backdrop-blur-md hidden sm:flex cursor-pointer"
                 >
                   <ChevronRight className="w-8 h-8" />
                 </button>
@@ -311,7 +311,7 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: -20 }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="w-full max-w-6xl max-h-full overflow-y-auto overflow-x-hidden bg-[#0A0A0A] border border-white/10 rounded-3xl hide-scrollbar shadow-2xl flex flex-col"
+              className="w-full max-w-6xl max-h-full overflow-y-auto overflow-x-hidden bg-white dark:bg-[#0A0A0A] border border-zinc-200 dark:border-white/10 rounded-3xl hide-scrollbar shadow-2xl flex flex-col"
             >
               {/* Image Hero */}
               <div className="relative w-full h-[40vh] min-h-[300px] lg:h-[60vh] shrink-0 overflow-hidden group">
@@ -324,7 +324,7 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
                   className="w-full h-full object-cover group-hover:scale-105 group-data-[active=true]:scale-105 transition-transform duration-[2s] ease-out"
                   referrerPolicy="no-referrer"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-black/30 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 pointer-events-none" />
                 <div className="absolute bottom-10 left-10 right-10">
                   <span className="text-sm font-bold tracking-[0.2em] uppercase mb-2 block" style={{ color: service.color }}>
                     {portfolio[selectedIndex].category}
@@ -341,24 +341,24 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
                 {/* Main Content */}
                 <div className="lg:col-span-8 space-y-12">
                   <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-                    <h3 className="text-2xl font-bold text-white mb-4">Project Overview</h3>
-                    <p className="text-lg text-zinc-400 leading-relaxed">
+                    <h3 className="text-2xl font-bold text-zinc-950 dark:text-white mb-4">Project Overview</h3>
+                    <p className="text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed">
                       {portfolio[selectedIndex].overview || "A comprehensive engagement focused on delivering premium results through strategic execution and meticulous attention to detail. This project exemplifies our commitment to quality and innovation."}
                     </p>
                   </motion.div>
 
                   <div className="grid sm:grid-cols-2 gap-8">
-                    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="bg-white/5 border border-white/10 p-8 rounded-3xl">
-                      <h4 className="text-xl font-semibold text-white mb-4">The Challenge</h4>
-                      <p className="text-zinc-400 leading-relaxed">
+                    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="bg-zinc-50 dark:bg-white/5 border border-zinc-200 dark:border-white/10 p-8 rounded-3xl">
+                      <h4 className="text-xl font-semibold text-zinc-950 dark:text-white mb-4">The Challenge</h4>
+                      <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
                         {portfolio[selectedIndex].challenge || "Overcoming market saturation and establishing a unique, premium brand presence that resonates with the target demographic while driving measurable business growth."}
                       </p>
                     </motion.div>
                     
-                    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="bg-gradient-to-br from-white/5 to-white/[0.02] border border-white/10 p-8 rounded-3xl relative overflow-hidden">
+                    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="bg-gradient-to-br from-zinc-50 to-zinc-100/80 dark:from-white/5 dark:to-white/[0.02] border border-zinc-200 dark:border-white/10 p-8 rounded-3xl relative overflow-hidden">
                       <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-white to-transparent pointer-events-none" style={{ '--tw-gradient-from': service.color } as any} />
-                      <h4 className="text-xl font-semibold text-white mb-4 relative z-10">Our Solution</h4>
-                      <p className="text-zinc-400 leading-relaxed relative z-10">
+                      <h4 className="text-xl font-semibold text-zinc-950 dark:text-white mb-4 relative z-10">Our Solution</h4>
+                      <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed relative z-10">
                         {portfolio[selectedIndex].solution || "We developed a comprehensive strategy combining high-end design, targeted marketing, and seamless technical execution to create an unmatched user experience."}
                       </p>
                     </motion.div>
@@ -369,14 +369,14 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
                 <div className="lg:col-span-4 space-y-10">
                   {/* Results */}
                   <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}>
-                    <h3 className="text-xl font-bold text-white mb-5">Key Results</h3>
+                    <h3 className="text-xl font-bold text-zinc-950 dark:text-white mb-5">Key Results</h3>
                     <ul className="space-y-4">
                       {(portfolio[selectedIndex].results || ["250% Increase in Engagement", "45% Higher Conversion Rate", "Award-winning Design"]).map((result, i) => (
-                        <li key={i} className="flex items-start gap-4 p-5 rounded-2xl bg-white/[0.03] border border-white/5 transition-colors hover:bg-white/[0 data-[active=true]:bg-white/[0.05]">
+                        <li key={i} className="flex items-start gap-4 p-5 rounded-2xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/5 transition-colors hover:bg-zinc-100 dark:hover:bg-white/[0.05] data-[active=true]:bg-zinc-100 dark:data-[active=true]:bg-white/[0.05]">
                           <div className="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: `${service.color}20` }}>
                             <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: service.color }} />
                           </div>
-                          <span className="text-zinc-300 font-medium">{result}</span>
+                          <span className="text-zinc-700 dark:text-zinc-300 font-medium">{result}</span>
                         </li>
                       ))}
                     </ul>
@@ -384,10 +384,10 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
 
                   {/* Technologies */}
                   <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}>
-                    <h3 className="text-xl font-bold text-white mb-5">Technologies / Skills</h3>
+                    <h3 className="text-xl font-bold text-zinc-950 dark:text-white mb-5">Technologies / Skills</h3>
                     <div className="flex flex-wrap gap-2">
                       {(portfolio[selectedIndex].technologies || ["Strategy", "Design", "Implementation"]).map((tech, i) => (
-                        <span key={i} className="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-sm font-medium text-zinc-300">
+                        <span key={i} className="px-4 py-2 bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 rounded-full text-sm font-medium text-zinc-700 dark:text-zinc-300">
                           {tech}
                         </span>
                       ))}
@@ -395,17 +395,17 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
                   </motion.div>
                   
                   {/* Client Feedback */}
-                  <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }} className="p-8 bg-gradient-to-br from-white/5 to-transparent border border-white/10 rounded-3xl relative overflow-hidden">
-                    <div className="text-7xl font-serif text-white/5 absolute -top-4 -left-2 select-none">"</div>
-                    <p className="relative z-10 text-zinc-300 italic mb-6 mt-4 text-lg leading-relaxed">
+                  <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }} className="p-8 bg-gradient-to-br from-zinc-50 to-transparent dark:from-white/5 dark:to-transparent border border-zinc-200 dark:border-white/10 rounded-3xl relative overflow-hidden">
+                    <div className="text-7xl font-serif text-zinc-900/5 dark:text-white/5 absolute -top-4 -left-2 select-none">"</div>
+                    <p className="relative z-10 text-zinc-700 dark:text-zinc-300 italic mb-6 mt-4 text-lg leading-relaxed">
                       {portfolio[selectedIndex].clientFeedback || "The team delivered beyond our expectations. The new direction has completely transformed how our customers perceive our brand."}
                     </p>
                     <div className="relative z-10 flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center border border-white/20">
-                        <span className="text-white font-bold text-lg">{(portfolio[selectedIndex].title || "C").charAt(0)}</span>
+                      <div className="w-12 h-12 rounded-full bg-zinc-200 dark:bg-white/10 flex items-center justify-center border border-zinc-300 dark:border-white/20">
+                        <span className="text-zinc-900 dark:text-white font-bold text-lg">{(portfolio[selectedIndex].title || "C").charAt(0)}</span>
                       </div>
                       <div>
-                        <p className="text-white font-bold">{portfolio[selectedIndex].title}</p>
+                        <p className="text-zinc-950 dark:text-white font-bold">{portfolio[selectedIndex].title}</p>
                         <p className="text-zinc-500 text-sm">Client Partner</p>
                       </div>
                     </div>

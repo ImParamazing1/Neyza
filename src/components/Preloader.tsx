@@ -38,7 +38,7 @@ export default function Preloader({ onComplete }: { onComplete: () => void; key?
 
   return (
     <motion.div
-      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#030303] overflow-hidden"
+      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#FAFAFC] dark:bg-[#030303] overflow-hidden"
       exit={{ y: "-100%" }}
       transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
     >
@@ -55,13 +55,13 @@ export default function Preloader({ onComplete }: { onComplete: () => void; key?
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
           {/* Base Word */}
-          <span className={phase === 'revealing' ? "bg-gradient-to-r from-[#0048ff] to-[#c479ff] text-transparent bg-clip-text" : "text-white"}>
+          <span className={phase === 'revealing' ? "bg-gradient-to-r from-[#0048ff] to-[#c479ff] text-transparent bg-clip-text" : "text-zinc-900 dark:text-white"}>
             neyza
           </span>
 
           {/* Animated Periods */}
           {phase === 'cycling' && (
-            <span className="absolute left-full top-0 text-white w-16 text-left">
+            <span className="absolute left-full top-0 text-zinc-900 dark:text-white w-16 text-left">
               {periods[index]}
             </span>
           )}

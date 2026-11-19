@@ -32,7 +32,7 @@ export function LogoMarquee({ items, speed = 'normal' }: LogoMarqueeProps) {
           <motion.div
             key={`${brand.name}-${i}`}
             whileHover={{ y: -2 }}
-            className={`group/brand flex shrink-0 items-center gap-3 text-zinc-300 hover:text-white data-[active=true]:text-white transition-all duration-300 backdrop-blur-sm cursor-pointer ${brand.highlight || ''}`}
+            className={`group/brand flex shrink-0 items-center gap-3 text-zinc-600 hover:text-zinc-950 data-[active=true]:text-zinc-950 dark:text-zinc-300 dark:hover:text-white dark:data-[active=true]:text-white transition-all duration-300 backdrop-blur-sm cursor-pointer ${brand.highlight || ''}`}
           >
             {brand.icon && (
               <svg className="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="currentColor">
