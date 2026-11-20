@@ -60,7 +60,8 @@ export default function HomePage() {
       {/* Hero stays intentionally dark across light and dark modes */}
       <main
         id="main-content"
-        className="dark relative flex-1 flex flex-col justify-center px-4 sm:px-6 lg:px-8 pt-28 pb-14 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 z-10 bg-[#050508] text-white overflow-hidden"
+        style={{ colorScheme: 'dark' }}
+        className="dark relative flex-1 flex flex-col justify-center px-4 sm:px-6 lg:px-8 pt-28 pb-14 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 z-10 bg-[#050508] dark:bg-[#050508] text-white dark:text-white border-b border-white/10 overflow-hidden"
       >
         {/* Subtle dark radial ambience */}
         <div className="absolute -top-24 -left-24 w-[520px] h-[520px] bg-[#0048ff]/15 rounded-full blur-[140px] pointer-events-none" />
