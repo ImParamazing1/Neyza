@@ -178,7 +178,7 @@ export default function FooterSection() {
                 <div className="flex flex-col">
                   <span className="text-[10px] font-bold text-[#9e3dff] dark:text-[#c479ff] uppercase tracking-wider">Location</span>
                   <p className="text-xs leading-relaxed font-semibold text-zinc-950 dark:text-white mt-1">
-                    Hauz Khas, Delhi, India
+                    Hazaribagh, Jharkhand, India
                   </p>
                   <p className="text-[10px] text-zinc-600 dark:text-[#A7A7A7] mt-1 flex items-center gap-1">
                     <Clock className="w-3 h-3 text-[#9e3dff] dark:text-[#c479ff]" /> Mon–Sat: 10AM–7PM

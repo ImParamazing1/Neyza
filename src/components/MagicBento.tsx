@@ -137,7 +137,7 @@ export function MagicBentoGrid({ items, color = '#9e3dff' }: { items: string[]; 
                   {item}
                 </h3>
                 <p className="text-zinc-600 dark:text-zinc-400 text-sm">
-                  Included deliverable
+                  Premium delivery standard
                 </p>
               </div>
             </MagicCard>

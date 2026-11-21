@@ -29,24 +29,24 @@ export default function ServicePage() {
   return (
     <div className="relative min-h-screen bg-[#FAFAFC] dark:bg-black text-zinc-950 dark:text-white flex flex-col font-sans overflow-x-hidden transition-colors duration-300">
       <Helmet>
-        <title>{service.seo.title}</title>
+        <title>{service.seo.title} | NEYZA</title>
         <meta name="description" content={service.seo.description} />
-        <meta property="og:title" content={service.seo.title} />
+        <meta property="og:title" content={`${service.seo.title} | NEYZA`} />
         <meta property="og:description" content={service.seo.description} />
         <meta property="og:type" content="article" />
-        <meta property="og:url" content={`https://neyza.xyz/services/${slug}`} />
+        <meta property="og:url" content={`https://www.neyza.com/services/${slug}`} />
         <meta property="og:image" content={service.heroImage} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={service.seo.title} />
+        <meta name="twitter:title" content={`${service.seo.title} | NEYZA`} />
         <meta name="twitter:description" content={service.seo.description} />
         <meta name="twitter:image" content={service.heroImage} />
-        <link rel="canonical" href={`https://neyza.xyz/services/${slug}`} />
+        <link rel="canonical" href={`https://www.neyza.com/services/${slug}`} />
       </Helmet>
 
       <BackgroundGlows />
       <Header />
-
-      <main id="main-content" className="flex-1 relative z-10">
+      
+      <main className="flex-1 relative z-10">
         <ServiceHero service={service} />
         <ProblemSolutionSection service={service} />
         <ServiceOverview service={service} />
