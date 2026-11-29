@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Share2, ChevronRight, Clock, Calendar, AlignLeft
 import { Helmet } from 'react-helmet-async';
 
 import Breadcrumbs from '../components/Breadcrumbs';
+import { sanitizeBlogHtml } from '../lib/security';
 
 const TwitterIcon = (props: any) => (
   <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -240,7 +241,7 @@ export default function BlogDetailPage() {
         <meta property="twitter:image" content={`https://www.neyza.com${post.coverImage}`} />
 
         <script type="application/ld+json">
-          {JSON.stringify(schemaOrgJSONLD)}
+          {JSON.stringify(schemaOrgJSONLD).replace(/</g, '\\u003c')}
         </script>
       </Helmet>
 
@@ -401,7 +402,7 @@ export default function BlogDetailPage() {
             transition={{ duration: 0.8, delay: 0.2 }}
             ref={contentRef}
             className="prose prose-zinc dark:prose-invert prose-lg md:prose-xl max-w-none prose-headings:font-display prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-zinc-950 dark:prose-headings:text-white prose-h2:text-3xl sm:prose-h2:text-4xl prose-h2:mt-16 prose-h2:mb-6 prose-h3:text-2xl sm:prose-h3:text-3xl prose-h3:mt-12 prose-h3:mb-4 prose-p:text-zinc-700 dark:prose-p:text-zinc-300 prose-p:leading-[1.8] prose-p:mb-8 prose-a:text-[#9e3dff] dark:prose-a:text-[#c479ff] hover:prose-a:text-[#0048ff] dark:hover:prose-a:text-white data-[active=true]:prose-a:text-zinc-950 dark:data-[active=true]:prose-a:text-white prose-a:transition-colors prose-a:underline-offset-4 prose-strong:text-zinc-950 dark:prose-strong:text-white prose-strong:font-bold prose-ul:list-disc prose-ul:pl-6 prose-ul:mb-8 prose-li:text-zinc-700 dark:prose-li:text-zinc-300 prose-li:mb-2 prose-li:marker:text-[#9e3dff] dark:prose-li:marker:text-[#c479ff] prose-ol:list-decimal prose-ol:pl-6 prose-ol:mb-8 prose-blockquote:border-l-4 prose-blockquote:border-[#9e3dff] dark:prose-blockquote:border-[#c479ff] prose-blockquote:bg-zinc-100/70 dark:prose-blockquote:bg-white/[0.02] prose-blockquote:py-6 prose-blockquote:px-8 prose-blockquote:rounded-r-2xl prose-blockquote:text-xl prose-blockquote:italic prose-blockquote:text-zinc-700 dark:prose-blockquote:text-zinc-300 prose-blockquote:my-10 prose-img:rounded-3xl prose-img:w-full prose-img:shadow-[0_20px_40px_rgba(15,23,42,0.12)] dark:prose-img:shadow-[0_20px_40px_rgba(0,0,0,0.4)] prose-img:my-12 prose-img:border prose-img:border-zinc-200 dark:prose-img:border-white/10 prose-figcaption:text-center prose-figcaption:text-sm prose-figcaption:text-zinc-500 prose-figcaption:mt-4 prose-figcaption:font-medium prose-table:w-full prose-table:text-left prose-table:border-collapse prose-table:my-10 prose-th:bg-zinc-100 dark:prose-th:bg-white/5 prose-th:p-4 prose-th:border-b prose-th:border-zinc-200 dark:prose-th:border-white/10 prose-th:font-bold prose-th:text-zinc-950 dark:prose-th:text-white prose-td:p-4 prose-td:border-b prose-td:border-zinc-200 dark:prose-td:border-white/5 prose-td:text-zinc-700 dark:prose-td:text-zinc-300 prose-code:bg-zinc-100 dark:prose-code:bg-white/10 prose-code:px-2 prose-code:py-1 prose-code:rounded-md prose-code:text-[#9e3dff] dark:prose-code:text-[#c479ff] prose-code:text-sm prose-code:font-mono prose-pre:bg-zinc-900 dark:prose-pre:bg-[#08080C] prose-pre:border prose-pre:border-zinc-200 dark:prose-pre:border-white/10 prose-pre:p-6 prose-pre:rounded-2xl prose-pre:overflow-x-auto prose-pre:shadow-[0_10px_30px_rgba(0,0,0,0.2)] dark:prose-pre:shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
-            dangerouslySetInnerHTML={{ __html: post.content }}
+            dangerouslySetInnerHTML={{ __html: sanitizeBlogHtml(post.content) }}
           />
 
           {/* Share Section */}

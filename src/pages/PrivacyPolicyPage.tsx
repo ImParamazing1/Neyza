@@ -16,13 +16,6 @@ export default function PrivacyPolicyPage() {
       <Helmet>
         <title>Privacy Policy | neyza.</title>
         <meta name="description" content="Privacy Policy for neyza. Creative Growth Agency" />
-        <meta property="og:title" content="Privacy Policy | neyza." />
-        <meta property="og:description" content="Privacy Policy for neyza. Creative Growth Agency" />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.neyza.com/privacy-policy" />
-        <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content="Privacy Policy | neyza." />
-        <meta name="twitter:description" content="Privacy Policy for neyza. Creative Growth Agency" />
       </Helmet>
 
       <BackgroundGlows />
@@ -109,7 +102,7 @@ export default function PrivacyPolicyPage() {
                 </p>
                 <p className="mt-4">
                   Email: <a href="mailto:contact@neyza.xyz">contact@neyza.xyz</a><br />
-                  Location: Hazaribagh, Jharkhand, India
+                  Location: Hauz Khas, Delhi, India
                 </p>
               </section>
             </div>

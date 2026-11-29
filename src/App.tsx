@@ -1,11 +1,11 @@
 import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
-import React, { useEffect, Suspense, useState } from 'react';
+import React, { useEffect, useState, Suspense } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
 import { AnimatePresence } from 'motion/react';
 import HomePage from './pages/HomePage';
 import MobileHoverObserver from './components/MobileHoverObserver';
-import Chatbot from './components/Chatbot';
 import Preloader from './components/Preloader';
+import Chatbot from './components/Chatbot';
 import { ThemeProvider } from './context/ThemeContext';
 
 const ServicePage = React.lazy(() => import('./pages/ServicePage'));
@@ -15,39 +15,34 @@ const PropifyCaseStudyPage = React.lazy(() => import('./pages/PropifyCaseStudyPa
 const PrivacyPolicyPage = React.lazy(() => import('./pages/PrivacyPolicyPage'));
 
 function ScrollToTop() {
-  const { pathname, hash } = useLocation();
+  const { pathname } = useLocation();
 
   useEffect(() => {
-    if (hash) {
-      setTimeout(() => {
-        const element = document.querySelector(hash);
-        if (element) {
-          const top = element.getBoundingClientRect().top + window.scrollY - 80;
-          window.scrollTo({ top, behavior: 'smooth' });
-        }
-      }, 100);
-    } else {
-      window.scrollTo(0, 0);
-    }
-  }, [pathname, hash]);
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return null;
 }
 
 export default function App() {
-  const [isPreloading, setIsPreloading] = useState(true);
+  const [showPreloader, setShowPreloader] = useState(false);
 
   return (
     <ThemeProvider>
       <HelmetProvider>
         <MobileHoverObserver />
+        <AnimatePresence>
+          {showPreloader && <Preloader onComplete={() => setShowPreloader(false)} />}
+        </AnimatePresence>
         <Router>
           <ScrollToTop />
-          <AnimatePresence mode="wait">
-            {isPreloading && <Preloader key="preloader" onComplete={() => setIsPreloading(false)} />}
-          </AnimatePresence>
-          
-          <Suspense fallback={<div className="min-h-screen bg-[#FAFAFC] dark:bg-black flex items-center justify-center text-zinc-900 dark:text-white">Loading...</div>}>
+          <Suspense
+            fallback={
+              <div className="min-h-screen bg-[#FAFAFC] dark:bg-black flex items-center justify-center text-zinc-900 dark:text-white text-sm">
+                Loading...
+              </div>
+            }
+          >
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/services/:slug" element={<ServicePage />} />

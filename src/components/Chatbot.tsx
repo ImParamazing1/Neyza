@@ -22,18 +22,20 @@ export default function Chatbot() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!input.trim() || isLoading) return;
-
     const userMessage = input.trim();
+    if (!userMessage || isLoading || userMessage.length > 800) return;
+
     setInput('');
-    
+    const recentHistory = messages.slice(1).slice(-10);
+
     // Add user message to UI immediately
     setMessages(prev => [...prev, { role: 'user', text: userMessage }]);
     setIsLoading(true);
 
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 20_000);
+
     try {
-      // Send to server API
-      console.log("[Chatbot] Sending message to /api/chat:", userMessage);
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: {
@@ -41,25 +43,42 @@ export default function Chatbot() {
         },
         body: JSON.stringify({
           message: userMessage,
-          history: messages.slice(1) // exclude the initial welcome message from history
+          history: recentHistory,
         }),
+        signal: controller.signal,
       });
 
-      console.log(`[Chatbot] API Response Status: ${response.status} ${response.statusText}`);
+      const contentType = response.headers.get('content-type') || '';
+      const data = contentType.includes('application/json')
+        ? await response.json().catch(() => null)
+        : null;
 
-      const data = await response.json();
-      console.log("[Chatbot] API Response Data:", data);
-      
-      if (response.ok && data.reply) {
+      if (response.ok && typeof data?.reply === 'string' && data.reply.trim()) {
         setMessages(prev => [...prev, { role: 'model', text: data.reply }]);
+      } else if (response.status === 429) {
+        setMessages(prev => [
+          ...prev,
+          { role: 'model', text: 'You are sending messages too quickly. Please wait a moment and try again.' }
+        ]);
       } else {
-        console.warn("[Chatbot] Server returned an error or missing reply:", data);
-        setMessages(prev => [...prev, { role: 'model', text: `Sorry, I encountered an error connecting to the server. (Status: ${response.status})` }]);
+        setMessages(prev => [
+          ...prev,
+          { role: 'model', text: 'Sorry, I could not complete that request right now. Please try again shortly.' }
+        ]);
       }
     } catch (error) {
-      console.error("[Chatbot] Network or parsing error:", error);
-      setMessages(prev => [...prev, { role: 'model', text: `Sorry, something went wrong. (${error instanceof Error ? error.message : 'Unknown error'})` }]);
+      const isTimeout = error instanceof DOMException && error.name === 'AbortError';
+      setMessages(prev => [
+        ...prev,
+        {
+          role: 'model',
+          text: isTimeout
+            ? 'The request timed out. Please try again.'
+            : 'Sorry, unable to reach the chat service right now. Please try again later.'
+        }
+      ]);
     } finally {
+      window.clearTimeout(timeoutId);
       setIsLoading(false);
     }
   };
@@ -146,6 +165,7 @@ export default function Chatbot() {
               <div className="relative flex items-center">
                 <input
                   type="text"
+                  maxLength={800}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ask me anything..."

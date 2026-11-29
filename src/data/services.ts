@@ -1,5 +1,12 @@
 import { PenTool, Camera, Target, Monitor, Video, Store, LucideIcon } from 'lucide-react';
-
+import luxoraBrandPreview from '../assets/images/luxora_brand_preview_1782672118081.jpg';
+import urbanspaceWebPreview from '../assets/images/urbanspace_web_preview_1782672134107.jpg';
+import fitfuelSocialPreview from '../assets/images/fitfuel_social_preview_1782672155864.jpg';
+import chronixAdsPreview from '../assets/images/chronix_ads_preview_1782672172202.jpg';
+import blogBrandingImg from '../assets/images/blog_branding_review_1782675414390.jpg';
+import blogSocialImg from '../assets/images/blog_social_calendar_1782675430832.jpg';
+import blogAdsImg from '../assets/images/blog_ads_analytics_1782675445298.jpg';
+import blymoSlide1 from '../assets/images/blymo_slide_1.jpg';
 
 export interface ServiceData {
   slug: string;
@@ -14,9 +21,16 @@ export interface ServiceData {
   overview: string;
   benefits: string[];
   deliverables: string[];
-  portfolio: { title: string; image: string; category: string }[];
+  portfolio: {
+    title: string;
+    image: string;
+    category: string;
+    overview?: string;
+    challenge?: string;
+    solution?: string;
+    technologies?: string[];
+  }[];
   process: { step: string; title: string; description: string }[];
-  packages: { name: string; price: string; features: string[] }[];
   faq: { question: string; answer: string }[];
   seo: { title: string; description: string };
   color: string;
@@ -27,268 +41,498 @@ export const servicesData: Record<string, ServiceData> = {
     slug: 'brand-identity',
     title: 'Brand Identity',
     subtitle: 'STRATEGY & DESIGN',
-    heroTitle: 'Build a Memorable Brand',
-    description: 'Build memorable brands with premium logo design, visual identity, brand strategy, and complete brand systems.',
-    category: 'Design',
+    heroTitle: 'Craft an Identity That Commands Authority',
+    description:
+      'Memorable logos, cohesive visual identities, and comprehensive brand guidelines engineered to position your business at the top of your market.',
+    category: 'Branding',
     icon: PenTool,
     color: '#0048ff',
-    heroImage: "https://i.pinimg.com/736x/f6/a6/23/f6a6236b8f4d6b90d4ed88f12ed6f83c.jpg",
-    overviewImage: "https://i.pinimg.com/736x/7b/3d/23/7b3d2307afa8d268309ed17c7b768e15.jpg",
-    overview: 'A strong brand identity is more than just a logo. We create comprehensive visual systems that communicate your values, resonate with your target audience, and differentiate you from the competition.',
+    heroImage: luxoraBrandPreview,
+    overviewImage: blogBrandingImg,
+    overview:
+      'Your brand is more than a logo—it is the total perception of your business. We craft cohesive visual identity systems, typography rules, color palettes, and brand books that build instant trust across digital and physical touchpoints.',
     benefits: [
-      'Establish trust and credibility instantly.',
-      'Differentiate your business in a crowded market.',
-      'Ensure consistency across all touchpoints.',
-      'Attract your ideal customers effortlessly.'
+      'Establish instant authority and premium positioning in your niche.',
+      'Ensure visual consistency across web, social media, and print.',
+      'Equip your team with clear design rules and scalable assets.',
+      'Accelerate future campaign production with ready-to-use templates.',
     ],
     deliverables: [
-      'Logo Design & Variations',
-      'Color Palette & Typography',
-      'Brand Guidelines Document',
-      'Social Media Kit',
-      'Stationery & Business Cards'
+      'Primary Logo & Responsive Mark Variations',
+      'Curated Color Palette & Typography System',
+      'Comprehensive Brand Guidelines Book',
+      'Social Media Profile & Post Kit',
+      'Print-Ready & Vector Source Files',
     ],
     portfolio: [
-      { title: "TechNova Identity", image: "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?q=80&w=1200&auto=format&fit=crop", category: "Tech" },
-      { title: "Lumina Skincare", image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=1200&auto=format&fit=crop", category: "Beauty" }
+      {
+        title: 'Luxora Identity System',
+        image: luxoraBrandPreview,
+        category: 'Luxury Branding',
+        overview:
+          'Complete luxury visual identity and packaging direction exploring refined typography and high-contrast layout geometry.',
+        challenge:
+          'Creating an elevated aesthetic that translates seamlessly from embossed packaging to digital storefronts.',
+        solution:
+          'Engineered modular logo lockups, strict spacing systems, and bespoke gold-and-obsidian color pairings.',
+        technologies: ['Figma', 'Illustrator', 'Brand Guidelines'],
+      },
+      {
+        title: 'Blymo Executive Deck',
+        image: blymoSlide1,
+        category: 'Brand Presentation',
+        overview:
+          'Custom 10-slide interactive presentation and identity framework crafted for an enterprise Web3 consultancy.',
+        challenge:
+          'Translating complex blockchain infrastructure into a crisp, investor-ready visual narrative.',
+        solution:
+          'Built bespoke slide grids, custom visual metaphors, and cohesive brand typography.',
+        technologies: ['Figma', 'Deck Architecture', 'Visual Direction'],
+      },
     ],
     process: [
-      { step: '01', title: 'Discovery & Strategy', description: 'Understanding your business, target audience, and market positioning.' },
-      { step: '02', title: 'Concept Creation', description: 'Developing initial logo concepts and visual directions.' },
-      { step: '03', title: 'Refinement', description: 'Selecting the best concept and refining it based on feedback.' },
-      { step: '04', title: 'System Build', description: 'Creating the full visual identity system and guidelines.' }
-    ],
-    packages: [
-      { name: 'Startup', price: '$2,500', features: ['Primary Logo', 'Color Palette', 'Typography', 'Basic Guidelines'] },
-      { name: 'Pro', price: '$5,000', features: ['Everything in Startup', 'Logo Variations', 'Social Media Kit', 'Stationery Design'] }
+      {
+        step: '01',
+        title: 'Brand Discovery',
+        description: 'Deep dive into your market positioning, target audience, and brand personality.',
+      },
+      {
+        step: '02',
+        title: 'Concept Exploration',
+        description: 'Developing distinct visual directions, logo concepts, and typography pairings.',
+      },
+      {
+        step: '03',
+        title: 'System Refinement',
+        description: 'Polishing the chosen identity across mockups, color scales, and real-world layouts.',
+      },
+      {
+        step: '04',
+        title: 'Brand Book & Handoff',
+        description: 'Delivering all vector files, web exports, and comprehensive usage documentation.',
+      },
     ],
     faq: [
-      { question: 'How long does the branding process take?', answer: 'Typically 4-6 weeks depending on the package and revisions.' },
-      { question: 'Do I get source files?', answer: 'Yes, we provide all final assets in vector formats.' }
+      {
+        question: 'What file formats are included in the final handoff?',
+        answer:
+          'You receive editable vector source files (AI, EPS, SVG) alongside high-resolution PNG, PDF, and web-optimized assets.',
+      },
+      {
+        question: 'How long does a complete brand identity project take?',
+        answer:
+          'Most brand identity systems are completed within 2 to 3 weeks depending on feedback cycles and scope.',
+      },
     ],
-    seo: { title: 'Premium Brand Identity Services | Your Agency', description: 'Elevate your business with our premium brand identity design services.' }
+    seo: {
+      title: 'Brand Identity & Logo Design | neyza.',
+      description:
+        'Crafting memorable logos, visual identities, and comprehensive brand guidelines that command authority.',
+    },
   },
   'social-media-management': {
     slug: 'social-media-management',
     title: 'Social Media Management',
     subtitle: 'ORGANIC GROWTH',
-    heroTitle: 'Dominate Your Social Presence',
-    description: 'Premium content strategy, content creation, account management, and consistent brand growth across every platform.',
-    category: 'Marketing',
+    heroTitle: 'Turn Social Feeds Into High-Trust Growth Engines',
+    description:
+      'End-to-end content planning, bespoke graphic design, short-form reels, and consistent publishing designed to grow your audience and enquiries.',
+    category: 'Social Media',
     icon: Camera,
-    color: '#c479ff',
-    heroImage: 'https://i.pinimg.com/736x/93/87/a5/9387a5a8052f50738ade23f4f9d266b7.jpg',
-    overviewImage: 'https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?q=80&w=1200&auto=format&fit=crop',
-    overview: 'Engage your audience and build a loyal community with strategic, high-quality social media content tailored to your brand voice.',
+    color: '#9e3dff',
+    heroImage: fitfuelSocialPreview,
+    overviewImage: blogSocialImg,
+    overview:
+      'Your social presence is often the first handshake with a prospective buyer. We manage your monthly content calendar, custom carousel designs, short-form video edits, and analytics so your brand stays visible and compelling.',
     benefits: [
-      'Increase brand awareness organically.',
-      'Build a loyal and engaged community.',
-      'Drive traffic to your website.',
-      'Improve customer satisfaction through social listening.'
+      'Save hours every week with done-for-you strategy, design, and publishing.',
+      'Build a visually cohesive feed that reinforces brand trust.',
+      'Capture organic reach through scroll-stopping carousels and reels.',
+      'Track growth and engagement with clear monthly performance reporting.',
     ],
     deliverables: [
-      'Custom Content Strategy',
-      'Content Calendar & Planning',
-      'High-Quality Graphics & Copy',
-      'Community Management',
-      'Monthly Analytics Reports'
+      'Monthly Strategic Content Calendar',
+      'Custom Static Posts & High-Retention Carousels',
+      'Short-Form Reels Editing & Cover Art',
+      'Copywriting, Hooks & Hashtag Strategy',
+      'Account Publishing & Monthly Analytics',
     ],
     portfolio: [
-      { title: "Fitness App Launch", image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop", category: "Health" },
-      { title: "Cafe Organic Growth", image: "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=1200&auto=format&fit=crop", category: "Food & Beverage" }
+      {
+        title: 'FitFuel Social System',
+        image: fitfuelSocialPreview,
+        category: 'Social Growth',
+        overview:
+          'Modular social content system and high-energy visual templates built for consistent weekly publishing.',
+        challenge:
+          'Standing out in a crowded fitness and nutrition feed while keeping production fast and consistent.',
+        solution:
+          'Designed bold kinetic typography layouts paired with structured carousel storytelling.',
+        technologies: ['Figma', 'Content Strategy', 'Reels Production'],
+      },
     ],
     process: [
-      { step: '01', title: 'Audit & Strategy', description: 'Reviewing current presence and developing a tailored strategy.' },
-      { step: '02', title: 'Content Creation', description: 'Designing graphics, writing copy, and planning the calendar.' },
-      { step: '03', title: 'Publishing & Engagement', description: 'Scheduling posts and interacting with your community.' },
-      { step: '04', title: 'Analysis & Optimization', description: 'Reviewing performance data to refine our approach.' }
-    ],
-    packages: [
-      { name: 'Essential', price: '$1,200/mo', features: ['12 Posts per Month', 'Basic Community Management', 'Monthly Report'] },
-      { name: 'Growth', price: '$2,500/mo', features: ['20 Posts per Month', 'Stories & Reels', 'Proactive Engagement', 'Strategy Calls'] }
+      {
+        step: '01',
+        title: 'Channel & Audience Audit',
+        description: 'Evaluating your existing profiles, competitors, and highest-performing content pillars.',
+      },
+      {
+        step: '02',
+        title: 'Content Roadmap',
+        description: 'Mapping out monthly hooks, post formats, and campaign themes for your approval.',
+      },
+      {
+        step: '03',
+        title: 'Creative Production',
+        description: 'Designing cohesive graphics, carousels, and engaging short-form videos.',
+      },
+      {
+        step: '04',
+        title: 'Publish & Optimize',
+        description: 'Scheduling content consistently and refining formats based on monthly insights.',
+      },
     ],
     faq: [
-      { question: 'Which platforms do you manage?', answer: 'We specialize in Instagram, LinkedIn, TikTok, and Facebook.' },
-      { question: 'Do you create videos/reels?', answer: 'Yes, short-form video is included in our Growth and Scale packages.' }
+      {
+        question: 'Which social platforms do you manage?',
+        answer:
+          'We primarily manage Instagram, Facebook, and LinkedIn, adapting formats to fit each platform natively.',
+      },
+      {
+        question: 'Do I get to review content before it is published?',
+        answer:
+          'Yes, every monthly calendar and creative batch is shared for your review and sign-off prior to scheduling.',
+      },
     ],
-    seo: { title: 'Social Media Management Services | Your Agency', description: 'Grow your brand online with expert social media management.' }
+    seo: {
+      title: 'Social Media Management | neyza.',
+      description:
+        'End-to-end content planning, design, scheduling, and audience growth across platforms.',
+    },
   },
   'performance-marketing': {
     slug: 'performance-marketing',
-    title: 'Performance Marketing',
-    subtitle: 'PAID MARKETING',
-    heroTitle: 'Data-Driven ROI & Growth',
-    description: 'ROI-driven Meta Ads and Google Ads campaigns that generate qualified leads, sales, and measurable business growth.',
-    category: 'Advertising',
+    title: 'Meta Ads & Performance',
+    subtitle: 'PAID ACQUISITION',
+    heroTitle: 'Performance Campaigns Built to Convert Attention Into Revenue',
+    description:
+      'Data-driven Meta and Google Ad campaigns engineered with high-converting creatives, laser-focused targeting, and disciplined optimization.',
+    category: 'Performance Marketing',
     icon: Target,
     color: '#c479ff',
-    heroImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop',
-    overview: 'Stop guessing with your ad spend. We create targeted, data-driven ad campaigns designed to maximize ROI and scale your revenue predictably.',
+    heroImage: chronixAdsPreview,
+    overviewImage: blogAdsImg,
+    overview:
+      'Scaling paid acquisition requires more than boosting posts. We architect full-funnel Meta and Google ad campaigns combining thumb-stopping creative variations, conversion tracking, and continuous A/B optimization.',
     benefits: [
-      'Immediate visibility and traffic.',
-      'Highly targeted audience reach.',
-      'Measurable return on investment.',
-      'Scalable growth strategies.'
+      'Reach high-intent audiences actively looking for your products or services.',
+      'Improve return on ad spend through structured creative and audience testing.',
+      'Route traffic seamlessly to WhatsApp, instant lead forms, or landing pages.',
+      'Retain 100% ownership of your Business Manager, ad account, and pixel data.',
     ],
     deliverables: [
-      'Campaign Strategy & Setup',
-      'Ad Copy & Creative Production',
-      'Audience Targeting & Retargeting',
-      'A/B Testing & Optimization',
-      'Custom Dashboard & Reporting'
+      'Full-Funnel Campaign Architecture',
+      'High-Converting Ad Copy & Visual Creatives',
+      'Pixel & Conversion API Tracking Setup',
+      'Retargeting & Lookalike Audience Scaling',
+      'Bi-Weekly Optimization & Monthly Reporting',
     ],
     portfolio: [
-      { title: "E-commerce Scaling", image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=1200&auto=format&fit=crop", category: "Retail" },
-      { title: "B2B Lead Gen", image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop", category: "SaaS" }
+      {
+        title: 'Chronix Launch Campaign',
+        image: chronixAdsPreview,
+        category: 'Paid Acquisition',
+        overview:
+          'Performance creative suite and conversion-focused product showcase built for luxury timepiece acquisition.',
+        challenge:
+          'Maintaining luxury brand perception while driving direct, measurable product enquiries via paid social.',
+        solution:
+          'Paired editorial studio visuals with direct-response hooks and a frictionless showcase destination.',
+        technologies: ['Meta Ads Manager', 'Creative Testing', 'Conversion Tracking'],
+      },
     ],
     process: [
-      { step: '01', title: 'Research & Strategy', description: 'Analyzing competitors and defining the target audience.' },
-      { step: '02', title: 'Funnel Build', description: 'Setting up landing pages, tracking, and ad creatives.' },
-      { step: '03', title: 'Launch & Test', description: 'Deploying initial campaigns to gather data and find winners.' },
-      { step: '04', title: 'Scale & Optimize', description: 'Increasing budget on winning ads while cutting underperformers.' }
-    ],
-    packages: [
-      { name: 'Starter Ads', price: '$1,500/mo', features: ['Single Platform (Meta or Google)', 'Up to $5k Ad Spend Management', 'Monthly Reporting'] },
-      { name: 'Scale Ads', price: '$3,000/mo', features: ['Multi-Platform', 'Advanced Retargeting', 'Custom Landing Pages', 'Weekly Reporting'] }
+      {
+        step: '01',
+        title: 'Funnel & Offer Audit',
+        description: 'Aligning campaign objectives, unit economics, and audience segmentation.',
+      },
+      {
+        step: '02',
+        title: 'Tracking & Creative Build',
+        description: 'Installing conversion tracking and producing multi-angle static and video ads.',
+      },
+      {
+        step: '03',
+        title: 'Launch & Test',
+        description: 'Deploying structured test campaigns to identify winning hooks and audiences.',
+      },
+      {
+        step: '04',
+        title: 'Scale Winners',
+        description: 'Reallocating budget toward highest-ROAS creatives while refreshing ad fatigue.',
+      },
     ],
     faq: [
-      { question: 'What is a good starting ad budget?', answer: 'We recommend at least $1,500/month in ad spend to gather meaningful data.' },
-      { question: 'How quickly will I see results?', answer: 'While some campaigns generate immediate results, optimization typically takes 2-4 weeks.' }
+      {
+        question: 'Is ad spend included in the monthly service fee?',
+        answer:
+          'No. Ad spend is billed directly by Meta or Google to your own ad account; our fee covers strategy, creatives, and campaign management.',
+      },
+      {
+        question: 'Who owns the ad account and audience data?',
+        answer:
+          'You retain complete ownership of your Meta Business Manager, pixels, and campaign history at all times.',
+      },
     ],
-    seo: { title: 'Performance Marketing Agency | Your Agency', description: 'Maximize your ROI with expert Google and Meta Ads management.' }
+    seo: {
+      title: 'Meta Ads & Performance Marketing | neyza.',
+      description:
+        'Data-driven Meta & Google Ad campaigns engineered to convert attention into revenue.',
+    },
   },
   'website-development': {
     slug: 'website-development',
-    title: 'Website Design & Development',
-    subtitle: 'FULLSTACK WEB',
-    heroTitle: 'High-Converting Web Experiences',
-    description: 'Modern websites designed to convert visitors into customers with premium UI, fast performance, and responsive experiences.',
-    category: 'Development',
+    title: 'Website Design & Dev',
+    subtitle: 'DIGITAL EXPERIENCE',
+    heroTitle: 'Websites Built for Speed, Clarity & Conversion',
+    description:
+      'Lightning-fast, conversion-first websites and landing pages engineered with clean architecture, modern UI, and responsive precision.',
+    category: 'Web Development',
     icon: Monitor,
     color: '#00D9FF',
-    heroImage: 'https://i.pinimg.com/736x/16/f5/a3/16f5a364700019b60e7c297461ea460e.jpg',
-    overview: 'Your website is your digital storefront. We build lightning-fast, aesthetically stunning websites focused on user experience and conversion optimization.',
+    heroImage: urbanspaceWebPreview,
+    overviewImage: urbanspaceWebPreview,
+    overview:
+      'Your website is your highest-leverage salesperson working 24/7. We design and develop custom responsive websites and high-converting landing pages built for instant load times, clear storytelling, and seamless lead capture.',
     benefits: [
-      'Leave a lasting first impression.',
-      'Improve conversion rates and sales.',
-      'Rank higher on search engines (SEO).',
-      'Provide a seamless mobile experience.'
+      'Deliver an unforgettable first impression with custom UI/UX tailored to your brand.',
+      'Maximize mobile conversions with responsive layouts engineered for thumb navigation.',
+      'Boost search visibility with clean semantic code and technical SEO foundations.',
+      'Connect effortlessly with enquiry forms, CRM tools, and analytics tracking.',
     ],
     deliverables: [
-      'Custom UI/UX Design',
-      'Responsive Web Development',
-      'CMS Integration',
-      'Speed Optimization',
-      'Basic On-Page SEO'
+      'Custom UI/UX Design in Figma',
+      'High-Speed Responsive Frontend Build',
+      'Interactive Animations & Micro-Interactions',
+      'Lead Capture Forms & WhatsApp Integration',
+      'Technical On-Page SEO & Launch Setup',
     ],
     portfolio: [
-      { title: "Fintech Platform", image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop", category: "Finance" },
-      { title: "Luxury Real Estate", image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1200&auto=format&fit=crop", category: "Real Estate" }
+      {
+        title: 'UrbanSpace Property Platform',
+        image: urbanspaceWebPreview,
+        category: 'Web Design & Dev',
+        overview:
+          'Modern real estate discovery platform engineered for instant property browsing and direct developer enquiries.',
+        challenge:
+          'Presenting rich property specifications and high-resolution imagery without sacrificing mobile load speed.',
+        solution:
+          'Built a streamlined grid architecture with instant enquiry drawers and crisp visual hierarchy.',
+        technologies: ['React', 'Tailwind CSS', 'Motion UI'],
+      },
     ],
     process: [
-      { step: '01', title: 'Wireframing', description: 'Mapping out the user journey and site structure.' },
-      { step: '02', title: 'UI Design', description: 'Creating high-fidelity mockups of the final design.' },
-      { step: '03', title: 'Development', description: 'Coding the site using modern frameworks.' },
-      { step: '04', title: 'Testing & Launch', description: 'Ensuring cross-browser compatibility and speed.' }
-    ],
-    packages: [
-      { name: 'Landing Page', price: '$2,000', features: ['Single Page Design', 'Lead Capture Form', 'Mobile Responsive', 'Fast Hosting'] },
-      { name: 'Corporate Site', price: '$5,000', features: ['Up to 10 Pages', 'CMS Setup', 'Advanced Animations', 'SEO Optimized'] }
+      {
+        step: '01',
+        title: 'Wireframing & UX Flow',
+        description: 'Structuring user journeys and copy hierarchy around your core conversion goals.',
+      },
+      {
+        step: '02',
+        title: 'Visual UI Design',
+        description: 'Crafting bespoke layouts, interactive components, and responsive breakpoints.',
+      },
+      {
+        step: '03',
+        title: 'Frontend Engineering',
+        description: 'Building clean, fast, accessible code with smooth animations and form integrations.',
+      },
+      {
+        step: '04',
+        title: 'QA & Launch',
+        description: 'Testing across browsers and mobile devices, optimizing speed, and deploying live.',
+      },
     ],
     faq: [
-      { question: 'What platforms do you use?', answer: 'We specialize in React, Next.js, and modern headless CMS solutions.' },
-      { question: 'Will I be able to edit the content?', answer: 'Yes, we integrate easy-to-use content management systems.' }
+      {
+        question: 'Do you build both multi-page websites and single landing pages?',
+        answer:
+          'Yes. We build full agency/company websites as well as dedicated high-converting landing pages for ad campaigns.',
+      },
+      {
+        question: 'Are all websites mobile-optimized?',
+        answer:
+          'Absolutely. Every site is designed and tested across mobile, tablet, and desktop viewports for smooth usability.',
+      },
     ],
-    seo: { title: 'Custom Web Design & Development | Your Agency', description: 'Get a premium, high-converting website for your business.' }
+    seo: {
+      title: 'Website Design & Development | neyza.',
+      description:
+        'Lightning-fast, conversion-first websites built with clean architecture and modern UI.',
+    },
   },
   'video-graphics': {
     slug: 'video-graphics',
     title: 'Creative Content',
-    subtitle: 'VIDEO & GRAPHICS',
-    heroTitle: 'Visuals That Stop the Scroll',
-    description: 'High-quality graphics, reels, videos, ad creatives, motion graphics, and storytelling that elevates your brand.',
-    category: 'Creative',
+    subtitle: 'VIDEO & MOTION',
+    heroTitle: 'Scroll-Stopping Video & Visuals Built to Stand Out',
+    description:
+      'High-retention reels, kinetic motion graphics, ad creatives, and pitch decks crafted to capture attention in seconds.',
+    category: 'Creative Production',
     icon: Video,
     color: '#FF2D8D',
-    heroImage: 'https://images.unsplash.com/photo-1658863025658-4a259cc68fc9?q=80&w=1200&auto=format&fit=crop',
-    overviewImage: 'https://images.pexels.com/photos/4665064/pexels-photo-4665064.jpeg',
-    overview: 'In a visual-first world, your content needs to stand out. Our creative team produces high-end video and graphic assets that capture attention and tell your story effectively.',
+    heroImage: fitfuelSocialPreview,
+    overviewImage: blymoSlide1,
+    overview:
+      'In modern feeds, creative quality determines whether prospects stop scrolling or swipe past. Our production team turns raw footage, product shots, and brand concepts into crisp short-form videos, motion graphics, and ad creatives.',
     benefits: [
-      'Higher engagement rates on social media.',
-      'Better performance for paid ad campaigns.',
-      'Professional brand perception.',
-      'Complex ideas explained simply.'
+      'Capture viewer attention within the critical first 3 seconds with kinetic hooks.',
+      'Elevate raw smartphone or studio footage into polished brand stories.',
+      'Fuel your paid ads with fresh visual variations ready for testing.',
+      'Maintain cohesive visual standards across decks, social reels, and campaigns.',
     ],
     deliverables: [
-      'Short-Form Video (Reels/TikTok)',
-      'Motion Graphics & Animation',
-      'Ad Creatives & Banners',
-      'Brand Photography',
-      'Infographics & Pitch Decks'
+      'Reels & Short-Form Video Editing',
+      'Motion Graphics & Animated Titles',
+      'Static & Carousel Ad Creative Packs',
+      'Investor & Sales Pitch Deck Design',
+      'Multi-Ratio Exports (9:16, 4:5, 16:9)',
     ],
     portfolio: [
-      { title: "App Promo Video", image: "https://images.unsplash.com/photo-1574717024453-354056fad6b0?q=80&w=1200&auto=format&fit=crop", category: "Tech" },
-      { title: "Product Launch Graphics", image: "https://images.unsplash.com/photo-1542204165-65bf26472b9b?q=80&w=1200&auto=format&fit=crop", category: "E-commerce" }
+      {
+        title: 'FitFuel Motion & Reels Suite',
+        image: fitfuelSocialPreview,
+        category: 'Video & Motion',
+        overview:
+          'Fast-paced social reel packaging and motion graphics system built for high audience retention.',
+        challenge:
+          'Keeping weekly short-form content visually dynamic without reinventing the brand style every shoot.',
+        solution:
+          'Created reusable animated title treatments, pacing templates, and bold typographic overlays.',
+        technologies: ['Motion Graphics', 'Short-Form Editing', 'Figma'],
+      },
     ],
     process: [
-      { step: '01', title: 'Creative Brief', description: 'Defining the goals, tone, and format of the content.' },
-      { step: '02', title: 'Storyboarding', description: 'Planning the visual narrative before production.' },
-      { step: '03', title: 'Production', description: 'Filming, animating, or designing the assets.' },
-      { step: '04', title: 'Post-Production', description: 'Editing, color grading, and final delivery.' }
-    ],
-    packages: [
-      { name: 'Social Pack', price: '$1,500', features: ['4 Short-form Videos', '10 Static Graphics', 'Custom Templates'] },
-      { name: 'Campaign Pack', price: '$4,000', features: ['1 Brand Anthem Video', 'Ad Variations', 'Motion Graphics Support'] }
+      {
+        step: '01',
+        title: 'Creative Scripting',
+        description: 'Defining the opening hook, narrative pacing, and visual references.',
+      },
+      {
+        step: '02',
+        title: 'Asset Assembly',
+        description: 'Organizing footage, brand typography, sound design, and motion templates.',
+      },
+      {
+        step: '03',
+        title: 'Edit & Motion Design',
+        description: 'Cutting tight edits with dynamic captions, color grading, and motion callouts.',
+      },
+      {
+        step: '04',
+        title: 'Final Delivery',
+        description: 'Exporting crisp, platform-optimized formats ready for organic and paid distribution.',
+      },
     ],
     faq: [
-      { question: 'Do you offer on-location shoots?', answer: 'Yes, we offer on-location production services depending on your region.' },
-      { question: 'Can you edit existing footage?', answer: 'Absolutely. We can take your raw footage and turn it into polished content.' }
+      {
+        question: 'Can you work with footage we shoot on our phone?',
+        answer:
+          'Yes! We guide you on simple framing and lighting, then handle editing, sound, captions, and motion graphics.',
+      },
+      {
+        question: 'What aspect ratios do you deliver?',
+        answer:
+          'We deliver 9:16 vertical for Reels/Shorts, 4:5 for feed ads, and 16:9 widescreen where required.',
+      },
     ],
-    seo: { title: 'Creative Video & Graphic Design | Your Agency', description: 'Engaging video production and graphic design services.' }
+    seo: {
+      title: 'Creative Content — Video & Graphics | neyza.',
+      description:
+        'Scroll-stopping reels, motion graphics, and ad creatives built to capture attention.',
+    },
   },
   'google-business-profile': {
     slug: 'google-business-profile',
     title: 'Google Business Profile',
-    subtitle: 'LOCAL SEARCH SEO',
-    heroTitle: 'Dominate Local Search',
-    description: 'Optimize your Google presence with complete GBP setup, local SEO, review management, and profile optimization.',
-    category: 'SEO',
+    subtitle: 'LOCAL VISIBILITY',
+    heroTitle: 'Dominate Local Search & Google Maps Enquiries',
+    description:
+      'Complete Google Business Profile optimization, local SEO signals, regular updates, and review strategies to win high-intent local buyers.',
+    category: 'Local SEO',
     icon: Store,
     color: '#3B82F6',
-    heroImage: 'https://www.portableentrepreneur.com/wp-content/uploads/2022/06/gmp.jpg',
-    overviewImage: 'https://images.unsplash.com/photo-1548345680-f5475ea5df84?q=80&w=1200&auto=format&fit=crop',
-    overview: 'Ensure customers find you when they search locally. We optimize your Google Business Profile to rank higher in the Maps pack and drive foot traffic or local leads.',
+    heroImage: blogAdsImg,
+    overviewImage: blogSocialImg,
+    overview:
+      'When nearby customers search for your services on Google Maps or Search, your Business Profile decides who gets the call. We optimize your categories, service listings, imagery, posting cadence, and review workflows to drive consistent local leads.',
     benefits: [
-      'Appear at the top of local search results.',
-      'Increase trust with managed reviews.',
-      'Drive more calls and website visits.',
-      'Stand out from local competitors.'
+      'Rank higher in local Google Maps packs for high-intent local searches.',
+      'Ensure business details, categories, and service menus are accurate and complete.',
+      'Build instant local credibility with structured review generation and replies.',
+      'Track phone calls, direction clicks, and website visits each month.',
     ],
     deliverables: [
-      'Profile Setup & Verification',
-      'Keyword Optimization',
-      'Review Management Strategy',
-      'Weekly Post Updates',
-      'Local Citations Building'
+      'Full Profile Audit & Category Optimization',
+      'Keyword-Rich Service & Product Listings',
+      'Branded Cover & Gallery Photo Updates',
+      'Weekly Google Posts & Offer Updates',
+      'Review Management & Monthly Local Insights',
     ],
     portfolio: [
-      { title: "Local Dental Clinic", image: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=1200&auto=format&fit=crop", category: "Healthcare" },
-      { title: "Boutique Restaurant", image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop", category: "Hospitality" }
+      {
+        title: 'Local Search Visibility System',
+        image: blogAdsImg,
+        category: 'Local SEO',
+        overview:
+          'End-to-end Google Business Profile growth framework built to capture high-intent local search traffic.',
+        challenge:
+          'Unoptimized profiles with missing attributes and stale activity lose calls to lower-quality competitors.',
+        solution:
+          'Implemented structured category mapping, weekly geo-tagged posts, and proactive review workflows.',
+        technologies: ['Google Business Profile', 'Local SEO', 'Analytics'],
+      },
     ],
     process: [
-      { step: '01', title: 'Audit', description: 'Evaluating your current local presence and competitors.' },
-      { step: '02', title: 'Optimization', description: 'Updating categories, descriptions, and media.' },
-      { step: '03', title: 'Citation Building', description: 'Ensuring your business info is consistent across the web.' },
-      { step: '04', title: 'Ongoing Management', description: 'Posting updates and managing customer reviews.' }
-    ],
-    packages: [
-      { name: 'Setup & Optimize', price: '$500', features: ['Full Profile Audit', 'Keyword Optimization', 'Photo Uploads', '1-Month Strategy'] },
-      { name: 'Ongoing Local SEO', price: '$800/mo', features: ['Weekly Posts', 'Review Responses', 'Citation Building', 'Monthly Reports'] }
+      {
+        step: '01',
+        title: 'Profile & Citation Audit',
+        description: 'Reviewing primary/secondary categories, NAP consistency, and local competitor gaps.',
+      },
+      {
+        step: '02',
+        title: 'Listing Optimization',
+        description: 'Updating descriptions, service catalogs, attributes, and branded photography.',
+      },
+      {
+        step: '03',
+        title: 'Ongoing Activity',
+        description: 'Publishing weekly updates, offers, Q&A seeding, and timely review responses.',
+      },
+      {
+        step: '04',
+        title: 'Monthly Insights',
+        description: 'Reporting on discovery searches, profile views, direction requests, and calls.',
+      },
     ],
     faq: [
-      { question: 'Why is Google Business Profile important?', answer: 'It is the primary way local customers find and contact your business on Google Search and Maps.' },
-      { question: 'Can you help remove negative reviews?', answer: 'We cannot remove legitimate reviews, but we provide strategies to mitigate them and generate positive ones.' }
+      {
+        question: 'How soon can we see improvements in local Maps visibility?',
+        answer:
+          'Profile cleanup and category optimization create immediate clarity, while steady weekly updates and reviews build stronger ranking momentum over 4 to 8 weeks.',
+      },
+      {
+        question: 'Is Google Business Profile included in monthly retainers?',
+        answer:
+          'Yes, full Google Business Profile management is included in both our Growth and Premium monthly plans.',
+      },
     ],
-    seo: { title: 'Google Business Profile Optimization | Your Agency', description: 'Rank higher in local search with our GBP management services.' }
-  }
+    seo: {
+      title: 'Google Business Profile & Local SEO | neyza.',
+      description:
+        'Local SEO optimization, profile management, and review strategies to win local search.',
+    },
+  },
 };

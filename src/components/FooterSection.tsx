@@ -1,11 +1,31 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { Mail, Phone, MapPin, Clock, Globe, Camera, Users, MessageCircle, ArrowUpRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { SocialDock } from './SocialDock';
 import LineSidebar from './LineSidebar';
 
 export default function FooterSection() {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const navigateToSection = (href: string) => {
+    if (!href || href === '#') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (href.startsWith('#')) {
+      if (location.pathname !== '/') {
+        navigate(`/${href}`);
+        return;
+      }
+      const target = document.querySelector(href);
+      if (target) {
+        const top = target.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    }
+  };
   const quickLinks = [
     { name: "Home", href: "#" },
     { name: "About Us", href: "#about-section" },
@@ -108,7 +128,7 @@ export default function FooterSection() {
                 itemGap={18}
                 proximityRadius={140}
                 onItemClick={(i) => {
-                  window.location.href = quickLinks[i].href;
+                  navigateToSection(quickLinks[i].href);
                 }}
               />
             </div>
@@ -130,7 +150,7 @@ export default function FooterSection() {
                 itemGap={18}
                 proximityRadius={140}
                 onItemClick={() => {
-                  window.location.href = "#services-section";
+                  navigateToSection('#services-section');
                 }}
               />
             </div>

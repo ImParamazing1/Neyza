@@ -280,7 +280,7 @@ export default function TeamSection() {
                         <a 
                           href={member.linkedin} aria-label={`${member.name} on LinkedIn`}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           className="w-9 h-9 rounded-full bg-black/50 dark:bg-white/5 backdrop-blur-md border border-white/20 dark:border-white/10 flex items-center justify-center text-white dark:text-zinc-300 hover:text-[#c479ff] data-[active=true]:text-[#c479ff] hover:border-[#c479ff] data-[active=true]:border-[#c479ff]/50 hover:bg-[#c479ff]/20 data-[active=true]:bg-[#c479ff]/10 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
                         >
                           <Globe className="w-4 h-4" />
@@ -288,7 +288,7 @@ export default function TeamSection() {
                         <a 
                           href={member.instagram} aria-label={`${member.name} on Camera`}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           className="w-9 h-9 rounded-full bg-black/50 dark:bg-white/5 backdrop-blur-md border border-white/20 dark:border-white/10 flex items-center justify-center text-white dark:text-zinc-300 hover:text-[#c479ff] data-[active=true]:text-[#c479ff] hover:border-[#c479ff] data-[active=true]:border-[#c479ff]/50 hover:bg-[#c479ff]/20 data-[active=true]:bg-[#c479ff]/10 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
                         >
                           <Camera className="w-4 h-4" />
@@ -296,7 +296,7 @@ export default function TeamSection() {
                         <a 
                           href={member.twitter} aria-label={`${member.name} on MessageSquare`}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           className="w-9 h-9 rounded-full bg-black/50 dark:bg-white/5 backdrop-blur-md border border-white/20 dark:border-white/10 flex items-center justify-center text-white dark:text-zinc-300 hover:text-[#c479ff] data-[active=true]:text-[#c479ff] hover:border-[#c479ff] data-[active=true]:border-[#c479ff]/50 hover:bg-[#c479ff]/20 data-[active=true]:bg-[#c479ff]/10 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.3)]"
                         >
                           <MessageSquare className="w-4 h-4" />

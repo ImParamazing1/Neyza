@@ -1,27 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Send } from 'lucide-react';
+import { CONTACT_ALLOWED_SERVICES, validateContactInput } from '../lib/security';
 
 interface ContactModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-const servicesList = [
-  "Creative & Designing",
-  "Performance Marketing",
-  "Branding",
-  "Video Shoot",
-  "Logo & Identity Creation",
-  "Video Development",
-  "Website",
-  "Influencer Marketing",
-  "Social Media Management",
-  "SEO",
-  "Online Reputation Management",
-  "Other"
-];
+const servicesList = [...CONTACT_ALLOWED_SERVICES];
 
 export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
   const [formData, setFormData] = useState({
@@ -33,6 +21,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
     services: [] as string[]
   });
   const [loading, setLoading] = useState(false);
+  const [statusFeedback, setStatusFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
   const handleServiceToggle = (service: string) => {
     setFormData(prev => {
@@ -45,49 +34,75 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
-  e.preventDefault();
+    e.preventDefault();
+    if (loading) return;
 
-  setLoading(true);
+    setStatusFeedback(null);
+    const validation = validateContactInput(formData);
+    if ('error' in validation) {
+      setStatusFeedback({ type: 'error', message: validation.error });
+      return;
+    }
 
-  try {
-    const response = await fetch(
-      import.meta.env.DEV ? "/api/contact" : "https://neyza-contact.imparamazing1.workers.dev/",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      }
-    );
+    setLoading(true);
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 15_000);
 
-    const result = await response.json();
+    try {
+      const response = await fetch(
+        import.meta.env.DEV ? '/api/contact' : 'https://neyza-contact.imparamazing1.workers.dev/',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(validation.data),
+          signal: controller.signal,
+        }
+      );
 
-    if (result.success) {
-      alert("✅ Thank you! We'll contact you shortly.");
+      const contentType = response.headers.get('content-type') || '';
+      const result = contentType.includes('application/json')
+        ? await response.json().catch(() => null)
+        : null;
 
-      onClose();
-
-      setTimeout(() => {
+      if (response.ok && result?.success === true) {
+        setStatusFeedback({
+          type: 'success',
+          message: "Thank you! Your enquiry has been received and we'll contact you shortly.",
+        });
         setFormData({
-          name: "",
-          email: "",
-          phone: "",
-          subject: "",
-          message: "",
+          name: '',
+          email: '',
+          phone: '',
+          subject: '',
+          message: '',
           services: [],
         });
-      }, 500);
-    } else {
-      alert(result.message || "Something went wrong.");
+        window.setTimeout(() => {
+          setStatusFeedback(null);
+          onClose();
+        }, 1400);
+      } else {
+        const safeMessage =
+          typeof result?.message === 'string' && result.message.trim().length > 0 && result.message.length <= 200
+            ? result.message
+            : 'Unable to submit your enquiry right now. Please try again.';
+        setStatusFeedback({ type: 'error', message: safeMessage });
+      }
+    } catch (err) {
+      const isTimeout = err instanceof DOMException && err.name === 'AbortError';
+      setStatusFeedback({
+        type: 'error',
+        message: isTimeout
+          ? 'The request timed out. Please try again.'
+          : 'Unable to reach the contact service right now. Please try again later.',
+      });
+    } finally {
+      window.clearTimeout(timeoutId);
+      setLoading(false);
     }
-  } catch (err) {
-    console.error(err);
-    alert("Server Error. Please try again.");
-  } finally {
-    setLoading(false);
-  }
-};
+  };
 
   const modalContent = (
     <AnimatePresence>
@@ -144,6 +159,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                       <input
                         required
                         type="text"
+                        maxLength={100}
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         className="w-full bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 rounded-xl px-4 py-3.5 text-zinc-950 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-[#c479ff]/60 focus:bg-white dark:focus:bg-white/[0.05] transition-all duration-300"
@@ -155,6 +171,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                       <input
                         required
                         type="email"
+                        maxLength={254}
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         className="w-full bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 rounded-xl px-4 py-3.5 text-zinc-950 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-[#c479ff]/60 focus:bg-white dark:focus:bg-white/[0.05] transition-all duration-300"
@@ -166,6 +183,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                       <input
                         required
                         type="tel"
+                        maxLength={24}
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         className="w-full bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 rounded-xl px-4 py-3.5 text-zinc-950 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-[#c479ff]/60 focus:bg-white dark:focus:bg-white/[0.05] transition-all duration-300"
@@ -177,6 +195,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                       <input
                         required
                         type="text"
+                        maxLength={150}
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                         className="w-full bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 rounded-xl px-4 py-3.5 text-zinc-950 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-[#c479ff]/60 focus:bg-white dark:focus:bg-white/[0.05] transition-all duration-300"
@@ -222,6 +241,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                     <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300 ml-1">Your Message</label>
                     <textarea
                       rows={4}
+                      maxLength={3000}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       className="w-full bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 rounded-xl px-4 py-3.5 text-zinc-950 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-[#c479ff]/60 focus:bg-white dark:focus:bg-white/[0.05] transition-all duration-300 resize-none"
@@ -229,12 +249,26 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                     />
                   </div>
 
+                  {statusFeedback && (
+                    <div
+                      role="status"
+                      aria-live="polite"
+                      className={`rounded-xl border px-4 py-3 text-sm font-medium ${
+                        statusFeedback.type === 'success'
+                          ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
+                          : 'bg-rose-500/10 border-rose-500/30 text-rose-700 dark:text-rose-300'
+                      }`}
+                    >
+                      {statusFeedback.message}
+                    </div>
+                  )}
+
                   {/* Submit Button */}
                   <div className="pt-4 flex justify-end">
                     <button
                       type="submit"
                       disabled={loading}
-                      className="flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#0048ff] to-[#c479ff] rounded-xl text-white font-bold tracking-wide shadow-[0_0_20px_rgba(158,61,255,0.4)] hover:shadow-[0_0_30px_rgba(158,61,255,0.6)] data-[active=true]:shadow-[0_0_30px_rgba(158,61,255,0.6)] hover:scale-[1.02] data-[active=true]:scale-[1.02] transition-all duration-300"
+                      className="flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#0048ff] to-[#c479ff] rounded-xl text-white font-bold tracking-wide shadow-[0_0_20px_rgba(158,61,255,0.4)] hover:shadow-[0_0_30px_rgba(158,61,255,0.6)] data-[active=true]:shadow-[0_0_30px_rgba(158,61,255,0.6)] hover:scale-[1.02] data-[active=true]:scale-[1.02] transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       {loading ? "Sending..." : "Send Message"}
                       <Send className="w-4 h-4" />

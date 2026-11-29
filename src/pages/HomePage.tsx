@@ -1,26 +1,34 @@
 import { motion } from 'motion/react';
-import { ArrowRight, Play } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 import Header from '../components/Header';
-import HeroStats from '../components/HeroStats';
-import TrustedBanner from '../components/TrustedBanner';
 import BackgroundGlows from '../components/BackgroundGlows';
+import TrustedBanner from '../components/TrustedBanner';
 import AboutSection from '../components/AboutSection';
 import ServicesSection from '../components/ServicesSection';
 import ProjectsSection from '../components/ProjectsSection';
 import ProcessSection from '../components/ProcessSection';
-import BlogSection from '../components/BlogSection';
 import PricingSection from '../components/PricingSection';
+import BlogSection from '../components/BlogSection';
 import FAQSection from '../components/FAQSection';
 import CtaSection from '../components/CtaSection';
 import FooterSection from '../components/FooterSection';
-import CursorGlow from '../components/CursorGlow';
+import HeroStats from '../components/HeroStats';
+import StatsColumn from '../components/StatsColumn';
 import HeroSpinningText from '../components/HeroSpinningText';
+import CursorGlow from '../components/CursorGlow';
 import { PrimaryPremiumButton, SecondaryPremiumButton } from '../components/PremiumHeroButtons';
+import heroBgImg from '../assets/images/hero_bg_character_1782655606742.jpg';
 
-export default function App() {
-  const handleScroll = (href: string) => {
-    const element = document.querySelector(href);
+export default function HomePage() {
+  const handleScrollToServices = () => {
+    const element = document.querySelector('#services-section');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleScrollToWork = () => {
+    const element = document.querySelector('#projects-section');
     if (element) {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -29,136 +37,111 @@ export default function App() {
   return (
     <div className="relative min-h-screen bg-[#FAFAFC] dark:bg-black text-zinc-950 dark:text-white flex flex-col font-sans overflow-x-hidden transition-colors duration-300">
       <Helmet>
-        <title>Neyza Studio | Premium Strategy, Design & Growth Agency</title>
-        <meta name="description" content="From powerful branding to performance marketing, we help businesses stand out, connect deeply, and grow consistently. Partner with Neyza Studio for strategy, design, and growth." />
-        <link rel="canonical" href="https://www.neyza.com/" />
-        <meta property="og:title" content="Neyza Studio | Premium Strategy, Design & Growth Agency" />
-        <meta property="og:description" content="From powerful branding to performance marketing, we help businesses stand out, connect deeply, and grow consistently." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.neyza.com/" />
-        <meta property="og:image" content="https://www.neyza.com/og-image.jpg" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Neyza Studio | Premium Strategy, Design & Growth Agency" />
-        <meta name="twitter:description" content="From powerful branding to performance marketing, we help businesses stand out, connect deeply, and grow consistently." />
-        <meta name="twitter:image" content="https://www.neyza.com/og-image.jpg" />
+        <title>Neyza - Creative Growth Agency</title>
+        <meta
+          name="description"
+          content="High performance creative agency for branding, social media management, Meta ads, and web development."
+        />
       </Helmet>
 
-      {/* Background neon visual ambient glows */}
+      {/* Ambient background grid & soft lighting */}
       <BackgroundGlows />
 
       {/* Main header navigation */}
       <Header />
 
-      {/* Hero section content area */}
-      <main 
-        className="dark relative flex-1 flex flex-col justify-center px-4 sm:px-6 lg:px-8 pt-24 pb-8 lg:pt-40 lg:pb-20 z-10 bg-black text-white bg-cover bg-center bg-no-repeat"
-        style={{ 
-          backgroundImage: 'url("https://lh3.googleusercontent.com/d/1sQWKpuSWWlv1CckFd_ox4UF_9v1tRhfF")' 
-        }}
+      {/* Hero Section — intentionally dark in both light and dark modes */}
+      <main
+        style={{ colorScheme: 'dark' }}
+        className="dark relative min-h-[100svh] flex flex-col justify-center px-4 sm:px-6 lg:px-8 pt-28 pb-12 sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-20 z-10 bg-[#050508] text-white overflow-hidden"
       >
-        {/* Responsive scrim overlay - always rich dark veil */}
-        <div className="absolute inset-0 bg-black/80 sm:bg-black/60 md:bg-black/50 lg:bg-black/40 pointer-events-none" />
-        
-        <div className="max-w-7xl mx-auto w-full flex flex-col justify-center relative z-10">
-          
-          {/* Main Grid layout */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
-            
-            {/* Left Content Column (Hero text, CTA, and social proofs) */}
-            <div className="lg:col-span-12 flex flex-col text-left">
-              
-              {/* Animated Category / Tagline */}
+        {/* Background Portrait & Dark Overlays */}
+        <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
+          <img
+            src={heroBgImg}
+            alt="Neyza Creative Direction"
+            className="w-full h-full object-cover object-top opacity-35 sm:opacity-45 scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#050508] via-[#050508]/85 to-[#050508]/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050508] via-transparent to-[#050508]/70" />
+          <div className="absolute -top-24 -left-24 w-[520px] h-[520px] bg-[#0048ff]/15 rounded-full blur-[140px]" />
+          <div className="absolute -bottom-24 right-0 w-[520px] h-[520px] bg-[#9e3dff]/15 rounded-full blur-[140px]" />
+        </div>
+
+        <HeroSpinningText />
+
+        <div className="max-w-7xl mx-auto w-full relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            {/* Left Copy Column */}
+            <div className="lg:col-span-8 flex flex-col text-left">
               <motion.div
-                initial={{ opacity: 0, y: -20 }}
+                initial={{ opacity: 0, y: -15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
-                className="inline-block"
+                className="inline-flex w-fit items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.04] backdrop-blur-md"
               >
-                <span className="text-[11px] sm:text-[13px] font-bold tracking-[0.25em] bg-gradient-to-r from-brand-blue to-brand-purple bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent uppercase select-none">
-                  STRATEGY. DESIGN. GROWTH.
+                <span className="text-xs font-semibold tracking-wider text-[#c479ff]">✦</span>
+                <span className="text-[11px] font-bold tracking-[0.2em] text-zinc-300 uppercase">
+                  CREATIVE GROWTH AGENCY
                 </span>
               </motion.div>
 
-              {/* Main H1 Heading */}
               <motion.h1
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="mt-3 sm:mt-6 font-display text-[42px] sm:text-[56px] lg:text-[72px] font-extrabold tracking-[-0.03em] leading-[1.08] text-white"
+                transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                className="mt-6 font-display text-[42px] sm:text-[62px] lg:text-[78px] font-extrabold tracking-tight leading-[1.03] text-white"
               >
-                We Build Brands <br />
-                That Grow &amp; <br />
-                <span className="font-serif italic font-normal bg-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#c479ff] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_15px_rgba(158,61,255,0.15)]">
-                  Create Impact.
+                We Build Brands
+                <br />
+                <span className="bg-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#c479ff] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent">
+                  That Stand Out.
                 </span>
               </motion.h1>
 
-              {/* Description Paragraph */}
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.25 }}
-                className="mt-3 sm:mt-6 text-[#cdcdcd] text-[15px] sm:text-[17px] leading-relaxed w-[548px] max-w-full font-normal"
+                transition={{ duration: 0.7, delay: 0.2 }}
+                className="mt-6 text-zinc-300 text-[16px] sm:text-[18px] leading-relaxed max-w-[560px] font-normal"
               >
-                From powerful branding to performance marketing, we help businesses stand out, connect deeply, and grow consistently.
+                We combine brand identity, high-converting websites, social media systems, and performance marketing to help ambitious businesses scale faster.
               </motion.p>
 
-              {/* Call to Actions (CTAs) */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.35 }}
-                className="mt-6 sm:mt-10 flex flex-wrap items-center gap-4 sm:gap-6"
+                transition={{ duration: 0.7, delay: 0.3 }}
+                className="mt-9 flex flex-wrap items-center gap-4"
               >
-                <PrimaryPremiumButton onClick={() => handleScroll('#services-section')} />
-                <SecondaryPremiumButton onClick={() => handleScroll('#projects-section')} />
+                <PrimaryPremiumButton label="Let's Grow Together" onClick={handleScrollToServices} />
+                <SecondaryPremiumButton label="Explore Our Work" onClick={handleScrollToWork} />
               </motion.div>
 
-              {/* Premium Hero Stats */}
               <HeroStats />
-
             </div>
 
+            {/* Right Stats Card Column */}
+            <div className="lg:col-span-4 flex justify-start lg:justify-end">
+              <StatsColumn />
+            </div>
           </div>
 
-          {/* Bottom Banner Row: Trusted Brands logos & highlighting metrics */}
           <TrustedBanner />
-
-          {/* Spinning Text on empty right space */}
-          <HeroSpinningText />
         </div>
       </main>
 
-      {/* Ultra-premium About Us section */}
+      {/* Sections in original order */}
       <AboutSection />
-
-      {/* Premium Services section */}
       <ServicesSection />
-
-      {/* Premium Featured Projects section */}
       <ProjectsSection />
-
-      {/* Premium Process timeline section */}
       <ProcessSection />
-
-      {/* Premium Pricing section */}
       <PricingSection />
-
-      {/* Premium Blog/Insights section */}
       <BlogSection />
-
-      {/* Frequently Asked Questions */}
       <FAQSection />
-
-      {/* Premium CTA section */}
       <CtaSection />
-
-      {/* Premium Footer section */}
       <FooterSection />
 
-      {/* Back to top floating button */}
-      
-      {/* Custom Global Follow Cursor Glow */}
       <CursorGlow />
     </div>
   );

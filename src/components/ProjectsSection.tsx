@@ -259,17 +259,6 @@ export default function ProjectsSection() {
         </div>
       </div>
       </div>
-
-      {/* Hide scrollbar global style */}
-      <style dangerouslySetInnerHTML={{__html: `
-        .hide-scrollbar::-webkit-scrollbar {
-          display: none;
-        }
-        .hide-scrollbar {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
-        }
-      `}} />
     </section>
   );
 }
