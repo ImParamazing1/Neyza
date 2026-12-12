@@ -1,261 +1,233 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { PenTool, Camera, Target, Monitor, Video, Store, ArrowUpRight } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
-import { MobileHorizontalScroller } from './MobileHorizontalScroller';
-import LineSidebar from './LineSidebar';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
+import serviceWebExperience from '../assets/images/service_web_experience_1796984216787.jpg';
+import serviceMetaPerformance from '../assets/images/service_meta_performance_1796984219488.jpg';
+import serviceCreativeStudio from '../assets/images/service_creative_studio_1796984222227.jpg';
+import serviceLocalGrowth from '../assets/images/service_local_growth_1796984216791.jpg';
+
+const CORE_CAPABILITIES = [
+  {
+    number: '01',
+    slug: 'website-development',
+    title: 'Website Development',
+    editorialTitle: 'Digital Experience',
+    summary:
+      'Custom brand websites, conversion-focused landing pages, responsive layouts, performance optimisation and clear enquiry journeys.',
+    deliverables: ['Custom Brand Websites', 'Landing Pages', 'Responsive Systems', 'Enquiry Pathways'],
+    image: serviceWebExperience,
+    accent: '#3047FF',
+    glowClass: 'from-[#3047FF]/20 via-transparent to-transparent',
+    colSpan: 'lg:col-span-7',
+    layout: 'wide',
+  },
+  {
+    number: '02',
+    slug: 'performance-marketing',
+    title: 'Meta Ads',
+    editorialTitle: 'Performance Marketing',
+    summary:
+      'Audience strategy, campaign setup, lead generation campaigns, conversion focus, ad creative testing and disciplined optimisation.',
+    deliverables: ['Audience Strategy', 'Lead Generation', 'Creative Testing', 'Optimisation'],
+    image: serviceMetaPerformance,
+    accent: '#8247FF',
+    glowClass: 'from-[#8247FF]/22 via-transparent to-transparent',
+    colSpan: 'lg:col-span-5',
+    layout: 'tall',
+  },
+  {
+    number: '03',
+    slug: 'creative-content',
+    title: 'Creative Content',
+    editorialTitle: 'Creative Studio',
+    summary:
+      'Reels & short-form video, social media creatives, paid ad visuals, brand storytelling and kinetic motion design.',
+    deliverables: ['Reels & Short Video', 'Ad Visuals', 'Social Creatives', 'Motion Design'],
+    image: serviceCreativeStudio,
+    accent: '#B99CFF',
+    glowClass: 'from-[#B99CFF]/20 via-transparent to-transparent',
+    colSpan: 'lg:col-span-5',
+    layout: 'tall',
+  },
+  {
+    number: '04',
+    slug: 'google-business-profile',
+    title: 'Google Business Profile',
+    editorialTitle: 'Local Growth',
+    summary:
+      'Profile optimisation, local search visibility, category & keyword alignment, curated photo & update management and review strategy.',
+    deliverables: ['Profile Optimisation', 'Local Visibility', 'Category Alignment', 'Review Strategy'],
+    image: serviceLocalGrowth,
+    accent: '#38D9FF',
+    glowClass: 'from-[#38D9FF]/18 via-transparent to-transparent',
+    colSpan: 'lg:col-span-7',
+    layout: 'wide',
+  },
+] as const;
 
 export default function ServicesSection() {
-  const navigate = useNavigate();
-
-  const services = [
-    {
-      num: '01',
-      slug: 'brand-identity',
-      title: 'Brand Identity',
-      desc: 'Crafting memorable logos, visual identities, and brand guidelines that command authority.',
-      icon: PenTool,
-      color: '#0048ff',
-      tag: 'STRATEGY & DESIGN',
-      isFeatured: false,
-      features: [
-        'Logo Systems',
-        'Visual Identity',
-        'Brand Guidelines',
-        'Packaging & Print',
-      ],
-    },
-    {
-      num: '02',
-      slug: 'social-media-management',
-      title: 'Social Media Management',
-      desc: 'End-to-end content planning, design, scheduling, and audience growth across platforms.',
-      icon: Camera,
-      color: '#9e3dff',
-      tag: 'ORGANIC GROWTH',
-      isFeatured: true,
-      features: [
-        'Content Calendar',
-        'Graphics & Carousels',
-        'Reels & Copywriting',
-        'Monthly Analytics',
-      ],
-    },
-    {
-      num: '03',
-      slug: 'performance-marketing',
-      title: 'Meta Ads & Performance',
-      desc: 'Data-driven Meta & Google Ad campaigns engineered to convert attention into revenue.',
-      icon: Target,
-      color: '#c479ff',
-      tag: 'PAID ACQUISITION',
-      isFeatured: false,
-      features: [
-        'Meta & Google Ads',
-        'Conversion Tracking',
-        'A/B Creative Testing',
-        'ROAS Optimization',
-      ],
-    },
-    {
-      num: '04',
-      slug: 'website-development',
-      title: 'Website Design & Dev',
-      desc: 'Lightning-fast, conversion-first websites built with clean architecture and modern UI.',
-      icon: Monitor,
-      color: '#00D9FF',
-      tag: 'DIGITAL EXPERIENCE',
-      isFeatured: true,
-      features: [
-        'Custom UI/UX',
-        'High-Speed Frontend',
-        'Mobile Optimization',
-        'SEO Foundations',
-      ],
-    },
-    {
-      num: '05',
-      slug: 'video-graphics',
-      title: 'Creative Content',
-      desc: 'Scroll-stopping reels, motion graphics, and ad creatives built to capture attention.',
-      icon: Video,
-      color: '#FF2D8D',
-      tag: 'VIDEO & MOTION',
-      isFeatured: false,
-      features: [
-        'Reels & Short Video',
-        'Motion Graphics',
-        'Ad Creatives',
-        'Pitch Decks',
-      ],
-    },
-    {
-      num: '06',
-      slug: 'google-business-profile',
-      title: 'Google Business Profile',
-      desc: 'Local SEO optimization, profile management, and review strategies to win local search.',
-      icon: Store,
-      color: '#3B82F6',
-      tag: 'LOCAL VISIBILITY',
-      isFeatured: false,
-      features: [
-        'Profile Optimization',
-        'Local Citations',
-        'Review Strategy',
-        'Maps Visibility',
-      ],
-    },
-  ];
-
   return (
     <section
       id="services-section"
-      className="relative w-full bg-[#FAFAFC] dark:bg-[#050505] text-zinc-950 dark:text-white py-24 lg:py-32 overflow-hidden z-20 border-t border-zinc-200 dark:border-white/5 transition-colors duration-300"
+      className="relative w-full py-24 sm:py-32 lg:py-40 bg-[#FAFAFC] dark:bg-[#070709] text-[#0B0B11] dark:text-[#F7F7FA] overflow-hidden border-t border-zinc-200 dark:border-white/[0.06] transition-colors duration-300"
     >
-      {/* Background grid & ambient glows */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(15,23,42,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.03)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none" />
-      <div className="absolute top-1/3 right-1/10 w-[500px] h-[500px] bg-[#0048ff]/5 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-1/4 left-1/10 w-[500px] h-[500px] bg-[#c479ff]/6 rounded-full blur-[160px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Heading */}
-        <div className="flex flex-col items-start max-w-3xl mb-14">
+      <div className="max-w-[1340px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+        {/* Editorial Heading Row */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14 sm:mb-20">
           <motion.div
-            initial={{ opacity: 0, y: -15 }}
+            initial={{ opacity: 0, y: 22 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex"
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.7 }}
+            className="lg:col-span-7"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-200 dark:border-white/10 bg-white/80 dark:bg-white/[0.03] backdrop-blur-md">
-              <span className="text-xs font-semibold tracking-wider text-[#9e3dff] dark:text-[#c479ff]">✦</span>
-              <span className="text-[11px] font-bold tracking-[0.2em] text-zinc-700 dark:text-zinc-300 uppercase">
-                OUR SERVICES
-              </span>
-            </div>
+            <span className="block text-[11px] font-mono font-medium uppercase tracking-[0.22em] text-[#3047FF] dark:text-[#B99CFF] mb-4">
+              WHAT WE DO
+            </span>
+            <h2 className="font-display text-[40px] sm:text-[56px] lg:text-[68px] font-bold tracking-[-0.03em] leading-[1.03] text-[#0B0B11] dark:text-[#F7F7FA]">
+              Create brands.
+              <br />
+              Drive <span className="neyza-accent-serif font-normal">growth.</span>
+            </h2>
           </motion.div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="mt-6 font-display text-[36px] sm:text-[48px] lg:text-[56px] font-extrabold tracking-tight leading-[1.1] text-zinc-950 dark:text-white"
-          >
-            Everything You Need{' '}
-            <span className="font-serif italic font-normal bg-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#c479ff] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent">
-              To Scale.
-            </span>
-          </motion.h2>
-
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-4 text-zinc-600 dark:text-[#A8A8B3] text-[15px] sm:text-[17px] leading-relaxed max-w-[640px]"
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.65, delay: 0.1 }}
+            className="lg:col-span-5 text-[16px] sm:text-[18px] leading-[1.65] text-[#4E4E5E] dark:text-[#B2B2C0] lg:pb-2"
           >
-            Full-spectrum creative and performance capabilities designed to turn attention into measurable business growth.
+            Four connected capabilities. One clear purpose — helping your business move forward.
           </motion.p>
         </div>
 
-        {/* Interactive Glow Cards Grid with MobileHorizontalScroller */}
-        <MobileHorizontalScroller className="md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-8" mobileGap="gap-6" mobileItemWidth="w-[85vw] sm:w-[60vw]">
-          {services.map((svc, idx) => {
-            const Icon = svc.icon;
-            return (
-              <motion.div
-                key={svc.slug}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: (idx % 3) * 0.1 }}
-                onClick={() => {
-                  navigate(`/services/${svc.slug}`);
-                  window.scrollTo(0, 0);
-                }}
-                className="group relative h-[380px] cursor-pointer"
+        {/* Asymmetrical 4-Pillar Architectural Showcase */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7">
+          {CORE_CAPABILITIES.map((service, idx) => (
+            <motion.div
+              key={service.slug}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.65, delay: idx * 0.07 }}
+              className={service.colSpan}
+            >
+              <Link
+                to={`/services/${service.slug}`}
+                className="group relative flex flex-col justify-between h-full rounded-2xl sm:rounded-3xl overflow-hidden border border-zinc-200 dark:border-white/[0.09] bg-white dark:bg-[#0D0D12] hover:border-[#3047FF]/45 dark:hover:border-white/25 transition-all duration-500 shadow-sm dark:shadow-none"
               >
+                {/* Controlled lighting tint on hover */}
                 <div
-                  className="w-full h-full relative rounded-[28px] flex flex-col p-8 sm:p-10 transition-all duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2 bg-white dark:bg-[#07070F]/80 backdrop-blur-2xl border border-zinc-200 dark:border-white/[0.06] shadow-[0_12px_35px_rgba(15,23,42,0.06)] dark:shadow-none overflow-hidden"
-                  onMouseMove={(e) => {
-                    const rect = e.currentTarget.getBoundingClientRect();
-                    e.currentTarget.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-                    e.currentTarget.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-                  }}
-                >
-                  {/* Ambient Corner Glow */}
-                  <div
-                    className="absolute -bottom-20 -right-20 w-72 h-72 opacity-15 dark:opacity-25 group-hover:opacity-35 transition-opacity duration-700 blur-[90px] rounded-full pointer-events-none"
-                    style={{ backgroundColor: svc.color }}
-                  />
+                  className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${service.glowClass} opacity-45 group-hover:opacity-90 transition-opacity duration-500`}
+                />
 
-                  {/* Mouse-following Radial Glow */}
-                  <div
-                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
-                    style={{
-                      background: `radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), ${svc.color}18, transparent 45%)`,
-                    }}
-                  />
+                {service.layout === 'wide' ? (
+                  <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 h-full">
+                    {/* Text Content */}
+                    <div className="md:col-span-6 p-7 sm:p-9 flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-center justify-between gap-3 mb-7">
+                          <span
+                            className="font-mono text-xs tracking-[0.18em] uppercase font-medium"
+                            style={{ color: service.accent }}
+                          >
+                            {service.number} · {service.editorialTitle}
+                          </span>
+                        </div>
 
-                  {/* Top Header Row */}
-                  <div className="flex justify-between items-start relative z-10 mb-auto">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-[14px] flex items-center justify-center relative overflow-hidden transition-all duration-500 group-hover:scale-105 bg-zinc-100 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.06]">
-                        <Icon className="w-5 h-5 relative z-10 text-zinc-700 dark:text-zinc-300 group-hover:text-zinc-950 dark:group-hover:text-white transition-colors duration-500" style={{ color: svc.color }} />
+                        <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0B0B11] dark:text-[#F7F7FA] mb-3.5">
+                          {service.title}
+                        </h3>
+
+                        <p className="text-[14.5px] sm:text-[15px] leading-relaxed text-[#4E4E5E] dark:text-[#B2B2C0] mb-6">
+                          {service.summary}
+                        </p>
                       </div>
-                      <div className="flex flex-col">
-                        <span className="text-[9px] font-mono font-extrabold tracking-[0.2em] uppercase text-zinc-500 dark:text-zinc-500">
-                          {svc.isFeatured ? 'POPULAR' : 'SERVICE'}
-                        </span>
-                        <span className="text-[11px] font-bold tracking-[0.05em] text-zinc-700 dark:text-zinc-300 uppercase mt-0.5">
-                          {svc.tag}
+
+                      <div>
+                        <div className="flex flex-wrap gap-2 mb-6">
+                          {service.deliverables.map((tag) => (
+                            <span
+                              key={tag}
+                              className="text-[11.5px] font-medium px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-[#14141D] text-zinc-700 dark:text-[#B2B2C0] border border-zinc-200/80 dark:border-white/[0.07]"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+
+                        <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B0B11] dark:text-[#F7F7FA] group-hover:text-[#3047FF] dark:group-hover:text-[#B99CFF] transition-colors">
+                          <span>Explore {service.title}</span>
+                          <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </span>
                       </div>
                     </div>
 
-                    <div className="w-10 h-10 rounded-full border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-white/[0.02] flex items-center justify-center text-zinc-500 transition-all duration-500 group-hover:bg-zinc-950 dark:group-hover:bg-white group-hover:text-white dark:group-hover:text-black group-hover:rotate-45">
-                      <ArrowUpRight className="w-4 h-4" />
-                    </div>
-                  </div>
-
-                  {/* Content (Title & Desc) */}
-                  <div className="relative z-10 mt-auto transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-0 group-hover:blur-md group-hover:-translate-y-4">
-                    <div className="text-[10px] font-mono font-bold tracking-[0.15em] mb-3 text-zinc-400 dark:text-white/30">
-                      {svc.num} <span className="mx-1.5 opacity-40">//</span> SERVICE
-                    </div>
-                    <h3 className="text-[24px] sm:text-[26px] font-bold font-display tracking-tight text-zinc-950 dark:text-white leading-[1.15] mb-3">
-                      {svc.title}
-                    </h3>
-                    <p className="text-zinc-600 dark:text-[#888896] text-[14px] leading-[1.6] font-normal line-clamp-2">
-                      {svc.desc}
-                    </p>
-                  </div>
-
-                  {/* Hidden Features List that reveals on hover */}
-                  <div className="absolute top-[100px] left-8 right-8 sm:left-10 sm:right-10 bottom-8 sm:bottom-10 z-10 opacity-0 translate-y-8 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-none group-hover:pointer-events-auto flex flex-col justify-end">
-                    <div className="text-[12px] font-bold font-display tracking-widest mb-3 text-zinc-900 dark:text-white/90 uppercase">
-                      What&apos;s Included
-                    </div>
-                    <div className="pointer-events-auto">
-                      <LineSidebar
-                        items={svc.features}
-                        accentColor={svc.color}
-                        showIndex={false}
-                        markerLength={20}
-                        markerGap={12}
-                        maxShift={8}
-                        itemGap={12}
-                        fontSize={0.875}
-                        className="!m-0"
+                    {/* Visual Frame */}
+                    <div className="md:col-span-6 relative min-h-[240px] md:min-h-full overflow-hidden bg-[#070709] border-t md:border-t-0 md:border-l border-zinc-200 dark:border-white/[0.07]">
+                      <img
+                        src={service.image}
+                        alt={`${service.title} — ${service.editorialTitle}`}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                       />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070709]/60 via-transparent to-transparent" />
                     </div>
                   </div>
-                </div>
-              </motion.div>
-            );
-          })}
-        </MobileHorizontalScroller>
+                ) : (
+                  <div className="relative z-10 flex flex-col justify-between h-full">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#070709] border-b border-zinc-200 dark:border-white/[0.07]">
+                      <img
+                        src={service.image}
+                        alt={`${service.title} — ${service.editorialTitle}`}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070709]/65 via-transparent to-transparent" />
+                      <span
+                        className="absolute top-5 left-6 font-mono text-xs tracking-[0.18em] uppercase font-medium px-2.5 py-1 rounded bg-[#070709]/75 backdrop-blur-md border border-white/10"
+                        style={{ color: service.accent }}
+                      >
+                        {service.number} · {service.editorialTitle}
+                      </span>
+                    </div>
+
+                    <div className="p-7 sm:p-8 flex-1 flex flex-col justify-between">
+                      <div>
+                        <h3 className="font-display text-2xl sm:text-[26px] font-bold tracking-tight text-[#0B0B11] dark:text-[#F7F7FA] mb-3">
+                          {service.title}
+                        </h3>
+                        <p className="text-[14.5px] leading-relaxed text-[#4E4E5E] dark:text-[#B2B2C0] mb-6">
+                          {service.summary}
+                        </p>
+                      </div>
+
+                      <div>
+                        <div className="flex flex-wrap gap-2 mb-5">
+                          {service.deliverables.map((tag) => (
+                            <span
+                              key={tag}
+                              className="text-[11.5px] font-medium px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-[#14141D] text-zinc-700 dark:text-[#B2B2C0] border border-zinc-200/80 dark:border-white/[0.07]"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+
+                        <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B0B11] dark:text-[#F7F7FA] group-hover:text-[#3047FF] dark:group-hover:text-[#B99CFF] transition-colors">
+                          <span>Explore {service.title}</span>
+                          <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </Link>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

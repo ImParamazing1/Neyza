@@ -15,7 +15,21 @@ import {
   isAllowedOrigin,
   validateChatPayload,
 } from '../lib/chatSecurity';
-import { isSafeHref, validateContactInput } from '../src/lib/security';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { MemoryRouter } from 'react-router-dom';
+import {
+  extractFirstName,
+  getEnquiryEndpoint,
+  GYM_PILOT_TOPIC,
+  isSafeHref,
+  isValidInternationalPhone,
+  normalizeEnquiryTopic,
+  submitSimplifiedEnquiry,
+  validateContactInput,
+  validateSimplifiedEnquiry,
+} from '../src/lib/security';
+import CtaSection from '../src/components/CtaSection';
 import { createApp } from '../server';
 import worker from '../worker';
 
@@ -339,3 +353,171 @@ test('Generated browser bundle contains no confidential secrets or API key patte
     }
   }
 });
+
+test('validateSimplifiedEnquiry validates Email and international WhatsApp choices without placeholder fields', () => {
+  // Email choice succeeds without WhatsApp number and includes only real fields
+  const emailValid = validateSimplifiedEnquiry({
+    name: '  Aarav Sharma ',
+    contactMethod: 'email',
+    email: 'aarav@studio.in',
+    whatsapp: '',
+    message: 'Need a cleaner website and Meta ad creative.',
+  });
+  assert.equal(emailValid.ok, true);
+  if (emailValid.ok) {
+    assert.deepEqual(emailValid.data, {
+      name: 'Aarav Sharma',
+      contactMethod: 'email',
+      contactValue: 'aarav@studio.in',
+      email: 'aarav@studio.in',
+      message: 'Need a cleaner website and Meta ad creative.',
+    });
+    assert.equal('phone' in emailValid.data, false);
+    assert.equal('topic' in emailValid.data, false);
+  }
+
+  // International phone formats pass
+  for (const intlPhone of [
+    '+91 98765 43210',
+    '+1 (415) 555-0199',
+    '+44 7911 123456',
+    '0049 170 1234567',
+    '+971 50 123 4567',
+  ]) {
+    assert.equal(isValidInternationalPhone(intlPhone), true, `Expected ${intlPhone} to be valid`);
+  }
+  assert.equal(isValidInternationalPhone('12345'), false);
+  assert.equal(isValidInternationalPhone('abc+919876543210'), false);
+
+  // WhatsApp choice succeeds without email and preserves optional gym pilot topic
+  const whatsappValid = validateSimplifiedEnquiry({
+    name: 'Priya Nair',
+    contactMethod: 'whatsapp',
+    email: '',
+    whatsapp: '+44 7911 123456',
+    message: 'Interested in trying the 7-day pilot for our fitness studio.',
+    topic: '7-day-gym-pilot',
+  });
+  assert.equal(whatsappValid.ok, true);
+  if (whatsappValid.ok) {
+    assert.deepEqual(whatsappValid.data, {
+      name: 'Priya Nair',
+      contactMethod: 'whatsapp',
+      contactValue: '+44 7911 123456',
+      phone: '+44 7911 123456',
+      message: 'Interested in trying the 7-day pilot for our fitness studio.',
+      topic: GYM_PILOT_TOPIC,
+    });
+    assert.equal('email' in whatsappValid.data, false);
+  }
+
+  // Invalid inputs return inline field errors
+  const invalidAll = validateSimplifiedEnquiry({
+    name: '',
+    contactMethod: 'email',
+    email: 'bad-email',
+    whatsapp: '',
+    message: 'hi',
+  });
+  assert.equal(invalidAll.ok, false);
+  if (!invalidAll.ok) {
+    assert.ok(invalidAll.errors.name);
+    assert.ok(invalidAll.errors.contactValue);
+    assert.ok(invalidAll.errors.message);
+  }
+});
+
+test('Gym pilot topic normalization allowlists only 7-day gym pilot and CtaSection renders required simplified fields', () => {
+  assert.equal(normalizeEnquiryTopic('7-day gym pilot'), '7-day gym pilot');
+  assert.equal(normalizeEnquiryTopic('7-day-gym-pilot'), '7-day gym pilot');
+  assert.equal(normalizeEnquiryTopic('<script>alert(1)</script>'), undefined);
+  assert.equal(normalizeEnquiryTopic('other-topic'), undefined);
+
+  const defaultMarkup = renderToStaticMarkup(
+    React.createElement(
+      MemoryRouter,
+      { initialEntries: ['/'] },
+      React.createElement(CtaSection)
+    )
+  );
+  assert.equal(defaultMarkup.includes('Tell us what you need help with'), true);
+  assert.equal(
+    defaultMarkup.includes('A few lines are enough. We’ll reply with a practical next step.'),
+    true
+  );
+  assert.equal(defaultMarkup.includes('Your name'), true);
+  assert.equal(defaultMarkup.includes('How should we reply?'), true);
+  assert.equal(defaultMarkup.includes('Email address'), true);
+  assert.equal(defaultMarkup.includes('WhatsApp number'), false);
+  assert.equal(defaultMarkup.includes('What would you like help with?'), true);
+  assert.equal(defaultMarkup.includes('Send enquiry'), true);
+  assert.equal(defaultMarkup.includes('Business Name'), false);
+  assert.equal(defaultMarkup.includes('Interested Service'), false);
+  assert.equal(defaultMarkup.includes('Approximate Budget'), false);
+  assert.equal(defaultMarkup.includes('You’re enquiring about the 7-day gym pilot'), false);
+
+  const gymPilotMarkup = renderToStaticMarkup(
+    React.createElement(
+      MemoryRouter,
+      { initialEntries: ['/?topic=7-day-gym-pilot'] },
+      React.createElement(CtaSection)
+    )
+  );
+  assert.equal(gymPilotMarkup.includes('You’re enquiring about the 7-day gym pilot'), true);
+});
+
+test('submitSimplifiedEnquiry posts to the existing endpoint and distinguishes confirmed success vs failure mocks', async () => {
+  assert.equal(getEnquiryEndpoint(true), '/api/contact');
+  assert.equal(getEnquiryEndpoint(false), 'https://neyza-contact.imparamazing1.workers.dev/');
+  assert.equal(extractFirstName('  Rohan   Verma '), 'Rohan');
+
+  const samplePayload = {
+    name: 'Rohan Verma',
+    contactMethod: 'whatsapp' as const,
+    contactValue: '+91 98765 43210',
+    phone: '+91 98765 43210',
+    message: 'Looking to grow local memberships.',
+    topic: GYM_PILOT_TOPIC,
+  };
+
+  let capturedUrl = '';
+  let capturedBody = '';
+  const successRes = await submitSimplifiedEnquiry(samplePayload, {
+    endpoint: 'https://neyza-contact.imparamazing1.workers.dev/',
+    fetchImpl: async (input, init) => {
+      capturedUrl = String(input);
+      capturedBody = String(init?.body || '');
+      return new Response(JSON.stringify({ success: true }), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      });
+    },
+  });
+  assert.equal(successRes.ok, true);
+  assert.equal(capturedUrl, 'https://neyza-contact.imparamazing1.workers.dev/');
+  assert.deepEqual(JSON.parse(capturedBody), samplePayload);
+
+  // HTTP 200 without { success: true } must NOT count as confirmed success
+  const unconfirmedRes = await submitSimplifiedEnquiry(samplePayload, {
+    fetchImpl: async () =>
+      new Response(JSON.stringify({ success: false }), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      }),
+  });
+  assert.equal(unconfirmedRes.ok, false);
+
+  // HTTP 500 or network error must return { ok: false }
+  const serverErrRes = await submitSimplifiedEnquiry(samplePayload, {
+    fetchImpl: async () => new Response('Server Error', { status: 500 }),
+  });
+  assert.equal(serverErrRes.ok, false);
+
+  const networkErrRes = await submitSimplifiedEnquiry(samplePayload, {
+    fetchImpl: async () => {
+      throw new Error('Network unreachable');
+    },
+  });
+  assert.equal(networkErrRes.ok, false);
+});
+

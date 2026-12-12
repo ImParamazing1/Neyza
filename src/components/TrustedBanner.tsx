@@ -1,49 +1,80 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { LogoMarquee } from './LogoMarquee';
+
+const DISCIPLINES = [
+  'Strategy',
+  'Design',
+  'Development',
+  'Storytelling',
+  'Performance',
+  'Growth',
+];
+
+function OrbitSeparator() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className="text-[#3047FF] dark:text-[#8247FF] shrink-0"
+    >
+      <path
+        d="M12 2V22M3.34 7L20.66 17M20.66 7L3.34 17"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
 
 export default function TrustedBanner() {
-  const brands = [
-    { 
-      name: "Blymo", 
-      icon: <path d="M12 2L2 7l10 5 10-5-10-5zm0 10l-10-5v10l10 5 10-5V7l-10 5z" fill="currentColor" />, 
-      textClass: "font-bold font-sans tracking-tight" 
-    },
-    { 
-      name: "Propify", 
-      icon: <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />, 
-      textClass: "font-bold font-sans tracking-tight" 
-    },
-    { 
-      name: "Biogut", 
-      icon: <path d="M11 20A7 7 0 0 1 4 13C4 7 11 2 11 2S18 7 18 13A7 7 0 0 1 11 20Z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />, 
-      textClass: "font-bold font-sans tracking-tight" 
-    },
-    { 
-      name: "Chronix", 
-      icon: <><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M12 7v5l3 3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></>, 
-      textClass: "font-bold font-sans tracking-tight" 
-    }
-  ];
+  const repeated = [...DISCIPLINES, ...DISCIPLINES, ...DISCIPLINES];
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, delay: 0.6 }}
-      className="mt-16 lg:mt-24 w-full"
+    <section
+      aria-label="Core disciplines"
+      className="relative w-full py-5 sm:py-6 border-y border-zinc-200 dark:border-white/[0.08] bg-white dark:bg-[#0D0D12] overflow-hidden transition-colors duration-300"
     >
-      <div className="flex flex-col md:flex-row items-center gap-8 md:gap-16 pt-8 border-t border-white/5">
-        <div className="shrink-0 flex items-center h-full">
-          <p className="text-zinc-400 text-[13px] sm:text-sm font-semibold tracking-wide leading-tight">
-            Trusted by Brands We've<br/>Helped Shape
-          </p>
-        </div>
-        
-        <div className="flex-1 overflow-hidden w-full">
-          <LogoMarquee items={brands} speed="slow" />
-        </div>
-      </div>
-    </motion.div>
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-white dark:from-[#0D0D12] to-transparent z-10" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-white dark:from-[#0D0D12] to-transparent z-10" />
+
+      <motion.div
+        className="flex w-max flex-nowrap will-change-transform"
+        animate={{ x: ['0%', '-50%'] }}
+        transition={{
+          x: {
+            repeat: Infinity,
+            repeatType: 'loop',
+            duration: 32,
+            ease: 'linear',
+          },
+        }}
+      >
+        {[0, 1].map((trackIdx) => (
+          <div key={trackIdx} className="flex items-center shrink-0">
+            {repeated.map((label, idx) => {
+              const isCursiveAccent = idx % 2 === 1;
+              return (
+                <div key={`${trackIdx}-${idx}`} className="flex items-center gap-7 sm:gap-10 pr-7 sm:pr-10">
+                  <span
+                    className={
+                      isCursiveAccent
+                        ? 'neyza-accent-serif font-normal normal-case text-[22px] sm:text-[26px] md:text-[30px] leading-none tracking-[-0.01em] pr-0.5'
+                        : 'font-display text-sm sm:text-base md:text-[17px] font-semibold tracking-[0.08em] uppercase text-[#0B0B11] dark:text-[#F7F7FA]'
+                    }
+                  >
+                    {label}
+                  </span>
+                  <OrbitSeparator />
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </motion.div>
+    </section>
   );
 }

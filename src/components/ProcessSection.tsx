@@ -1,421 +1,505 @@
-import React, { useState, useRef, useCallback } from 'react';
-import { motion } from 'motion/react';
-import { Search, Compass, Palette, Zap, Gauge, TrendingUp, ChevronLeft, ChevronRight } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence, useMotionValue, useTransform, animate } from 'motion/react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 
-interface StepData {
-  num: string;
-  title: string;
-  desc: string;
-  glowColor: string;
-  numBg: string;
-  color: string;
-  icon: React.ComponentType<any>;
-}
+const STAGES = [
+  {
+    id: 0,
+    stage: 'Stage 01',
+    title: 'Be discovered',
+    capability: 'Google Business Profile',
+    slug: '/services/google-business-profile',
+    accent: '#38D9FF',
+    image: '/assets/aistudio/Electric_Cobalt_Location_Pin_9fb267d7.png',
+    summary:
+      'Capture nearby and high-intent searchers the moment they look for what you offer on Google Search and Maps.',
+    outcome:
+      'Accurate categories, service listings, verified photos, and structured review signals make you easy to find and trust locally.',
+  },
+  {
+    id: 1,
+    stage: 'Stage 02',
+    title: 'Be noticed',
+    capability: 'Creative Content',
+    slug: '/services/creative-content',
+    accent: '#B99CFF',
+    image: '/assets/aistudio/Cobalt_play_button_on_floating_acrylic_cards_fffab97a.png',
+    summary:
+      'Earn attention across feeds with intentional reels, short-form storytelling, and high-contrast visual direction.',
+    outcome:
+      'Consistent creative craft makes people pause scrolling, remember your brand, and associate your name with authority.',
+  },
+  {
+    id: 2,
+    stage: 'Stage 03',
+    title: 'Create demand',
+    capability: 'Meta Advertising',
+    slug: '/services/performance-marketing',
+    accent: '#8247FF',
+    image: '/assets/aistudio/Sculptural_cobalt_target_with_cyan_arrow_0d8e57ef.png',
+    summary:
+      'Put your strongest creative angles and clear offers directly in front of qualified audiences ready to enquire.',
+    outcome:
+      'Structured campaign testing and audience segmentation generate steady inbound conversations without wasted impressions.',
+  },
+  {
+    id: 3,
+    stage: 'Stage 04',
+    title: 'Build trust & convert',
+    capability: 'Websites & Landing Pages',
+    slug: '/services/website-development',
+    accent: '#3047FF',
+    image: '/assets/aistudio/Cobalt_cursor_over_a_translucent_browser_window_6463d699.png',
+    summary:
+      'Turn interested visitors into serious enquiries through fast, focused web architecture and clear pathways.',
+    outcome:
+      'Editorial storytelling, social proof, and frictionless WhatsApp or form capture remove hesitation when buyers compare options.',
+  },
+  {
+    id: 4,
+    stage: 'Stage 05',
+    title: 'Measure & improve',
+    capability: 'Performance Optimisation',
+    slug: '/services/performance-marketing',
+    accent: '#B99CFF',
+    image: '/assets/aistudio/Cobalt_Growth_Bars_with_Cyan_Sweep_8044bb49.png',
+    summary:
+      'Review real enquiry quality, creative engagement, and conversion feedback to sharpen every part of the system.',
+    outcome:
+      'Continuous iteration keeps campaigns resilient and compounds returns as your market positioning strengthens.',
+  },
+] as const;
 
-function ProcessStepCard({ step, isActive }: { step: StepData; isActive: boolean }) {
-  const Icon = step.icon;
-  return (
-    <motion.div
-      whileHover={{ y: -4, scale: 1.02 }}
-      style={{ '--hover-color': step.color } as React.CSSProperties}
-      className={`group relative rounded-[22px] p-5 sm:p-6 bg-white/95 dark:bg-[#07070F]/90 backdrop-blur-xl border transition-all duration-500 cursor-pointer overflow-hidden w-full ${
-        isActive 
-          ? 'border-[#9e3dff]/50 dark:border-white/25 bg-white dark:bg-[#090915] shadow-[0_15px_40px_rgba(15,23,42,0.12),0_0_25px_rgba(196,121,255,0.18)] dark:shadow-[0_15px_40px_rgba(0,0,0,0.8),0_0_25px_rgba(196,121,255,0.15)]' 
-          : 'border-zinc-200 dark:border-white/[0.08] hover:border-zinc-300 dark:hover:border-white/20 hover:bg-white dark:hover:bg-[#090915] hover:shadow-[0_15px_30px_rgba(15,23,42,0.08)] dark:hover:shadow-[0_15px_30px_rgba(0,0,0,0.7)]'
-      }`}
-    >
-      {/* Grid Pattern overlay */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(15,23,42,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.02)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(255,255,255,0.003)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.003)_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none opacity-40 rounded-[22px]" />
-      
-      {/* Top Edge Glow */}
-      <div 
-        className={`absolute top-0 left-6 right-6 h-[1.5px] transition-opacity duration-500 pointer-events-none ${
-          isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-        }`}
-        style={{
-          background: `linear-gradient(90deg, transparent, ${step.color}, transparent)`
-        }}
-      />
+const STAGE_DURATION_MS = 4200;
 
-      {/* Dynamic ambient spotlight */}
-      <div 
-        className={`absolute -bottom-16 -right-16 w-32 h-32 rounded-full blur-3xl pointer-events-none transition-all duration-700 ${
-          isActive ? 'opacity-20 dark:opacity-35 scale-125' : 'opacity-5 dark:opacity-10 group-hover:opacity-25 dark:group-hover:opacity-40 group-hover:scale-125'
-        }`}
-        style={{ backgroundColor: step.color }}
-      />
+const STAGE_ARTWORK_MASK_CLASSES =
+  'w-full h-full object-contain scale-110 mix-blend-multiply dark:mix-blend-normal [mask-image:radial-gradient(circle_at_center,black_32%,rgba(0,0,0,0.75)_48%,transparent_72%)] [-webkit-mask-image:radial-gradient(circle_at_center,black_32%,rgba(0,0,0,0.75)_48%,transparent_72%)]';
 
-      {/* Header element */}
-      <div className="flex items-center justify-between relative z-10 mb-4">
-        <div className="flex items-center gap-3">
-          {/* Icon Container with glowing ring and spinning orbit */}
-          <div 
-            className="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.08] flex items-center justify-center text-zinc-600 group-hover:text-zinc-950 dark:text-zinc-400 dark:group-hover:text-white transition-all duration-300 relative overflow-hidden"
-          >
-            <div 
-              className={`absolute inset-0 transition-opacity duration-300 ${
-                isActive ? 'opacity-20' : 'opacity-0 group-hover:opacity-20'
-              }`}
-              style={{
-                background: `radial-gradient(circle, ${step.color} 30%, transparent 70%)`
-              }}
-            />
-            
-            {/* Spinning ring orbit */}
-            <motion.div
-              className="absolute inset-1 rounded-[8px] border border-dashed border-zinc-300/60 dark:border-white/[0.04] group-hover:border-zinc-400 dark:group-hover:border-white/[0.15] pointer-events-none"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-            />
+const SLIDE_VARIANTS = {
+  enter: (dir: number) => ({ opacity: 0, x: dir > 0 ? 48 : -48 }),
+  center: { opacity: 1, x: 0 },
+  exit: (dir: number) => ({ opacity: 0, x: dir > 0 ? -48 : 48 }),
+};
 
-            <Icon 
-              className="w-4 h-4 relative z-10 transition-all duration-300 group-hover:scale-110 text-zinc-600 dark:text-zinc-400 group-hover:[color:var(--hover-color)] group-hover:[filter:drop-shadow(0_0_6px_var(--hover-color))]" 
-            />
-          </div>
-
-          <div className="flex flex-col">
-            <span className="text-[9px] font-mono font-bold tracking-widest text-zinc-500">STAGE</span>
-            <span className="text-[10px] font-bold tracking-wider text-zinc-700 group-hover:text-zinc-950 dark:text-zinc-300 dark:group-hover:text-white transition-colors duration-300">
-              PHASE {step.num}
-            </span>
-          </div>
-        </div>
-
-        {/* Status badge */}
-        <span className={`text-[9px] font-mono font-semibold rounded-full px-2 py-0.5 border transition-all duration-300 ${
-          isActive 
-            ? 'text-zinc-950 border-zinc-300 bg-zinc-100 dark:text-white dark:border-white/20 dark:bg-white/[0.06]' 
-            : 'text-zinc-500 bg-zinc-100/70 dark:bg-white/[0.02] border-zinc-200 dark:border-white/[0.05] group-hover:border-zinc-300 dark:group-hover:border-white/10 group-hover:text-zinc-800 dark:group-hover:text-zinc-300'
-        }`}>
-          {isActive ? 'ACTIVE' : 'STEP ' + step.num}
-        </span>
-      </div>
-
-      {/* Title & Description */}
-      <div className="relative z-10">
-        <h3 className="text-[18px] sm:text-[19px] font-black font-display tracking-tight text-zinc-950 dark:text-white group-hover:text-[var(--hover-color)] transition-colors duration-300">
-          {step.title}
-        </h3>
-        <p className="mt-2 text-zinc-600 dark:text-zinc-400 text-[13px] sm:text-[13.5px] leading-relaxed font-normal group-hover:text-zinc-900 dark:group-hover:text-zinc-200 transition-colors duration-300 line-clamp-3">
-          {step.desc}
-        </p>
-      </div>
-    </motion.div>
-  );
-}
+const ARTWORK_SLIDE_VARIANTS = {
+  enter: (dir: number) => ({ opacity: 0, x: dir > 0 ? 36 : -36, scale: 0.96 }),
+  center: { opacity: 0.2, x: 0, scale: 1 },
+  exit: (dir: number) => ({ opacity: 0, x: dir > 0 ? -36 : 36, scale: 0.98 }),
+};
 
 export default function ProcessSection() {
-  const steps: StepData[] = [
-    {
-      num: "01",
-      title: "DISCOVER",
-      desc: "Understand your business, audience, competitors, and goals to build a strong strategic foundation.",
-      glowColor: "rgba(0,72,255, 0.4)",
-      numBg: "from-[#0048ff] to-[#1D4ED8]",
-      color: "#0048ff",
-      icon: Search,
-    },
-    {
-      num: "02",
-      title: "STRATEGIZE",
-      desc: "Create a customized growth roadmap including branding, marketing, content, and advertising strategy.",
-      glowColor: "rgba(196,121,255, 0.4)",
-      numBg: "from-[#c479ff] to-[#7E22CE]",
-      color: "#c479ff",
-      icon: Compass,
-    },
-    {
-      num: "03",
-      title: "DESIGN",
-      desc: "Design premium visual identities, websites, creatives, and user experiences that build trust.",
-      glowColor: "rgba(0,217,255, 0.4)",
-      numBg: "from-[#00D9FF] to-[#00B4D8]",
-      color: "#00D9FF",
-      icon: Palette,
-    },
-    {
-      num: "04",
-      title: "EXECUTE",
-      desc: "Launch campaigns, websites, branding, and digital assets with precision and consistency.",
-      glowColor: "rgba(255,45,141, 0.4)",
-      numBg: "from-[#FF2D8D] to-[#BE185D]",
-      color: "#FF2D8D",
-      icon: Zap,
-    },
-    {
-      num: "05",
-      title: "OPTIMIZE",
-      desc: "Analyze performance, improve conversions, refine campaigns, and maximize ROI.",
-      glowColor: "rgba(0,72,255, 0.4)",
-      numBg: "from-[#0048ff] to-[#1D4ED8]",
-      color: "#0048ff",
-      icon: Gauge,
-    },
-    {
-      num: "06",
-      title: "SCALE",
-      desc: "Expand your digital presence through continuous optimization, automation, and long-term growth.",
-      glowColor: "rgba(196,121,255, 0.4)",
-      numBg: "from-[#c479ff] to-[#7E22CE]",
-      color: "#c479ff",
-      icon: TrendingUp,
-    },
-  ];
+  const [{ index: activeStage, dir: slideDirection }, setStageState] = useState<{
+    index: number;
+    dir: 1 | -1;
+  }>({ index: 0, dir: 1 });
+  const [failedImages, setFailedImages] = useState<Record<number, boolean>>({});
 
-  const [activeStep, setActiveStep] = useState(0);
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const desktopBlockRef = useRef<HTMLDivElement>(null);
+  const trackPercent = useMotionValue(0);
+  const trackWidth = useTransform(trackPercent, (v) => `${v}%`);
 
-  // Sync scroll position with active step
-  const handleScroll = useCallback(() => {
-    if (!scrollContainerRef.current) return;
-    const container = scrollContainerRef.current;
-    const scrollLeft = container.scrollLeft;
-    const cardWidth = container.offsetWidth > 640 ? 370 : 310;
-    const newIndex = Math.min(
-      steps.length - 1,
-      Math.max(0, Math.round(scrollLeft / cardWidth))
+  const activeStageRef = useRef(activeStage);
+  activeStageRef.current = activeStage;
+
+  const isHoveringRef = useRef(false);
+  const isFocusedRef = useRef(false);
+  const isInViewRef = useRef(true);
+  const elapsedMsRef = useRef(0);
+  const trackAnimRef = useRef<{ stop: () => void } | null>(null);
+  const pointerDownXRef = useRef<number | null>(null);
+
+  const current = STAGES[activeStage];
+
+  const markImageFailed = (stageId: number) => {
+    setFailedImages((prev) => (prev[stageId] ? prev : { ...prev, [stageId]: true }));
+  };
+
+  const selectStage = useCallback(
+    (nextIndex: number, explicitDir?: 1 | -1) => {
+      const clamped = ((nextIndex % STAGES.length) + STAGES.length) % STAGES.length;
+      const prevIndex = activeStageRef.current;
+      const dir: 1 | -1 = explicitDir ?? (clamped >= prevIndex ? 1 : -1);
+
+      elapsedMsRef.current = 0;
+      trackAnimRef.current?.stop();
+      trackAnimRef.current = animate(
+        trackPercent,
+        (clamped / (STAGES.length - 1)) * 100,
+        { duration: 0.45, ease: [0.16, 1, 0.3, 1] }
+      );
+
+      setStageState({ index: clamped, dir });
+    },
+    [trackPercent]
+  );
+
+  // Pause auto-slide when desktop block is offscreen
+  useEffect(() => {
+    const el = desktopBlockRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isInViewRef.current = entries[0]?.isIntersecting ?? true;
+      },
+      { threshold: 0.15 }
     );
-    if (newIndex !== activeStep) {
-      setActiveStep(newIndex);
-    }
-  }, [activeStep, steps.length]);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
-  const scrollToStep = (index: number) => {
-    setActiveStep(index);
-    if (!scrollContainerRef.current) return;
-    const container = scrollContainerRef.current;
-    const stepElements = container.querySelectorAll('[data-step-index]');
-    if (stepElements[index]) {
-      stepElements[index].scrollIntoView({
-        behavior: 'smooth',
-        block: 'nearest',
-        inline: 'center'
-      });
-    }
+  // Continuous smooth desktop auto-slide progression synchronized with progress bar
+  useEffect(() => {
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    let rafId = 0;
+    let lastTime = performance.now();
+
+    const tick = (now: number) => {
+      const dt = Math.min(80, now - lastTime);
+      lastTime = now;
+
+      const isDesktop = typeof window !== 'undefined' && window.innerWidth >= 1024;
+      if (isDesktop && isInViewRef.current && !isHoveringRef.current && !isFocusedRef.current) {
+        elapsedMsRef.current += dt;
+        const idx = activeStageRef.current;
+        const maxStage = STAGES.length - 1;
+
+        if (idx < maxStage) {
+          const frac = Math.min(1, elapsedMsRef.current / STAGE_DURATION_MS);
+          trackPercent.set(((idx + frac) / maxStage) * 100);
+        }
+
+        if (elapsedMsRef.current >= STAGE_DURATION_MS) {
+          elapsedMsRef.current = 0;
+          const nextIdx = (idx + 1) % STAGES.length;
+
+          if (nextIdx === 0) {
+            trackAnimRef.current?.stop();
+            trackAnimRef.current = animate(trackPercent, 0, {
+              duration: 0.55,
+              ease: [0.16, 1, 0.3, 1],
+            });
+          } else {
+            trackPercent.set((nextIdx / maxStage) * 100);
+          }
+
+          setStageState({ index: nextIdx, dir: 1 });
+        }
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      trackAnimRef.current?.stop();
+    };
+  }, [trackPercent]);
+
+  const handleDetailPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    pointerDownXRef.current = e.clientX;
   };
 
-  const scrollLeft = () => {
-    if (!scrollContainerRef.current) return;
-    scrollContainerRef.current.scrollBy({ left: -380, behavior: 'smooth' });
-  };
-
-  const scrollRight = () => {
-    if (!scrollContainerRef.current) return;
-    scrollContainerRef.current.scrollBy({ left: 380, behavior: 'smooth' });
+  const handleDetailPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (pointerDownXRef.current === null) return;
+    const dx = e.clientX - pointerDownXRef.current;
+    pointerDownXRef.current = null;
+    if (Math.abs(dx) >= 48) {
+      if (dx < 0) {
+        selectStage(activeStage + 1, 1);
+      } else {
+        selectStage(activeStage - 1, -1);
+      }
+    }
   };
 
   return (
-    <section id="process-section" className="relative w-full bg-[#FAFAFC] dark:bg-[#050505] text-zinc-950 dark:text-white py-20 lg:py-28 overflow-hidden z-20 border-t border-zinc-200 dark:border-white/5 transition-colors duration-300">
-      
-      {/* 1. Thin low-opacity square grid overlay */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(15,23,42,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.03)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(255,255,255,0.012)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.012)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none" />
-
-      {/* 2. Soft ambient lighting glows */}
-      <div className="absolute top-1/4 right-1/10 w-[600px] h-[600px] bg-[#c479ff]/4 rounded-full blur-[150px] pointer-events-none" />
-      <div className="absolute bottom-1/4 left-1/10 w-[650px] h-[650px] bg-[#0048ff]/4 rounded-full blur-[160px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* ================= TOP SECTION (HEADER) ================= */}
-        <div className="flex flex-col items-start mb-12 max-w-3xl">
-          
-          {/* Glass pill badge */}
+    <section
+      id="process-section"
+      className="relative w-full py-24 sm:py-32 lg:py-40 bg-[#FAFAFC] dark:bg-[#070709] text-[#0B0B11] dark:text-[#F7F7FA] overflow-hidden border-t border-zinc-200 dark:border-white/[0.06] transition-colors duration-300"
+    >
+      <div className="max-w-[1340px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+        {/* Heading */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14 sm:mb-20">
           <motion.div
-            initial={{ opacity: 0, y: -15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex"
-          >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-200 dark:border-white/10 bg-white/80 dark:bg-white/[0.03] backdrop-blur-md shadow-[0_4px_20px_rgba(15,23,42,0.06)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
-              <span className="text-xs font-semibold tracking-wider text-[#9e3dff] dark:text-[#c479ff]">✦</span>
-              <span className="text-[11px] font-bold tracking-[0.2em] text-zinc-700 dark:text-zinc-300 uppercase">
-                OUR PROCESS
-              </span>
-            </div>
-          </motion.div>
-
-          {/* Main Heading */}
-          <motion.h2
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="mt-6 font-display text-[40px] sm:text-[54px] lg:text-[62px] font-extrabold tracking-tight leading-[1.1] text-zinc-950 dark:text-white text-left"
-          >
-            From Strategy to{" "}
-            <span className="font-serif italic font-normal bg-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#c479ff] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent select-none drop-shadow-[0_0_20px_rgba(158,61,255,0.25)]">
-              Growth.
-            </span>
-          </motion.h2>
-
-          <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-3 text-zinc-600 dark:text-[#A8A8B3] text-[15px] sm:text-[16px] leading-relaxed max-w-[620px] font-normal"
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.7 }}
+            className="lg:col-span-7"
           >
-            Every successful brand follows a clear process. At NEYZA, we combine creativity, strategy, and execution to deliver measurable business growth.
-          </motion.p>
+            <span className="block text-[11px] font-mono font-medium uppercase tracking-[0.22em] text-[#3047FF] dark:text-[#B99CFF] mb-4">
+              OUR APPROACH
+            </span>
+            <h2 className="font-display text-[40px] sm:text-[56px] lg:text-[68px] font-bold tracking-[-0.03em] leading-[1.03] text-[#0B0B11] dark:text-[#F7F7FA]">
+              From strategy
+              <br />
+              to <span className="neyza-accent-serif font-normal">growth.</span>
+            </h2>
+          </motion.div>
 
+          <p className="lg:col-span-5 text-[16px] sm:text-[18px] leading-[1.65] text-[#4E4E5E] dark:text-[#B2B2C0] lg:pb-2">
+            Every capability strengthens the next—creating a connected system rather than isolated marketing tasks.
+          </p>
         </div>
 
-        {/* ================= INTERACTIVE STEP TABS ================= */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-6 hide-scrollbar scroll-smooth">
-          {steps.map((step, idx) => {
-            const isActive = activeStep === idx;
-            return (
-              <button
-                key={step.num}
-                onClick={() => scrollToStep(idx)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 whitespace-nowrap shrink-0 flex items-center gap-2 ${
-                  isActive
-                    ? 'bg-zinc-950 text-white dark:bg-white dark:text-black shadow-[0_6px_20px_rgba(15,23,42,0.18)] dark:shadow-[0_0_20px_rgba(255,255,255,0.4)] scale-105'
-                    : 'bg-white dark:bg-white/[0.03] text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/[0.07] border border-zinc-200 dark:border-white/[0.08]'
-                }`}
-              >
-                <span style={{ color: isActive ? '#c479ff' : step.color }}>✦</span>
-                <span>{step.num}. {step.title}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* ================= CLEAN CENTER-AXIS HORIZONTAL TIMELINE ================= */}
-        {/* 01 Lower, 02 Upper, 03 Lower, 04 Upper, 05 Lower, 06 Upper */}
-        <div className="relative w-full">
-          
-          {/* Floating Left and Right Navigation Buttons for Desktop */}
-          <button
-            onClick={scrollLeft}
-            aria-label="Scroll process steps left"
-            className="hidden md:flex group absolute -left-3 lg:-left-6 top-1/2 -translate-y-1/2 z-40 w-12 h-12 lg:w-14 lg:h-14 rounded-full border border-zinc-200 dark:border-white/20 bg-white/90 dark:bg-black/80 backdrop-blur-xl items-center justify-center text-zinc-900 dark:text-white shadow-[0_8px_32px_rgba(15,23,42,0.12)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.8)] hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-black hover:scale-110 active:scale-95 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0048ff]"
-          >
-            <ChevronLeft className="w-6 h-6 group-hover:-translate-x-0.5 transition-transform duration-300" />
-          </button>
-
-          <button
-            onClick={scrollRight}
-            aria-label="Scroll process steps right"
-            className="hidden md:flex group absolute -right-3 lg:-right-6 top-1/2 -translate-y-1/2 z-40 w-12 h-12 lg:w-14 lg:h-14 rounded-full border border-zinc-200 dark:border-white/20 bg-white/90 dark:bg-black/80 backdrop-blur-xl items-center justify-center text-zinc-900 dark:text-white shadow-[0_8px_32px_rgba(15,23,42,0.12)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.8)] hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-black hover:scale-110 active:scale-95 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0048ff]"
-          >
-            <ChevronRight className="w-6 h-6 group-hover:translate-x-0.5 transition-transform duration-300" />
-          </button>
-
-          {/* Edge Blur Gradients */}
-          <div className="absolute left-0 top-0 bottom-0 w-8 sm:w-16 z-20 pointer-events-none bg-gradient-to-r from-[#FAFAFC] dark:from-[#050505] to-transparent" />
-          <div className="absolute right-0 top-0 bottom-0 w-8 sm:w-16 z-20 pointer-events-none bg-gradient-to-l from-[#FAFAFC] dark:from-[#050505] to-transparent" />
-
-          {/* Scrollable Track Container */}
-          <div
-            ref={scrollContainerRef}
-            onScroll={handleScroll}
-            className="w-full overflow-x-auto pb-6 pt-6 hide-scrollbar snap-x snap-mandatory scroll-smooth relative"
-            style={{ minHeight: '620px' }}
-          >
-            {/* Inner track that sizes to full content width so the line connects 01 to 06 continuously */}
-            <div className="min-w-max w-max flex items-stretch gap-6 sm:gap-10 px-8 sm:px-16 relative">
-              
-              {/* CONTINUOUS SINGLE STRAIGHT GLOWING CENTER LINE SPANNING FULL LENGTH */}
-              <div 
-                className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[2px] bg-gradient-to-r from-[#8B5CF6]/50 via-[#c479ff] to-[#0048ff] pointer-events-none z-10"
-                style={{
-                  filter: 'drop-shadow(0 0 6px rgba(196,121,255, 0.8)) drop-shadow(0 0 16px rgba(0,72,255, 0.4))'
-                }}
-              />
-
-              {/* Glowing Energy Pulse gliding across center line */}
+        {/* Desktop Interactive Luminous Horizontal Auto-Slider */}
+        <div
+          ref={desktopBlockRef}
+          onMouseEnter={() => {
+            isHoveringRef.current = true;
+          }}
+          onMouseLeave={() => {
+            isHoveringRef.current = false;
+          }}
+          onFocusCapture={() => {
+            isFocusedRef.current = true;
+          }}
+          onBlurCapture={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+              isFocusedRef.current = false;
+            }
+          }}
+          className="hidden lg:block"
+        >
+          <div className="relative pt-4 pb-10">
+            {/* Path bounds aligned to exact center of Stage 01 circle (12px) through Stage 05 circle (calc(20% - 28px) from right) */}
+            <div className="pointer-events-none absolute top-[28px] -translate-y-1/2 left-[12px] right-[calc(20%-28px)] h-px">
+              {/* Base connecting path */}
+              <div className="w-full h-px bg-zinc-200 dark:bg-white/10" />
+              {/* Animated continuous progress path */}
               <motion.div
-                className="absolute left-0 w-64 h-[2px] -translate-y-1/2 top-1/2 bg-gradient-to-r from-transparent via-white to-transparent pointer-events-none z-10"
-                animate={{
-                  left: ['0%', '100%'],
-                  opacity: [0, 1, 0]
-                }}
-                transition={{
-                  duration: 8,
-                  repeat: Infinity,
-                  ease: 'easeInOut'
-                }}
-                style={{
-                  filter: 'drop-shadow(0 0 8px #ffffff)'
-                }}
+                style={{ width: trackWidth }}
+                className="absolute top-1/2 -translate-y-1/2 left-0 h-[2px] bg-gradient-to-r from-[#38D9FF] via-[#3047FF] to-[#8247FF] shadow-[0_0_16px_rgba(48,71,255,0.45)]"
               />
+            </div>
 
-              {steps.map((step, idx) => {
-                const isLower = idx % 2 === 0; // 01, 03, 05 are LOWER; 02, 04, 06 are UPPER
-                const isActive = activeStep === idx;
-
+            <div className="grid grid-cols-5 gap-5 relative z-10">
+              {STAGES.map((stage, idx) => {
+                const isSelected = idx === activeStage;
+                const isReached = idx <= activeStage;
                 return (
-                  <div
-                    key={step.num}
-                    data-step-index={idx}
-                    className="relative shrink-0 snap-center w-[290px] sm:w-[330px] md:w-[360px] grid grid-rows-[280px_70px_280px] items-center"
+                  <button
+                    key={stage.id}
+                    type="button"
+                    onClick={() => selectStage(idx)}
+                    className="group text-left flex flex-col items-start cursor-pointer focus:outline-none"
                   >
-                    
-                    {/* ROW 1 (UPPER ZONE: 280px): If NOT isLower (02, 04, 06), Card is UPPER */}
-                    <div className="w-full h-full flex flex-col justify-end items-center">
-                      {!isLower ? (
-                        <div className="w-full flex flex-col items-center">
-                          <ProcessStepCard step={step} isActive={isActive} />
-                          {/* Vertical connector stem from card bottom down to central node */}
-                          <div 
-                            className="w-[2px] h-6 bg-gradient-to-b from-zinc-300 to-[#c479ff] dark:from-white/20 dark:to-[#c479ff] pointer-events-none mt-2"
-                            style={{ filter: 'drop-shadow(0 0 4px rgba(196,121,255,0.6))' }}
-                          />
-                        </div>
-                      ) : (
-                        <div className="w-full h-full" />
-                      )}
+                    <div
+                      className={`w-6 h-6 rounded-full flex items-center justify-center border transition-all duration-300 mb-5 ${
+                        isSelected
+                          ? 'bg-[#3047FF] border-[#3047FF] scale-115 shadow-[0_0_20px_rgba(48,71,255,0.55)]'
+                          : isReached
+                          ? 'bg-white dark:bg-[#0D0D12] border-[#3047FF] dark:border-[#8247FF]'
+                          : 'bg-white dark:bg-[#0D0D12] border-zinc-300 dark:border-white/20 group-hover:border-[#3047FF]/60'
+                      }`}
+                    >
+                      <span
+                        className={`w-2 h-2 rounded-full transition-colors ${
+                          isSelected ? 'bg-white' : isReached ? 'bg-[#3047FF] dark:bg-[#8247FF]' : 'bg-zinc-400 dark:bg-white/30'
+                        }`}
+                      />
                     </div>
 
-                    {/* ROW 2 (MIDDLE ZONE: 70px): Central node locked directly on the line */}
-                    <div className="w-full h-full flex items-center justify-center relative">
-                      <div 
-                        onClick={() => scrollToStep(idx)}
-                        className="relative z-30 cursor-pointer select-none group"
-                      >
-                        <div className="relative w-12 h-12 rounded-full flex items-center justify-center bg-white dark:bg-[#050505] border border-zinc-300 dark:border-white/20 shadow-[0_6px_18px_rgba(15,23,42,0.15)] dark:shadow-[0_8px_20px_rgba(0,0,0,0.9)] group-hover:scale-110 transition-transform duration-300">
-                          {/* Active / hover halo */}
-                          <div 
-                            className={`absolute inset-0 rounded-full blur-[8px] transition-opacity duration-300 ${
-                              isActive ? 'opacity-80 scale-125' : 'opacity-35 group-hover:opacity-70'
-                            }`}
-                            style={{ backgroundColor: step.glowColor }} 
-                          />
-                          {/* Inner gradient core */}
-                          <div className={`absolute inset-1 rounded-full bg-gradient-to-br ${step.numBg} opacity-90 group-hover:opacity-100 transition-opacity flex items-center justify-center`} />
-                          <span className="relative z-10 text-sm font-black font-display text-white tracking-tight">
-                            {step.num}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* ROW 3 (LOWER ZONE: 280px): If isLower (01, 03, 05), Card is LOWER */}
-                    <div className="w-full h-full flex flex-col justify-start items-center">
-                      {isLower ? (
-                        <div className="w-full flex flex-col items-center">
-                          {/* Vertical connector stem from central node down to card top */}
-                          <div 
-                            className="w-[2px] h-6 bg-gradient-to-b from-[#c479ff] to-zinc-300 dark:from-[#c479ff] dark:to-white/20 pointer-events-none mb-2"
-                            style={{ filter: 'drop-shadow(0 0 4px rgba(196,121,255,0.6))' }}
-                          />
-                          <ProcessStepCard step={step} isActive={isActive} />
-                        </div>
-                      ) : (
-                        <div className="w-full h-full" />
-                      )}
-                    </div>
-
-                  </div>
+                    <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500 dark:text-[#B2B2C0] mb-1.5">
+                      {stage.stage}
+                    </span>
+                    <span
+                      className={`font-display text-lg font-semibold tracking-tight transition-colors ${
+                        isSelected
+                          ? 'text-[#0B0B11] dark:text-[#F7F7FA]'
+                          : 'text-[#4E4E5E] dark:text-[#B2B2C0] group-hover:text-[#0B0B11] dark:group-hover:text-white'
+                      }`}
+                    >
+                      {stage.title}
+                    </span>
+                    <span className="text-xs mt-1 text-zinc-500 dark:text-[#B2B2C0]/75">
+                      {stage.capability}
+                    </span>
+                  </button>
                 );
               })}
             </div>
           </div>
 
+          {/* Synchronized Active Stage Detail Viewport (Right-to-Left Sliding + Swipe) */}
+          <div
+            onPointerDown={handleDetailPointerDown}
+            onPointerUp={handleDetailPointerUp}
+            onPointerCancel={() => {
+              pointerDownXRef.current = null;
+            }}
+            className="relative overflow-hidden mt-4 rounded-3xl border border-zinc-200 dark:border-white/[0.09] bg-white dark:bg-[#0D0D12] p-10 lg:p-12 shadow-sm dark:shadow-none"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none select-none absolute right-0 top-1/2 -translate-y-1/2 translate-x-[30%] w-[300px] h-[300px] xl:w-[350px] xl:h-[350px] z-0"
+            >
+              <AnimatePresence mode="wait" custom={slideDirection}>
+                {!failedImages[current.id] && (
+                  <motion.div
+                    key={`stage-art-${current.id}`}
+                    custom={slideDirection}
+                    variants={ARTWORK_SLIDE_VARIANTS}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+                    className="w-full h-full"
+                  >
+                    <img
+                      src={current.image}
+                      alt=""
+                      referrerPolicy="no-referrer"
+                      draggable={false}
+                      onError={() => markImageFailed(current.id)}
+                      className={STAGE_ARTWORK_MASK_CLASSES}
+                    />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            <AnimatePresence mode="wait" custom={slideDirection}>
+              <motion.div
+                key={current.id}
+                custom={slideDirection}
+                variants={SLIDE_VARIANTS}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                className="relative z-10 grid grid-cols-12 gap-10 items-center"
+              >
+                <div className="col-span-7">
+                  <div className="flex items-center gap-3 mb-4">
+                    <span
+                      className="font-mono text-xs uppercase tracking-[0.2em] font-medium"
+                      style={{ color: current.accent }}
+                    >
+                      {current.stage} · {current.capability}
+                    </span>
+                  </div>
+                  <h3 className="font-display text-3xl xl:text-4xl font-bold tracking-tight text-[#0B0B11] dark:text-[#F7F7FA] mb-4">
+                    {current.title}
+                  </h3>
+                  <p className="text-[17px] leading-relaxed text-[#4E4E5E] dark:text-[#B2B2C0]">
+                    {current.summary}
+                  </p>
+                </div>
+
+                <div className="col-span-5 pl-8 border-l border-zinc-200 dark:border-white/10 flex flex-col justify-between gap-6">
+                  <div>
+                    <span className="block font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500 dark:text-[#B2B2C0] mb-2">
+                      How it connects
+                    </span>
+                    <p className="text-[15px] leading-relaxed text-[#0B0B11] dark:text-[#F7F7FA]/90">
+                      {current.outcome}
+                    </p>
+                  </div>
+
+                  <Link
+                    to={current.slug}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#3047FF] dark:text-[#B99CFF] hover:underline underline-offset-4 w-fit"
+                  >
+                    <span>Explore {current.capability}</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
 
+        {/* Mobile Interactive Vertical Timeline / Accordion */}
+        <div className="lg:hidden space-y-3">
+          {STAGES.map((stage, idx) => {
+            const isOpen = idx === activeStage;
+            return (
+              <div
+                key={stage.id}
+                className={`relative overflow-hidden rounded-2xl border transition-colors ${
+                  isOpen
+                    ? 'bg-white dark:bg-[#0D0D12] border-[#3047FF]/50 dark:border-[#8247FF]/50'
+                    : 'bg-white/70 dark:bg-[#0D0D12]/60 border-zinc-200 dark:border-white/10'
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => selectStage(idx)}
+                  aria-expanded={isOpen}
+                  className="relative z-10 w-full p-5 flex items-center justify-between gap-4 text-left cursor-pointer"
+                >
+                  <div>
+                    <span className="block font-mono text-[11px] uppercase tracking-[0.18em] text-[#3047FF] dark:text-[#B99CFF] mb-1">
+                      {stage.stage} · {stage.capability}
+                    </span>
+                    <span className="font-display text-lg font-semibold text-[#0B0B11] dark:text-[#F7F7FA]">
+                      {stage.title}
+                    </span>
+                  </div>
+                  <span
+                    className={`w-7 h-7 rounded-full border border-zinc-300 dark:border-white/15 flex items-center justify-center text-sm font-mono shrink-0 ${
+                      isOpen ? 'bg-[#3047FF] text-white border-[#3047FF]' : 'text-zinc-500'
+                    }`}
+                  >
+                    {isOpen ? '−' : '+'}
+                  </span>
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.28 }}
+                      className="relative overflow-hidden"
+                    >
+                      {!failedImages[stage.id] && (
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none select-none absolute right-0 top-1/2 -translate-y-1/2 translate-x-[30%] w-48 h-48 sm:w-56 sm:h-56 opacity-20 z-0"
+                        >
+                          <img
+                            src={stage.image}
+                            alt=""
+                            referrerPolicy="no-referrer"
+                            onError={() => markImageFailed(stage.id)}
+                            className={STAGE_ARTWORK_MASK_CLASSES}
+                          />
+                        </div>
+                      )}
+
+                      <div className="relative z-10 px-5 pb-5 pt-1 border-t border-zinc-200/80 dark:border-white/[0.07] space-y-3">
+                        <p className="text-sm leading-relaxed text-[#4E4E5E] dark:text-[#B2B2C0] pt-3">
+                          {stage.summary}
+                        </p>
+                        <p className="text-sm leading-relaxed text-[#0B0B11] dark:text-[#F7F7FA]/90">
+                          {stage.outcome}
+                        </p>
+                        <Link
+                          to={stage.slug}
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#3047FF] dark:text-[#B99CFF] pt-1"
+                        >
+                          <span>Explore {stage.capability}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </Link>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

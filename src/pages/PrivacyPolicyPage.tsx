@@ -102,7 +102,7 @@ export default function PrivacyPolicyPage() {
                 </p>
                 <p className="mt-4">
                   Email: <a href="mailto:contact@neyza.xyz">contact@neyza.xyz</a><br />
-                  Location: Hauz Khas, Delhi, India
+                  Location: Hauz Khas, New Delhi
                 </p>
               </section>
             </div>

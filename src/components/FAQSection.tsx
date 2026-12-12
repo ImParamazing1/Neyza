@@ -2,33 +2,43 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Plus } from 'lucide-react';
 
-const faqs = [
+const FAQS = [
   {
-    question: 'What services does NEYZA offer?',
+    question: 'What does Neyza do?',
     answer:
-      'We specialize in complete brand identity systems, high-converting website design & development, social media management, Meta & Google Ads performance marketing, video editing, and Google Business Profile optimization.',
+      'Neyza is a creative growth agency connecting Website Development, Meta Ads, Creative Content, and Google Business Profile management into one cohesive system so businesses look credible, earn trust, and generate consistent enquiries.',
   },
   {
-    question: 'How long does it take to build a brand or website?',
+    question: 'Who does Neyza work with?',
     answer:
-      'A complete brand identity system typically takes 2–3 weeks. Custom high-converting websites are delivered in 3–5 weeks depending on complexity and integrations.',
+      'We partner with ambitious founders, service businesses, SaaS teams, retail & lifestyle brands, and growing companies looking for thoughtful positioning and stronger digital conversion.',
   },
   {
-    question: 'Are there long-term contracts?',
+    question: 'Can I choose individual services?',
     answer:
-      'No. All our monthly growth retainers operate month-to-month with transparent deliverables and full ownership of your brand assets and ad accounts.',
+      'Yes. You can start with a dedicated focus—such as building your website, launching Meta Ads, producing creative content, or optimising your Google Business Profile—or combine multiple capabilities under a single growth plan.',
   },
   {
-    question: 'Do you work with businesses outside India?',
+    question: 'How long does website development take?',
     answer:
-      'Yes! While we are based in India, we partner with ambitious startups, local service brands, and e-commerce companies globally.',
+      'A focused campaign landing page usually launches within 1 to 2 weeks, while a custom multi-page brand website typically takes 3 to 5 weeks from scoping to verified launch.',
+  },
+  {
+    question: 'Is the Meta Ads budget included?',
+    answer:
+      'No. Advertising budgets are paid directly to Meta from your own ad account so spend remains 100% transparent. Our monthly fee covers strategy, campaign setup, creative alignment, and ongoing optimisation.',
+  },
+  {
+    question: 'How do you measure performance?',
+    answer:
+      'We focus on business-meaningful indicators—such as enquiry volume, lead relevance, landing page engagement, Google Business Profile discovery actions, and cost efficiency across creative variations.',
   },
   {
     question: 'How do we get started?',
     answer:
-      'Click "Let’s Talk" or message us on WhatsApp to share your goals. We will review your current presence and propose the best growth plan for your stage.',
+      'Submit the project enquiry form below or message us directly on WhatsApp. We review your current website and channels first, then arrange a clear, no-pressure strategy conversation.',
   },
-];
+] as const;
 
 export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -36,63 +46,54 @@ export default function FAQSection() {
   return (
     <section
       id="faq-section"
-      className="relative w-full py-24 lg:py-32 bg-[#FAFAFC] dark:bg-[#050505] border-t border-zinc-200 dark:border-white/5 overflow-hidden transition-colors duration-300"
+      className="relative w-full py-24 sm:py-32 lg:py-36 bg-[#FAFAFC] dark:bg-[#070709] text-[#0B0B11] dark:text-[#F7F7FA] border-t border-zinc-200 dark:border-white/[0.06] transition-colors duration-300"
     >
-      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[#0048ff]/8 rounded-full blur-[150px] pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-[#c479ff]/8 rounded-full blur-[150px] pointer-events-none" />
-
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-14">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-zinc-950 dark:text-white mb-4 tracking-tight">
-            Frequently Asked{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0048ff] to-[#9e3dff] dark:from-white dark:to-[#c479ff]">
-              Questions
-            </span>
+      <div className="max-w-[1340px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        {/* Left Sticky Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.7 }}
+          className="lg:col-span-5"
+        >
+          <span className="block text-[11px] font-mono font-medium uppercase tracking-[0.22em] text-[#3047FF] dark:text-[#B99CFF] mb-4">
+            FAQ
+          </span>
+          <h2 className="font-display text-[38px] sm:text-[50px] lg:text-[58px] font-bold tracking-[-0.03em] leading-[1.06] text-[#0B0B11] dark:text-[#F7F7FA] mb-5">
+            Frequently asked{' '}
+            <span className="neyza-accent-serif font-normal">questions.</span>
           </h2>
-          <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-            Everything you need to know about our creative process, timelines, and pricing.
+          <p className="text-[15.5px] leading-relaxed text-[#4E4E5E] dark:text-[#B2B2C0] max-w-md">
+            Straightforward answers about how we structure engagements, timelines, and working together.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="flex flex-col gap-3">
-          {faqs.map((faq, index) => {
-            const isOpen = openIndex === index;
+        {/* Minimal Hairline Accordion */}
+        <div className="lg:col-span-7 border-t border-zinc-200 dark:border-white/10">
+          {FAQS.map((faq, idx) => {
+            const isOpen = openIndex === idx;
             return (
-              <motion.div
+              <div
                 key={faq.question}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.05 }}
-                className={`group border rounded-2xl overflow-hidden transition-all duration-300 ${
-                  isOpen
-                    ? 'bg-white dark:bg-white/[0.04] border-zinc-300 dark:border-white/15 shadow-sm'
-                    : 'bg-white/80 dark:bg-white/[0.02] border-zinc-200 dark:border-white/[0.06] hover:border-zinc-300 dark:hover:border-white/15'
-                }`}
+                className="border-b border-zinc-200 dark:border-white/10"
               >
                 <button
                   type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
+                  onClick={() => setOpenIndex(isOpen ? null : idx)}
+                  aria-expanded={isOpen}
+                  className="w-full py-6 flex items-center justify-between gap-6 text-left group cursor-pointer focus:outline-none"
                 >
-                  <span
-                    className={`text-sm sm:text-base font-semibold tracking-tight transition-colors ${
-                      isOpen
-                        ? 'text-zinc-950 dark:text-white'
-                        : 'text-zinc-800 dark:text-zinc-300 group-hover:text-zinc-950 dark:group-hover:text-white'
-                    }`}
-                  >
+                  <span className="font-display text-lg sm:text-xl font-semibold tracking-tight text-[#0B0B11] dark:text-[#F7F7FA] group-hover:text-[#3047FF] dark:group-hover:text-[#B99CFF] transition-colors">
                     {faq.question}
                   </span>
-                  <div
-                    className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center transition-all duration-300 ${
-                      isOpen
-                        ? 'bg-[#0048ff] dark:bg-[#c479ff] text-white rotate-45'
-                        : 'bg-zinc-100 dark:bg-white/5 text-zinc-600 dark:text-zinc-400'
+                  <span
+                    className={`w-8 h-8 rounded-full border border-zinc-300 dark:border-white/15 flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                      isOpen ? 'rotate-45 border-[#3047FF] text-[#3047FF] dark:border-[#B99CFF] dark:text-[#B99CFF]' : 'text-zinc-500 dark:text-[#B2B2C0]'
                     }`}
                   >
-                    <Plus className="w-3.5 h-3.5" />
-                  </div>
+                    <Plus className="w-4 h-4" />
+                  </span>
                 </button>
 
                 <AnimatePresence initial={false}>
@@ -101,15 +102,16 @@ export default function FAQSection() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                      className="overflow-hidden"
                     >
-                      <div className="px-5 pb-5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+                      <p className="pb-6 pr-10 text-[15px] sm:text-[16px] leading-relaxed text-[#4E4E5E] dark:text-[#B2B2C0]">
                         {faq.answer}
-                      </div>
+                      </p>
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </motion.div>
+              </div>
             );
           })}
         </div>

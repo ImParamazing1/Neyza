@@ -1,19 +1,19 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { MessageSquare, X, Send, Loader2 } from 'lucide-react';
+import { X, Send, Loader2, Sparkles } from 'lucide-react';
 
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<{ role: 'user' | 'model', text: string }[]>([
-    { role: 'model', text: 'Hello! I am Neyza AI. How can I help you today?' }
+  const [messages, setMessages] = useState<{ role: 'user' | 'model'; text: string }[]>([
+    { role: 'model', text: 'Hello! I am Neyza AI. Ask me about websites, Meta Ads, creative content, or local growth.' },
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  
+
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
   useEffect(() => {
@@ -28,8 +28,7 @@ export default function Chatbot() {
     setInput('');
     const recentHistory = messages.slice(1).slice(-10);
 
-    // Add user message to UI immediately
-    setMessages(prev => [...prev, { role: 'user', text: userMessage }]);
+    setMessages((prev) => [...prev, { role: 'user', text: userMessage }]);
     setIsLoading(true);
 
     const controller = new AbortController();
@@ -49,33 +48,31 @@ export default function Chatbot() {
       });
 
       const contentType = response.headers.get('content-type') || '';
-      const data = contentType.includes('application/json')
-        ? await response.json().catch(() => null)
-        : null;
+      const data = contentType.includes('application/json') ? await response.json().catch(() => null) : null;
 
       if (response.ok && typeof data?.reply === 'string' && data.reply.trim()) {
-        setMessages(prev => [...prev, { role: 'model', text: data.reply }]);
+        setMessages((prev) => [...prev, { role: 'model', text: data.reply }]);
       } else if (response.status === 429) {
-        setMessages(prev => [
+        setMessages((prev) => [
           ...prev,
-          { role: 'model', text: 'You are sending messages too quickly. Please wait a moment and try again.' }
+          { role: 'model', text: 'You are sending messages too quickly. Please wait a moment and try again.' },
         ]);
       } else {
-        setMessages(prev => [
+        setMessages((prev) => [
           ...prev,
-          { role: 'model', text: 'Sorry, I could not complete that request right now. Please try again shortly.' }
+          { role: 'model', text: 'Sorry, I could not complete that request right now. Please try again shortly.' },
         ]);
       }
     } catch (error) {
       const isTimeout = error instanceof DOMException && error.name === 'AbortError';
-      setMessages(prev => [
+      setMessages((prev) => [
         ...prev,
         {
           role: 'model',
           text: isTimeout
             ? 'The request timed out. Please try again.'
-            : 'Sorry, unable to reach the chat service right now. Please try again later.'
-        }
+            : 'Sorry, unable to reach the chat service right now. Please try again later.',
+        },
       ]);
     } finally {
       window.clearTimeout(timeoutId);
@@ -85,98 +82,95 @@ export default function Chatbot() {
 
   return (
     <>
-      {/* Floating Chat Button */}
       <motion.button
-        initial={{ opacity: 0, scale: 0.8 }}
+        type="button"
+        initial={{ opacity: 0, scale: 0.85 }}
         animate={{ opacity: 1, scale: 1 }}
-        whileHover={{ scale: 1.05 }}
+        whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setIsOpen(true)}
-        className={`fixed bottom-6 right-6 w-16 h-16 rounded-full p-[2px] bg-gradient-to-r from-[#0048ff] to-[#c479ff] shadow-[0_0_20px_rgba(158,61,255,0.4)] hover:shadow-[0_0_30px_rgba(158,61,255,0.6)] z-50 transition-all ${isOpen ? 'scale-0 opacity-0 pointer-events-none' : 'scale-100 opacity-100'}`}
-        aria-label="Open Neyza Chat"
+        className={`fixed bottom-5 right-5 sm:bottom-6 sm:right-6 w-14 h-14 rounded-full p-[1.5px] bg-gradient-to-br from-[#3047FF] via-[#8247FF] to-[#38D9FF] shadow-[0_10px_30px_rgba(48,71,255,0.35)] z-50 transition-all cursor-pointer ${
+          isOpen ? 'scale-0 opacity-0 pointer-events-none' : 'scale-100 opacity-100'
+        }`}
+        aria-label="Open Neyza Assistant"
       >
-        <div className="w-full h-full rounded-full overflow-hidden bg-[#0a0a0a]">
-          <img src="https://i.ibb.co/6cRbSgd0/image-53.png" alt="Chat with Neyza AI" className="w-full h-full object-cover transition-transform duration-300 hover:scale-110" />
+        <div className="w-full h-full rounded-full bg-[#070709] flex items-center justify-center">
+          <Sparkles className="w-5 h-5 text-[#B99CFF]" />
         </div>
       </motion.button>
 
-      {/* Chat Window */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            transition={{ duration: 0.2 }}
-            className="fixed bottom-6 right-6 w-[350px] sm:w-[400px] max-h-[600px] h-[80vh] bg-white/95 dark:bg-[#090910]/90 backdrop-blur-xl border border-zinc-200 dark:border-white/10 rounded-3xl shadow-[0_16px_48px_rgba(15,23,42,0.18)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.5)] z-50 flex flex-col overflow-hidden"
+            transition={{ duration: 0.22 }}
+            className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 w-[calc(100vw-2.5rem)] max-w-[380px] max-h-[580px] h-[75vh] bg-white/95 dark:bg-[#0D0D12]/95 backdrop-blur-2xl border border-zinc-200 dark:border-white/12 rounded-3xl shadow-[0_24px_64px_rgba(0,0,0,0.45)] z-50 flex flex-col overflow-hidden"
           >
-            {/* Chat Header */}
-            <div className="flex items-center justify-between p-4 border-b border-zinc-200 dark:border-white/10 bg-transparent">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-zinc-200 dark:border-white/10">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-gradient-to-r from-[#0048ff] to-[#c479ff] flex items-center justify-center">
-                  <span className="text-xs font-bold text-white">AI</span>
+                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#3047FF] to-[#8247FF] flex items-center justify-center">
+                  <span className="text-xs font-display font-bold text-white">n.</span>
                 </div>
                 <div>
-                  <h3 className="text-zinc-950 dark:text-white font-semibold text-sm">Neyza AI</h3>
-                  <p className="text-zinc-500 dark:text-zinc-400 text-xs">Always here to help</p>
+                  <h3 className="text-[#0B0B11] dark:text-[#F7F7FA] font-semibold text-sm">Neyza Assistant</h3>
+                  <p className="text-zinc-500 dark:text-[#B2B2C0] text-[11px]">Ask about scope &amp; capabilities</p>
                 </div>
               </div>
-              <button 
+              <button
+                type="button"
                 onClick={() => setIsOpen(false)}
-                className="text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white transition-colors p-1 cursor-pointer"
+                className="text-zinc-500 hover:text-[#0B0B11] dark:text-[#B2B2C0] dark:hover:text-white transition-colors p-1.5 rounded-full cursor-pointer"
                 aria-label="Close Chat"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Chat Messages */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-4">
+            <div className="flex-1 overflow-y-auto p-4 space-y-3.5">
               {messages.map((msg, idx) => (
-                <div 
-                  key={idx} 
-                  className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
-                >
-                  <div 
-                    className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
-                      msg.role === 'user' 
-                        ? 'bg-gradient-to-r from-[#0048ff] to-[#c479ff] text-white rounded-br-none' 
-                        : 'bg-zinc-100 text-zinc-800 border border-zinc-200 dark:bg-white/10 dark:text-zinc-200 dark:border-white/5 rounded-bl-none'
+                <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                  <div
+                    className={`max-w-[82%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
+                      msg.role === 'user'
+                        ? 'bg-gradient-to-r from-[#3047FF] to-[#8247FF] text-white rounded-br-none'
+                        : 'bg-zinc-100 text-zinc-800 border border-zinc-200 dark:bg-[#14141D] dark:text-[#F7F7FA] dark:border-white/10 rounded-bl-none'
                     }`}
                   >
                     {msg.text}
                   </div>
                 </div>
               ))}
-              
+
               {isLoading && (
                 <div className="flex justify-start">
-                  <div className="bg-zinc-100 border border-zinc-200 text-zinc-600 dark:bg-white/5 dark:border-white/5 dark:text-zinc-400 rounded-2xl rounded-bl-none px-4 py-3 flex items-center gap-2">
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span className="text-xs">Typing...</span>
+                  <div className="bg-zinc-100 border border-zinc-200 text-zinc-600 dark:bg-[#14141D] dark:border-white/10 dark:text-[#B2B2C0] rounded-2xl rounded-bl-none px-4 py-2.5 flex items-center gap-2">
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    <span className="text-xs">Thinking...</span>
                   </div>
                 </div>
               )}
               <div ref={messagesEndRef} />
             </div>
 
-            {/* Chat Input */}
-            <form onSubmit={handleSubmit} className="p-4 border-t border-zinc-200 dark:border-white/10 bg-transparent">
+            <form onSubmit={handleSubmit} className="p-3.5 border-t border-zinc-200 dark:border-white/10">
               <div className="relative flex items-center">
                 <input
                   type="text"
                   maxLength={800}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask me anything..."
-                  className="w-full bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 rounded-full pl-4 pr-12 py-3 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#c479ff]/50 transition-colors"
+                  placeholder="Ask about services or timelines..."
+                  className="w-full bg-zinc-100 dark:bg-[#14141D] border border-zinc-200 dark:border-white/10 rounded-full pl-4 pr-12 py-2.5 text-sm text-[#0B0B11] dark:text-[#F7F7FA] placeholder:text-zinc-500 focus:outline-none focus:border-[#3047FF] transition-colors"
                 />
                 <button
                   type="submit"
                   disabled={!input.trim() || isLoading}
-                  className="absolute right-2 w-8 h-8 rounded-full bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-white/10 dark:hover:bg-white/20 flex items-center justify-center transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                  className="absolute right-1.5 w-8 h-8 rounded-full bg-[#3047FF] text-white hover:bg-[#1914CC] flex items-center justify-center transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  aria-label="Send message"
                 >
-                  <Send className="w-4 h-4 ml-1" />
+                  <Send className="w-3.5 h-3.5" />
                 </button>
               </div>
             </form>

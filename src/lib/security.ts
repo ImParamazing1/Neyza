@@ -85,6 +85,10 @@ export interface ContactSubmissionInput {
 }
 
 export const CONTACT_ALLOWED_SERVICES = [
+  'Website Development',
+  'Meta Ads',
+  'Creative Content',
+  'Google Business Profile',
   'Creative & Designing',
   'Performance Marketing',
   'Branding',
@@ -146,3 +150,158 @@ export function validateContactInput(
     },
   };
 }
+
+export type EnquiryContactMethod = 'email' | 'whatsapp';
+
+export const GYM_PILOT_TOPIC = '7-day gym pilot' as const;
+
+export interface SimplifiedEnquiryRawInput {
+  name: string;
+  contactMethod: EnquiryContactMethod;
+  email: string;
+  whatsapp: string;
+  message: string;
+  topic?: string | null;
+}
+
+export interface SimplifiedEnquiryPayload {
+  name: string;
+  contactMethod: EnquiryContactMethod;
+  contactValue: string;
+  email?: string;
+  phone?: string;
+  message: string;
+  topic?: string;
+}
+
+export interface SimplifiedEnquiryFieldErrors {
+  name?: string;
+  contactMethod?: string;
+  contactValue?: string;
+  message?: string;
+}
+
+const INTERNATIONAL_PHONE_CHARS_REGEX = /^\+?[0-9\s().-]{7,30}$/;
+
+export function normalizeEnquiryTopic(rawTopic?: string | null): string | undefined {
+  if (typeof rawTopic !== 'string') return undefined;
+  const normalized = rawTopic.trim().toLowerCase().replace(/\s+/g, ' ');
+  if (normalized === '7-day gym pilot' || normalized === '7-day-gym-pilot') {
+    return GYM_PILOT_TOPIC;
+  }
+  return undefined;
+}
+
+export function isValidInternationalPhone(rawPhone: string): boolean {
+  if (typeof rawPhone !== 'string') return false;
+  const trimmed = rawPhone.trim();
+  if (!INTERNATIONAL_PHONE_CHARS_REGEX.test(trimmed)) return false;
+  const digitCount = trimmed.replace(/\D/g, '').length;
+  return digitCount >= 7 && digitCount <= 15;
+}
+
+export function extractFirstName(fullName: string): string {
+  const trimmed = fullName.trim();
+  if (!trimmed) return '';
+  return trimmed.split(/\s+/)[0] || trimmed;
+}
+
+export function validateSimplifiedEnquiry(
+  raw: SimplifiedEnquiryRawInput
+): { ok: true; data: SimplifiedEnquiryPayload } | { ok: false; errors: SimplifiedEnquiryFieldErrors } {
+  const errors: SimplifiedEnquiryFieldErrors = {};
+
+  const name = typeof raw.name === 'string' ? raw.name.trim() : '';
+  const message = typeof raw.message === 'string' ? raw.message.trim() : '';
+  const contactMethod = raw.contactMethod;
+  const topic = normalizeEnquiryTopic(raw.topic);
+
+  if (!name) {
+    errors.name = 'Please enter your name.';
+  } else if (name.length < 2 || name.length > 100) {
+    errors.name = 'Please enter a valid name (2–100 characters).';
+  }
+
+  let contactValue = '';
+  if (contactMethod !== 'email' && contactMethod !== 'whatsapp') {
+    errors.contactMethod = 'Please choose how we should reply.';
+  } else if (contactMethod === 'email') {
+    contactValue = typeof raw.email === 'string' ? raw.email.trim() : '';
+    if (!contactValue) {
+      errors.contactValue = 'Please enter your email address.';
+    } else if (!EMAIL_REGEX.test(contactValue) || contactValue.length > 254) {
+      errors.contactValue = 'Please enter a valid email address.';
+    }
+  } else {
+    contactValue = typeof raw.whatsapp === 'string' ? raw.whatsapp.trim() : '';
+    if (!contactValue) {
+      errors.contactValue = 'Please enter your WhatsApp number.';
+    } else if (!isValidInternationalPhone(contactValue)) {
+      errors.contactValue = 'Please enter a valid WhatsApp number (include country code for international numbers).';
+    }
+  }
+
+  if (!message) {
+    errors.message = 'Please tell us what you would like help with.';
+  } else if (message.length < 5) {
+    errors.message = 'Please share a few more words (at least 5 characters).';
+  } else if (message.length > 2500) {
+    errors.message = 'Please keep your message under 2,500 characters.';
+  }
+
+  if (Object.keys(errors).length > 0) {
+    return { ok: false, errors };
+  }
+
+  const payload: SimplifiedEnquiryPayload = {
+    name,
+    contactMethod,
+    contactValue,
+    ...(contactMethod === 'email' ? { email: contactValue } : { phone: contactValue }),
+    message,
+    ...(topic ? { topic } : {}),
+  };
+
+  return { ok: true, data: payload };
+}
+
+export const PRODUCTION_CONTACT_ENDPOINT = 'https://neyza-contact.imparamazing1.workers.dev/';
+export const DEV_CONTACT_ENDPOINT = '/api/contact';
+
+export function getEnquiryEndpoint(isDev: boolean = Boolean(import.meta.env?.DEV)): string {
+  return isDev ? DEV_CONTACT_ENDPOINT : PRODUCTION_CONTACT_ENDPOINT;
+}
+
+export async function submitSimplifiedEnquiry(
+  payload: SimplifiedEnquiryPayload,
+  options?: {
+    endpoint?: string;
+    fetchImpl?: typeof fetch;
+    signal?: AbortSignal;
+  }
+): Promise<{ ok: true } | { ok: false }> {
+  const fetchFn = options?.fetchImpl ?? fetch;
+  const endpoint = options?.endpoint ?? getEnquiryEndpoint();
+
+  try {
+    const response = await fetchFn(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: options?.signal,
+    });
+
+    const contentType = response.headers.get('content-type') || '';
+    const result = contentType.includes('application/json')
+      ? await response.json().catch(() => null)
+      : null;
+
+    if (response.ok && result?.success === true) {
+      return { ok: true };
+    }
+    return { ok: false };
+  } catch {
+    return { ok: false };
+  }
+}
+

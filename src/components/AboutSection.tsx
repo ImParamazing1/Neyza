@@ -1,69 +1,108 @@
+import React from 'react';
 import { motion } from 'motion/react';
-import OurVisionGlassCard from './OurVisionGlassCard';
-import OurMissionGlassCard from './OurMissionGlassCard';
-import OurApproachGlassCard from './OurApproachGlassCard';
-import OurValuesGlassCard from './OurValuesGlassCard';
+
+const PRINCIPLES = [
+  {
+    number: '01',
+    title: 'Business-first thinking',
+    body: 'Every website, campaign, and visual direction begins with clarity on how your business earns trust and generates enquiries.',
+  },
+  {
+    number: '02',
+    title: 'Creativity with purpose',
+    body: 'Design and storytelling engineered to elevate positioning and distinguish your brand—never noise for its own sake.',
+  },
+  {
+    number: '03',
+    title: 'Growth that matters',
+    body: 'Connected systems built for measurable commercial momentum, stronger local discovery, and higher-intent client conversations.',
+  },
+] as const;
 
 export default function AboutSection() {
   return (
     <section
       id="about-section"
-      className="relative w-full bg-zinc-50 dark:bg-[#030303] text-zinc-950 dark:text-white py-24 lg:py-32 overflow-hidden z-20 border-t border-zinc-200 dark:border-white/5 transition-colors duration-300"
+      className="relative w-full py-24 sm:py-32 lg:py-40 bg-[#F5F6FA] dark:bg-[#0D0D12] text-[#0B0B11] dark:text-[#F7F7FA] overflow-hidden border-t border-zinc-200 dark:border-white/[0.06] transition-colors duration-300"
     >
-      {/* Background grid & ambient glows */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(15,23,42,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.03)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none" />
-      <div className="absolute top-1/4 left-1/10 w-[500px] h-[500px] bg-[#9e3dff]/6 rounded-full blur-[130px] pointer-events-none" />
-      <div className="absolute bottom-1/3 right-1/10 w-[500px] h-[500px] bg-[#0048ff]/5 rounded-full blur-[150px] pointer-events-none" />
+      {/* Controlled atmospheric accent */}
+      <div className="pointer-events-none absolute -top-24 right-0 w-[520px] h-[520px] rounded-full bg-[#3047FF]/10 blur-[140px] opacity-60 dark:opacity-75" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Heading Block */}
-        <div className="flex flex-col items-start mb-14 max-w-3xl">
+      <div className="max-w-[1340px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+        {/* Top Editorial Split */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          {/* Left Copy */}
           <motion.div
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex"
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-6 flex flex-col items-start text-left"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-200 dark:border-white/10 bg-white/80 dark:bg-white/[0.03] backdrop-blur-md">
-              <span className="text-xs font-semibold tracking-wider text-[#9e3dff] dark:text-[#c479ff]">✦</span>
-              <span className="text-[11px] font-bold tracking-[0.2em] text-zinc-700 dark:text-zinc-300 uppercase">
-                ABOUT US
-              </span>
-            </div>
+            <span className="text-[11px] font-mono font-medium uppercase tracking-[0.22em] text-[#3047FF] dark:text-[#B99CFF] mb-5">
+              WHO WE ARE
+            </span>
+
+            <h2 className="font-display text-[40px] sm:text-[54px] lg:text-[66px] xl:text-[74px] font-bold tracking-[-0.03em] leading-[1.03] text-[#0B0B11] dark:text-[#F7F7FA] mb-7">
+              We&apos;re more than
+              <br />
+              <span className="neyza-accent-serif font-normal">an agency.</span>
+            </h2>
+
+            <p className="text-[17px] sm:text-[19px] leading-[1.68] text-[#4E4E5E] dark:text-[#B2B2C0] max-w-xl">
+              Great businesses deserve more than visibility. They deserve to be understood, trusted and chosen. Neyza brings creativity, technology and marketing together to make that happen.
+            </p>
           </motion.div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="mt-6 font-display text-[36px] sm:text-[48px] lg:text-[56px] font-extrabold tracking-tight leading-[1.1] text-zinc-950 dark:text-white text-left"
+          {/* Right Stage Visual */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 20 }}
+            whileInView={{ opacity: 1, scale: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-6"
           >
-            More Than Just
-            <br className="hidden lg:block" />{' '}
-            <span className="font-serif italic font-normal bg-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#c479ff] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent">
-              An Agency.
-            </span>
-          </motion.h2>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-4 text-zinc-600 dark:text-[#A8A8B3] text-[15px] sm:text-[17px] leading-relaxed max-w-[620px] font-normal"
-          >
-            We partner with ambitious founders and businesses to craft distinct brand identities, digital experiences, and marketing systems built for measurable growth.
-          </motion.p>
+            <div className="group relative rounded-2xl sm:rounded-3xl overflow-hidden border border-zinc-200 dark:border-white/10 bg-[#070709] shadow-[0_28px_80px_rgba(0,0,0,0.22)] dark:shadow-[0_32px_90px_rgba(0,0,0,0.65)] aspect-[16/10]">
+              <img
+                src="/assets/neyza-about-stage.png"
+                alt="Neyza creative growth studio direction"
+                loading="lazy"
+                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070709]/80 via-transparent to-[#3047FF]/10" />
+              <div className="absolute bottom-5 left-6 right-6 flex items-center justify-between text-xs font-mono tracking-wider uppercase text-[#F7F7FA]/85">
+                <span>Creativity × Technology × Marketing</span>
+                <span className="hidden sm:inline text-[#B99CFF]">New Delhi</span>
+              </div>
+            </div>
+          </motion.div>
         </div>
 
-        {/* 4 Glass Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <OurVisionGlassCard />
-          <OurMissionGlassCard />
-          <OurApproachGlassCard />
-          <OurValuesGlassCard />
+        {/* Wide 3-Column Editorial Strip */}
+        <div className="mt-16 sm:mt-24 pt-12 sm:pt-14 border-t border-zinc-200 dark:border-white/10 grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+          {PRINCIPLES.map((item, idx) => (
+            <motion.div
+              key={item.number}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.55, delay: idx * 0.08 }}
+              className="flex flex-col items-start text-left"
+            >
+              <div className="flex items-center gap-3 mb-3.5">
+                <span className="font-mono text-xs font-medium tracking-[0.18em] text-[#3047FF] dark:text-[#B99CFF]">
+                  {item.number}
+                </span>
+                <span className="w-6 h-px bg-zinc-300 dark:bg-white/20" />
+              </div>
+              <h3 className="font-display text-xl sm:text-[22px] font-semibold tracking-tight text-[#0B0B11] dark:text-[#F7F7FA] mb-2.5">
+                {item.title}
+              </h3>
+              <p className="text-[15px] leading-relaxed text-[#4E4E5E] dark:text-[#B2B2C0]">
+                {item.body}
+              </p>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
