@@ -1,3 +1,4 @@
+import { createServer, type Server } from 'node:http';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import path from 'path';
 import { createServer as createViteServer } from 'vite';
@@ -15,6 +16,7 @@ import {
 
 export interface CreateAppOptions {
   enableVite?: boolean;
+  httpServer?: Server;
   rateLimiter?: SlidingWindowRateLimiter;
   generateChatReply?: (params: {
     message: string;
@@ -177,7 +179,10 @@ export async function createApp(options: CreateAppOptions = {}) {
   // Vite middleware for development
   if (enableVite) {
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: options.httpServer ? { server: options.httpServer } : undefined,
+      },
       appType: 'spa',
     });
     app.use(vite.middlewares);
@@ -193,9 +198,11 @@ export async function createApp(options: CreateAppOptions = {}) {
 }
 
 async function startServer() {
-  const app = await createApp();
+  const server = createServer();
+  const app = await createApp({ httpServer: server });
+  server.on('request', app);
   const PORT = Number(process.env.PORT || 3000);
-  app.listen(PORT, '0.0.0.0', () => {
+  server.listen(PORT, '0.0.0.0', () => {
     console.log(`Server running on http://localhost:${PORT}`);
   });
 }

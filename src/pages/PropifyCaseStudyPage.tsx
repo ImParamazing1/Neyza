@@ -7,6 +7,7 @@ import Header from '../components/Header';
 import FooterSection from '../components/FooterSection';
 import CursorGlow from '../components/CursorGlow';
 import Breadcrumbs from '../components/Breadcrumbs';
+import PropifyWebsitePreview from '../components/PropifyWebsitePreview';
 import propifyShowcase from '../assets/images/work_propify_showcase_1796984218429.jpg';
 
 export default function PropifyCaseStudyPage() {
@@ -98,6 +99,8 @@ export default function PropifyCaseStudyPage() {
             </div>
           </div>
         </section>
+
+        <PropifyWebsitePreview />
 
         <Link
           to="/work/blymo"

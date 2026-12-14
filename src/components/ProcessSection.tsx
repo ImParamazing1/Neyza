@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence, useMotionValue, useTransform, animate } from 'motion/react';
+import { motion, useMotionValue, animate } from 'motion/react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 
 const STAGES = [
   {
@@ -71,85 +71,132 @@ const STAGES = [
   },
 ] as const;
 
-const STAGE_DURATION_MS = 4200;
-
 const STAGE_ARTWORK_MASK_CLASSES =
   'w-full h-full object-contain scale-110 mix-blend-multiply dark:mix-blend-normal [mask-image:radial-gradient(circle_at_center,black_32%,rgba(0,0,0,0.75)_48%,transparent_72%)] [-webkit-mask-image:radial-gradient(circle_at_center,black_32%,rgba(0,0,0,0.75)_48%,transparent_72%)]';
 
-const SLIDE_VARIANTS = {
-  enter: (dir: number) => ({ opacity: 0, x: dir > 0 ? 48 : -48 }),
-  center: { opacity: 1, x: 0 },
-  exit: (dir: number) => ({ opacity: 0, x: dir > 0 ? -48 : 48 }),
-};
-
-const ARTWORK_SLIDE_VARIANTS = {
-  enter: (dir: number) => ({ opacity: 0, x: dir > 0 ? 36 : -36, scale: 0.96 }),
-  center: { opacity: 0.2, x: 0, scale: 1 },
-  exit: (dir: number) => ({ opacity: 0, x: dir > 0 ? -36 : 36, scale: 0.98 }),
-};
+function wrapOffset(val: number, halfWidth: number): number {
+  if (halfWidth <= 0) return val;
+  let next = val % halfWidth;
+  if (next > 0) next -= halfWidth;
+  return next;
+}
 
 export default function ProcessSection() {
-  const [{ index: activeStage, dir: slideDirection }, setStageState] = useState<{
-    index: number;
-    dir: 1 | -1;
-  }>({ index: 0, dir: 1 });
+  const x = useMotionValue(0);
+  const trackPercent = useMotionValue(0);
+
+  const [activeStage, setActiveStage] = useState(0);
   const [failedImages, setFailedImages] = useState<Record<number, boolean>>({});
 
-  const desktopBlockRef = useRef<HTMLDivElement>(null);
-  const trackPercent = useMotionValue(0);
-  const trackWidth = useTransform(trackPercent, (v) => `${v}%`);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const firstCardRef = useRef<HTMLDivElement>(null);
 
-  const activeStageRef = useRef(activeStage);
-  activeStageRef.current = activeStage;
-
+  const activeStageRef = useRef(0);
   const isHoveringRef = useRef(false);
-  const isFocusedRef = useRef(false);
-  const isInViewRef = useRef(true);
-  const elapsedMsRef = useRef(0);
-  const trackAnimRef = useRef<{ stop: () => void } | null>(null);
-  const pointerDownXRef = useRef<number | null>(null);
-
-  const current = STAGES[activeStage];
+  const isDraggingRef = useRef(false);
+  const isNudgingRef = useRef(false);
+  const wasDraggedRef = useRef(false);
+  const dragOriginRef = useRef({ clientX: 0, startX: 0 });
+  const nudgeControlsRef = useRef<{ stop: () => void } | null>(null);
 
   const markImageFailed = (stageId: number) => {
     setFailedImages((prev) => (prev[stageId] ? prev : { ...prev, [stageId]: true }));
   };
 
-  const selectStage = useCallback(
-    (nextIndex: number, explicitDir?: 1 | -1) => {
-      const clamped = ((nextIndex % STAGES.length) + STAGES.length) % STAGES.length;
-      const prevIndex = activeStageRef.current;
-      const dir: 1 | -1 = explicitDir ?? (clamped >= prevIndex ? 1 : -1);
+  const getHalfWidth = useCallback(() => {
+    const el = trackRef.current;
+    return el ? el.scrollWidth / 2 : 0;
+  }, []);
 
-      elapsedMsRef.current = 0;
-      trackAnimRef.current?.stop();
-      trackAnimRef.current = animate(
-        trackPercent,
-        (clamped / (STAGES.length - 1)) * 100,
-        { duration: 0.45, ease: [0.16, 1, 0.3, 1] }
-      );
+  const getCardStride = useCallback(() => {
+    const card = firstCardRef.current;
+    const track = trackRef.current;
+    if (!card) return 520;
+    const gap = track
+      ? parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || '24')
+      : 24;
+    return card.offsetWidth + (Number.isFinite(gap) ? gap : 24);
+  }, []);
 
-      setStageState({ index: clamped, dir });
+  const syncProgressFromX = useCallback(
+    (currentX: number, halfWidth: number) => {
+      if (halfWidth <= 0) return;
+      const wrapped = wrapOffset(currentX, halfWidth);
+      const progress = Math.min(1, Math.max(0, -wrapped / halfWidth));
+
+      // Continuous periodic path progress (0..0.8 maps 0%..100%; 0.8..1.0 smoothly returns to 0%)
+      const barPct =
+        progress <= 0.8
+          ? (progress / 0.8) * 100
+          : Math.max(0, ((1 - progress) / 0.2) * 100);
+      trackPercent.set(barPct);
+
+      const nextIdx = Math.floor((progress * STAGES.length + 0.15) % STAGES.length);
+      if (nextIdx !== activeStageRef.current) {
+        activeStageRef.current = nextIdx;
+        setActiveStage(nextIdx);
+      }
     },
     [trackPercent]
   );
 
-  // Pause auto-slide when desktop block is offscreen
-  useEffect(() => {
-    const el = desktopBlockRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
+  const nudgeBy = useCallback(
+    (delta: number) => {
+      const half = getHalfWidth();
+      if (half <= 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        isInViewRef.current = entries[0]?.isIntersecting ?? true;
-      },
-      { threshold: 0.15 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+      nudgeControlsRef.current?.stop();
+      isNudgingRef.current = true;
+      const base = x.get();
 
-  // Continuous smooth desktop auto-slide progression synchronized with progress bar
+      const ctrl = animate(0, delta, {
+        duration: 0.65,
+        ease: [0.16, 1, 0.3, 1],
+        onUpdate: (latest) => {
+          const nextX = wrapOffset(base + latest, half);
+          x.set(nextX);
+          syncProgressFromX(nextX, half);
+        },
+        onComplete: () => {
+          isNudgingRef.current = false;
+        },
+        onStop: () => {
+          isNudgingRef.current = false;
+        },
+      });
+      nudgeControlsRef.current = ctrl;
+    },
+    [getHalfWidth, syncProgressFromX, x]
+  );
+
+  const handleNext = useCallback(() => {
+    nudgeBy(-getCardStride());
+  }, [getCardStride, nudgeBy]);
+
+  const handlePrev = useCallback(() => {
+    nudgeBy(getCardStride());
+  }, [getCardStride, nudgeBy]);
+
+  const jumpToStage = useCallback(
+    (stageIndex: number) => {
+      const half = getHalfWidth();
+      if (half <= 0) return;
+
+      const stride = half / STAGES.length;
+      const targetWrapped = wrapOffset(-stageIndex * stride, half);
+      const currentWrapped = wrapOffset(x.get(), half);
+
+      let delta = targetWrapped - currentWrapped;
+      if (delta > half / 2) delta -= half;
+      if (delta < -half / 2) delta += half;
+
+      nudgeBy(delta);
+    },
+    [getHalfWidth, nudgeBy, x]
+  );
+
+  // Continuous smooth right-to-left stage slider (mirrors Work section motion)
   useEffect(() => {
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
@@ -158,37 +205,18 @@ export default function ProcessSection() {
 
     let rafId = 0;
     let lastTime = performance.now();
+    const speedPxPerSec = 46;
 
     const tick = (now: number) => {
-      const dt = Math.min(80, now - lastTime);
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      const isDesktop = typeof window !== 'undefined' && window.innerWidth >= 1024;
-      if (isDesktop && isInViewRef.current && !isHoveringRef.current && !isFocusedRef.current) {
-        elapsedMsRef.current += dt;
-        const idx = activeStageRef.current;
-        const maxStage = STAGES.length - 1;
-
-        if (idx < maxStage) {
-          const frac = Math.min(1, elapsedMsRef.current / STAGE_DURATION_MS);
-          trackPercent.set(((idx + frac) / maxStage) * 100);
-        }
-
-        if (elapsedMsRef.current >= STAGE_DURATION_MS) {
-          elapsedMsRef.current = 0;
-          const nextIdx = (idx + 1) % STAGES.length;
-
-          if (nextIdx === 0) {
-            trackAnimRef.current?.stop();
-            trackAnimRef.current = animate(trackPercent, 0, {
-              duration: 0.55,
-              ease: [0.16, 1, 0.3, 1],
-            });
-          } else {
-            trackPercent.set((nextIdx / maxStage) * 100);
-          }
-
-          setStageState({ index: nextIdx, dir: 1 });
+      if (!isHoveringRef.current && !isDraggingRef.current && !isNudgingRef.current) {
+        const half = getHalfWidth();
+        if (half > 0) {
+          const nextX = wrapOffset(x.get() - speedPxPerSec * dt, half);
+          x.set(nextX);
+          syncProgressFromX(nextX, half);
         }
       }
 
@@ -198,36 +226,76 @@ export default function ProcessSection() {
     rafId = window.requestAnimationFrame(tick);
     return () => {
       window.cancelAnimationFrame(rafId);
-      trackAnimRef.current?.stop();
+      nudgeControlsRef.current?.stop();
     };
-  }, [trackPercent]);
+  }, [getHalfWidth, syncProgressFromX, x]);
 
-  const handleDetailPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+  // Horizontal trackpad / wheel scrolling
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 1) {
+        e.preventDefault();
+        nudgeControlsRef.current?.stop();
+        const half = getHalfWidth();
+        if (half > 0) {
+          const nextX = wrapOffset(x.get() - e.deltaX, half);
+          x.set(nextX);
+          syncProgressFromX(nextX, half);
+        }
+      }
+    };
+
+    viewport.addEventListener('wheel', onWheel, { passive: false });
+    return () => viewport.removeEventListener('wheel', onWheel);
+  }, [getHalfWidth, syncProgressFromX, x]);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
-    pointerDownXRef.current = e.clientX;
+    nudgeControlsRef.current?.stop();
+    isDraggingRef.current = true;
+    wasDraggedRef.current = false;
+    dragOriginRef.current = { clientX: e.clientX, startX: x.get() };
+    e.currentTarget.setPointerCapture(e.pointerId);
   };
 
-  const handleDetailPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (pointerDownXRef.current === null) return;
-    const dx = e.clientX - pointerDownXRef.current;
-    pointerDownXRef.current = null;
-    if (Math.abs(dx) >= 48) {
-      if (dx < 0) {
-        selectStage(activeStage + 1, 1);
-      } else {
-        selectStage(activeStage - 1, -1);
-      }
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDraggingRef.current) return;
+    const dx = e.clientX - dragOriginRef.current.clientX;
+    if (Math.abs(dx) > 6) {
+      wasDraggedRef.current = true;
+    }
+    const half = getHalfWidth();
+    if (half > 0) {
+      const nextX = wrapOffset(dragOriginRef.current.startX + dx, half);
+      x.set(nextX);
+      syncProgressFromX(nextX, half);
     }
   };
+
+  const endDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDraggingRef.current) return;
+    isDraggingRef.current = false;
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+    window.setTimeout(() => {
+      wasDraggedRef.current = false;
+    }, 60);
+  };
+
+  const repeatedStages = [...STAGES, ...STAGES];
 
   return (
     <section
       id="process-section"
       className="relative w-full py-24 sm:py-32 lg:py-40 bg-[#FAFAFC] dark:bg-[#070709] text-[#0B0B11] dark:text-[#F7F7FA] overflow-hidden border-t border-zinc-200 dark:border-white/[0.06] transition-colors duration-300"
     >
+      {/* Top Heading + Step Controls */}
       <div className="max-w-[1340px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
-        {/* Heading */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14 sm:mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 sm:mb-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -245,40 +313,39 @@ export default function ProcessSection() {
             </h2>
           </motion.div>
 
-          <p className="lg:col-span-5 text-[16px] sm:text-[18px] leading-[1.65] text-[#4E4E5E] dark:text-[#B2B2C0] lg:pb-2">
-            Every capability strengthens the next—creating a connected system rather than isolated marketing tasks.
-          </p>
+          <div className="lg:col-span-5 flex flex-col sm:flex-row sm:items-end justify-between gap-6 lg:pb-1">
+            <p className="text-[15.5px] sm:text-[17px] leading-[1.65] text-[#4E4E5E] dark:text-[#B2B2C0] max-w-sm">
+              Every capability strengthens the next—creating a connected system rather than isolated marketing tasks.
+            </p>
+
+            <div className="flex items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous stage"
+                className="w-11 h-11 rounded-full border border-zinc-300 dark:border-white/15 bg-white dark:bg-[#0D0D12] flex items-center justify-center text-[#0B0B11] dark:text-[#F7F7FA] hover:border-[#3047FF] dark:hover:border-[#B99CFF] transition-colors cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next stage"
+                className="w-11 h-11 rounded-full border border-zinc-300 dark:border-white/15 bg-white dark:bg-[#0D0D12] flex items-center justify-center text-[#0B0B11] dark:text-[#F7F7FA] hover:border-[#3047FF] dark:hover:border-[#B99CFF] transition-colors cursor-pointer"
+              >
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
         </div>
 
-        {/* Desktop Interactive Luminous Horizontal Auto-Slider */}
-        <div
-          ref={desktopBlockRef}
-          onMouseEnter={() => {
-            isHoveringRef.current = true;
-          }}
-          onMouseLeave={() => {
-            isHoveringRef.current = false;
-          }}
-          onFocusCapture={() => {
-            isFocusedRef.current = true;
-          }}
-          onBlurCapture={(e) => {
-            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-              isFocusedRef.current = false;
-            }
-          }}
-          className="hidden lg:block"
-        >
+        {/* Synchronized 5-Stage Luminous Path Indicator */}
+        <div className="hidden md:block">
           <div className="relative pt-4 pb-10">
-            {/* Path bounds aligned to exact center of Stage 01 circle (12px) through Stage 05 circle (calc(20% - 28px) from right) */}
+            {/* Path bounds aligned to exact center of Stage 01 circle (12px) through Stage 05 circle */}
             <div className="pointer-events-none absolute top-[28px] -translate-y-1/2 left-[12px] right-[calc(20%-28px)] h-px">
-              {/* Base connecting path */}
               <div className="w-full h-px bg-zinc-200 dark:bg-white/10" />
-              {/* Animated continuous progress path */}
-              <motion.div
-                style={{ width: trackWidth }}
-                className="absolute top-1/2 -translate-y-1/2 left-0 h-[2px] bg-gradient-to-r from-[#38D9FF] via-[#3047FF] to-[#8247FF] shadow-[0_0_16px_rgba(48,71,255,0.45)]"
-              />
+              <TrackProgressBar percent={trackPercent} />
             </div>
 
             <div className="grid grid-cols-5 gap-5 relative z-10">
@@ -289,11 +356,11 @@ export default function ProcessSection() {
                   <button
                     key={stage.id}
                     type="button"
-                    onClick={() => selectStage(idx)}
+                    onClick={() => jumpToStage(idx)}
                     className="group text-left flex flex-col items-start cursor-pointer focus:outline-none"
                   >
                     <div
-                      className={`w-6 h-6 rounded-full flex items-center justify-center border transition-all duration-300 mb-5 ${
+                      className={`w-6 h-6 rounded-full flex items-center justify-center border transition-all duration-300 mb-4 ${
                         isSelected
                           ? 'bg-[#3047FF] border-[#3047FF] scale-115 shadow-[0_0_20px_rgba(48,71,255,0.55)]'
                           : isReached
@@ -303,16 +370,20 @@ export default function ProcessSection() {
                     >
                       <span
                         className={`w-2 h-2 rounded-full transition-colors ${
-                          isSelected ? 'bg-white' : isReached ? 'bg-[#3047FF] dark:bg-[#8247FF]' : 'bg-zinc-400 dark:bg-white/30'
+                          isSelected
+                            ? 'bg-white'
+                            : isReached
+                            ? 'bg-[#3047FF] dark:bg-[#8247FF]'
+                            : 'bg-zinc-400 dark:bg-white/30'
                         }`}
                       />
                     </div>
 
-                    <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500 dark:text-[#B2B2C0] mb-1.5">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500 dark:text-[#B2B2C0] mb-1">
                       {stage.stage}
                     </span>
                     <span
-                      className={`font-display text-lg font-semibold tracking-tight transition-colors ${
+                      className={`font-display text-base lg:text-lg font-semibold tracking-tight transition-colors ${
                         isSelected
                           ? 'text-[#0B0B11] dark:text-[#F7F7FA]'
                           : 'text-[#4E4E5E] dark:text-[#B2B2C0] group-hover:text-[#0B0B11] dark:group-hover:text-white'
@@ -320,7 +391,7 @@ export default function ProcessSection() {
                     >
                       {stage.title}
                     </span>
-                    <span className="text-xs mt-1 text-zinc-500 dark:text-[#B2B2C0]/75">
+                    <span className="text-xs mt-0.5 text-zinc-500 dark:text-[#B2B2C0]/75">
                       {stage.capability}
                     </span>
                   </button>
@@ -328,179 +399,131 @@ export default function ProcessSection() {
               })}
             </div>
           </div>
+        </div>
+      </div>
 
-          {/* Synchronized Active Stage Detail Viewport (Right-to-Left Sliding + Swipe) */}
-          <div
-            onPointerDown={handleDetailPointerDown}
-            onPointerUp={handleDetailPointerUp}
-            onPointerCancel={() => {
-              pointerDownXRef.current = null;
-            }}
-            className="relative overflow-hidden mt-4 rounded-3xl border border-zinc-200 dark:border-white/[0.09] bg-white dark:bg-[#0D0D12] p-10 lg:p-12 shadow-sm dark:shadow-none"
-          >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none select-none absolute right-0 top-1/2 -translate-y-1/2 translate-x-[30%] w-[300px] h-[300px] xl:w-[350px] xl:h-[350px] z-0"
-            >
-              <AnimatePresence mode="wait" custom={slideDirection}>
-                {!failedImages[current.id] && (
-                  <motion.div
-                    key={`stage-art-${current.id}`}
-                    custom={slideDirection}
-                    variants={ARTWORK_SLIDE_VARIANTS}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
-                    className="w-full h-full"
+      {/* Continuous Right-to-Left Auto-Sliding Stage Cards (All Screen Sizes) */}
+      <div
+        ref={viewportRef}
+        onMouseEnter={() => {
+          isHoveringRef.current = true;
+        }}
+        onMouseLeave={() => {
+          isHoveringRef.current = false;
+        }}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        className="relative w-full overflow-hidden select-none cursor-grab active:cursor-grabbing mt-2"
+      >
+        {/* Subtle Edge Masks */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-20 bg-gradient-to-r from-[#FAFAFC] dark:from-[#070709] to-transparent z-20" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-20 bg-gradient-to-l from-[#FAFAFC] dark:from-[#070709] to-transparent z-20" />
+
+        <motion.div
+          ref={trackRef}
+          style={{ x }}
+          className="flex items-stretch gap-5 sm:gap-7 lg:gap-8 w-max pr-5 sm:pr-7 lg:pr-8 will-change-transform"
+        >
+          {repeatedStages.map((stage, rawIdx) => {
+            const isCurrent = rawIdx % STAGES.length === activeStage;
+            return (
+              <div
+                key={`${stage.id}-${rawIdx}`}
+                ref={rawIdx === 0 ? firstCardRef : undefined}
+                className={`relative overflow-hidden shrink-0 w-[86vw] sm:w-[68vw] md:w-[54vw] lg:w-[46vw] xl:w-[42vw] rounded-3xl border p-7 sm:p-9 lg:p-10 flex flex-col justify-between transition-colors duration-300 ${
+                  isCurrent
+                    ? 'bg-white dark:bg-[#0D0D12] border-[#3047FF]/45 dark:border-[#8247FF]/50 shadow-[0_18px_50px_rgba(48,71,255,0.08)] dark:shadow-[0_22px_60px_rgba(0,0,0,0.55)]'
+                    : 'bg-white dark:bg-[#0D0D12] border-zinc-200 dark:border-white/[0.09] shadow-sm dark:shadow-none'
+                }`}
+              >
+                {/* Right-aligned 20% opacity cobalt 3D stage artwork (70% visible inside card) */}
+                {!failedImages[stage.id] && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none select-none absolute right-0 top-1/2 -translate-y-1/2 translate-x-[30%] w-52 h-52 sm:w-64 sm:h-64 lg:w-[290px] lg:h-[290px] opacity-20 z-0"
                   >
                     <img
-                      src={current.image}
+                      src={stage.image}
                       alt=""
                       referrerPolicy="no-referrer"
                       draggable={false}
-                      onError={() => markImageFailed(current.id)}
+                      onError={() => markImageFailed(stage.id)}
                       className={STAGE_ARTWORK_MASK_CLASSES}
                     />
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            <AnimatePresence mode="wait" custom={slideDirection}>
-              <motion.div
-                key={current.id}
-                custom={slideDirection}
-                variants={SLIDE_VARIANTS}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                className="relative z-10 grid grid-cols-12 gap-10 items-center"
-              >
-                <div className="col-span-7">
-                  <div className="flex items-center gap-3 mb-4">
-                    <span
-                      className="font-mono text-xs uppercase tracking-[0.2em] font-medium"
-                      style={{ color: current.accent }}
-                    >
-                      {current.stage} · {current.capability}
-                    </span>
                   </div>
-                  <h3 className="font-display text-3xl xl:text-4xl font-bold tracking-tight text-[#0B0B11] dark:text-[#F7F7FA] mb-4">
-                    {current.title}
-                  </h3>
-                  <p className="text-[17px] leading-relaxed text-[#4E4E5E] dark:text-[#B2B2C0]">
-                    {current.summary}
-                  </p>
-                </div>
+                )}
 
-                <div className="col-span-5 pl-8 border-l border-zinc-200 dark:border-white/10 flex flex-col justify-between gap-6">
+                <div className="relative z-10 flex flex-col h-full justify-between gap-6">
                   <div>
-                    <span className="block font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500 dark:text-[#B2B2C0] mb-2">
-                      How it connects
-                    </span>
-                    <p className="text-[15px] leading-relaxed text-[#0B0B11] dark:text-[#F7F7FA]/90">
-                      {current.outcome}
+                    <div className="flex items-center gap-3 mb-3.5">
+                      <span
+                        className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] font-medium"
+                        style={{ color: stage.accent }}
+                      >
+                        {stage.stage} · {stage.capability}
+                      </span>
+                    </div>
+
+                    <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0B0B11] dark:text-[#F7F7FA] mb-3">
+                      {stage.title}
+                    </h3>
+
+                    <p className="text-[15px] sm:text-[16px] leading-relaxed text-[#4E4E5E] dark:text-[#B2B2C0] max-w-[92%]">
+                      {stage.summary}
                     </p>
                   </div>
 
-                  <Link
-                    to={current.slug}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#3047FF] dark:text-[#B99CFF] hover:underline underline-offset-4 w-fit"
-                  >
-                    <span>Explore {current.capability}</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </Link>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </div>
+                  <div className="pt-5 border-t border-zinc-200/80 dark:border-white/10 space-y-4">
+                    <div>
+                      <span className="block font-mono text-[10.5px] uppercase tracking-[0.18em] text-zinc-500 dark:text-[#B2B2C0] mb-1.5">
+                        How it connects
+                      </span>
+                      <p className="text-sm sm:text-[14.5px] leading-relaxed text-[#0B0B11] dark:text-[#F7F7FA]/90 max-w-[92%]">
+                        {stage.outcome}
+                      </p>
+                    </div>
 
-        {/* Mobile Interactive Vertical Timeline / Accordion */}
-        <div className="lg:hidden space-y-3">
-          {STAGES.map((stage, idx) => {
-            const isOpen = idx === activeStage;
-            return (
-              <div
-                key={stage.id}
-                className={`relative overflow-hidden rounded-2xl border transition-colors ${
-                  isOpen
-                    ? 'bg-white dark:bg-[#0D0D12] border-[#3047FF]/50 dark:border-[#8247FF]/50'
-                    : 'bg-white/70 dark:bg-[#0D0D12]/60 border-zinc-200 dark:border-white/10'
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => selectStage(idx)}
-                  aria-expanded={isOpen}
-                  className="relative z-10 w-full p-5 flex items-center justify-between gap-4 text-left cursor-pointer"
-                >
-                  <div>
-                    <span className="block font-mono text-[11px] uppercase tracking-[0.18em] text-[#3047FF] dark:text-[#B99CFF] mb-1">
-                      {stage.stage} · {stage.capability}
-                    </span>
-                    <span className="font-display text-lg font-semibold text-[#0B0B11] dark:text-[#F7F7FA]">
-                      {stage.title}
-                    </span>
-                  </div>
-                  <span
-                    className={`w-7 h-7 rounded-full border border-zinc-300 dark:border-white/15 flex items-center justify-center text-sm font-mono shrink-0 ${
-                      isOpen ? 'bg-[#3047FF] text-white border-[#3047FF]' : 'text-zinc-500'
-                    }`}
-                  >
-                    {isOpen ? '−' : '+'}
-                  </span>
-                </button>
-
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.28 }}
-                      className="relative overflow-hidden"
+                    <Link
+                      to={stage.slug}
+                      onClick={(e) => {
+                        if (wasDraggedRef.current) e.preventDefault();
+                      }}
+                      draggable={false}
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#3047FF] dark:text-[#B99CFF] hover:underline underline-offset-4 w-fit"
                     >
-                      {!failedImages[stage.id] && (
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none select-none absolute right-0 top-1/2 -translate-y-1/2 translate-x-[30%] w-48 h-48 sm:w-56 sm:h-56 opacity-20 z-0"
-                        >
-                          <img
-                            src={stage.image}
-                            alt=""
-                            referrerPolicy="no-referrer"
-                            onError={() => markImageFailed(stage.id)}
-                            className={STAGE_ARTWORK_MASK_CLASSES}
-                          />
-                        </div>
-                      )}
-
-                      <div className="relative z-10 px-5 pb-5 pt-1 border-t border-zinc-200/80 dark:border-white/[0.07] space-y-3">
-                        <p className="text-sm leading-relaxed text-[#4E4E5E] dark:text-[#B2B2C0] pt-3">
-                          {stage.summary}
-                        </p>
-                        <p className="text-sm leading-relaxed text-[#0B0B11] dark:text-[#F7F7FA]/90">
-                          {stage.outcome}
-                        </p>
-                        <Link
-                          to={stage.slug}
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#3047FF] dark:text-[#B99CFF] pt-1"
-                        >
-                          <span>Explore {stage.capability}</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </Link>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                      <span>Explore {stage.capability}</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
               </div>
             );
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
+  );
+}
+
+function TrackProgressBar({ percent }: { percent: ReturnType<typeof useMotionValue<number>> }) {
+  const barRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const update = (v: number) => {
+      if (barRef.current) {
+        barRef.current.style.width = `${v}%`;
+      }
+    };
+    update(percent.get());
+    return percent.on('change', update);
+  }, [percent]);
+
+  return (
+    <div
+      ref={barRef}
+      className="absolute top-1/2 -translate-y-1/2 left-0 h-[2px] bg-gradient-to-r from-[#38D9FF] via-[#3047FF] to-[#8247FF] shadow-[0_0_16px_rgba(48,71,255,0.45)]"
+    />
   );
 }
