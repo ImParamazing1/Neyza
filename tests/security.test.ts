@@ -30,6 +30,7 @@ import {
   validateSimplifiedEnquiry,
 } from '../src/lib/security';
 import CtaSection from '../src/components/CtaSection';
+import { isSpaNavigationRequest } from '../lib/spaFallback';
 import { createApp } from '../server';
 import worker from '../worker';
 
@@ -520,4 +521,131 @@ test('submitSimplifiedEnquiry posts to the existing endpoint and distinguishes c
   });
   assert.equal(networkErrRes.ok, false);
 });
+
+test('isSpaNavigationRequest narrowly matches document navigations and excludes API/assets/files', () => {
+  assert.equal(
+    isSpaNavigationRequest({
+      method: 'GET',
+      pathname: '/work/propify',
+      acceptHeader: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+      secFetchDest: 'document',
+      secFetchMode: 'navigate',
+    }),
+    true
+  );
+  assert.equal(
+    isSpaNavigationRequest({ method: 'HEAD', pathname: '/work/blymo', acceptHeader: '*/*' }),
+    true
+  );
+  assert.equal(isSpaNavigationRequest({ method: 'POST', pathname: '/work/propify' }), false);
+  assert.equal(isSpaNavigationRequest({ method: 'GET', pathname: '/api/contact' }), false);
+  assert.equal(isSpaNavigationRequest({ method: 'GET', pathname: '/api' }), false);
+  assert.equal(
+    isSpaNavigationRequest({ method: 'GET', pathname: '/images/missing.webp', secFetchMode: 'navigate' }),
+    false
+  );
+  assert.equal(
+    isSpaNavigationRequest({ method: 'GET', pathname: '/assets/missing.js', secFetchMode: 'navigate' }),
+    false
+  );
+  assert.equal(
+    isSpaNavigationRequest({ method: 'GET', pathname: '/work/propify.json', secFetchMode: 'navigate' }),
+    false
+  );
+  assert.equal(
+    isSpaNavigationRequest({
+      method: 'GET',
+      pathname: '/work/propify',
+      acceptHeader: 'application/json',
+      secFetchDest: 'empty',
+      secFetchMode: 'cors',
+    }),
+    false
+  );
+});
+
+test('Cloudflare Worker serves SPA index fallback for /work/* routes without breaking API or missing assets', async () => {
+  const fetchedUrls: string[] = [];
+  const fakeEnv = {
+    ASSETS: {
+      fetch: async (req: Request) => {
+        const u = new URL(req.url);
+        fetchedUrls.push(u.pathname);
+        if (u.pathname === '/index.html') {
+          return new Response('<!doctype html><html><body><div id="root"></div></body></html>', {
+            status: 200,
+            headers: { 'content-type': 'text/html; charset=utf-8' },
+          });
+        }
+        return new Response('Not Found', { status: 404 });
+      },
+    },
+  };
+
+  for (const slug of ['propify', 'blymo', 'urbanspace', 'chronix']) {
+    const res = await worker.fetch(
+      new Request(`https://neyza.xyz/work/${slug}`, {
+        headers: {
+          Accept: 'text/html,application/xhtml+xml,*/*;q=0.8',
+          'Sec-Fetch-Dest': 'document',
+          'Sec-Fetch-Mode': 'navigate',
+        },
+      }),
+      fakeEnv
+    );
+    assert.equal(res.status, 200, `Expected 200 for /work/${slug}`);
+    assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
+    const body = await res.text();
+    assert.equal(body.includes('<div id="root"></div>'), true);
+  }
+
+  // Missing asset path must return 404, even when opened directly in browser address bar
+  const missingImgRes = await worker.fetch(
+    new Request('https://neyza.xyz/images/does-not-exist.webp', {
+      headers: {
+        Accept: 'text/html,image/webp,*/*;q=0.8',
+        'Sec-Fetch-Dest': 'document',
+        'Sec-Fetch-Mode': 'navigate',
+      },
+    }),
+    fakeEnv
+  );
+  assert.equal(missingImgRes.status, 404);
+
+  // Unknown /api/* path must return JSON 404 and never hit SPA HTML
+  const missingApiRes = await worker.fetch(
+    new Request('https://neyza.xyz/api/unknown-route', {
+      headers: { Accept: 'text/html' },
+    }),
+    fakeEnv
+  );
+  assert.equal(missingApiRes.status, 404);
+  assert.match(missingApiRes.headers.get('content-type') || '', /application\/json/);
+
+  // 304 Not Modified response must construct safely without body errors
+  const notModifiedRes = await worker.fetch(
+    new Request('https://neyza.xyz/work/propify', {
+      headers: { Accept: 'text/html', 'Sec-Fetch-Mode': 'navigate' },
+    }),
+    {
+      ASSETS: {
+        fetch: async (req: Request) => {
+          const u = new URL(req.url);
+          if (u.pathname === '/index.html') {
+            return new Response(null, { status: 304 });
+          }
+          return new Response('Not Found', { status: 404 });
+        },
+      },
+    }
+  );
+  assert.equal(notModifiedRes.status, 304);
+
+  // Missing ASSETS binding must return safe 500 JSON instead of throwing an unhandled exception (1101)
+  const noAssetsRes = await worker.fetch(new Request('https://neyza.xyz/work/propify'), {});
+  assert.equal(noAssetsRes.status, 500);
+  const noAssetsJson = (await noAssetsRes.json()) as { error: string };
+  assert.ok(noAssetsJson.error);
+});
+
 

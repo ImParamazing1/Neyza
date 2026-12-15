@@ -9,6 +9,7 @@ import {
   isAllowedOrigin,
   validateChatPayload,
 } from './lib/chatSecurity';
+import { isSpaNavigationRequest } from './lib/spaFallback';
 
 // Best-effort per-isolate rate limiter. Global multi-PoP rate limiting should also be
 // configured via Cloudflare WAF Rate Limiting Rules on /api/chat.
@@ -142,13 +143,48 @@ export default {
       }
     }
 
-    // Default: Serve static assets with security headers attached
-    const assetResponse = await env.ASSETS.fetch(request);
+    // Return JSON 404 for unknown API paths instead of falling through to SPA HTML
+    if (url.pathname === '/api' || url.pathname.startsWith('/api/')) {
+      return jsonResponse({ error: 'Not Found' }, 404);
+    }
+
+    if (!env?.ASSETS || typeof env.ASSETS.fetch !== 'function') {
+      console.error('ASSETS binding is not configured in Cloudflare Worker environment.');
+      return jsonResponse({ error: 'Static asset service unavailable.' }, 500);
+    }
+
+    // Default: Serve static assets, with narrow SPA HTML fallback for page navigations only
+    let assetResponse = await env.ASSETS.fetch(request);
+
+    if (
+      assetResponse.status === 404 &&
+      isSpaNavigationRequest({
+        method: request.method,
+        pathname: url.pathname,
+        acceptHeader: request.headers.get('accept'),
+        secFetchDest: request.headers.get('sec-fetch-dest'),
+        secFetchMode: request.headers.get('sec-fetch-mode'),
+      })
+    ) {
+      const indexUrl = new URL('/index.html', url.origin);
+      const indexRequest = new Request(indexUrl.toString(), {
+        method: request.method,
+        headers: request.headers,
+      });
+      const fallbackResponse = await env.ASSETS.fetch(indexRequest);
+      if (fallbackResponse.ok || fallbackResponse.status === 304) {
+        assetResponse = fallbackResponse;
+      }
+    }
+
     const headers = new Headers(assetResponse.headers);
     for (const [key, value] of Object.entries(getSecurityHeaders({ isDev: false, isHttps: true }))) {
       headers.set(key, value);
     }
-    return new Response(assetResponse.body, {
+    const body =
+      assetResponse.status === 204 || assetResponse.status === 304 ? null : assetResponse.body;
+
+    return new Response(body, {
       status: assetResponse.status,
       statusText: assetResponse.statusText,
       headers,

@@ -22,7 +22,11 @@ export default function ProjectsSection() {
   const isDraggingRef = useRef(false);
   const isNudgingRef = useRef(false);
   const wasDraggedRef = useRef(false);
-  const dragOriginRef = useRef({ clientX: 0, startX: 0 });
+  const activePointerIdRef = useRef<number | null>(null);
+  const hasCapturedPointerRef = useRef(false);
+  const dragAxisLockedRef = useRef<'none' | 'x' | 'y'>('none');
+  const clearDragTimerRef = useRef<number | null>(null);
+  const dragOriginRef = useRef({ clientX: 0, clientY: 0, startX: 0 });
   const nudgeControlsRef = useRef<{ stop: () => void } | null>(null);
 
   const getHalfWidth = useCallback(() => {
@@ -97,6 +101,9 @@ export default function ProjectsSection() {
     return () => {
       window.cancelAnimationFrame(rafId);
       nudgeControlsRef.current?.stop();
+      if (clearDragTimerRef.current !== null) {
+        window.clearTimeout(clearDragTimerRef.current);
+      }
     };
   }, [getHalfWidth, x]);
 
@@ -136,20 +143,47 @@ export default function ProjectsSection() {
   }, [getHalfWidth, x]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (clearDragTimerRef.current !== null) {
+      window.clearTimeout(clearDragTimerRef.current);
+      clearDragTimerRef.current = null;
+    }
     nudgeControlsRef.current?.stop();
+    activePointerIdRef.current = e.pointerId;
     isDraggingRef.current = true;
     wasDraggedRef.current = false;
-    dragOriginRef.current = { clientX: e.clientX, startX: x.get() };
-    e.currentTarget.setPointerCapture(e.pointerId);
+    hasCapturedPointerRef.current = false;
+    dragAxisLockedRef.current = 'none';
+    dragOriginRef.current = { clientX: e.clientX, clientY: e.clientY, startX: x.get() };
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDraggingRef.current) return;
+    if (!isDraggingRef.current || activePointerIdRef.current !== e.pointerId) return;
     const dx = e.clientX - dragOriginRef.current.clientX;
-    if (Math.abs(dx) > 6) {
+    const dy = e.clientY - dragOriginRef.current.clientY;
+
+    if (dragAxisLockedRef.current === 'none') {
+      if (e.pointerType !== 'mouse' && Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) {
+        dragAxisLockedRef.current = 'y';
+        isDraggingRef.current = false;
+        activePointerIdRef.current = null;
+        return;
+      }
+      if (Math.abs(dx) <= 6) {
+        return;
+      }
+      dragAxisLockedRef.current = 'x';
       wasDraggedRef.current = true;
+      try {
+        if (!e.currentTarget.hasPointerCapture(e.pointerId)) {
+          e.currentTarget.setPointerCapture(e.pointerId);
+        }
+        hasCapturedPointerRef.current = true;
+      } catch {
+        hasCapturedPointerRef.current = false;
+      }
     }
+
     const half = getHalfWidth();
     if (half > 0) {
       x.set(wrapOffset(dragOriginRef.current.startX + dx, half));
@@ -157,14 +191,37 @@ export default function ProjectsSection() {
   };
 
   const endDrag = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDraggingRef.current) return;
+    if (activePointerIdRef.current !== e.pointerId) return;
     isDraggingRef.current = false;
-    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-      e.currentTarget.releasePointerCapture(e.pointerId);
+    activePointerIdRef.current = null;
+    dragAxisLockedRef.current = 'none';
+
+    if (hasCapturedPointerRef.current) {
+      hasCapturedPointerRef.current = false;
+      try {
+        if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+          e.currentTarget.releasePointerCapture(e.pointerId);
+        }
+      } catch {
+        // Ignore if capture already ended
+      }
     }
-    window.setTimeout(() => {
+
+    if (wasDraggedRef.current) {
+      clearDragTimerRef.current = window.setTimeout(() => {
+        wasDraggedRef.current = false;
+        clearDragTimerRef.current = null;
+      }, 80);
+    } else {
       wasDraggedRef.current = false;
-    }, 60);
+    }
+  };
+
+  const handleViewportClickCapture = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (wasDraggedRef.current) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
   };
 
   const repeatedProjects = [...projects, ...projects];
@@ -234,7 +291,9 @@ export default function ProjectsSection() {
         onPointerMove={handlePointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
-        className="relative w-full overflow-hidden select-none cursor-grab active:cursor-grabbing"
+        onClickCapture={handleViewportClickCapture}
+        onDragStart={(e) => e.preventDefault()}
+        className="relative w-full overflow-hidden select-none touch-pan-y cursor-grab active:cursor-grabbing"
       >
         {/* Subtle Edge Masks */}
         <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-[#F5F6FA] dark:from-[#070709] to-transparent z-10" />
@@ -320,6 +379,7 @@ export default function ProjectsSection() {
                       onClick={(e) => {
                         if (wasDraggedRef.current) e.preventDefault();
                       }}
+                      draggable={false}
                       className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#0B0B11] dark:text-[#F7F7FA] hover:text-[#3047FF] dark:hover:text-[#B99CFF] transition-colors"
                     >
                       <span>VIEW PROJECT</span>

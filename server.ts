@@ -13,6 +13,7 @@ import {
   isAllowedOrigin,
   validateChatPayload,
 } from './lib/chatSecurity';
+import { isSpaNavigationRequest } from './lib/spaFallback';
 
 export interface CreateAppOptions {
   enableVite?: boolean;
@@ -189,7 +190,18 @@ export async function createApp(options: CreateAppOptions = {}) {
   } else if (options.enableVite === undefined) {
     const distPath = path.join(process.cwd(), 'dist');
     app.use(express.static(distPath));
-    app.get('*', (_req: Request, res: Response) => {
+    app.get('*', (req: Request, res: Response) => {
+      if (
+        !isSpaNavigationRequest({
+          method: req.method,
+          pathname: req.path,
+          acceptHeader: req.get('accept'),
+          secFetchDest: req.get('sec-fetch-dest'),
+          secFetchMode: req.get('sec-fetch-mode'),
+        })
+      ) {
+        return res.status(404).type('text/plain').send('Not Found');
+      }
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }
