@@ -3,6 +3,10 @@ import { motion, useMotionValue, animate } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { projects } from '../data/projects';
+import {
+  isMetaAdsCaseStudyVisibleInCurrentEnv,
+  TAX_SERVICES_META_ADS_CASE_STUDY,
+} from '../data/metaAdsCaseStudy';
 
 function wrapOffset(val: number, halfWidth: number): number {
   if (halfWidth <= 0) return val;
@@ -224,7 +228,16 @@ export default function ProjectsSection() {
     }
   };
 
-  const repeatedProjects = [...projects, ...projects];
+  const showMetaAdsCard = isMetaAdsCaseStudyVisibleInCurrentEnv();
+  type CarouselCardItem =
+    | { kind: 'standard'; project: (typeof projects)[number] }
+    | { kind: 'meta-ads' };
+
+  const baseItems: CarouselCardItem[] = [
+    ...projects.map((project) => ({ kind: 'standard' as const, project })),
+    ...(showMetaAdsCard ? [{ kind: 'meta-ads' as const }] : []),
+  ];
+  const repeatedItems = [...baseItems, ...baseItems];
 
   return (
     <section
@@ -304,9 +317,101 @@ export default function ProjectsSection() {
           style={{ x }}
           className="flex items-start gap-6 sm:gap-8 lg:gap-10 w-max pr-6 sm:pr-8 lg:pr-10 will-change-transform"
         >
-          {repeatedProjects.map((project, rawIdx) => {
-            const projectIdx = rawIdx % projects.length;
+          {repeatedItems.map((item, rawIdx) => {
+            const itemIdx = rawIdx % baseItems.length;
             const isOffset = rawIdx % 2 === 1;
+            const indexLabel = String(itemIdx + 1).padStart(2, '0');
+
+            if (item.kind === 'meta-ads') {
+              const study = TAX_SERVICES_META_ADS_CASE_STUDY;
+              return (
+                <div
+                  key={`${study.slug}-${rawIdx}`}
+                  ref={rawIdx === 0 ? firstCardRef : undefined}
+                  className={`shrink-0 w-[80vw] sm:w-[56vw] md:w-[42vw] lg:w-[34vw] xl:w-[31vw] transition-transform duration-500 ease-out ${
+                    isOffset ? 'mt-3 sm:mt-6' : ''
+                  }`}
+                >
+                  <div className="group flex flex-col">
+                    {/* Restrained Typographic Metric Card */}
+                    <div className="relative aspect-[16/11] w-full rounded-2xl overflow-hidden border border-zinc-200 dark:border-white/[0.1] bg-[#0D0D12] shadow-[0_24px_70px_rgba(0,0,0,0.2)] dark:shadow-[0_28px_80px_rgba(0,0,0,0.65)]">
+                      <Link
+                        to={study.route}
+                        onClick={(e) => {
+                          if (wasDraggedRef.current) e.preventDefault();
+                        }}
+                        draggable={false}
+                        className="flex h-full w-full flex-col justify-between p-6 sm:p-7 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#3047FF]"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-sans text-xs font-medium text-[#3047FF]">
+                            {study.brandDisplayName}
+                          </span>
+                          <span className="font-mono text-[11px] tracking-[0.18em] text-[#F7F7FA]/80">
+                            {indexLabel} / 2025–2026
+                          </span>
+                        </div>
+
+                        <div className="my-auto py-2">
+                          <div className="font-display font-bold tracking-[-0.04em] leading-[0.95] text-[#F7F7FA] tabular-nums text-[clamp(2.5rem,5vw,3.5rem)]">
+                            {study.primaryMetric.value}
+                          </div>
+                          <div className="mt-2 font-sans text-xs sm:text-sm text-[#B2B2C0]">
+                            {study.primaryMetric.label}
+                          </div>
+                        </div>
+
+                        <div className="flex items-end justify-between gap-4 border-t border-white/10 pt-3.5">
+                          <div className="min-w-0">
+                            <span className="block font-display text-sm sm:text-base font-semibold tabular-nums text-[#F7F7FA]">
+                              {study.secondaryMetrics[0].value}
+                            </span>
+                            <span className="block font-sans text-[11px] text-[#B2B2C0] truncate">
+                              {study.secondaryMetrics[0].label}
+                            </span>
+                          </div>
+                          <div className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-full border border-white/25 bg-[#14141D] flex items-center justify-center text-white group-hover:bg-[#3047FF] group-hover:border-[#3047FF] transition-all duration-300">
+                            <ArrowUpRight className="w-4 h-4" />
+                          </div>
+                        </div>
+                      </Link>
+                    </div>
+
+                    {/* Clean Metadata Below Card */}
+                    <div className="pt-5 text-left">
+                      <div
+                        className="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.18em] font-medium mb-2"
+                        style={{ color: study.cardAccentColor }}
+                      >
+                        META ADS · CAMPAIGN EXECUTION
+                      </div>
+
+                      <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#0B0B11] dark:text-[#F7F7FA] leading-snug mb-2">
+                        {study.cardTitle}
+                      </h3>
+
+                      <p className="text-[13.5px] sm:text-[14.5px] leading-relaxed text-[#4E4E5E] dark:text-[#B2B2C0] line-clamp-2 mb-4">
+                        {study.cardSummary}
+                      </p>
+
+                      <Link
+                        to={study.route}
+                        onClick={(e) => {
+                          if (wasDraggedRef.current) e.preventDefault();
+                        }}
+                        draggable={false}
+                        className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#0B0B11] dark:text-[#F7F7FA] hover:text-[#3047FF] dark:hover:text-[#3047FF] transition-colors"
+                      >
+                        <span>VIEW PROJECT</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              );
+            }
+
+            const { project } = item;
 
             return (
               <div
@@ -346,7 +451,7 @@ export default function ProjectsSection() {
                           <span />
                         )}
                         <span className="font-mono text-[11px] tracking-[0.18em] text-[#F7F7FA]/85">
-                          0{projectIdx + 1} / {project.year}
+                          {indexLabel} / {project.year}
                         </span>
                       </div>
 

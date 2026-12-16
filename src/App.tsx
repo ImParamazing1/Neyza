@@ -12,6 +12,7 @@ const ServicePage = React.lazy(() => import('./pages/ServicePage'));
 const BlogDetailPage = React.lazy(() => import('./pages/BlogDetailPage'));
 const CaseStudyPage = React.lazy(() => import('./pages/CaseStudyPage'));
 const PropifyCaseStudyPage = React.lazy(() => import('./pages/PropifyCaseStudyPage'));
+const MetaAdsCaseStudyPage = React.lazy(() => import('./pages/MetaAdsCaseStudyPage'));
 const PrivacyPolicyPage = React.lazy(() => import('./pages/PrivacyPolicyPage'));
 
 function ScrollToTop() {
@@ -48,6 +49,7 @@ export default function App() {
               <Route path="/services/:slug" element={<ServicePage />} />
               <Route path="/blog/:slug" element={<BlogDetailPage />} />
               <Route path="/work/propify" element={<PropifyCaseStudyPage />} />
+              <Route path="/work/tax-services-meta-ads" element={<MetaAdsCaseStudyPage />} />
               <Route path="/work/:slug" element={<CaseStudyPage />} />
               <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />

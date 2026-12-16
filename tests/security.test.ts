@@ -30,6 +30,12 @@ import {
   validateSimplifiedEnquiry,
 } from '../src/lib/security';
 import CtaSection from '../src/components/CtaSection';
+import {
+  getMetaAdsClientName,
+  isMetaAdsCaseStudyVisibleInCurrentEnv,
+  META_ADS_CASE_STUDY_PUBLISH_CONFIG,
+  TAX_SERVICES_META_ADS_CASE_STUDY,
+} from '../src/data/metaAdsCaseStudy';
 import { isSpaNavigationRequest } from '../lib/spaFallback';
 import { createApp } from '../server';
 import worker from '../worker';
@@ -647,5 +653,43 @@ test('Cloudflare Worker serves SPA index fallback for /work/* routes without bre
   const noAssetsJson = (await noAssetsRes.json()) as { error: string };
   assert.ok(noAssetsJson.error);
 });
+
+test('Meta Ads case study stays hidden publicly while exposing approved GSTXpress name only in preview', () => {
+  assert.equal(META_ADS_CASE_STUDY_PUBLISH_CONFIG.isPublishedPublicly, false);
+  assert.equal(META_ADS_CASE_STUDY_PUBLISH_CONFIG.approvedBrandName, true);
+  assert.equal(META_ADS_CASE_STUDY_PUBLISH_CONFIG.approvedCreativeMedia, false);
+  assert.equal(META_ADS_CASE_STUDY_PUBLISH_CONFIG.approvedProofScreenshot, true);
+  assert.equal(META_ADS_CASE_STUDY_PUBLISH_CONFIG.approvedDailyExport, false);
+
+  assert.equal(getMetaAdsClientName(true), 'GSTXpress');
+  assert.equal(getMetaAdsClientName(false), 'Tax services brand');
+  assert.equal(TAX_SERVICES_META_ADS_CASE_STUDY.brandDisplayName, 'GSTXpress');
+  assert.equal(TAX_SERVICES_META_ADS_CASE_STUDY.creativeAsset, null);
+  assert.equal(TAX_SERVICES_META_ADS_CASE_STUDY.proofScreenshots.length, 2);
+  assert.deepEqual(TAX_SERVICES_META_ADS_CASE_STUDY.dailyConversationsSeries, []);
+
+  for (const proof of TAX_SERVICES_META_ADS_CASE_STUDY.proofScreenshots) {
+    const publicFile = path.join(process.cwd(), 'public', proof.src.replace(/^\//, ''));
+    assert.equal(fs.existsSync(publicFile), true, `Expected redacted proof asset: ${publicFile}`);
+  }
+
+  // Unredacted source attachments must never remain in public/ or dist/
+  assert.equal(fs.existsSync(path.join(process.cwd(), 'public/assets/aistudio/image_6a76ce4b.png')), false);
+  assert.equal(fs.existsSync(path.join(process.cwd(), 'public/assets/aistudio/image_a69122d4.png')), false);
+
+  // Hidden on public production hosts
+  assert.equal(isMetaAdsCaseStudyVisibleInCurrentEnv({ hostname: 'neyza.xyz', isDev: false }), false);
+  assert.equal(isMetaAdsCaseStudyVisibleInCurrentEnv({ hostname: 'www.neyza.xyz', isDev: false }), false);
+  // Visible in preview / local development
+  assert.equal(
+    isMetaAdsCaseStudyVisibleInCurrentEnv({
+      hostname: 'ais-dev-zc3xcmga7ojhbo7sp6indg-508981127589.asia-east1.run.app',
+      isDev: false,
+    }),
+    true
+  );
+  assert.equal(isMetaAdsCaseStudyVisibleInCurrentEnv({ hostname: 'localhost', isDev: true }), true);
+});
+
 
 

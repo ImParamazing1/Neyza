@@ -432,17 +432,17 @@ export default function ProcessSection() {
               <div
                 key={`${stage.id}-${rawIdx}`}
                 ref={rawIdx === 0 ? firstCardRef : undefined}
-                className={`relative overflow-hidden shrink-0 w-[86vw] sm:w-[68vw] md:w-[54vw] lg:w-[46vw] xl:w-[42vw] rounded-3xl border p-7 sm:p-9 lg:p-10 flex flex-col justify-between transition-colors duration-300 ${
+                className={`relative overflow-hidden shrink-0 w-[88vw] sm:w-[76vw] md:w-[68vw] lg:w-[58vw] xl:w-[52vw] max-w-[760px] rounded-[12px] border p-6 sm:p-8 lg:p-9 flex flex-col transition-colors duration-300 ${
                   isCurrent
                     ? 'bg-white dark:bg-[#0D0D12] border-[#3047FF]/45 dark:border-[#8247FF]/50 shadow-[0_18px_50px_rgba(48,71,255,0.08)] dark:shadow-[0_22px_60px_rgba(0,0,0,0.55)]'
                     : 'bg-white dark:bg-[#0D0D12] border-zinc-200 dark:border-white/[0.09] shadow-sm dark:shadow-none'
                 }`}
               >
-                {/* Right-aligned 20% opacity cobalt 3D stage artwork (70% visible inside card) */}
+                {/* Right-aligned subtle cobalt 3D stage artwork */}
                 {!failedImages[stage.id] && (
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none select-none absolute right-0 top-1/2 -translate-y-1/2 translate-x-[30%] w-52 h-52 sm:w-64 sm:h-64 lg:w-[290px] lg:h-[290px] opacity-20 z-0"
+                    className="pointer-events-none select-none absolute right-0 top-1/2 -translate-y-1/2 translate-x-[28%] w-48 h-48 sm:w-56 sm:h-56 lg:w-64 lg:h-64 opacity-15 z-0"
                   >
                     <img
                       src={stage.image}
@@ -455,33 +455,25 @@ export default function ProcessSection() {
                   </div>
                 )}
 
-                <div className="relative z-10 flex flex-col h-full justify-between gap-6">
-                  <div>
-                    <div className="flex items-center gap-3 mb-3.5">
-                      <span
-                        className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] font-medium"
-                        style={{ color: stage.accent }}
-                      >
-                        {stage.stage} · {stage.capability}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0B0B11] dark:text-[#F7F7FA] mb-3">
-                      {stage.title}
-                    </h3>
-
-                    <p className="text-[15px] sm:text-[16px] leading-relaxed text-[#4E4E5E] dark:text-[#B2B2C0] max-w-[92%]">
-                      {stage.summary}
-                    </p>
-                  </div>
-
-                  <div className="pt-5 border-t border-zinc-200/80 dark:border-white/10 space-y-4">
+                <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-0 h-full items-stretch">
+                  {/* Left Column: Stage Summary + Explore Capability Link */}
+                  <div className="md:col-span-7 md:pr-8 flex flex-col justify-between gap-5">
                     <div>
-                      <span className="block font-mono text-[10.5px] uppercase tracking-[0.18em] text-zinc-500 dark:text-[#B2B2C0] mb-1.5">
-                        How it connects
-                      </span>
-                      <p className="text-sm sm:text-[14.5px] leading-relaxed text-[#0B0B11] dark:text-[#F7F7FA]/90 max-w-[92%]">
-                        {stage.outcome}
+                      <div className="flex items-center gap-3 mb-3">
+                        <span
+                          className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] font-medium"
+                          style={{ color: stage.accent }}
+                        >
+                          {stage.stage} · {stage.capability}
+                        </span>
+                      </div>
+
+                      <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0B0B11] dark:text-[#F7F7FA] mb-2.5">
+                        {stage.title}
+                      </h3>
+
+                      <p className="text-[15px] leading-relaxed text-[#4E4E5E] dark:text-[#B2B2C0]">
+                        {stage.summary}
                       </p>
                     </div>
 
@@ -491,11 +483,21 @@ export default function ProcessSection() {
                         if (wasDraggedRef.current) e.preventDefault();
                       }}
                       draggable={false}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#3047FF] dark:text-[#B99CFF] hover:underline underline-offset-4 w-fit"
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#3047FF] dark:text-[#B99CFF] hover:underline underline-offset-4 w-fit mt-auto"
                     >
                       <span>Explore {stage.capability}</span>
                       <ArrowUpRight className="w-4 h-4" />
                     </Link>
+                  </div>
+
+                  {/* Right Column: How it connects */}
+                  <div className="md:col-span-5 md:pl-8 pt-5 md:pt-0 border-t md:border-t-0 md:border-l border-zinc-200/80 dark:border-white/10 flex flex-col justify-start">
+                    <span className="block font-mono text-[10.5px] uppercase tracking-[0.18em] text-zinc-500 dark:text-[#B2B2C0] mb-2">
+                      How it connects
+                    </span>
+                    <p className="text-sm sm:text-[14.5px] leading-relaxed text-[#0B0B11] dark:text-[#F7F7FA]/90">
+                      {stage.outcome}
+                    </p>
                   </div>
                 </div>
               </div>

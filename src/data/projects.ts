@@ -4,6 +4,13 @@ import serviceWebExperience from '../assets/images/service_web_experience_179698
 import serviceMetaPerformance from '../assets/images/service_meta_performance_1796984219488.jpg';
 import serviceCreativeStudio from '../assets/images/service_creative_studio_1796984222227.jpg';
 
+export interface ProjectSlide {
+  src: string;
+  slideNumber: string;
+  title: string;
+  description: string;
+}
+
 export interface ProjectItem {
   id: string;
   year: string;
@@ -26,7 +33,87 @@ export interface ProjectItem {
   isConcept?: boolean;
   labelBadge?: string;
   gallery: string[];
+  slides?: ProjectSlide[];
 }
+
+export const BLYMO_DECK_SLIDES: ProjectSlide[] = [
+  {
+    src: '/assets/aistudio/Demo_3dcd9b01.png',
+    slideNumber: 'Cover',
+    title: 'Discover Diverse Markets & Untapped Opportunities',
+    description: "Opening title slide — Let's Truly Decentralize, Together.",
+  },
+  {
+    src: '/assets/aistudio/Demo-1_8031b640.png',
+    slideNumber: '01',
+    title: 'What we do?',
+    description:
+      'Introducing BLYMO growth consultancy: tailored marketing strategies and regional growth solutions for Web3 businesses.',
+  },
+  {
+    src: '/assets/aistudio/Demo-6_36356620.png',
+    slideNumber: '02',
+    title: 'Why Blymo?',
+    description:
+      '7+ years of individual and Tier-1 experience, 80+ direct KOL relationships, and 100+ founder connections worldwide.',
+  },
+  {
+    src: '/assets/aistudio/Demo-5_91efd613.png',
+    slideNumber: '03',
+    title: 'Our Services',
+    description:
+      'Focused Tier-1 influencer marketing, international and regional PR, side events, crisis management, thought leadership, and SEO.',
+  },
+  {
+    src: '/assets/aistudio/Demo-7_ac4a8d98.png',
+    slideNumber: '04',
+    title: "Helping Layer 1's expand in Asia",
+    description:
+      'Ecosystem track record spanning Polkadot, Cardano, Blockchain Center, Alephium, Algorand, and university crash courses.',
+  },
+  {
+    src: '/assets/aistudio/Demo-2_ca8fdcb3.png',
+    slideNumber: '05',
+    title: 'Why Asia?',
+    description:
+      'Regional blockchain developer data highlighted with custom dotted geographic mapping across Asia.',
+  },
+  {
+    src: '/assets/aistudio/Demo-8_8c8ddd1f.png',
+    slideNumber: '06',
+    title: 'How we do it?',
+    description:
+      'Specialized Layer 1 growth execution: developer communities, mainnet/testnet engagement, dApp onboarding, and devshop partnerships.',
+  },
+  {
+    src: '/assets/aistudio/Demo-3_b05652f6.png',
+    slideNumber: '07',
+    title: 'Meet the Founders',
+    description:
+      'Leadership profiles highlighting early-stage crypto investor Sai Poorna and blockchain consultant Harman Puri.',
+  },
+  {
+    src: '/assets/aistudio/Demo-9_611f2b10.png',
+    slideNumber: '08',
+    title: 'Our Strong Hold in the Asian Market',
+    description:
+      'Market-share capture breakdown across India, Turkey, Thailand, Japan, and China.',
+  },
+  {
+    src: '/assets/aistudio/Demo-4_1da2ba4c.png',
+    slideNumber: '09',
+    title: 'Our Partners',
+    description:
+      'Dedicated partner alignment showcase connecting regional Web3 ecosystems.',
+  },
+  {
+    src: '/assets/aistudio/Demo-10_b85d0380.png',
+    slideNumber: '10',
+    title: 'Why Wait! Go Global Now!',
+    description:
+      'Closing call to action inviting Web3 teams to book a strategy call.',
+  },
+];
 
 export const projects: ProjectItem[] = [
   {
@@ -46,16 +133,17 @@ export const projects: ProjectItem[] = [
     challenge:
       'Distilling nuanced Web3 advisory capabilities into concise slides that resonate quickly with institutional partners and founders.',
     solution:
-      'Engineered a dark editorial 10-slide presentation framework uniting deliberate typographic contrast, structured visual anchors, and crisp storytelling flow.',
+      'Engineered an editorial 11-slide presentation framework uniting high-contrast light and dark layouts, structured data maps, and crisp storytelling flow.',
     results: [
-      { label: 'Deliverable', value: '10 Slides' },
+      { label: 'Deliverable', value: '11 Slides' },
       { label: 'Format', value: 'Pitch System' },
       { label: 'Turnaround', value: '14 Days' },
     ],
     technologies: ['Creative Direction', 'Presentation Design', 'Typography System'],
     accentColor: '#8247FF',
     labelBadge: 'Featured Work',
-    gallery: [workBlymoShowcase, serviceCreativeStudio],
+    gallery: BLYMO_DECK_SLIDES.map((slide) => slide.src),
+    slides: BLYMO_DECK_SLIDES,
   },
   {
     id: 'propify',

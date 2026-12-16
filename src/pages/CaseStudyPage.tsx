@@ -161,8 +161,19 @@ export default function CaseStudyPage() {
             <p className="text-base sm:text-lg text-[#4E4E5E] dark:text-[#B2B2C0] leading-relaxed">{project.solution}</p>
           </div>
           {project.gallery.length > 0 && (
-            <div className="relative rounded-3xl overflow-hidden aspect-[16/10] shadow-xl bg-[#070709] border border-zinc-200 dark:border-white/10">
-              <img src={project.gallery[0]} alt={project.title} className="w-full h-full object-cover" />
+            <div
+              className={`relative rounded-3xl overflow-hidden shadow-xl bg-[#070709] border border-zinc-200 dark:border-white/10 ${
+                project.slides?.length ? 'aspect-video' : 'aspect-[16/10]'
+              }`}
+            >
+              <img
+                src={project.gallery[0]}
+                alt={project.title}
+                referrerPolicy="no-referrer"
+                className={`w-full h-full ${
+                  project.slides?.length ? 'object-contain' : 'object-cover'
+                }`}
+              />
             </div>
           )}
         </div>
@@ -204,12 +215,30 @@ export default function CaseStudyPage() {
       {/* Presentation Viewer */}
       {project.gallery.length > 0 && (
         <section className="relative w-full pb-20 lg:pb-28 px-4 sm:px-6 lg:px-12">
-          <div className="max-w-[1600px] mx-auto">
+          <div className="max-w-[1440px] mx-auto">
+            {project.slides && project.slides.length > 0 && (
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6 px-1">
+                <div>
+                  <span
+                    className="block font-mono text-[11px] uppercase tracking-[0.2em] font-semibold mb-2"
+                    style={{ color: project.accentColor }}
+                  >
+                    Pitch Deck Preview
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-display font-bold tracking-tight text-[#0B0B11] dark:text-[#F7F7FA]">
+                    Complete {project.slides.length}-slide sequence
+                  </h2>
+                </div>
+                <p className="text-sm text-[#4E4E5E] dark:text-[#B2B2C0]">
+                  Presented in narrative order from Cover through Slide 10.
+                </p>
+              </div>
+            )}
             <PresentationViewer
               images={project.gallery}
+              slides={project.slides}
               projectTitle={project.title}
               accentColor={project.accentColor}
-              technologies={project.technologies}
             />
           </div>
         </section>
