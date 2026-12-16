@@ -588,7 +588,7 @@ test('Cloudflare Worker serves SPA index fallback for /work/* routes without bre
     },
   };
 
-  for (const slug of ['propify', 'blymo', 'urbanspace', 'chronix']) {
+  for (const slug of ['propify', 'blymo', 'urbanspace', 'chronix', 'tax-services-meta-ads']) {
     const res = await worker.fetch(
       new Request(`https://neyza.xyz/work/${slug}`, {
         headers: {
@@ -654,8 +654,8 @@ test('Cloudflare Worker serves SPA index fallback for /work/* routes without bre
   assert.ok(noAssetsJson.error);
 });
 
-test('Meta Ads case study stays hidden publicly while exposing approved GSTXpress name only in preview', () => {
-  assert.equal(META_ADS_CASE_STUDY_PUBLISH_CONFIG.isPublishedPublicly, false);
+test('GSTXpress Meta Ads case study is publicly published with redacted proof screenshots only', () => {
+  assert.equal(META_ADS_CASE_STUDY_PUBLISH_CONFIG.isPublishedPublicly, true);
   assert.equal(META_ADS_CASE_STUDY_PUBLISH_CONFIG.approvedBrandName, true);
   assert.equal(META_ADS_CASE_STUDY_PUBLISH_CONFIG.approvedCreativeMedia, false);
   assert.equal(META_ADS_CASE_STUDY_PUBLISH_CONFIG.approvedProofScreenshot, true);
@@ -677,10 +677,9 @@ test('Meta Ads case study stays hidden publicly while exposing approved GSTXpres
   assert.equal(fs.existsSync(path.join(process.cwd(), 'public/assets/aistudio/image_6a76ce4b.png')), false);
   assert.equal(fs.existsSync(path.join(process.cwd(), 'public/assets/aistudio/image_a69122d4.png')), false);
 
-  // Hidden on public production hosts
-  assert.equal(isMetaAdsCaseStudyVisibleInCurrentEnv({ hostname: 'neyza.xyz', isDev: false }), false);
-  assert.equal(isMetaAdsCaseStudyVisibleInCurrentEnv({ hostname: 'www.neyza.xyz', isDev: false }), false);
-  // Visible in preview / local development
+  // Visible on public production hosts as well as preview / local development
+  assert.equal(isMetaAdsCaseStudyVisibleInCurrentEnv({ hostname: 'neyza.xyz', isDev: false }), true);
+  assert.equal(isMetaAdsCaseStudyVisibleInCurrentEnv({ hostname: 'www.neyza.xyz', isDev: false }), true);
   assert.equal(
     isMetaAdsCaseStudyVisibleInCurrentEnv({
       hostname: 'ais-dev-zc3xcmga7ojhbo7sp6indg-508981127589.asia-east1.run.app',

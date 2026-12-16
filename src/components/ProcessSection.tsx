@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, animate } from 'motion/react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 
 const STAGES = [
   {
@@ -74,10 +74,15 @@ const STAGES = [
 const STAGE_ARTWORK_MASK_CLASSES =
   'w-full h-full object-contain scale-110 mix-blend-multiply dark:mix-blend-normal [mask-image:radial-gradient(circle_at_center,black_32%,rgba(0,0,0,0.75)_48%,transparent_72%)] [-webkit-mask-image:radial-gradient(circle_at_center,black_32%,rgba(0,0,0,0.75)_48%,transparent_72%)]';
 
+const AUTO_HOLD_MS = 10000;
+const SLIDE_DURATION_SEC = 0.75;
+const SLIDE_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
 function wrapOffset(val: number, halfWidth: number): number {
   if (halfWidth <= 0) return val;
   let next = val % halfWidth;
   if (next > 0) next -= halfWidth;
+  if (Object.is(next, -0)) return 0;
   return next;
 }
 
@@ -86,83 +91,149 @@ export default function ProcessSection() {
   const trackPercent = useMotionValue(0);
 
   const [activeStage, setActiveStage] = useState(0);
+  const [restartToken, setRestartToken] = useState(0);
+  const [isViewportVisible, setIsViewportVisible] = useState(false);
+  const [isTabHidden, setIsTabHidden] = useState(() =>
+    typeof document !== 'undefined' ? document.visibilityState === 'hidden' : false
+  );
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [manualPlayOverride, setManualPlayOverride] = useState<boolean | null>(null);
+  const [hoveredCardId, setHoveredCardId] = useState<number | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [hasKeyboardFocus, setHasKeyboardFocus] = useState(false);
   const [failedImages, setFailedImages] = useState<Record<number, boolean>>({});
 
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const firstCardRef = useRef<HTMLDivElement>(null);
+  const secondCopyFirstCardRef = useRef<HTMLDivElement>(null);
 
   const activeStageRef = useRef(0);
-  const isHoveringRef = useRef(false);
+  const prefersReducedMotionRef = useRef(false);
   const isDraggingRef = useRef(false);
-  const isNudgingRef = useRef(false);
+  const activePointerIdRef = useRef<number | null>(null);
+  const hasCapturedPointerRef = useRef(false);
+  const dragAxisLockedRef = useRef<'none' | 'x' | 'y'>('none');
   const wasDraggedRef = useRef(false);
-  const dragOriginRef = useRef({ clientX: 0, startX: 0 });
+  const dragOriginRef = useRef({ clientX: 0, clientY: 0, startX: 0, lastDx: 0 });
+
   const nudgeControlsRef = useRef<{ stop: () => void } | null>(null);
+  const dragResetRafRef = useRef<number | null>(null);
+  const lastWheelStepAtRef = useRef(0);
 
   const markImageFailed = (stageId: number) => {
     setFailedImages((prev) => (prev[stageId] ? prev : { ...prev, [stageId]: true }));
   };
 
   const getHalfWidth = useCallback(() => {
+    const first = firstCardRef.current;
+    const mirror = secondCopyFirstCardRef.current;
+    if (first && mirror) {
+      const span = mirror.offsetLeft - first.offsetLeft;
+      if (span > 0) return span;
+    }
     const el = trackRef.current;
     return el ? el.scrollWidth / 2 : 0;
   }, []);
 
-  const getCardStride = useCallback(() => {
-    const card = firstCardRef.current;
-    const track = trackRef.current;
-    if (!card) return 520;
-    const gap = track
-      ? parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || '24')
-      : 24;
-    return card.offsetWidth + (Number.isFinite(gap) ? gap : 24);
-  }, []);
-
   const syncProgressFromX = useCallback(
-    (currentX: number, halfWidth: number) => {
+    (currentX: number, halfWidth: number, updateStageState = false) => {
       if (halfWidth <= 0) return;
       const wrapped = wrapOffset(currentX, halfWidth);
       const progress = Math.min(1, Math.max(0, -wrapped / halfWidth));
 
-      // Continuous periodic path progress (0..0.8 maps 0%..100%; 0.8..1.0 smoothly returns to 0%)
+      // Continuous periodic path progress (0..0.8 maps 0%..100%; 0.8..1.0 smoothly wraps back to 0%)
       const barPct =
         progress <= 0.8
           ? (progress / 0.8) * 100
           : Math.max(0, ((1 - progress) / 0.2) * 100);
       trackPercent.set(barPct);
 
-      const nextIdx = Math.floor((progress * STAGES.length + 0.15) % STAGES.length);
-      if (nextIdx !== activeStageRef.current) {
-        activeStageRef.current = nextIdx;
-        setActiveStage(nextIdx);
+      if (updateStageState) {
+        const nextIdx = Math.round(progress * STAGES.length) % STAGES.length;
+        if (nextIdx !== activeStageRef.current) {
+          activeStageRef.current = nextIdx;
+          setActiveStage(nextIdx);
+        }
       }
     },
     [trackPercent]
   );
 
-  const nudgeBy = useCallback(
-    (delta: number) => {
+  const stepToStage = useCallback(
+    (
+      rawTargetIdx: number,
+      direction: 'forward' | 'backward' | 'shortest' = 'shortest',
+      isManual = false
+    ) => {
+      const targetIdx = ((rawTargetIdx % STAGES.length) + STAGES.length) % STAGES.length;
+      const previousIdx = activeStageRef.current;
       const half = getHalfWidth();
+
+      activeStageRef.current = targetIdx;
+      setActiveStage(targetIdx);
+      if (isManual) {
+        setRestartToken((n) => n + 1);
+      }
+
       if (half <= 0) return;
 
-      nudgeControlsRef.current?.stop();
-      isNudgingRef.current = true;
-      const base = x.get();
+      const stride = half / STAGES.length;
+      const targetX = wrapOffset(-targetIdx * stride, half);
 
+      nudgeControlsRef.current?.stop();
+
+      if (prefersReducedMotionRef.current) {
+        x.set(targetX);
+        syncProgressFromX(targetX, half, false);
+        return;
+      }
+
+      const base = x.get();
+      const baseWrapped = wrapOffset(base, half);
+      let delta = targetX - baseWrapped;
+
+      if (direction === 'forward') {
+        if (delta > 0) delta -= half;
+        if (Math.abs(delta) < 1 && targetIdx !== previousIdx) {
+          delta = -stride;
+        }
+      } else if (direction === 'backward') {
+        if (delta < 0) delta += half;
+      } else {
+        if (delta > half / 2) delta -= half;
+        if (delta < -half / 2) delta += half;
+      }
+
+      if (Math.abs(delta) < 0.5) {
+        x.set(targetX);
+        syncProgressFromX(targetX, half, false);
+        return;
+      }
+
+      let stoppedExternally = false;
       const ctrl = animate(0, delta, {
-        duration: 0.65,
-        ease: [0.16, 1, 0.3, 1],
+        duration: SLIDE_DURATION_SEC,
+        ease: SLIDE_EASE,
         onUpdate: (latest) => {
           const nextX = wrapOffset(base + latest, half);
           x.set(nextX);
-          syncProgressFromX(nextX, half);
+          syncProgressFromX(nextX, half, false);
         },
         onComplete: () => {
-          isNudgingRef.current = false;
+          if (stoppedExternally) return;
+          const settledHalf = getHalfWidth();
+          if (settledHalf > 0) {
+            const settledTarget = wrapOffset(
+              -targetIdx * (settledHalf / STAGES.length),
+              settledHalf
+            );
+            x.set(settledTarget);
+            syncProgressFromX(settledTarget, settledHalf, false);
+          }
         },
         onStop: () => {
-          isNudgingRef.current = false;
+          stoppedExternally = true;
         },
       });
       nudgeControlsRef.current = ctrl;
@@ -170,120 +241,321 @@ export default function ProcessSection() {
     [getHalfWidth, syncProgressFromX, x]
   );
 
+  const handleAutoNext = useCallback(() => {
+    const nextIdx = (activeStageRef.current + 1) % STAGES.length;
+    stepToStage(nextIdx, 'forward', false);
+  }, [stepToStage]);
+
   const handleNext = useCallback(() => {
-    nudgeBy(-getCardStride());
-  }, [getCardStride, nudgeBy]);
+    const nextIdx = (activeStageRef.current + 1) % STAGES.length;
+    stepToStage(nextIdx, 'forward', true);
+  }, [stepToStage]);
 
   const handlePrev = useCallback(() => {
-    nudgeBy(getCardStride());
-  }, [getCardStride, nudgeBy]);
+    const prevIdx = (activeStageRef.current - 1 + STAGES.length) % STAGES.length;
+    stepToStage(prevIdx, 'backward', true);
+  }, [stepToStage]);
 
   const jumpToStage = useCallback(
     (stageIndex: number) => {
-      const half = getHalfWidth();
-      if (half <= 0) return;
-
-      const stride = half / STAGES.length;
-      const targetWrapped = wrapOffset(-stageIndex * stride, half);
-      const currentWrapped = wrapOffset(x.get(), half);
-
-      let delta = targetWrapped - currentWrapped;
-      if (delta > half / 2) delta -= half;
-      if (delta < -half / 2) delta += half;
-
-      nudgeBy(delta);
+      if (stageIndex === activeStageRef.current) {
+        stepToStage(stageIndex, 'shortest', true);
+        return;
+      }
+      const forwardSteps = (stageIndex - activeStageRef.current + STAGES.length) % STAGES.length;
+      const backwardSteps = (activeStageRef.current - stageIndex + STAGES.length) % STAGES.length;
+      stepToStage(
+        stageIndex,
+        forwardSteps <= backwardSteps ? 'forward' : 'backward',
+        true
+      );
     },
-    [getHalfWidth, nudgeBy, x]
+    [stepToStage]
   );
 
-  // Continuous smooth right-to-left stage slider (mirrors Work section motion)
+  // Latest next handler stored in ref so the autoplay timeout never depends on callback identity
+  const nextHandlerRef = useRef(handleAutoNext);
+  nextHandlerRef.current = handleAutoNext;
+
+  const isAutoplayEnabled =
+    manualPlayOverride !== null ? manualPlayOverride : !prefersReducedMotion;
+  const isHoveringActiveCard = hoveredCardId === activeStage;
+  const isPaused =
+    !isAutoplayEnabled ||
+    !isViewportVisible ||
+    isTabHidden ||
+    isDragging ||
+    isHoveringActiveCard ||
+    hasKeyboardFocus;
+
+  // Single cleaned-up autoplay timer keyed strictly by active slide, pause state, and manual restart
   useEffect(() => {
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
+    if (isPaused) return;
+    const timeoutId = window.setTimeout(() => {
+      nextHandlerRef.current();
+    }, AUTO_HOLD_MS);
+    return () => window.clearTimeout(timeoutId);
+  }, [activeStage, isPaused, restartToken]);
 
-    let rafId = 0;
-    let lastTime = performance.now();
-    const speedPxPerSec = 46;
+  // Observe visible card viewport (low threshold), hidden tab, reduced motion, and responsive resize
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
 
-    const tick = (now: number) => {
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
-      lastTime = now;
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    prefersReducedMotionRef.current = motionQuery.matches;
+    setPrefersReducedMotion(motionQuery.matches);
 
-      if (!isHoveringRef.current && !isDraggingRef.current && !isNudgingRef.current) {
+    const handleMotionChange = (e: MediaQueryListEvent) => {
+      prefersReducedMotionRef.current = e.matches;
+      setPrefersReducedMotion(e.matches);
+      if (e.matches) {
+        nudgeControlsRef.current?.stop();
         const half = getHalfWidth();
         if (half > 0) {
-          const nextX = wrapOffset(x.get() - speedPxPerSec * dt, half);
-          x.set(nextX);
-          syncProgressFromX(nextX, half);
+          const snapped = wrapOffset(-activeStageRef.current * (half / STAGES.length), half);
+          x.set(snapped);
+          syncProgressFromX(snapped, half, false);
         }
       }
-
-      rafId = window.requestAnimationFrame(tick);
     };
+    motionQuery.addEventListener('change', handleMotionChange);
 
-    rafId = window.requestAnimationFrame(tick);
+    const handleVisibilityChange = () => {
+      setIsTabHidden(document.visibilityState === 'hidden');
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    const viewportEl = viewportRef.current;
+    let observer: IntersectionObserver | null = null;
+    if (viewportEl) {
+      const checkRectVisible = () => {
+        const rect = viewportEl.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        const vw = window.innerWidth || document.documentElement.clientWidth;
+        return rect.height > 0 && rect.bottom > 0 && rect.top < vh && rect.right > 0 && rect.left < vw;
+      };
+
+      if (typeof IntersectionObserver !== 'undefined') {
+        if (checkRectVisible()) {
+          setIsViewportVisible(true);
+        }
+        observer = new IntersectionObserver(
+          ([entry]) => {
+            if (!entry) return;
+            setIsViewportVisible(entry.isIntersecting || entry.intersectionRatio >= 0.05);
+          },
+          { threshold: [0, 0.05] }
+        );
+        observer.observe(viewportEl);
+      } else {
+        setIsViewportVisible(checkRectVisible());
+      }
+    }
+
+    let resizeObserver: ResizeObserver | null = null;
+    if (viewportEl && typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(() => {
+        if (isDraggingRef.current) return;
+        const half = getHalfWidth();
+        if (half > 0) {
+          const nextX = wrapOffset(-activeStageRef.current * (half / STAGES.length), half);
+          x.set(nextX);
+          syncProgressFromX(nextX, half, false);
+        }
+      });
+      resizeObserver.observe(viewportEl);
+    }
+
     return () => {
-      window.cancelAnimationFrame(rafId);
       nudgeControlsRef.current?.stop();
+      if (dragResetRafRef.current !== null) {
+        window.cancelAnimationFrame(dragResetRafRef.current);
+      }
+      motionQuery.removeEventListener('change', handleMotionChange);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      observer?.disconnect();
+      resizeObserver?.disconnect();
     };
   }, [getHalfWidth, syncProgressFromX, x]);
 
-  // Horizontal trackpad / wheel scrolling
+  // Horizontal trackpad / wheel step (never intercepts vertical page scroll)
   useEffect(() => {
     const viewport = viewportRef.current;
     if (!viewport) return;
 
     const onWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 1) {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 16) {
         e.preventDefault();
-        nudgeControlsRef.current?.stop();
-        const half = getHalfWidth();
-        if (half > 0) {
-          const nextX = wrapOffset(x.get() - e.deltaX, half);
-          x.set(nextX);
-          syncProgressFromX(nextX, half);
-        }
+        const now = performance.now();
+        if (now - lastWheelStepAtRef.current < 450) return;
+        lastWheelStepAtRef.current = now;
+        if (e.deltaX > 0) handleNext();
+        else handlePrev();
       }
     };
 
     viewport.addEventListener('wheel', onWheel, { passive: false });
     return () => viewport.removeEventListener('wheel', onWheel);
-  }, [getHalfWidth, syncProgressFromX, x]);
+  }, [handleNext, handlePrev]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0) return;
-    nudgeControlsRef.current?.stop();
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (dragResetRafRef.current !== null) {
+      window.cancelAnimationFrame(dragResetRafRef.current);
+      dragResetRafRef.current = null;
+    }
+    activePointerIdRef.current = e.pointerId;
     isDraggingRef.current = true;
     wasDraggedRef.current = false;
-    dragOriginRef.current = { clientX: e.clientX, startX: x.get() };
-    e.currentTarget.setPointerCapture(e.pointerId);
+    hasCapturedPointerRef.current = false;
+    dragAxisLockedRef.current = 'none';
+    dragOriginRef.current = {
+      clientX: e.clientX,
+      clientY: e.clientY,
+      startX: x.get(),
+      lastDx: 0,
+    };
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDraggingRef.current) return;
+    if (!isDraggingRef.current || activePointerIdRef.current !== e.pointerId) return;
     const dx = e.clientX - dragOriginRef.current.clientX;
-    if (Math.abs(dx) > 6) {
+    const dy = e.clientY - dragOriginRef.current.clientY;
+    dragOriginRef.current.lastDx = dx;
+
+    if (dragAxisLockedRef.current === 'none') {
+      if (e.pointerType !== 'mouse' && Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) {
+        dragAxisLockedRef.current = 'y';
+        isDraggingRef.current = false;
+        activePointerIdRef.current = null;
+        return;
+      }
+      if (Math.abs(dx) <= 6) {
+        return;
+      }
+      dragAxisLockedRef.current = 'x';
       wasDraggedRef.current = true;
+      setIsDragging(true);
+      nudgeControlsRef.current?.stop();
+      try {
+        if (!e.currentTarget.hasPointerCapture(e.pointerId)) {
+          e.currentTarget.setPointerCapture(e.pointerId);
+        }
+        hasCapturedPointerRef.current = true;
+      } catch {
+        hasCapturedPointerRef.current = false;
+      }
     }
+
     const half = getHalfWidth();
     if (half > 0) {
       const nextX = wrapOffset(dragOriginRef.current.startX + dx, half);
       x.set(nextX);
-      syncProgressFromX(nextX, half);
+      syncProgressFromX(nextX, half, true);
     }
   };
 
   const endDrag = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDraggingRef.current) return;
+    if (activePointerIdRef.current !== e.pointerId) return;
+    const didHorizontalDrag = dragAxisLockedRef.current === 'x';
+    const finalDx = dragOriginRef.current.lastDx;
+
     isDraggingRef.current = false;
-    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-      e.currentTarget.releasePointerCapture(e.pointerId);
+    setIsDragging(false);
+    activePointerIdRef.current = null;
+    dragAxisLockedRef.current = 'none';
+
+    if (hasCapturedPointerRef.current) {
+      hasCapturedPointerRef.current = false;
+      try {
+        if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+          e.currentTarget.releasePointerCapture(e.pointerId);
+        }
+      } catch {
+        // Ignore if capture already ended
+      }
     }
-    window.setTimeout(() => {
+
+    if (didHorizontalDrag) {
+      const half = getHalfWidth();
+      if (half > 0) {
+        const stride = half / STAGES.length;
+        const wrapped = wrapOffset(x.get(), half);
+        const exactStage = -wrapped / stride;
+
+        if (finalDx < -48) {
+          stepToStage(Math.ceil(exactStage) % STAGES.length, 'forward', true);
+        } else if (finalDx > 48) {
+          stepToStage(
+            (Math.floor(exactStage) + STAGES.length) % STAGES.length,
+            'backward',
+            true
+          );
+        } else {
+          stepToStage(Math.round(exactStage) % STAGES.length, 'shortest', true);
+        }
+      } else {
+        setRestartToken((n) => n + 1);
+      }
+
+      dragResetRafRef.current = window.requestAnimationFrame(() => {
+        wasDraggedRef.current = false;
+        dragResetRafRef.current = null;
+      });
+    } else {
       wasDraggedRef.current = false;
-    }, 60);
+    }
+  };
+
+  const handleViewportClickCapture = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (wasDraggedRef.current) {
+      e.preventDefault();
+      e.stopPropagation();
+      wasDraggedRef.current = false;
+    }
+  };
+
+  const handleSectionFocusCapture = (e: React.FocusEvent<HTMLElement>) => {
+    const target = e.target as HTMLElement | null;
+    if (target?.matches?.(':focus-visible')) {
+      setHasKeyboardFocus(true);
+    }
+  };
+
+  const handleSectionBlurCapture = (e: React.FocusEvent<HTMLElement>) => {
+    const nextTarget = e.relatedTarget as Node | null;
+    if (!nextTarget || !e.currentTarget.contains(nextTarget)) {
+      setHasKeyboardFocus(false);
+    }
+  };
+
+  const handleSectionPointerDownCapture = () => {
+    if (hasKeyboardFocus) {
+      setHasKeyboardFocus(false);
+    }
+  };
+
+  const handleSectionKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
+    const target = e.target as HTMLElement | null;
+    if (
+      target &&
+      (target.tagName === 'INPUT' ||
+        target.tagName === 'TEXTAREA' ||
+        target.isContentEditable)
+    ) {
+      return;
+    }
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      handleNext();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      handlePrev();
+    }
+  };
+
+  const handleToggleAutoplay = () => {
+    setManualPlayOverride(!isAutoplayEnabled);
   };
 
   const repeatedStages = [...STAGES, ...STAGES];
@@ -291,6 +563,10 @@ export default function ProcessSection() {
   return (
     <section
       id="process-section"
+      onFocusCapture={handleSectionFocusCapture}
+      onBlurCapture={handleSectionBlurCapture}
+      onPointerDownCapture={handleSectionPointerDownCapture}
+      onKeyDown={handleSectionKeyDown}
       className="relative w-full py-24 sm:py-32 lg:py-40 bg-[#FAFAFC] dark:bg-[#070709] text-[#0B0B11] dark:text-[#F7F7FA] overflow-hidden border-t border-zinc-200 dark:border-white/[0.06] transition-colors duration-300"
     >
       {/* Top Heading + Step Controls */}
@@ -319,6 +595,16 @@ export default function ProcessSection() {
             </p>
 
             <div className="flex items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={handleToggleAutoplay}
+                aria-label={isAutoplayEnabled ? 'Pause stage autoplay' : 'Play stage autoplay'}
+                aria-pressed={!isAutoplayEnabled}
+                title={isAutoplayEnabled ? 'Pause autoplay' : 'Play autoplay'}
+                className="w-11 h-11 rounded-full border border-zinc-300 dark:border-white/15 bg-white dark:bg-[#0D0D12] flex items-center justify-center text-[#0B0B11] dark:text-[#F7F7FA] hover:border-[#3047FF] dark:hover:border-[#B99CFF] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF] dark:focus-visible:ring-[#8247FF]"
+              >
+                {isAutoplayEnabled ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+              </button>
               <button
                 type="button"
                 onClick={handlePrev}
@@ -357,7 +643,7 @@ export default function ProcessSection() {
                     key={stage.id}
                     type="button"
                     onClick={() => jumpToStage(idx)}
-                    className="group text-left flex flex-col items-start cursor-pointer focus:outline-none"
+                    className="group text-left flex flex-col items-start cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF] dark:focus-visible:ring-[#8247FF] rounded"
                   >
                     <div
                       className={`w-6 h-6 rounded-full flex items-center justify-center border transition-all duration-300 mb-4 ${
@@ -402,20 +688,18 @@ export default function ProcessSection() {
         </div>
       </div>
 
-      {/* Continuous Right-to-Left Auto-Sliding Stage Cards (All Screen Sizes) */}
+      {/* Synchronized Hold-Then-Slide Five-Stage Carousel */}
       <div
         ref={viewportRef}
-        onMouseEnter={() => {
-          isHoveringRef.current = true;
-        }}
-        onMouseLeave={() => {
-          isHoveringRef.current = false;
-        }}
+        onMouseLeave={() => setHoveredCardId(null)}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
-        className="relative w-full overflow-hidden select-none cursor-grab active:cursor-grabbing mt-2"
+        onLostPointerCapture={endDrag}
+        onClickCapture={handleViewportClickCapture}
+        onDragStart={(e) => e.preventDefault()}
+        className="relative w-full overflow-hidden select-none touch-pan-y cursor-grab active:cursor-grabbing mt-2"
       >
         {/* Subtle Edge Masks */}
         <div className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-20 bg-gradient-to-r from-[#FAFAFC] dark:from-[#070709] to-transparent z-20" />
@@ -431,7 +715,17 @@ export default function ProcessSection() {
             return (
               <div
                 key={`${stage.id}-${rawIdx}`}
-                ref={rawIdx === 0 ? firstCardRef : undefined}
+                ref={
+                  rawIdx === 0
+                    ? firstCardRef
+                    : rawIdx === STAGES.length
+                    ? secondCopyFirstCardRef
+                    : undefined
+                }
+                onMouseEnter={() => setHoveredCardId(stage.id)}
+                onMouseLeave={() =>
+                  setHoveredCardId((prev) => (prev === stage.id ? null : prev))
+                }
                 className={`relative overflow-hidden shrink-0 w-[88vw] sm:w-[76vw] md:w-[68vw] lg:w-[58vw] xl:w-[52vw] max-w-[760px] rounded-[12px] border p-6 sm:p-8 lg:p-9 flex flex-col transition-colors duration-300 ${
                   isCurrent
                     ? 'bg-white dark:bg-[#0D0D12] border-[#3047FF]/45 dark:border-[#8247FF]/50 shadow-[0_18px_50px_rgba(48,71,255,0.08)] dark:shadow-[0_22px_60px_rgba(0,0,0,0.55)]'

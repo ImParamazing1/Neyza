@@ -21,9 +21,9 @@ export interface MetaAdsDailyPoint {
 }
 
 export interface MetaAdsPublishConfig {
-  /** Keep false until explicit approval is granted to publish publicly on neyza.xyz. */
+  /** Approved to publish publicly on neyza.xyz. */
   isPublishedPublicly: boolean;
-  /** Keep false until the client brand name is explicitly approved for public use. */
+  /** Approved client brand name (GSTXpress) for public display. */
   approvedBrandName: boolean;
   /** Keep false until a clean standalone 11s video or un-badged 9:16 poster is supplied. */
   approvedCreativeMedia: boolean;
@@ -34,7 +34,7 @@ export interface MetaAdsPublishConfig {
 }
 
 export const META_ADS_CASE_STUDY_PUBLISH_CONFIG: MetaAdsPublishConfig = {
-  isPublishedPublicly: false,
+  isPublishedPublicly: true,
   approvedBrandName: true,
   approvedCreativeMedia: false,
   approvedProofScreenshot: true,
@@ -54,9 +54,9 @@ export interface VisibilityCheckContext {
 }
 
 /**
- * Controls visibility of the unpublished Meta Ads case study.
- * Always visible when isPublishedPublicly is true.
- * Otherwise visible only in local dev / preview environments (never on public neyza.xyz).
+ * Controls visibility of the Meta Ads case study.
+ * Always visible when isPublishedPublicly is true (including public neyza.xyz).
+ * Otherwise visible only in local dev / preview environments.
  */
 export function isMetaAdsCaseStudyVisibleInCurrentEnv(
   ctx: VisibilityCheckContext = {}
