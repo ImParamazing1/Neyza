@@ -2,10 +2,9 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
-import serviceWebExperience from '../assets/images/service_web_experience_1796984216787.jpg';
-import serviceMetaPerformance from '../assets/images/service_meta_performance_1796984219488.jpg';
-import serviceCreativeStudio from '../assets/images/service_creative_studio_1796984222227.jpg';
-import serviceLocalGrowth from '../assets/images/service_local_growth_1796984216791.jpg';
+import serviceWebExperience from '../assets/images/regenerated_image_1797503624132.png';
+import serviceCreativeStudio from '../assets/images/regenerated_image_1797502281614.png';
+import serviceLocalGrowth from '../assets/images/regenerated_image_1797503671994.png';
 
 const CORE_CAPABILITIES = [
   {
@@ -30,7 +29,7 @@ const CORE_CAPABILITIES = [
     summary:
       'Audience strategy, campaign setup, lead generation campaigns, conversion focus, ad creative testing and disciplined optimisation.',
     deliverables: ['Audience Strategy', 'Lead Generation', 'Creative Testing', 'Optimisation'],
-    image: serviceMetaPerformance,
+    image: '/assets/aistudio/image_9745665c.png',
     accent: '#8247FF',
     glowClass: 'from-[#8247FF]/22 via-transparent to-transparent',
     colSpan: 'lg:col-span-5',
