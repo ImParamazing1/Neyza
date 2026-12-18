@@ -2,9 +2,9 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
-import serviceWebExperience from '../assets/images/regenerated_image_1797503624132.png';
-import serviceCreativeStudio from '../assets/images/regenerated_image_1797502281614.png';
-import serviceLocalGrowth from '../assets/images/regenerated_image_1797503671994.png';
+import serviceWebExperience from '../assets/images/regenerated_image_1797503624132.webp';
+import serviceCreativeStudio from '../assets/images/regenerated_image_1797502281614.webp';
+import serviceLocalGrowth from '../assets/images/regenerated_image_1797503671994.webp';
 
 const CORE_CAPABILITIES = [
   {
@@ -29,7 +29,7 @@ const CORE_CAPABILITIES = [
     summary:
       'Audience strategy, campaign setup, lead generation campaigns, conversion focus, ad creative testing and disciplined optimisation.',
     deliverables: ['Audience Strategy', 'Lead Generation', 'Creative Testing', 'Optimisation'],
-    image: '/assets/aistudio/image_9745665c.png',
+    image: '/images/services/meta-ads.webp',
     accent: '#8247FF',
     glowClass: 'from-[#8247FF]/22 via-transparent to-transparent',
     colSpan: 'lg:col-span-5',
@@ -125,17 +125,8 @@ export default function ServicesSection() {
                 {service.layout === 'wide' ? (
                   <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 h-full">
                     {/* Text Content */}
-                    <div className="md:col-span-6 p-7 sm:p-9 flex flex-col justify-between">
+                    <div className="order-2 md:order-1 md:col-span-6 p-7 sm:p-9 flex flex-col justify-between">
                       <div>
-                        <div className="flex items-center justify-between gap-3 mb-7">
-                          <span
-                            className="font-mono text-xs tracking-[0.18em] uppercase font-medium"
-                            style={{ color: service.accent }}
-                          >
-                            {service.number} · {service.editorialTitle}
-                          </span>
-                        </div>
-
                         <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0B0B11] dark:text-[#F7F7FA] mb-3.5">
                           {service.title}
                         </h3>
@@ -165,14 +156,18 @@ export default function ServicesSection() {
                     </div>
 
                     {/* Visual Frame */}
-                    <div className="md:col-span-6 relative min-h-[240px] md:min-h-full overflow-hidden bg-[#070709] border-t md:border-t-0 md:border-l border-zinc-200 dark:border-white/[0.07]">
+                    <div className="order-1 md:order-2 md:col-span-6 relative aspect-[16/10] w-full md:aspect-auto md:min-h-full overflow-hidden bg-black border-b md:border-b-0 md:border-l border-zinc-200 dark:border-white/[0.07]">
                       <img
                         src={service.image}
                         alt={`${service.title} — ${service.editorialTitle}`}
                         loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        className="absolute inset-y-0 left-1/2 -translate-x-1/2 h-full w-auto max-w-none scale-[1.75] [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] md:inset-0 md:left-0 md:translate-x-0 md:w-full md:object-cover md:scale-100 md:[mask-image:none] transition-transform duration-700 ease-out group-hover:scale-[1.82] md:group-hover:scale-105"
                       />
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070709]/60 via-transparent to-transparent" />
+                      <div
+                        aria-hidden="true"
+                        className="md:hidden pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_top_left,rgba(11,77,255,0.68)_0%,rgba(48,71,255,0.28)_34%,transparent_70%)]"
+                      />
                     </div>
                   </div>
                 ) : (
@@ -185,12 +180,6 @@ export default function ServicesSection() {
                         className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                       />
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070709]/65 via-transparent to-transparent" />
-                      <span
-                        className="absolute top-5 left-6 font-mono text-xs tracking-[0.18em] uppercase font-medium px-2.5 py-1 rounded bg-[#070709]/75 backdrop-blur-md border border-white/10"
-                        style={{ color: service.accent }}
-                      >
-                        {service.number} · {service.editorialTitle}
-                      </span>
                     </div>
 
                     <div className="p-7 sm:p-8 flex-1 flex flex-col justify-between">

@@ -11,7 +11,7 @@ const STAGES = [
     capability: 'Google Business Profile',
     slug: '/services/google-business-profile',
     accent: '#38D9FF',
-    image: '/assets/aistudio/Electric_Cobalt_Location_Pin_9fb267d7.png',
+    image: '/images/process/Electric_Cobalt_Location_Pin_9fb267d7.webp',
     summary:
       'Capture nearby and high-intent searchers the moment they look for what you offer on Google Search and Maps.',
     outcome:
@@ -24,7 +24,7 @@ const STAGES = [
     capability: 'Creative Content',
     slug: '/services/creative-content',
     accent: '#B99CFF',
-    image: '/assets/aistudio/Cobalt_play_button_on_floating_acrylic_cards_fffab97a.png',
+    image: '/images/process/Cobalt_play_button_on_floating_acrylic_cards_fffab97a.webp',
     summary:
       'Earn attention across feeds with intentional reels, short-form storytelling, and high-contrast visual direction.',
     outcome:
@@ -37,7 +37,7 @@ const STAGES = [
     capability: 'Meta Advertising',
     slug: '/services/performance-marketing',
     accent: '#8247FF',
-    image: '/assets/aistudio/Sculptural_cobalt_target_with_cyan_arrow_0d8e57ef.png',
+    image: '/images/process/Sculptural_cobalt_target_with_cyan_arrow_0d8e57ef.webp',
     summary:
       'Put your strongest creative angles and clear offers directly in front of qualified audiences ready to enquire.',
     outcome:
@@ -50,7 +50,7 @@ const STAGES = [
     capability: 'Websites & Landing Pages',
     slug: '/services/website-development',
     accent: '#3047FF',
-    image: '/assets/aistudio/Cobalt_cursor_over_a_translucent_browser_window_6463d699.png',
+    image: '/images/process/Cobalt_cursor_over_a_translucent_browser_window_6463d699.webp',
     summary:
       'Turn interested visitors into serious enquiries through fast, focused web architecture and clear pathways.',
     outcome:
@@ -63,7 +63,7 @@ const STAGES = [
     capability: 'Performance Optimisation',
     slug: '/services/performance-marketing',
     accent: '#B99CFF',
-    image: '/assets/aistudio/Cobalt_Growth_Bars_with_Cyan_Sweep_8044bb49.png',
+    image: '/images/process/Cobalt_Growth_Bars_with_Cyan_Sweep_8044bb49.webp',
     summary:
       'Review real enquiry quality, creative engagement, and conversion feedback to sharpen every part of the system.',
     outcome:

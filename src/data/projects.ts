@@ -38,76 +38,76 @@ export interface ProjectItem {
 
 export const BLYMO_DECK_SLIDES: ProjectSlide[] = [
   {
-    src: '/assets/aistudio/Demo_3dcd9b01.png',
+    src: '/images/projects/blymo/Demo_3dcd9b01.webp',
     slideNumber: 'Cover',
     title: 'Discover Diverse Markets & Untapped Opportunities',
     description: "Opening title slide — Let's Truly Decentralize, Together.",
   },
   {
-    src: '/assets/aistudio/Demo-1_8031b640.png',
+    src: '/images/projects/blymo/Demo-1_8031b640.webp',
     slideNumber: '01',
     title: 'What we do?',
     description:
       'Introducing BLYMO growth consultancy: tailored marketing strategies and regional growth solutions for Web3 businesses.',
   },
   {
-    src: '/assets/aistudio/Demo-6_36356620.png',
+    src: '/images/projects/blymo/Demo-6_36356620.webp',
     slideNumber: '02',
     title: 'Why Blymo?',
     description:
       '7+ years of individual and Tier-1 experience, 80+ direct KOL relationships, and 100+ founder connections worldwide.',
   },
   {
-    src: '/assets/aistudio/Demo-5_91efd613.png',
+    src: '/images/projects/blymo/Demo-5_91efd613.webp',
     slideNumber: '03',
     title: 'Our Services',
     description:
       'Focused Tier-1 influencer marketing, international and regional PR, side events, crisis management, thought leadership, and SEO.',
   },
   {
-    src: '/assets/aistudio/Demo-7_ac4a8d98.png',
+    src: '/images/projects/blymo/Demo-7_ac4a8d98.webp',
     slideNumber: '04',
     title: "Helping Layer 1's expand in Asia",
     description:
       'Ecosystem track record spanning Polkadot, Cardano, Blockchain Center, Alephium, Algorand, and university crash courses.',
   },
   {
-    src: '/assets/aistudio/Demo-2_ca8fdcb3.png',
+    src: '/images/projects/blymo/Demo-2_ca8fdcb3.webp',
     slideNumber: '05',
     title: 'Why Asia?',
     description:
       'Regional blockchain developer data highlighted with custom dotted geographic mapping across Asia.',
   },
   {
-    src: '/assets/aistudio/Demo-8_8c8ddd1f.png',
+    src: '/images/projects/blymo/Demo-8_8c8ddd1f.webp',
     slideNumber: '06',
     title: 'How we do it?',
     description:
       'Specialized Layer 1 growth execution: developer communities, mainnet/testnet engagement, dApp onboarding, and devshop partnerships.',
   },
   {
-    src: '/assets/aistudio/Demo-3_b05652f6.png',
+    src: '/images/projects/blymo/Demo-3_b05652f6.webp',
     slideNumber: '07',
     title: 'Meet the Founders',
     description:
       'Leadership profiles highlighting early-stage crypto investor Sai Poorna and blockchain consultant Harman Puri.',
   },
   {
-    src: '/assets/aistudio/Demo-9_611f2b10.png',
+    src: '/images/projects/blymo/Demo-9_611f2b10.webp',
     slideNumber: '08',
     title: 'Our Strong Hold in the Asian Market',
     description:
       'Market-share capture breakdown across India, Turkey, Thailand, Japan, and China.',
   },
   {
-    src: '/assets/aistudio/Demo-4_1da2ba4c.png',
+    src: '/images/projects/blymo/Demo-4_1da2ba4c.webp',
     slideNumber: '09',
     title: 'Our Partners',
     description:
       'Dedicated partner alignment showcase connecting regional Web3 ecosystems.',
   },
   {
-    src: '/assets/aistudio/Demo-10_b85d0380.png',
+    src: '/images/projects/blymo/Demo-10_b85d0380.webp',
     slideNumber: '10',
     title: 'Why Wait! Go Global Now!',
     description:
