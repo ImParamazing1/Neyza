@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'motion/react';
 import Header from '../components/Header';
@@ -7,9 +7,6 @@ import BackgroundGlows from '../components/BackgroundGlows';
 import Breadcrumbs from '../components/Breadcrumbs';
 
 export default function PrivacyPolicyPage() {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
 
   return (
     <div className="relative min-h-screen bg-[#FAFAFC] dark:bg-[#030303] text-zinc-950 dark:text-white selection:bg-[#0048ff]/30 overflow-hidden font-sans transition-colors duration-300">

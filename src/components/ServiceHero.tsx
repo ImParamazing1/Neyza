@@ -4,9 +4,11 @@ import { ArrowRight } from 'lucide-react';
 import { ServiceData } from '../data/services';
 import Breadcrumbs from './Breadcrumbs';
 import ContactModal from './ContactModal';
+import { useSmoothScroll } from '../providers/SmoothScrollProvider';
 
 export default function ServiceHero({ service }: { service: ServiceData }) {
   const [isContactOpen, setIsContactOpen] = useState(false);
+  const { scrollToTarget } = useSmoothScroll();
 
   return (
     <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 flex flex-col justify-center overflow-hidden border-b border-zinc-200/80 dark:border-white/5 bg-[#FAFAFC] dark:bg-[#070709] transition-colors duration-300">
@@ -76,7 +78,7 @@ export default function ServiceHero({ service }: { service: ServiceData }) {
                 <button
                   type="button"
                   onClick={() => {
-                    document.getElementById('portfolio-section')?.scrollIntoView({ behavior: 'smooth' });
+                    scrollToTarget('#portfolio-section');
                   }}
                   className="h-[52px] px-7 rounded-full inline-flex items-center justify-center gap-2 text-[#0B0B11] dark:text-white font-display text-[15px] font-medium bg-white dark:bg-[#14141D] border border-zinc-200 dark:border-white/15 hover:bg-zinc-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
                 >

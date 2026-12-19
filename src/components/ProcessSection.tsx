@@ -753,13 +753,11 @@ export default function ProcessSection() {
                   {/* Left Column: Stage Summary + Explore Capability Link */}
                   <div className="md:col-span-7 md:pr-8 flex flex-col justify-between gap-5">
                     <div>
-                      <div className="flex items-center gap-3 mb-3">
-                        <span
-                          className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] font-medium"
-                          style={{ color: stage.accent }}
-                        >
-                          {stage.stage} · {stage.capability}
+                      <div className="flex items-center gap-2.5 mb-3 text-[13px] font-medium text-[#4E4E5E] dark:text-[#B2B2C0]">
+                        <span className="tabular-nums text-zinc-400 dark:text-white/40">
+                          {String(stage.id + 1).padStart(2, '0')}
                         </span>
+                        <span>{stage.capability}</span>
                       </div>
 
                       <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0B0B11] dark:text-[#F7F7FA] mb-2.5">

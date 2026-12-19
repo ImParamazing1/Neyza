@@ -105,15 +105,6 @@ export default function HomePage() {
         {/* Hero Typography & Actions */}
         <div className="relative z-10 w-full max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 pt-28 pb-20 sm:pt-32 sm:pb-24">
           <div className="max-w-[740px] flex flex-col items-start text-left">
-            <motion.span
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="font-mono text-[11px] sm:text-xs font-medium uppercase tracking-[0.22em] text-[#B99CFF] mb-6"
-            >
-              INDEPENDENT CREATIVE GROWTH AGENCY
-            </motion.span>
-
             <motion.h1
               initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}

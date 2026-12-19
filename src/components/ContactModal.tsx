@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Send } from 'lucide-react';
 import { CONTACT_ALLOWED_SERVICES, validateContactInput } from '../lib/security';
+import { useScrollLock } from '../providers/SmoothScrollProvider';
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -12,6 +13,7 @@ interface ContactModalProps {
 const servicesList = [...CONTACT_ALLOWED_SERVICES];
 
 export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
+  useScrollLock(isOpen);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -119,12 +121,16 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
           />
 
           {/* Modal Container */}
-          <div className="fixed inset-0 z-[101] flex items-center justify-center p-4 sm:p-6 overflow-y-auto pointer-events-none">
+          <div
+            data-lenis-prevent
+            className="fixed inset-0 z-[101] flex items-center justify-center p-4 sm:p-6 overflow-y-auto pointer-events-none"
+          >
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              data-lenis-prevent
               className="w-full max-w-4xl bg-white/95 dark:bg-[#0B0B14]/90 backdrop-blur-xl border border-zinc-200 dark:border-white/10 rounded-[28px] shadow-[0_30px_100px_rgba(15,23,42,0.22)] dark:shadow-[0_30px_100px_rgba(0,0,0,0.8)] relative pointer-events-auto my-auto max-h-full overflow-y-auto custom-scrollbar"
             >
               {/* Decorative Background Elements */}

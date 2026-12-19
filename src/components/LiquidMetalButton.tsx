@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
+import { useSmoothScroll } from '../providers/SmoothScrollProvider';
 
 export type LiquidMetalButtonVariant = 'primary' | 'secondary';
 
@@ -1373,11 +1374,13 @@ export function HeroCtaGroup({
   onExploreWork,
   className = '',
 }: HeroCtaGroupProps) {
+  const { scrollToTarget } = useSmoothScroll();
+
   const handleStart = () => {
     if (onStartProject) {
       onStartProject();
     } else {
-      document.getElementById('cta-section')?.scrollIntoView({ behavior: 'smooth' });
+      scrollToTarget('#cta-section');
     }
   };
 
@@ -1385,7 +1388,7 @@ export function HeroCtaGroup({
     if (onExploreWork) {
       onExploreWork();
     } else {
-      document.getElementById('projects-section')?.scrollIntoView({ behavior: 'smooth' });
+      scrollToTarget('#projects-section');
     }
   };
 

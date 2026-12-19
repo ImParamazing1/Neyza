@@ -128,7 +128,7 @@ export default function Chatbot() {
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-4 space-y-3.5">
+            <div data-lenis-prevent className="flex-1 overflow-y-auto p-4 space-y-3.5">
               {messages.map((msg, idx) => (
                 <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                   <div

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
@@ -11,9 +11,6 @@ import PropifyWebsitePreview from '../components/PropifyWebsitePreview';
 import propifyShowcase from '../assets/images/work_propify_showcase_1796984218429.jpg';
 
 export default function PropifyCaseStudyPage() {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
 
   const stats = [
     { label: 'Product Focus', value: 'SaaS UI' },

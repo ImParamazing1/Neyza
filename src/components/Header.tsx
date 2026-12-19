@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { useLocation, useNavigate, Link } from 'react-router-dom';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
+import { useSmoothScroll, useScrollLock } from '../providers/SmoothScrollProvider';
 
 const NAV_ITEMS = [
   { label: 'Home', sectionId: 'home-hero' },
@@ -18,6 +19,7 @@ export default function Header() {
 
   const location = useLocation();
   const navigate = useNavigate();
+  const { scrollToTarget, scrollToTop } = useSmoothScroll();
   const isHome = location.pathname === '/';
   const overDarkHero = isHome && !scrolled;
 
@@ -40,16 +42,7 @@ export default function Header() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [isMobileMenuOpen]);
+  useScrollLock(isMobileMenuOpen);
 
   const scrollToSection = (sectionId: string) => {
     setIsMobileMenuOpen(false);
@@ -58,20 +51,17 @@ export default function Header() {
       if (!isHome) {
         navigate('/');
       } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        scrollToTop();
       }
       return;
     }
 
     if (!isHome) {
-      navigate('/');
-      setTimeout(() => {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-      }, 120);
+      navigate(`/#${sectionId}`);
       return;
     }
 
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+    scrollToTarget(`#${sectionId}`);
   };
 
   return (
@@ -96,7 +86,7 @@ export default function Header() {
             onClick={(e) => {
               if (isHome) {
                 e.preventDefault();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                scrollToTop();
               }
             }}
             className={`font-display text-[22px] sm:text-[24px] font-bold tracking-[-0.04em] transition-colors shrink-0 ${
@@ -176,7 +166,8 @@ export default function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.28 }}
-            className="fixed inset-0 z-[90] bg-[#070709] text-[#F7F7FA] flex flex-col justify-between p-6 sm:p-10"
+            className="fixed inset-0 z-[90] bg-[#070709] text-[#F7F7FA] flex flex-col justify-between p-6 sm:p-10 overflow-y-auto"
+            data-lenis-prevent
             role="dialog"
             aria-modal="true"
             aria-label="Mobile Navigation"

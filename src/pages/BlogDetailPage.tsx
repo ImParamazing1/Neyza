@@ -6,6 +6,7 @@ import { Helmet } from 'react-helmet-async';
 
 import Breadcrumbs from '../components/Breadcrumbs';
 import { sanitizeBlogHtml } from '../lib/security';
+import { useSmoothScroll } from '../providers/SmoothScrollProvider';
 
 const TwitterIcon = (props: any) => (
   <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -47,6 +48,7 @@ export default function BlogDetailPage() {
   const [headings, setHeadings] = useState<Heading[]>([]);
   const [activeId, setActiveId] = useState<string>('');
   const [isMobileTocOpen, setIsMobileTocOpen] = useState(false);
+  const { scrollToTarget, scrollToTop } = useSmoothScroll();
 
   const { scrollY } = useScroll();
   const heroY = useTransform(scrollY, [0, 800], [0, 200]);
@@ -64,7 +66,7 @@ export default function BlogDetailPage() {
   const opacity = useTransform(scrollYProgress, [0, 0.02, 0.95, 1], [0, 1, 1, 0]);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    scrollToTop({ immediate: true, force: true });
     setIsLoading(true);
     const timer = setTimeout(() => {
       const foundPost = blogPosts.find(p => p.slug === slug);
@@ -76,7 +78,7 @@ export default function BlogDetailPage() {
       }
     }, 400); // skeleton delay
     return () => clearTimeout(timer);
-  }, [slug, navigate]);
+  }, [slug, navigate, scrollToTop]);
 
   useEffect(() => {
     if (!contentRef.current) return;
@@ -120,8 +122,7 @@ export default function BlogDetailPage() {
   const scrollToHeading = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
-      const top = element.getBoundingClientRect().top + window.scrollY - 100;
-      window.scrollTo({ top, behavior: 'smooth' });
+      scrollToTarget(element, { offset: -100 });
       setIsMobileTocOpen(false);
     }
   };
@@ -559,14 +560,14 @@ export default function BlogDetailPage() {
                 className="flex flex-col sm:flex-row items-center justify-center gap-6 w-full relative z-20"
               >
                 <motion.div whileTap={{ scale: 0.95 }} whileHover={{ scale: 1.05 }} className="w-full sm:w-[280px]">
-                  <a href="/#cta-section" className="flex items-center justify-center w-full px-4 sm:px-8 py-4 bg-zinc-950 text-white dark:bg-white dark:text-black text-[15px] sm:text-base font-bold tracking-wide rounded-full transition-shadow duration-300 shadow-[0_10px_25px_rgba(15,23,42,0.18)] dark:shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_14px_30px_rgba(15,23,42,0.28)] dark:hover:shadow-[0_0_30px_rgba(255,255,255,0.4)] whitespace-nowrap text-center">
+                  <Link to="/#cta-section" className="flex items-center justify-center w-full px-4 sm:px-8 py-4 bg-zinc-950 text-white dark:bg-white dark:text-black text-[15px] sm:text-base font-bold tracking-wide rounded-full transition-shadow duration-300 shadow-[0_10px_25px_rgba(15,23,42,0.18)] dark:shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_14px_30px_rgba(15,23,42,0.28)] dark:hover:shadow-[0_0_30px_rgba(255,255,255,0.4)] whitespace-nowrap text-center">
                     Book a Free Consultation
-                  </a>
+                  </Link>
                 </motion.div>
                 <motion.div whileTap={{ scale: 0.95 }} whileHover={{ scale: 1.05 }} className="w-full sm:w-[280px]">
-                  <a href="/#services-section" className="flex items-center justify-center w-full px-4 sm:px-8 py-4 bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white text-[15px] sm:text-base font-bold tracking-wide rounded-full transition-colors duration-300 hover:bg-zinc-200 dark:hover:bg-white/10 whitespace-nowrap text-center">
+                  <Link to="/#services-section" className="flex items-center justify-center w-full px-4 sm:px-8 py-4 bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white text-[15px] sm:text-base font-bold tracking-wide rounded-full transition-colors duration-300 hover:bg-zinc-200 dark:hover:bg-white/10 whitespace-nowrap text-center">
                     View Our Services
-                  </a>
+                  </Link>
                 </motion.div>
               </motion.div>
             </div>

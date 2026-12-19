@@ -230,20 +230,16 @@ function PricingCard({ tier, isYearly, onSelect }: PricingCardProps) {
         )}
 
         <FadeUp delay={0}>
-          <div
+          <h3
             className={cn(
-              'flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em]',
+              'font-display text-[17px] font-semibold tracking-[-0.015em]',
               tier.popular
                 ? 'text-[#3047FF] dark:text-[#B99CFF]'
-                : 'text-[#4E4E5E] dark:text-[#B2B2C0]'
+                : 'text-[#0B0B11] dark:text-[#F7F7FA]'
             )}
           >
-            <span>{tier.code}</span>
-            <span aria-hidden="true" className="opacity-45">
-              ·
-            </span>
-            <span className="text-[#0B0B11] dark:text-[#F7F7FA]/85">{tier.name}</span>
-          </div>
+            {tier.name}
+          </h3>
         </FadeUp>
 
         <div className="mt-3 border-t border-zinc-200 dark:border-white/10" />

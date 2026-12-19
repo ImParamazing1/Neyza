@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { useInRouterContext, useLocation } from 'react-router-dom';
 import { ArrowUpRight, Mail, MapPin, Phone, MessageCircle, Send } from 'lucide-react';
@@ -53,6 +53,59 @@ function CtaSectionContent({
   submitEnquiryFn = submitSimplifiedEnquiry,
 }: CtaSectionProps & { activeTopic?: string }) {
   const nameInputRef = useRef<HTMLInputElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const lastClientCoordsRef = useRef<{ x: number; y: number } | null>(null);
+  const isHoveringRef = useRef(false);
+
+  const syncSpotlightFromScroll = useCallback(() => {
+    const card = cardRef.current;
+    const coords = lastClientCoordsRef.current;
+    if (!isHoveringRef.current || !card || !coords) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mouse-x', `${coords.x - rect.left}px`);
+    card.style.setProperty('--mouse-y', `${coords.y - rect.top}px`);
+  }, []);
+
+  const updateSpotlight = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'touch') return;
+
+    const card = event.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+    lastClientCoordsRef.current = { x: event.clientX, y: event.clientY };
+
+    card.style.setProperty('--mouse-x', `${x}px`);
+    card.style.setProperty('--mouse-y', `${y}px`);
+    card.style.setProperty('--spotlight-opacity', '1');
+    card.setAttribute('data-spotlight-active', 'true');
+
+    if (!isHoveringRef.current && typeof window !== 'undefined') {
+      isHoveringRef.current = true;
+      window.addEventListener('scroll', syncSpotlightFromScroll, { passive: true });
+    }
+  };
+
+  const hideSpotlight = () => {
+    isHoveringRef.current = false;
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('scroll', syncSpotlightFromScroll);
+    }
+    const card = cardRef.current;
+    if (!card) return;
+    card.style.setProperty('--spotlight-opacity', '0');
+    card.removeAttribute('data-spotlight-active');
+  };
+
+  useEffect(() => {
+    return () => {
+      isHoveringRef.current = false;
+      if (typeof window !== 'undefined') {
+        window.removeEventListener('scroll', syncSpotlightFromScroll);
+      }
+    };
+  }, [syncSpotlightFromScroll]);
 
   const [name, setName] = useState('');
   const [contactMethod, setContactMethod] = useState<EnquiryContactMethod>('email');
@@ -236,7 +289,17 @@ function CtaSectionContent({
             transition={{ duration: 0.75, delay: 0.1 }}
             className="lg:col-span-7"
           >
-            <div className="rounded-2xl sm:rounded-3xl border border-white/12 bg-[#0D0D12]/90 backdrop-blur-xl p-6 sm:p-9 lg:p-10 shadow-[0_24px_80px_rgba(0,0,0,0.6)]">
+            <div
+              ref={cardRef}
+              className="neyza-magic-card rounded-2xl sm:rounded-3xl border border-white/12 bg-[#0D0D12]/90 backdrop-blur-xl p-6 sm:p-9 lg:p-10 shadow-[0_24px_80px_rgba(0,0,0,0.6)]"
+              onPointerEnter={updateSpotlight}
+              onPointerMove={updateSpotlight}
+              onPointerLeave={hideSpotlight}
+              onPointerCancel={hideSpotlight}
+            >
+              <div className="neyza-spotlight" aria-hidden="true" />
+              <div className="neyza-magic-border" aria-hidden="true" />
+              <div className="neyza-form-content">
               {activeTopic === GYM_PILOT_TOPIC && (
                 <div
                   role="note"
@@ -497,6 +560,7 @@ function CtaSectionContent({
                   </button>
                 </div>
               </form>
+              </div>
             </div>
           </motion.div>
         </div>

@@ -9,6 +9,7 @@ import {
   ZoomOut,
 } from 'lucide-react';
 import type { ProjectSlide } from '../data/projects';
+import { useScrollLock } from '../providers/SmoothScrollProvider';
 
 interface PresentationViewerProps {
   images: string[];
@@ -103,14 +104,7 @@ export default function PresentationViewer({
   }, [handleNext, handlePrev, isFullscreen]);
 
   // Lock body scroll in fullscreen
-  useEffect(() => {
-    if (!isFullscreen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = prevOverflow;
-    };
-  }, [isFullscreen]);
+  useScrollLock(isFullscreen);
 
   // Horizontal trackpad/wheel gesture support on the main slide canvas
   useEffect(() => {
@@ -146,6 +140,7 @@ export default function PresentationViewer({
 
   return (
     <div
+      data-lenis-prevent={isFullscreen ? '' : undefined}
       className={`w-full flex flex-col overflow-hidden border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#0D0D12] transition-colors duration-200 ${
         isFullscreen
           ? 'fixed inset-0 z-[75] rounded-none h-screen bg-[#070709] border-0'

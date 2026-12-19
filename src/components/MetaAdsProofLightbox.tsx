@@ -2,6 +2,7 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ShieldAlert, X } from 'lucide-react';
 import type { MetaAdsApprovedProof } from '../data/metaAdsCaseStudy';
+import { useScrollLock } from '../providers/SmoothScrollProvider';
 
 interface MetaAdsProofLightboxProps {
   isOpen: boolean;
@@ -22,6 +23,7 @@ export default function MetaAdsProofLightbox({
   primaryMetricValue,
   secondaryMetrics,
 }: MetaAdsProofLightboxProps) {
+  useScrollLock(isOpen);
   const titleId = useId();
   const descriptionId = useId();
   const dialogRef = useRef<HTMLDivElement | null>(null);
@@ -52,12 +54,9 @@ export default function MetaAdsProofLightbox({
     }
   }, [isOpen, returnFocusToRef]);
 
-  // Lock body scroll and support Escape + Tab focus containment while open
+  // Support Escape + Tab focus containment while open
   useEffect(() => {
     if (!isOpen) return;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -89,7 +88,6 @@ export default function MetaAdsProofLightbox({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen, onClose]);
@@ -108,6 +106,7 @@ export default function MetaAdsProofLightbox({
           onClose();
         }
       }}
+      data-lenis-prevent
       className="fixed inset-0 z-[120] flex items-center justify-center bg-black/85 p-3 sm:p-6 backdrop-blur-sm overflow-y-auto"
     >
       <div

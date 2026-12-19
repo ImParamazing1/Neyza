@@ -2,24 +2,23 @@ import React, { useCallback, useMemo } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import LineSidebar, { LineSidebarItem } from './LineSidebar';
+import { useSmoothScroll } from '../providers/SmoothScrollProvider';
 
 export default function FooterSection() {
   const location = useLocation();
   const navigate = useNavigate();
+  const { scrollToTarget } = useSmoothScroll();
   const isHome = location.pathname === '/';
 
   const handleSectionLink = useCallback(
     (sectionId: string) => {
       if (!isHome) {
-        navigate('/');
-        setTimeout(() => {
-          document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-        }, 120);
+        navigate(`/#${sectionId}`);
         return;
       }
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+      scrollToTarget(`#${sectionId}`);
     },
-    [isHome, navigate]
+    [isHome, navigate, scrollToTarget]
   );
 
   const navigationItems: LineSidebarItem[] = useMemo(

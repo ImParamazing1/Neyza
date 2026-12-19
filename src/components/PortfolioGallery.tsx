@@ -4,6 +4,7 @@ import { X, ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
 import { ServiceData } from '../data/services';
 import { MobileHorizontalScroller } from './MobileHorizontalScroller';
 import ContactModal from './ContactModal';
+import { useScrollLock } from '../providers/SmoothScrollProvider';
 
 interface PortfolioItem {
   title: string;
@@ -41,12 +42,7 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedIndex, handleNext, handlePrev]);
 
-  useEffect(() => {
-    document.body.style.overflow = selectedIndex !== null ? 'hidden' : 'unset';
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [selectedIndex]);
+  useScrollLock(selectedIndex !== null);
 
   if (!portfolio.length) return null;
 
@@ -142,6 +138,7 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
+              data-lenis-prevent
               className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-white dark:bg-[#0A0A0F] border border-zinc-200 dark:border-white/10 rounded-3xl shadow-2xl flex flex-col"
             >
               <button

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Maximize2, X } from 'lucide-react';
+import { useScrollLock } from '../providers/SmoothScrollProvider';
 
 export const PROPIFY_PREVIEW_SCREENSHOTS = [
   {
@@ -44,6 +45,7 @@ function ScreenshotStack() {
 
 export default function PropifyWebsitePreview() {
   const [isMobileModalOpen, setIsMobileModalOpen] = useState(false);
+  useScrollLock(isMobileModalOpen);
   const triggerButtonRef = useRef<HTMLButtonElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
@@ -51,9 +53,6 @@ export default function PropifyWebsitePreview() {
     if (!isMobileModalOpen) {
       return;
     }
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
 
     const focusTimer = window.setTimeout(() => {
       closeButtonRef.current?.focus();
@@ -73,7 +72,6 @@ export default function PropifyWebsitePreview() {
     return () => {
       window.clearTimeout(focusTimer);
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = previousOverflow;
     };
   }, [isMobileModalOpen]);
 
@@ -129,6 +127,7 @@ export default function PropifyWebsitePreview() {
             tabIndex={0}
             role="region"
             aria-label="Propify website screenshot preview. Scroll with mouse wheel, trackpad, or keyboard arrow keys."
+            data-lenis-prevent
             className="h-[60vh] min-h-[420px] max-h-[760px] overflow-y-auto overscroll-contain bg-white cursor-default focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#3047FF] dark:focus-visible:ring-[#8247FF]"
           >
             <ScreenshotStack />
@@ -214,6 +213,7 @@ export default function PropifyWebsitePreview() {
               tabIndex={0}
               role="region"
               aria-label="Scrollable Propify screenshot preview"
+              data-lenis-prevent
               className="flex-1 min-h-0 overflow-y-auto overscroll-contain bg-white focus:outline-none"
             >
               <ScreenshotStack />
