@@ -252,6 +252,7 @@ export function buildCspHeader(options: { isDev?: boolean; includeFrameAncestors
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.cdnfonts.com",
     "font-src 'self' data: https://fonts.gstatic.com https://fonts.cdnfonts.com",
     "img-src 'self' data: blob: https://lh3.googleusercontent.com https://images.unsplash.com https://images.pexels.com https://i.ibb.co https://i.pinimg.com https://grainy-gradients.vercel.app https://www.portableentrepreneur.com",
+    "media-src 'self' https://d8j0ntlcm91z4.cloudfront.net",
     isDev
       ? "connect-src 'self' ws: wss: https://neyza-contact.imparamazing1.workers.dev"
       : "connect-src 'self' https://neyza-contact.imparamazing1.workers.dev",

@@ -1,0 +1,1210 @@
+Act as a world-class creative director, senior frontend
+developer and award-winning digital interaction designer
+specialising in luxury creative agency websites.
+
+Redesign the EXISTING FOOTER of my website, neyza.
+
+The objective is to create an exceptional, memorable,
+interactive and premium footer that feels completely
+native to the existing website.
+
+Take inspiration from the supplied Kresna footer design
+concept, particularly its typography, handwritten
+accents, dimensional brand graphic, social interactions
+and oversized SVG watermark.
+
+However, develop an original visual composition
+specifically for Neyza.
+
+Do not reproduce the original Kresna layout.
+
+The final footer must feel like a premium international
+creative agency website with strong brand identity,
+beautiful typography and carefully restrained motion.
+
+==================================================
+01. INSPECT THE EXISTING WEBSITE FIRST
+==================================================
+
+Before implementing anything, inspect the current
+website's design system and footer component.
+
+Identify:
+
+- Existing Neyza logo and wordmark
+- Brand blue colour variables
+- Dark background colours
+- Container width
+- Horizontal alignment
+- Border treatments
+- Existing font hierarchy
+- Button design
+- Icon style
+- Existing hover animations
+- Light and dark theme architecture
+- Existing routes
+- Contact information
+- Social media links
+- Existing smooth scrolling implementation
+
+Use the website's existing design DNA as your primary
+visual reference.
+
+The footer must feel like a natural continuation of
+the current website.
+
+Do not introduce an unrelated visual identity.
+
+==================================================
+02. SCOPE OF WORK
+==================================================
+
+Redesign ONLY the existing footer component.
+
+The footer is positioned immediately below the
+"Let's work together." contact section.
+
+Do not modify:
+
+- Navigation bar
+- Hero section
+- About section
+- Services section
+- Portfolio section
+- Process section
+- Pricing section
+- Insights section
+- FAQ section
+- Contact section
+- Enquiry form
+- Existing spotlight interaction
+- Notion lead integration
+- Existing backend
+- Existing smooth scrolling
+- Existing page transitions
+
+Do not create a standalone HTML page.
+
+Implement the footer inside the existing React and
+TypeScript project using the current component
+architecture.
+
+Replace the existing footer component's presentation
+while preserving its working content and functionality.
+
+==================================================
+03. CREATIVE DIRECTION
+==================================================
+
+The new footer should communicate:
+
+- Creativity
+- Confidence
+- Sophistication
+- Digital craftsmanship
+- Modern minimalism
+- Strategic thinking
+- Human personality
+- Premium agency positioning
+
+The visual composition should be inspired by premium
+editorial design, contemporary creative studios and
+high-end portfolio websites.
+
+Use a predominantly dark monochromatic surface
+combined with selective electric-blue illumination.
+
+The footer must feel spacious, confident and intentional.
+
+Avoid excessive visual decoration.
+
+Create visual interest through typography, scale,
+composition, negative space and subtle interactions.
+
+Do not use generic SaaS footer styling.
+
+Do not use multiple floating dashboard cards.
+
+Do not reproduce the white background and light-gray
+card design from the original reference.
+
+==================================================
+04. TYPOGRAPHY — PRESERVE THESE EXACT FONTS
+==================================================
+
+Use the typography combination from the supplied
+reference.
+
+PRIMARY FONT:
+
+DM Sans
+
+Required weights:
+400, 500, 600, 700
+
+Use DM Sans for:
+
+- Main footer headline
+- Navigation links
+- Contact information
+- Buttons
+- Secondary descriptions
+- Legal information
+- Oversized watermark
+
+HANDWRITTEN FONT:
+
+Caveat
+
+Required weights:
+500, 600, 700
+
+Use Caveat for:
+
+- Handwritten annotations
+- Small playful labels
+- Navigation column titles
+- Decorative messages
+- Social media invitation
+
+Load the fonts through Google Fonts or reuse existing
+local font files if available.
+
+Google Fonts reference:
+
+https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap
+
+Scope these fonts to the footer component only.
+
+Do not change the typography of the rest of the
+website.
+
+Preserve the existing official Neyza logo typography
+wherever the actual brand logo is used.
+
+==================================================
+05. COLOUR SYSTEM
+==================================================
+
+Use the existing Neyza brand colour tokens wherever
+available.
+
+The following values are fallback references:
+
+--footer-bg: #070709;
+--footer-surface: #101014;
+--footer-surface-hover: #17171D;
+--footer-text: #F7F7FA;
+--footer-muted: #96969F;
+--footer-subtle: #73737F;
+--footer-blue: #2563FF;
+--footer-blue-light: #6295FF;
+--footer-border: rgba(255,255,255,0.08);
+--footer-watermark: rgba(255,255,255,0.045);
+
+Keep approximately 90% of the footer dark and neutral.
+
+Use Neyza blue selectively as an accent.
+
+Avoid purple, pink, green or multicolour gradients.
+
+The footer should retain a deliberately dark branded
+appearance.
+
+Respect the existing theme switching system without
+changing its global behaviour.
+
+==================================================
+06. OVERALL FOOTER STRUCTURE
+==================================================
+
+Create an open, full-width footer with four carefully
+composed visual zones.
+
+ZONE A:
+Brand introduction and dimensional brand graphic.
+
+ZONE B:
+Navigation, capabilities and studio contact information.
+
+ZONE C:
+Oversized interactive neyza. watermark.
+
+ZONE D:
+Minimal copyright, legal information and back-to-top
+control.
+
+Use a single continuous background.
+
+Avoid enclosing the entire footer inside a large
+rounded rectangle.
+
+Avoid placing every information group in a card.
+
+Use thin separators and negative space to organise
+information.
+
+Desktop content width should match the existing
+website's primary content container.
+
+Suggested maximum width:
+1340px
+
+Desktop horizontal padding:
+48–72px
+
+Desktop top padding:
+90–120px
+
+Mobile horizontal padding:
+20–24px
+
+Mobile top padding:
+64–80px
+
+Use fluid responsive spacing.
+
+==================================================
+07. TOP BRAND INTRODUCTION
+==================================================
+
+Design a premium asymmetrical top composition.
+
+LEFT SIDE:
+Approximately 65% width.
+
+RIGHT SIDE:
+Approximately 35% width.
+
+On the left, add a small handwritten Caveat accent:
+
+"One last thing..."
+
+Typography:
+
+- Caveat
+- 24–30px
+- Weight 600
+- Existing Neyza blue or soft muted blue
+- Slight rotation of approximately -5 degrees
+- Natural handwritten appearance
+
+Below it, use a large editorial headline based on
+Neyza's existing brand message:
+
+"Be discovered.
+Be remembered.
+Be chosen."
+
+Use the following typography:
+
+- DM Sans
+- 64–88px desktop
+- 48–60px tablet
+- 38–48px mobile
+- Weight 500–600
+- Line-height 1.03–1.08
+- Letter-spacing -0.055em
+
+Colour treatment:
+
+"Be discovered." — Off-white.
+"Be remembered." — Muted silver.
+"Be chosen." — Neyza brand blue.
+
+Use intentional controlled line breaks.
+
+The headline should feel visually powerful without
+competing with the previous contact section.
+
+Do not add unnecessary paragraphs.
+
+Below the headline, preserve the existing brand
+description:
+
+"Creative Growth Agency uniting Creativity,
+Technology, and Performance."
+
+Style:
+
+- DM Sans
+- 15–17px
+- Weight 400
+- Muted neutral grey
+- Maximum width approximately 400px
+- Line-height 1.6
+
+Maintain generous breathing space between elements.
+
+==================================================
+08. SIGNATURE FLOATING NEYZA BRAND OBJECT
+==================================================
+
+Replace the original Kresna "K" cube with an original
+dimensional Neyza brand object.
+
+Create a premium electric-blue rounded-square object
+featuring the existing Neyza logo or approved brand
+monogram.
+
+Do not use the letter K.
+
+Do not invent a replacement logo when the existing
+official Neyza logo asset is available.
+
+Use the genuine brand mark.
+
+If only a complete wordmark is available, use the
+existing lowercase "n" from that wordmark as a
+decorative monogram where appropriate.
+
+OBJECT DESIGN:
+
+- Width: 140–170px desktop
+- Height: 140–170px desktop
+- Border-radius: 32–40px
+- Slight rotation: -10 to -12 degrees
+- Subtle dimensional perspective
+- Rich electric-blue surface
+- Soft bevelled edges
+- White logo
+- Controlled specular highlights
+- Soft directional shadow
+
+Suggested gradient:
+
+linear-gradient(
+  135deg,
+  #699DFF 0%,
+  #326FFF 35%,
+  #174FDB 70%,
+  #1039AC 100%
+)
+
+Suggested shadows:
+
+inset 4px 4px 12px rgba(255,255,255,0.28),
+inset -5px -5px 18px rgba(0,0,0,0.22),
+12px 24px 55px rgba(0,60,255,0.22),
+0 12px 28px rgba(0,0,0,0.35)
+
+The object should look like a beautifully crafted
+physical brand tile.
+
+Avoid excessive glassmorphism.
+
+Avoid a generic glossy app icon.
+
+Add a subtle blue atmospheric glow behind the object.
+
+Glow radius:
+180–240px.
+
+Opacity:
+10–16%.
+
+The glow should fade naturally into the dark background.
+
+Do not introduce a rectangular background around it.
+
+==================================================
+09. HANDWRITTEN BRAND ANNOTATION
+==================================================
+
+Below or beside the dimensional brand object, place
+a small handwritten message:
+
+"Good things start here."
+
+Use:
+
+- Caveat
+- 23–28px
+- Weight 600
+- Muted silver
+- Slight rotation of -4 degrees
+- Natural handwritten spacing
+
+Add a custom hand-drawn SVG curved arrow pointing
+toward the brand object.
+
+Specifications:
+
+- Thin organic stroke
+- Rounded line caps
+- Slightly imperfect curvature
+- No fill
+- 1.5–2px stroke width
+- Muted grey or subtle blue colour
+
+The annotation should feel spontaneous and human,
+creating contrast with the precise geometric layout.
+
+Avoid emojis.
+
+Avoid cartoon illustrations.
+
+==================================================
+10. INTERACTIVE BRAND OBJECT
+==================================================
+
+Make the dimensional Neyza logo object interactive.
+
+On hover:
+
+- Rotate from -12deg to -5deg.
+- Translate upward by 6px.
+- Scale to 1.04.
+- Slightly increase the blue atmospheric glow.
+- Introduce a subtle moving surface reflection.
+- Animate the handwritten arrow by 3–5px.
+
+Transition duration:
+450–600ms.
+
+Easing:
+cubic-bezier(0.22, 1, 0.36, 1)
+
+Optionally use a very subtle pointer-responsive
+perspective tilt.
+
+Maximum rotation:
+5 degrees.
+
+On pointer leave, smoothly return to the original
+position.
+
+On click, use the website's existing contact navigation
+function to return to the enquiry form.
+
+Use the existing Lenis integration where available.
+
+Do not create a second scrolling library.
+
+Ensure accessible keyboard interaction and an
+appropriate accessible label.
+
+No continuous spinning.
+
+No excessive bouncing.
+
+No distracting infinite animations.
+
+==================================================
+11. NAVIGATION AND CONTACT INFORMATION
+==================================================
+
+Below the brand introduction, add a thin full-width
+horizontal separator.
+
+Colour:
+
+rgba(255,255,255,0.08)
+
+Use approximately 60–80px of spacing above and below
+the separator on desktop.
+
+Create an elegant four-column information layout.
+
+COLUMN 1 — BRAND AND SOCIAL
+
+Display the existing official neyza. wordmark.
+
+Below it, add a handwritten Caveat label:
+
+"Stay in touch!"
+
+Typography:
+20–24px, weight 600.
+
+Include the existing social media links.
+
+Use genuine existing Neyza social destinations.
+
+Prioritise:
+
+- Instagram
+- LinkedIn
+
+Include additional platforms only if genuine working
+links already exist in the project.
+
+Do not invent social accounts.
+
+COLUMN 2 — NAVIGATION
+
+Handwritten column title:
+
+"Navigation"
+
+Preserve existing navigation links:
+
+- About
+- Services
+- Selected Work
+- Insights
+- FAQ, if available
+
+COLUMN 3 — CAPABILITIES
+
+Handwritten column title:
+
+"Capabilities"
+
+Use existing service page links:
+
+- Website Development
+- Meta Ads
+- Creative Content
+- Google Business Profile
+
+COLUMN 4 — STUDIO CONTACT
+
+Handwritten column title:
+
+"Say hello"
+
+Preserve the existing contact information:
+
+- Hauz Khas, New Delhi
+- Existing official email address
+- Existing official phone number
+- Existing business hours where appropriate
+
+Retrieve all contact information directly from the
+existing website's source of truth.
+
+Do not hardcode outdated or invented information.
+
+Keep all existing mailto, tel and WhatsApp links
+functional.
+
+COLUMN TYPOGRAPHY:
+
+Handwritten titles:
+- Caveat
+- 23–26px
+- Weight 600
+- Soft neutral grey
+- Slight natural rotation if appropriate
+
+Navigation links:
+- DM Sans
+- 14–16px
+- Weight 500
+- Off-white
+- Line-height 1.5
+
+Vertical gap between links:
+14–18px.
+
+Avoid oversized headings.
+
+Keep the information readable and spacious.
+
+==================================================
+12. PREMIUM NAVIGATION LINK HOVERS
+==================================================
+
+Every footer navigation link should have a refined
+micro-interaction.
+
+DEFAULT STATE:
+
+Off-white text.
+No visible underline.
+
+HOVER STATE:
+
+- Text gradually changes to Neyza blue.
+- A thin underline grows from left to right.
+- Text translates horizontally by 3px.
+- Optional small northeast arrow appears on
+  external destinations.
+
+Transition:
+250–350ms.
+
+Use CSS pseudo-elements for underline animations.
+
+Do not create layout shifts.
+
+Do not move neighbouring links.
+
+Ensure equivalent visible focus states for keyboard
+navigation.
+
+==================================================
+13. SOCIAL MEDIA BUTTONS
+==================================================
+
+Design premium dark rounded-square social buttons.
+
+Desktop size:
+42–46px.
+
+Border radius:
+12–14px.
+
+Background:
+#131318
+
+Border:
+1px solid rgba(255,255,255,0.09)
+
+Icons:
+18–20px
+
+Use accurate SVG brand icons.
+
+Keep the default icon colour off-white.
+
+HOVER EFFECT:
+
+- Background transitions to Neyza blue.
+- Icon remains white.
+- Button moves upward by 3px.
+- Subtle blue shadow appears.
+- Border becomes slightly brighter.
+
+Example hover shadow:
+
+0 8px 24px rgba(37,99,255,0.25)
+
+Transition duration:
+250–350ms.
+
+Keep the interaction refined and consistent with
+the rest of the website.
+
+==================================================
+14. REMOVE THE GENERIC NEWSLETTER FORM
+==================================================
+
+Do not copy the original Kresna newsletter subscription
+component.
+
+Neyza is a creative growth agency and already has a
+dedicated enquiry form above the footer.
+
+Avoid duplicating lead capture forms.
+
+Instead, place a minimal secondary CTA near the studio
+contact information:
+
+"Start a project ↗"
+
+Use the existing Neyza CTA architecture.
+
+Style it as a compact premium text link or outlined
+pill consistent with existing website buttons.
+
+On click, navigate smoothly to the existing enquiry
+form.
+
+Do not create a new backend integration.
+
+==================================================
+15. MASSIVE NEYZA WATERMARK — SIGNATURE ELEMENT
+==================================================
+
+This is the most important visual feature of the
+new footer.
+
+Create a massive edge-to-edge lowercase wordmark:
+
+neyza.
+
+The full stop is essential.
+
+Do not write:
+
+NEYZA
+Neyza
+.neyza
+neyza
+
+The exact displayed text must be:
+
+neyza.
+
+Use an SVG text element so the watermark can scale
+fluidly to the available container width.
+
+FONT:
+
+DM Sans
+Weight 700
+Letter spacing: approximately -0.065em
+
+The visible glyph edges should align precisely with
+the main footer content container.
+
+The watermark should feel monumental, architectural
+and confidently branded.
+
+Avoid stretching the letters disproportionately.
+
+Avoid clipping the descenders of the letter "y".
+
+Maintain the original font proportions.
+
+DEFAULT APPEARANCE:
+
+Use an extremely subtle dark silver gradient.
+
+Suggested SVG linear gradient:
+
+Top:
+rgba(255,255,255,0.09)
+
+Middle:
+rgba(255,255,255,0.055)
+
+Bottom:
+rgba(255,255,255,0.025)
+
+The watermark must remain visible against the dark
+background without overpowering the main content.
+
+Make the final full stop a subtle Neyza-blue accent.
+
+Use a restrained default opacity.
+
+Position the watermark approximately 60–90px below
+the information columns.
+
+Keep it outside individual navigation containers.
+
+Do not allow it to overlap important links.
+
+==================================================
+16. INTERACTIVE WATERMARK SPOTLIGHT
+==================================================
+
+Create a signature cursor-following illumination effect
+inside the massive neyza. watermark.
+
+The effect should feel as though a soft electric-blue
+light is revealing the brand underneath the cursor.
+
+DEFAULT STATE:
+
+The wordmark appears as a large, subtle dark silver
+watermark.
+
+HOVER STATE:
+
+Wherever the cursor moves over the watermark, the
+letters underneath it illuminate with a soft electric
+blue gradient.
+
+The light must be restricted to the actual letter
+shapes.
+
+Do not display a rectangular spotlight over the
+entire footer.
+
+Do not illuminate the background outside the letters.
+
+IMPLEMENTATION:
+
+Use two perfectly aligned SVG text layers.
+
+LAYER 1:
+The permanent muted watermark.
+
+LAYER 2:
+An identical text element filled with a dynamic
+radialGradient.
+
+Use:
+
+gradientUnits="userSpaceOnUse"
+
+Update the gradient's cx and cy values according to
+the pointer's position in SVG coordinates.
+
+Convert browser pointer coordinates correctly using
+the SVG's inverse screen transformation matrix.
+
+Suggested gradient stops:
+
+0%   — #A5C6FF at 85% opacity
+20%  — #4D8BFF at 70% opacity
+45%  — #2563FF at 45% opacity
+70%  — #174BDA at 18% opacity
+100% — transparent
+
+Visual spotlight radius:
+
+Desktop: approximately 250–330 CSS pixels.
+Tablet: approximately 180–240 CSS pixels.
+
+Convert the radius to SVG user units so it remains
+consistent across responsive sizes.
+
+POINTER ENTER:
+
+Fade the illuminated layer in over 250ms.
+
+POINTER MOVE:
+
+Follow the cursor smoothly with minimal interpolation.
+
+Use requestAnimationFrame or existing Motion values.
+
+Avoid React rerenders on every pointer movement.
+
+POINTER LEAVE:
+
+Fade the illuminated layer out over 450–600ms.
+
+Keep the final light position during fade-out.
+
+Return to the original subtle watermark.
+
+The effect must be clearly visible when hovering.
+
+Do not make the interaction so faint that users
+cannot notice it.
+
+IMPORTANT:
+
+The watermark's interactive parent must be capable
+of receiving pointer events.
+
+Do not disable pointer events on the parent container.
+
+Decorative SVG children may use pointer-events: none
+while the parent handles tracking.
+
+Disable text selection on the watermark.
+
+Keep it aria-hidden because it is decorative.
+
+==================================================
+17. PRECISE SVG WATERMARK SCALING
+==================================================
+
+Implement automatic SVG bounding-box measurement
+similar to the original Kresna reference.
+
+Use React refs for the SVG and text elements.
+
+Example approach:
+
+const fitWatermark = () => {
+  const svg = svgRef.current;
+  const text = textRef.current;
+
+  if (!svg || !text) return;
+
+  const bbox = text.getBBox();
+
+  if (bbox.width > 0 && bbox.height > 0) {
+    svg.setAttribute(
+      "viewBox",
+      `${bbox.x} ${bbox.y} ${bbox.width} ${bbox.height}`
+    );
+  }
+};
+
+Run the measurement:
+
+- After the component mounts.
+- After document.fonts.ready resolves.
+- When the footer container resizes.
+- When relevant typography changes.
+
+Use ResizeObserver where appropriate.
+
+Clean up all listeners and observers.
+
+Both SVG text layers must remain perfectly aligned.
+
+Ensure that the final full stop remains visible.
+
+Avoid large layout shifts during font loading.
+
+==================================================
+18. COPYRIGHT AND BOTTOM BAR
+==================================================
+
+Below the oversized watermark, add a refined minimal
+bottom bar.
+
+Use a very subtle top divider if visually necessary.
+
+LEFT:
+
+© [Current Year] neyza. All rights reserved.
+
+Generate the current year dynamically.
+
+CENTRE:
+
+Privacy Policy
+Terms, only if the page exists.
+
+RIGHT:
+
+Back to top ↑
+
+Typography:
+
+DM Sans
+12–14px
+Weight 400–500
+Muted neutral grey
+
+BACK-TO-TOP INTERACTION:
+
+Use a small circular or minimal text-based arrow
+control.
+
+On hover:
+
+- Arrow moves upward by 3px.
+- Text changes to Neyza blue.
+- Border illumination increases slightly.
+
+On click:
+
+Smoothly scroll to the top using the existing scroll
+management system.
+
+Do not create duplicate smooth scrolling logic.
+
+==================================================
+19. OPTIONAL HANDWRITTEN SIGNATURE
+==================================================
+
+Include one small handwritten footer signature near
+the bottom bar if the composition allows.
+
+Suggested text:
+
+"Made with intent."
+
+or
+
+"Crafted in Delhi."
+
+Use Caveat, approximately 18–20px.
+
+Keep it understated.
+
+Do not add multiple unnecessary handwritten phrases.
+
+Handwritten typography should complement the modern
+DM Sans typography without making the footer appear
+childish.
+
+==================================================
+20. RESPONSIVE DESIGN
+==================================================
+
+DESKTOP — ABOVE 1024PX:
+
+- Asymmetrical headline and brand object layout.
+- Four information columns.
+- Full-width SVG watermark.
+- Horizontal copyright bar.
+- Generous spacing.
+
+TABLET — 768PX TO 1024PX:
+
+- Reduce headline size fluidly.
+- Reduce logo object to approximately 110–130px.
+- Arrange information into two balanced columns.
+- Preserve watermark proportions.
+- Reduce vertical spacing proportionally.
+
+MOBILE — BELOW 768PX:
+
+- Use a carefully composed stacked layout.
+- Keep the headline left-aligned.
+- Reduce handwritten labels proportionally.
+- Position the brand object without overlapping text.
+- Use an approximately 80–100px logo object.
+- Arrange navigation and capabilities into two columns
+  wherever space allows.
+- Place studio contact information below.
+- Keep social buttons easily tappable.
+- Ensure the complete neyza. watermark fits the screen.
+- Stack legal information when necessary.
+- Maintain comfortable touch targets.
+
+SMALL MOBILE — 320PX TO 390PX:
+
+- Prevent horizontal overflow.
+- Prevent contact email clipping.
+- Allow long service names to wrap correctly.
+- Reduce gaps appropriately.
+- Preserve readable font sizes.
+
+Do not simply shrink the desktop composition.
+
+The mobile version must feel individually designed.
+
+==================================================
+21. MOTION DESIGN
+==================================================
+
+Keep all motion elegant and restrained.
+
+Suggested interactions:
+
+- Social icon hover lift
+- Navigation underline reveal
+- Brand object perspective interaction
+- Handwritten arrow movement
+- SVG watermark illumination
+- Back-to-top arrow movement
+
+Use the existing website's entrance animation system
+if already available.
+
+Avoid adding unnecessary continuous animation loops.
+
+No bouncing elements.
+
+No rotating logos.
+
+No moving star particles.
+
+No distracting background animations.
+
+No excessive parallax.
+
+Respect prefers-reduced-motion.
+
+Disable cursor tracking on touch-only devices.
+
+Ensure compatibility with existing Lenis scrolling.
+
+==================================================
+22. PERFORMANCE AND DEVELOPMENT SAFETY
+==================================================
+
+Use lightweight React, inline SVG and scoped CSS.
+
+Prefer existing dependencies.
+
+Do not install unnecessary animation libraries.
+
+Do not use Three.js for the dimensional brand tile
+unless the existing project already requires it.
+
+CSS gradients, box shadows and perspective transforms
+are sufficient.
+
+Do not load the external Kresna video URL.
+
+Do not use random third-party video assets.
+
+Do not introduce an unreliable external asset host.
+
+Preserve existing package manager and lockfiles.
+
+Do not change unrelated dependencies.
+
+Do not change Cloudflare configuration.
+
+Do not change environmental variables.
+
+Do not touch the contact form backend.
+
+Avoid global CSS rules that can affect other sections.
+
+Use footer-specific class names or scoped styles.
+
+==================================================
+23. STRICT NEGATIVE INSTRUCTIONS
+==================================================
+
+DO NOT:
+
+- Copy Kresna branding.
+- Display the letter K.
+- Use a white page background.
+- Use the original light-gray card layout.
+- Create a generic SaaS footer.
+- Add fake contact information.
+- Add fake social media accounts.
+- Add a newsletter form.
+- Remove existing working footer links.
+- Add excessive rounded cards.
+- Add excessive glassmorphism.
+- Use purple or rainbow lighting.
+- Add unnecessary icons.
+- Add random stock images.
+- Add emojis.
+- Change typography outside the footer.
+- Change the existing contact section.
+- Create horizontal scrolling.
+- Replace the existing website layout.
+- Change the Neyza brand identity.
+- Introduce unnecessary dependencies.
+
+==================================================
+24. FINAL VISUAL QUALITY VERIFICATION
+==================================================
+
+After implementation, verify:
+
+1. Does the footer feel native to the existing Neyza
+   website?
+
+2. Are DM Sans and Caveat loading correctly?
+
+3. Does the dark background blend smoothly with the
+   preceding section?
+
+4. Is the brand object premium and dimensional?
+
+5. Does the handwritten typography add personality?
+
+6. Are all existing navigation links functional?
+
+7. Is the existing contact information preserved?
+
+8. Does the watermark display exactly "neyza."?
+
+9. Does the watermark scale correctly without clipping?
+
+10. Does cursor-following blue illumination appear
+    inside the actual letters?
+
+11. Are hover interactions clearly visible?
+
+12. Does the mobile composition retain visual quality?
+
+13. Does the existing smooth scrolling still work?
+
+14. Are there any broken routes or console errors?
+
+15. Does the production build complete successfully?
+
+Inspect the rendered footer visually at desktop,
+tablet and mobile sizes wherever tools permit.
+
+Fix any visible design or interaction issues.
+
+Do not claim successful testing unless actually tested.
+
+FINAL OBJECTIVE:
+
+Create a footer that feels like the signature closing
+frame of Neyza's digital experience.
+
+It should leave visitors with a memorable impression
+of the agency's creativity, attention to detail and
+professionalism.
+
+The large interactive neyza. watermark should be the
+signature visual element.
+
+Implement the complete redesign directly into the
+existing website now.
