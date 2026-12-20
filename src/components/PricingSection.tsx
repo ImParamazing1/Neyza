@@ -213,11 +213,11 @@ function PricingCard({ tier, isYearly, onSelect }: PricingCardProps) {
     <SpotlightBorder
       size={460}
       featured={tier.popular}
-      className="relative h-full p-2 sm:p-3"
+      className="relative h-full p-1.5 sm:p-2"
     >
       <div
         className={cn(
-          'relative flex h-full flex-col rounded-2xl border p-7 sm:p-8 transition-colors duration-300',
+          'relative flex h-full flex-col rounded-2xl border p-5 sm:p-6 transition-colors duration-300',
           tier.popular
             ? 'bg-white dark:bg-[#14141D] border-[#3047FF]/50 dark:border-[#8247FF]/55 shadow-[0_20px_56px_rgba(48,71,255,0.12)] dark:shadow-[0_24px_70px_rgba(48,71,255,0.16)]'
             : 'bg-white dark:bg-[#0D0D12] border-zinc-200 dark:border-white/10'
@@ -232,7 +232,7 @@ function PricingCard({ tier, isYearly, onSelect }: PricingCardProps) {
         <FadeUp delay={0}>
           <h3
             className={cn(
-              'font-display text-[17px] font-semibold tracking-[-0.015em]',
+              'font-display text-[16px] font-semibold tracking-[-0.015em]',
               tier.popular
                 ? 'text-[#3047FF] dark:text-[#B99CFF]'
                 : 'text-[#0B0B11] dark:text-[#F7F7FA]'
@@ -242,30 +242,30 @@ function PricingCard({ tier, isYearly, onSelect }: PricingCardProps) {
           </h3>
         </FadeUp>
 
-        <div className="mt-3 border-t border-zinc-200 dark:border-white/10" />
+        <div className="mt-2.5 border-t border-zinc-200 dark:border-white/10" />
 
         <FadeUp delay={0.1}>
-          <div className="mt-9 sm:mt-10 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-            <span className="font-display text-[2.75rem] leading-none font-normal tracking-tight text-[#0B0B11] dark:text-[#F7F7FA] tabular-nums">
+          <div className="mt-6 sm:mt-7 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+            <span className="font-display text-[2.25rem] sm:text-[2.45rem] leading-none font-normal tracking-tight text-[#0B0B11] dark:text-[#F7F7FA] tabular-nums">
               {displayPrice}
             </span>
             {isYearly && (
-              <span className="text-lg text-zinc-400 dark:text-[#F7F7FA]/40 line-through tabular-nums">
+              <span className="text-base text-zinc-400 dark:text-[#F7F7FA]/40 line-through tabular-nums">
                 {tier.monthlyPrice}
               </span>
             )}
-            <span className="text-sm text-zinc-500 dark:text-[#B2B2C0]">/ month</span>
+            <span className="text-xs sm:text-sm text-zinc-500 dark:text-[#B2B2C0]">/ month</span>
           </div>
         </FadeUp>
 
         <FadeUp delay={0.2}>
-          <p className="mt-4 text-sm leading-relaxed text-[#4E4E5E] dark:text-[#B2B2C0] min-h-[45px]">
+          <p className="mt-3 text-[13px] leading-relaxed text-[#4E4E5E] dark:text-[#B2B2C0] min-h-[38px]">
             {tier.tagline}
           </p>
         </FadeUp>
 
         <FadeUp delay={0.3}>
-          <div className="mt-7">
+          <div className="mt-5">
             <PricingButton
               onClick={onSelect}
               variant={tier.popular ? 'primary' : 'secondary'}
@@ -276,24 +276,24 @@ function PricingCard({ tier, isYearly, onSelect }: PricingCardProps) {
         </FadeUp>
 
         <FadeUp delay={0.4} className="flex flex-1 flex-col">
-          <ul className="mt-7 flex flex-1 flex-col">
+          <ul className="mt-5 flex flex-1 flex-col">
             {tier.features.map((feat, i) => (
               <li
                 key={feat}
                 className={cn(
-                  'flex items-center gap-3 py-3.5 sm:py-4 text-sm text-zinc-700 dark:text-[#F7F7FA]/85',
+                  'flex items-center gap-2.5 py-2.5 sm:py-3 text-[13px] text-zinc-700 dark:text-[#F7F7FA]/85',
                   i !== 0 && 'border-t border-zinc-200 dark:border-white/10'
                 )}
               >
                 <span
                   className={cn(
-                    'flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border',
+                    'flex h-4.5 w-4.5 flex-shrink-0 items-center justify-center rounded-full border',
                     tier.popular
                       ? 'border-[#3047FF]/30 bg-[#3047FF]/10 text-[#3047FF] dark:border-[#B99CFF]/35 dark:bg-[#8247FF]/15 dark:text-[#B99CFF]'
                       : 'border-zinc-300/80 bg-zinc-100 text-[#0B0B11] dark:border-white/20 dark:bg-white/[0.06] dark:text-[#F7F7FA]'
                   )}
                 >
-                  <Check className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
+                  <Check className="h-2.5 w-2.5" strokeWidth={2.5} aria-hidden="true" />
                 </span>
                 <span>{feat}</span>
               </li>
@@ -308,15 +308,48 @@ function PricingCard({ tier, isYearly, onSelect }: PricingCardProps) {
 export default function PricingSection() {
   const [isYearly, setIsYearly] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [activeCardIndex, setActiveCardIndex] = useState(0);
+  const mobileTrackRef = useRef<HTMLDivElement>(null);
+
+  const handleTrackScroll = () => {
+    const el = mobileTrackRef.current;
+    if (!el || el.clientWidth === 0) return;
+    const cards = Array.from(
+      el.querySelectorAll('[data-pricing-card]')
+    ) as HTMLElement[];
+    if (!cards.length) return;
+    const containerCenter = el.scrollLeft + el.clientWidth / 2;
+    let closestIdx = 0;
+    let closestDist = Infinity;
+    cards.forEach((card, idx) => {
+      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+      const dist = Math.abs(containerCenter - cardCenter);
+      if (dist < closestDist) {
+        closestDist = dist;
+        closestIdx = idx;
+      }
+    });
+    setActiveCardIndex(closestIdx);
+  };
+
+  const scrollToCard = (index: number) => {
+    const el = mobileTrackRef.current;
+    if (!el) return;
+    const cards = el.querySelectorAll<HTMLElement>('[data-pricing-card]');
+    const target = cards[index];
+    if (!target) return;
+    const targetLeft = target.offsetLeft - (el.clientWidth - target.offsetWidth) / 2;
+    el.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+  };
 
   return (
     <section
       id="pricing-section"
-      className="relative w-full py-20 sm:py-28 lg:py-32 bg-[#FAFAFC] dark:bg-[#070709] text-[#0B0B11] dark:text-[#F7F7FA] overflow-hidden border-t border-zinc-200 dark:border-white/[0.06] transition-colors duration-300"
+      className="relative w-full py-20 sm:py-28 lg:py-32 bg-[#FAFAFC] dark:bg-[#070709] text-[#0B0B11] dark:text-[#F7F7FA] overflow-x-clip border-t border-zinc-200 dark:border-white/[0.06] transition-colors duration-300"
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-6 lg:px-8 relative z-10">
         {/* Header + Billing Toggle */}
-        <div className="mb-14 flex flex-col items-start gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mb-10 lg:mb-14 flex flex-col items-start gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <FadeUp delay={0}>
               <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-zinc-200 dark:border-white/10 bg-white dark:bg-white/10 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#3047FF] dark:text-[#B99CFF] backdrop-blur">
@@ -372,10 +405,18 @@ export default function PricingSection() {
           </FadeUp>
         </div>
 
-        {/* 3-Column Pricing Cards Grid */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        {/* Horizontal scroll on mobile/tablet; original 3-column grid on desktop */}
+        <div
+          ref={mobileTrackRef}
+          onScroll={handleTrackScroll}
+          className="relative flex items-stretch overflow-x-auto snap-x snap-mandatory hide-scrollbar gap-3.5 -mx-5 px-5 sm:-mx-6 sm:px-6 pt-4 pb-2 scroll-px-5 sm:scroll-px-6 lg:grid lg:grid-cols-3 lg:gap-5 lg:overflow-visible lg:mx-0 lg:px-0 lg:pt-0 lg:pb-0"
+        >
           {PRICING_TIERS.map((tier) => (
-            <div key={tier.name} className="h-full">
+            <div
+              key={tier.name}
+              data-pricing-card
+              className="w-[78vw] max-w-[300px] sm:w-[330px] sm:max-w-none shrink-0 snap-center lg:w-auto lg:min-w-0 lg:shrink h-auto lg:h-full flex flex-col"
+            >
               <PricingCard
                 tier={tier}
                 isYearly={isYearly}
@@ -385,9 +426,28 @@ export default function PricingSection() {
           ))}
         </div>
 
+        {/* Mobile-only scroll position dots */}
+        <div className="mt-5 flex items-center justify-center gap-2 lg:hidden" aria-label="Pricing plan pagination">
+          {PRICING_TIERS.map((tier, idx) => (
+            <button
+              key={tier.name}
+              type="button"
+              onClick={() => scrollToCard(idx)}
+              aria-label={`View ${tier.name}`}
+              aria-current={activeCardIndex === idx ? 'true' : undefined}
+              className={cn(
+                'h-1.5 rounded-full transition-all duration-300 cursor-pointer',
+                activeCardIndex === idx
+                  ? 'w-6 bg-[#3047FF] dark:bg-[#B99CFF]'
+                  : 'w-1.5 bg-zinc-300 dark:bg-white/25'
+              )}
+            />
+          ))}
+        </div>
+
         {/* Honest Scope Note */}
         <FadeUp delay={0.15}>
-          <p className="mt-10 text-xs sm:text-sm text-zinc-500 dark:text-[#B2B2C0] text-center max-w-3xl mx-auto">
+          <p className="mt-8 lg:mt-10 text-xs sm:text-sm text-zinc-500 dark:text-[#B2B2C0] text-center max-w-3xl mx-auto">
             Need a one-time website build or standalone campaign? Custom project scopes are available. Paid Meta ad spend, third-party hosting/domain renewals, and on-location shoot logistics are billed directly or quoted transparently before kickoff.
           </p>
         </FadeUp>

@@ -139,7 +139,7 @@ export default function FooterSection() {
           </div>
 
           {/* Column 2: Navigation */}
-          <div className="md:col-span-3 md:pl-4 lg:pl-10 space-y-3.5">
+          <div className="md:col-span-3 pl-5 sm:pl-6 md:pl-6 lg:pl-12 xl:pl-14 space-y-3.5">
             <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B2B2C0]">
               Navigation
             </h3>
@@ -161,7 +161,7 @@ export default function FooterSection() {
           </div>
 
           {/* Column 3: Capabilities */}
-          <div className="md:col-span-3 space-y-3.5">
+          <div className="md:col-span-3 pl-5 sm:pl-6 md:pl-4 lg:pl-8 xl:pl-10 space-y-3.5">
             <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B2B2C0]">
               Capabilities
             </h3>

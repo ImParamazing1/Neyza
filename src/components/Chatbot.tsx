@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Send, Loader2, Sparkles } from 'lucide-react';
+import { X, Send, Loader2 } from 'lucide-react';
+import assistantAvatar from '../assets/images/neyza_assistant_avatar_1797803557929.jpg';
 
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
@@ -94,8 +95,12 @@ export default function Chatbot() {
         }`}
         aria-label="Open Neyza Assistant"
       >
-        <div className="w-full h-full rounded-full bg-[#070709] flex items-center justify-center">
-          <Sparkles className="w-5 h-5 text-[#B99CFF]" />
+        <div className="w-full h-full rounded-full bg-[#070709] flex items-center justify-center overflow-hidden">
+          <img
+            src={assistantAvatar}
+            alt="Neyza AI Assistant"
+            className="w-full h-full object-cover scale-[1.32]"
+          />
         </div>
       </motion.button>
 

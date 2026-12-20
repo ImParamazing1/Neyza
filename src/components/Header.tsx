@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLocation, useNavigate, Link } from 'react-router-dom';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
-import ThemeToggle from './ThemeToggle';
 import { useSmoothScroll, useScrollLock } from '../providers/SmoothScrollProvider';
 
 const NAV_ITEMS = [
@@ -120,14 +119,6 @@ export default function Header() {
 
           {/* Right Actions */}
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-            <ThemeToggle
-              className={
-                overDarkHero
-                  ? '!bg-white/[0.06] !border-white/15 !text-[#F7F7FA] hover:!bg-white/15'
-                  : ''
-              }
-            />
-
             <button
               type="button"
               onClick={() => scrollToSection('cta-section')}
