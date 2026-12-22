@@ -125,22 +125,40 @@ export default function ProcessSection() {
     setFailedImages((prev) => (prev[stageId] ? prev : { ...prev, [stageId]: true }));
   };
 
-  const getHalfWidth = useCallback(() => {
+  const getMetrics = useCallback(() => {
     const first = firstCardRef.current;
     const mirror = secondCopyFirstCardRef.current;
+    const viewport = viewportRef.current;
+    const track = trackRef.current;
+
+    let cycleWidth = 0;
     if (first && mirror) {
       const span = mirror.offsetLeft - first.offsetLeft;
-      if (span > 0) return span;
+      if (span > 0) cycleWidth = span;
+    } else if (track) {
+      cycleWidth = track.scrollWidth / 3;
     }
-    const el = trackRef.current;
-    return el ? el.scrollWidth / 2 : 0;
+
+    const cardWidth = first ? first.offsetWidth : 0;
+    const viewportWidth = viewport ? viewport.clientWidth : 0;
+    const centerBase =
+      cycleWidth > 0 && viewportWidth > 0 && cardWidth > 0
+        ? (viewportWidth - cardWidth) / 2 - cycleWidth
+        : 0;
+
+    return { cycleWidth, cardWidth, viewportWidth, centerBase };
   }, []);
 
   const syncProgressFromX = useCallback(
-    (currentX: number, halfWidth: number, updateStageState = false) => {
-      if (halfWidth <= 0) return;
-      const wrapped = wrapOffset(currentX, halfWidth);
-      const progress = Math.min(1, Math.max(0, -wrapped / halfWidth));
+    (
+      currentX: number,
+      cycleWidth: number,
+      centerBase: number,
+      updateStageState = false
+    ) => {
+      if (cycleWidth <= 0) return;
+      const wrappedU = wrapOffset(currentX - centerBase, cycleWidth);
+      const progress = Math.min(1, Math.max(0, -wrappedU / cycleWidth));
 
       // Continuous periodic path progress (0..0.8 maps 0%..100%; 0.8..1.0 smoothly wraps back to 0%)
       const barPct =
@@ -168,7 +186,7 @@ export default function ProcessSection() {
     ) => {
       const targetIdx = ((rawTargetIdx % STAGES.length) + STAGES.length) % STAGES.length;
       const previousIdx = activeStageRef.current;
-      const half = getHalfWidth();
+      const { cycleWidth, centerBase } = getMetrics();
 
       activeStageRef.current = targetIdx;
       setActiveStage(targetIdx);
@@ -176,38 +194,38 @@ export default function ProcessSection() {
         setRestartToken((n) => n + 1);
       }
 
-      if (half <= 0) return;
+      if (cycleWidth <= 0) return;
 
-      const stride = half / STAGES.length;
-      const targetX = wrapOffset(-targetIdx * stride, half);
+      const stride = cycleWidth / STAGES.length;
+      const targetU = wrapOffset(-targetIdx * stride, cycleWidth);
+      const targetX = centerBase + targetU;
 
       nudgeControlsRef.current?.stop();
 
       if (prefersReducedMotionRef.current) {
         x.set(targetX);
-        syncProgressFromX(targetX, half, false);
+        syncProgressFromX(targetX, cycleWidth, centerBase, false);
         return;
       }
 
-      const base = x.get();
-      const baseWrapped = wrapOffset(base, half);
-      let delta = targetX - baseWrapped;
+      const baseU = wrapOffset(x.get() - centerBase, cycleWidth);
+      let delta = targetU - baseU;
 
       if (direction === 'forward') {
-        if (delta > 0) delta -= half;
+        if (delta > 0) delta -= cycleWidth;
         if (Math.abs(delta) < 1 && targetIdx !== previousIdx) {
           delta = -stride;
         }
       } else if (direction === 'backward') {
-        if (delta < 0) delta += half;
+        if (delta < 0) delta += cycleWidth;
       } else {
-        if (delta > half / 2) delta -= half;
-        if (delta < -half / 2) delta += half;
+        if (delta > cycleWidth / 2) delta -= cycleWidth;
+        if (delta < -cycleWidth / 2) delta += cycleWidth;
       }
 
       if (Math.abs(delta) < 0.5) {
         x.set(targetX);
-        syncProgressFromX(targetX, half, false);
+        syncProgressFromX(targetX, cycleWidth, centerBase, false);
         return;
       }
 
@@ -216,20 +234,22 @@ export default function ProcessSection() {
         duration: SLIDE_DURATION_SEC,
         ease: SLIDE_EASE,
         onUpdate: (latest) => {
-          const nextX = wrapOffset(base + latest, half);
+          const nextX = centerBase + wrapOffset(baseU + latest, cycleWidth);
           x.set(nextX);
-          syncProgressFromX(nextX, half, false);
+          syncProgressFromX(nextX, cycleWidth, centerBase, false);
         },
         onComplete: () => {
           if (stoppedExternally) return;
-          const settledHalf = getHalfWidth();
-          if (settledHalf > 0) {
-            const settledTarget = wrapOffset(
-              -targetIdx * (settledHalf / STAGES.length),
-              settledHalf
-            );
+          const settled = getMetrics();
+          if (settled.cycleWidth > 0) {
+            const settledTarget =
+              settled.centerBase +
+              wrapOffset(
+                -targetIdx * (settled.cycleWidth / STAGES.length),
+                settled.cycleWidth
+              );
             x.set(settledTarget);
-            syncProgressFromX(settledTarget, settledHalf, false);
+            syncProgressFromX(settledTarget, settled.cycleWidth, settled.centerBase, false);
           }
         },
         onStop: () => {
@@ -238,7 +258,7 @@ export default function ProcessSection() {
       });
       nudgeControlsRef.current = ctrl;
     },
-    [getHalfWidth, syncProgressFromX, x]
+    [getMetrics, syncProgressFromX, x]
   );
 
   const handleAutoNext = useCallback(() => {
@@ -310,11 +330,12 @@ export default function ProcessSection() {
       setPrefersReducedMotion(e.matches);
       if (e.matches) {
         nudgeControlsRef.current?.stop();
-        const half = getHalfWidth();
-        if (half > 0) {
-          const snapped = wrapOffset(-activeStageRef.current * (half / STAGES.length), half);
+        const { cycleWidth, centerBase } = getMetrics();
+        if (cycleWidth > 0) {
+          const snapped =
+            centerBase + wrapOffset(-activeStageRef.current * (cycleWidth / STAGES.length), cycleWidth);
           x.set(snapped);
-          syncProgressFromX(snapped, half, false);
+          syncProgressFromX(snapped, cycleWidth, centerBase, false);
         }
       }
     };
@@ -324,6 +345,19 @@ export default function ProcessSection() {
       setIsTabHidden(document.visibilityState === 'hidden');
     };
     document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    const snapToCurrentCenter = () => {
+      const { cycleWidth, centerBase } = getMetrics();
+      if (cycleWidth > 0) {
+        const nextX =
+          centerBase + wrapOffset(-activeStageRef.current * (cycleWidth / STAGES.length), cycleWidth);
+        x.set(nextX);
+        syncProgressFromX(nextX, cycleWidth, centerBase, false);
+      }
+    };
+
+    // Center initial active stage immediately on mount
+    snapToCurrentCenter();
 
     const viewportEl = viewportRef.current;
     let observer: IntersectionObserver | null = null;
@@ -356,12 +390,7 @@ export default function ProcessSection() {
     if (viewportEl && typeof ResizeObserver !== 'undefined') {
       resizeObserver = new ResizeObserver(() => {
         if (isDraggingRef.current) return;
-        const half = getHalfWidth();
-        if (half > 0) {
-          const nextX = wrapOffset(-activeStageRef.current * (half / STAGES.length), half);
-          x.set(nextX);
-          syncProgressFromX(nextX, half, false);
-        }
+        snapToCurrentCenter();
       });
       resizeObserver.observe(viewportEl);
     }
@@ -376,7 +405,7 @@ export default function ProcessSection() {
       observer?.disconnect();
       resizeObserver?.disconnect();
     };
-  }, [getHalfWidth, syncProgressFromX, x]);
+  }, [getMetrics, syncProgressFromX, x]);
 
   // Horizontal trackpad / wheel step (never intercepts vertical page scroll)
   useEffect(() => {
@@ -447,11 +476,12 @@ export default function ProcessSection() {
       }
     }
 
-    const half = getHalfWidth();
-    if (half > 0) {
-      const nextX = wrapOffset(dragOriginRef.current.startX + dx, half);
+    const { cycleWidth, centerBase } = getMetrics();
+    if (cycleWidth > 0) {
+      const nextX =
+        centerBase + wrapOffset(dragOriginRef.current.startX + dx - centerBase, cycleWidth);
       x.set(nextX);
-      syncProgressFromX(nextX, half, true);
+      syncProgressFromX(nextX, cycleWidth, centerBase, true);
     }
   };
 
@@ -477,11 +507,11 @@ export default function ProcessSection() {
     }
 
     if (didHorizontalDrag) {
-      const half = getHalfWidth();
-      if (half > 0) {
-        const stride = half / STAGES.length;
-        const wrapped = wrapOffset(x.get(), half);
-        const exactStage = -wrapped / stride;
+      const { cycleWidth, centerBase } = getMetrics();
+      if (cycleWidth > 0) {
+        const stride = cycleWidth / STAGES.length;
+        const wrappedU = wrapOffset(x.get() - centerBase, cycleWidth);
+        const exactStage = -wrappedU / stride;
 
         if (finalDx < -48) {
           stepToStage(Math.ceil(exactStage) % STAGES.length, 'forward', true);
@@ -558,7 +588,7 @@ export default function ProcessSection() {
     setManualPlayOverride(!isAutoplayEnabled);
   };
 
-  const repeatedStages = [...STAGES, ...STAGES];
+  const repeatedStages = [...STAGES, ...STAGES, ...STAGES];
 
   return (
     <section

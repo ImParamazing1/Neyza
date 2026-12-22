@@ -92,7 +92,12 @@ export default function Header() {
               overDarkHero ? 'text-[#F7F7FA]' : 'text-[#0B0B11] dark:text-[#F7F7FA]'
             }`}
           >
-            neyza<span className="text-[#3047FF]">.</span>
+            neyza
+            <span
+              aria-hidden="true"
+              className="inline-block w-[0.18em] h-[0.18em] ml-[0.045em] rounded-full bg-[#3047FF] align-baseline"
+            />
+            <span className="sr-only">.</span>
           </Link>
 
           {/* Center Editorial Navigation */}
@@ -165,7 +170,12 @@ export default function Header() {
           >
             <div className="flex items-center justify-between">
               <span className="font-display text-2xl font-bold tracking-[-0.04em]">
-                neyza<span className="text-[#3047FF]">.</span>
+                neyza
+                <span
+                  aria-hidden="true"
+                  className="inline-block w-[0.18em] h-[0.18em] ml-[0.045em] rounded-full bg-[#3047FF] align-baseline"
+                />
+                <span className="sr-only">.</span>
               </span>
               <button
                 type="button"

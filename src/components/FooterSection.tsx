@@ -112,7 +112,12 @@ export default function FooterSection() {
                 to="/"
                 className="inline-block font-display text-2xl font-bold tracking-[-0.04em] text-white"
               >
-                neyza<span className="text-[#3047FF]">.</span>
+                neyza
+                <span
+                  aria-hidden="true"
+                  className="inline-block w-[0.18em] h-[0.18em] ml-[0.045em] rounded-full bg-[#3047FF] align-baseline"
+                />
+                <span className="sr-only">.</span>
               </Link>
             </div>
 
@@ -229,18 +234,6 @@ export default function FooterSection() {
         className="relative w-full overflow-hidden select-none pt-10 sm:pt-14 pb-12 sm:pb-16 text-center"
       >
         <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px)',
-            backgroundSize: '88px 100%',
-            maskImage:
-              'linear-gradient(to bottom, transparent 0%, black 35%, black 85%, transparent 100%)',
-            WebkitMaskImage:
-              'linear-gradient(to bottom, transparent 0%, black 35%, black 85%, transparent 100%)',
-          }}
-        />
-        <div
           className="pointer-events-none absolute inset-x-0 bottom-0 h-[120%] opacity-75"
           style={{
             background:
@@ -252,7 +245,11 @@ export default function FooterSection() {
         <div className="pointer-events-none absolute inset-x-0 top-[67%] h-px bg-gradient-to-r from-transparent via-[#B99CFF]/20 to-transparent" />
 
         <span className="relative z-10 inline-block font-display font-bold tracking-[-0.06em] leading-[0.82] text-[22vw] sm:text-[19vw] lg:text-[17vw] text-transparent bg-clip-text bg-gradient-to-b from-white/25 via-white/[0.11] to-white/[0.02]">
-          neyza<span className="text-[#3047FF]/60">.</span>
+          neyza
+          <span
+            aria-hidden="true"
+            className="inline-block w-[0.18em] h-[0.18em] ml-[0.04em] rounded-full bg-[#3047FF]/60 align-baseline"
+          />
         </span>
 
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#3047FF]/55 to-transparent" />
