@@ -1369,6 +1369,125 @@ export interface HeroCtaGroupProps {
   className?: string;
 }
 
+function OrbitGlowButton({
+  variant = 'primary',
+  delaySec = 0,
+  onClick,
+  icon,
+  children,
+}: {
+  variant?: 'primary' | 'secondary';
+  delaySec?: number;
+  onClick?: () => void;
+  icon?: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const [size, setSize] = useState({ w: 0, h: 0 });
+
+  useEffect(() => {
+    const el = buttonRef.current;
+    if (!el) return;
+
+    const measure = () => {
+      const rect = el.getBoundingClientRect();
+      const nextW = Math.round(rect.width);
+      const nextH = Math.round(rect.height);
+      setSize((prev) =>
+        prev.w === nextW && prev.h === nextH ? prev : { w: nextW, h: nextH }
+      );
+    };
+
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const pad = 6;
+  const svgW = size.w + pad * 2;
+  const svgH = size.h + pad * 2;
+  const rectW = Math.max(0, size.w - 1);
+  const rectH = Math.max(0, size.h - 1);
+  const rx = rectH / 2;
+
+  return (
+    <button
+      ref={buttonRef}
+      type="button"
+      onClick={onClick}
+      style={{ '--orbit-delay': `${delaySec}s` } as React.CSSProperties}
+      className={`neyza-orbit-btn ${
+        variant === 'primary'
+          ? 'neyza-orbit-btn--primary'
+          : 'neyza-orbit-btn--secondary'
+      } group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#73B3FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#070709]`}
+    >
+      {size.w > 0 && size.h > 0 && (
+        <svg
+          aria-hidden="true"
+          viewBox={`0 0 ${svgW} ${svgH}`}
+          className="neyza-orbit-svg"
+        >
+          <rect
+            x={pad + 0.5}
+            y={pad + 0.5}
+            width={rectW}
+            height={rectH}
+            rx={rx}
+            ry={rx}
+            className="neyza-orbit-track"
+          />
+          <rect
+            x={pad + 0.5}
+            y={pad + 0.5}
+            width={rectW}
+            height={rectH}
+            rx={rx}
+            ry={rx}
+            pathLength={100}
+            className="neyza-orbit-stroke neyza-orbit-stroke--halo"
+          />
+          <rect
+            x={pad + 0.5}
+            y={pad + 0.5}
+            width={rectW}
+            height={rectH}
+            rx={rx}
+            ry={rx}
+            pathLength={100}
+            className="neyza-orbit-stroke neyza-orbit-stroke--mid"
+          />
+          <rect
+            x={pad + 0.5}
+            y={pad + 0.5}
+            width={rectW}
+            height={rectH}
+            rx={rx}
+            ry={rx}
+            pathLength={100}
+            className="neyza-orbit-stroke neyza-orbit-stroke--core"
+          />
+          <rect
+            x={pad + 0.5}
+            y={pad + 0.5}
+            width={rectW}
+            height={rectH}
+            rx={rx}
+            ry={rx}
+            pathLength={100}
+            className="neyza-orbit-stroke neyza-orbit-stroke--tip"
+          />
+        </svg>
+      )}
+      <span className="relative z-10 inline-flex items-center gap-2.5">
+        <span>{children}</span>
+        {icon && <span className="inline-flex items-center shrink-0">{icon}</span>}
+      </span>
+    </button>
+  );
+}
+
 export function HeroCtaGroup({
   onStartProject,
   onExploreWork,
@@ -1394,19 +1513,24 @@ export function HeroCtaGroup({
 
   return (
     <div className={`flex flex-wrap items-center gap-4 pt-1 ${className}`}>
-      <LiquidMetalButton
+      <OrbitGlowButton
         variant="primary"
+        delaySec={0}
         onClick={handleStart}
         icon={
-          <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         }
       >
         Start a project
-      </LiquidMetalButton>
+      </OrbitGlowButton>
 
-      <LiquidMetalButton variant="secondary" onClick={handleExplore}>
+      <button
+        type="button"
+        onClick={handleExplore}
+        className="neyza-hero-secondary-btn focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070709]"
+      >
         See our work
-      </LiquidMetalButton>
+      </button>
     </div>
   );
 }
