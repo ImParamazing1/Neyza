@@ -8,12 +8,17 @@ import Preloader from './components/Preloader';
 import Chatbot from './components/Chatbot';
 import { ThemeProvider } from './context/ThemeContext';
 import { SmoothScrollProvider } from './providers/SmoothScrollProvider';
+import {
+  ANURAG_MISHRA_META_ADS_CASE_STUDY,
+  RESEARCH_DEVELOPERS_META_ADS_CASE_STUDY,
+} from './data/metaAdsCaseStudy';
 
 const ServicePage = React.lazy(() => import('./pages/ServicePage'));
 const BlogDetailPage = React.lazy(() => import('./pages/BlogDetailPage'));
 const CaseStudyPage = React.lazy(() => import('./pages/CaseStudyPage'));
 const PropifyCaseStudyPage = React.lazy(() => import('./pages/PropifyCaseStudyPage'));
 const MetaAdsCaseStudyPage = React.lazy(() => import('./pages/MetaAdsCaseStudyPage'));
+const MetaAdsCampaignPage = React.lazy(() => import('./pages/MetaAdsCampaignPage'));
 const PrivacyPolicyPage = React.lazy(() => import('./pages/PrivacyPolicyPage'));
 
 export default function App() {
@@ -41,6 +46,14 @@ export default function App() {
                 <Route path="/blog/:slug" element={<BlogDetailPage />} />
                 <Route path="/work/propify" element={<PropifyCaseStudyPage />} />
                 <Route path="/work/tax-services-meta-ads" element={<MetaAdsCaseStudyPage />} />
+                <Route
+                  path="/work/anurag-mishra-meta-ads"
+                  element={<MetaAdsCampaignPage campaign={ANURAG_MISHRA_META_ADS_CASE_STUDY} />}
+                />
+                <Route
+                  path="/work/research-developers-meta-ads"
+                  element={<MetaAdsCampaignPage campaign={RESEARCH_DEVELOPERS_META_ADS_CASE_STUDY} />}
+                />
                 <Route path="/work/:slug" element={<CaseStudyPage />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
                 <Route path="*" element={<Navigate to="/" replace />} />

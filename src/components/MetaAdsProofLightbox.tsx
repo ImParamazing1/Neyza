@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ShieldAlert, X } from 'lucide-react';
+import { ShieldAlert, X, ZoomIn, ZoomOut } from 'lucide-react';
 import type { MetaAdsApprovedProof } from '../data/metaAdsCaseStudy';
 import { useScrollLock } from '../providers/SmoothScrollProvider';
 
@@ -11,6 +11,7 @@ interface MetaAdsProofLightboxProps {
   proofScreenshots: ReadonlyArray<MetaAdsApprovedProof>;
   sourceLine: string;
   primaryMetricValue: string;
+  primaryMetricLabel?: string;
   secondaryMetrics: ReadonlyArray<{ value: string; label: string }>;
 }
 
@@ -21,6 +22,7 @@ export default function MetaAdsProofLightbox({
   proofScreenshots,
   sourceLine,
   primaryMetricValue,
+  primaryMetricLabel = 'Conversations started',
   secondaryMetrics,
 }: MetaAdsProofLightboxProps) {
   useScrollLock(isOpen);
@@ -30,10 +32,12 @@ export default function MetaAdsProofLightbox({
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const wasOpenRef = useRef(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isZoomed, setIsZoomed] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
       setActiveIndex(0);
+      setIsZoomed(false);
     }
   }, [isOpen]);
 
@@ -115,7 +119,7 @@ export default function MetaAdsProofLightbox({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
-        className="relative my-auto w-full max-w-4xl rounded-2xl border border-white/15 bg-[#0D0D12] text-[#F7F7FA] shadow-2xl overflow-hidden"
+        className="relative my-auto w-full max-w-5xl rounded-2xl border border-white/15 bg-[#0D0D12] text-[#F7F7FA] shadow-2xl overflow-hidden"
       >
         <div className="flex items-start justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-7 sm:py-5">
           <div>
@@ -130,15 +134,37 @@ export default function MetaAdsProofLightbox({
             </h2>
           </div>
 
-          <button
-            ref={closeButtonRef}
-            type="button"
-            onClick={onClose}
-            aria-label="Close Ads Manager proof viewer"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-[#14141D] text-[#F7F7FA] hover:border-[#3047FF] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF] transition-colors cursor-pointer"
-          >
-            <X className="h-4 w-4" aria-hidden="true" />
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            {activeProof && (
+              <button
+                type="button"
+                onClick={() => setIsZoomed((prev) => !prev)}
+                aria-label={isZoomed ? 'Reset screenshot zoom' : 'Zoom in on screenshot'}
+                className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-[#14141D] px-3 font-sans text-xs font-medium text-[#F7F7FA] hover:border-[#3047FF] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF] transition-colors cursor-pointer"
+              >
+                {isZoomed ? (
+                  <>
+                    <ZoomOut className="h-4 w-4" aria-hidden="true" />
+                    <span className="hidden sm:inline">Fit</span>
+                  </>
+                ) : (
+                  <>
+                    <ZoomIn className="h-4 w-4" aria-hidden="true" />
+                    <span className="hidden sm:inline">Zoom</span>
+                  </>
+                )}
+              </button>
+            )}
+            <button
+              ref={closeButtonRef}
+              type="button"
+              onClick={onClose}
+              aria-label="Close Ads Manager proof viewer"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-[#14141D] text-[#F7F7FA] hover:border-[#3047FF] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF] transition-colors cursor-pointer"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
         <div id={descriptionId} className="p-5 sm:p-7">
@@ -158,7 +184,10 @@ export default function MetaAdsProofLightbox({
                         type="button"
                         role="tab"
                         aria-selected={selected}
-                        onClick={() => setActiveIndex(idx)}
+                        onClick={() => {
+                          setActiveIndex(idx);
+                          setIsZoomed(false);
+                        }}
                         className={`min-h-[38px] rounded-md px-3.5 py-1.5 font-sans text-xs font-medium transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF] ${
                           selected
                             ? 'bg-[#3047FF] text-white'
@@ -172,12 +201,17 @@ export default function MetaAdsProofLightbox({
                 </div>
               )}
 
-              <div className="overflow-hidden rounded-xl border border-white/10 bg-[#070709]">
+              <div className="overflow-auto rounded-xl border border-white/10 bg-[#070709] max-h-[68vh]">
                 <img
                   src={activeProof.src}
                   alt={activeProof.alt}
                   referrerPolicy="no-referrer"
-                  className="block w-full h-auto object-contain max-h-[62vh]"
+                  onClick={() => setIsZoomed((prev) => !prev)}
+                  className={
+                    isZoomed
+                      ? 'block w-[1150px] max-w-none h-auto cursor-zoom-out'
+                      : 'block w-full h-auto object-contain max-h-[64vh] cursor-zoom-in'
+                  }
                 />
               </div>
 
@@ -214,7 +248,7 @@ export default function MetaAdsProofLightbox({
                       {primaryMetricValue}
                     </div>
                     <div className="font-sans text-xs text-[#B2B2C0]">
-                      Conversations started
+                      {primaryMetricLabel}
                     </div>
                   </div>
                   {secondaryMetrics.map((metric) => (

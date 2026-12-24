@@ -5,6 +5,21 @@ import serviceCreativeStudio from '../assets/images/service_creative_studio_1796
 import serviceLocalGrowth from '../assets/images/service_local_growth_1796984216791.jpg';
 import workPropifyShowcase from '../assets/images/work_propify_showcase_1796984218429.jpg';
 import workBlymoShowcase from '../assets/images/work_blymo_showcase_1796984218254.jpg';
+import {
+  ANURAG_MISHRA_META_ADS_CASE_STUDY,
+  RESEARCH_DEVELOPERS_META_ADS_CASE_STUDY,
+  TAX_SERVICES_META_ADS_CASE_STUDY,
+} from './metaAdsCaseStudy';
+
+export interface ServicePortfolioMetaCard {
+  client: string;
+  yearLabel: string;
+  periodBadge?: string;
+  primaryValue: string;
+  primaryLabel: string;
+  secondaryValue: string;
+  secondaryLabel: string;
+}
 
 export interface ServiceData {
   slug: string;
@@ -25,6 +40,8 @@ export interface ServiceData {
     title: string;
     image: string;
     category: string;
+    route?: string;
+    metaCard?: ServicePortfolioMetaCard;
     overview?: string;
     challenge?: string;
     solution?: string;
@@ -150,6 +167,52 @@ const performanceMarketing: ServiceData = {
     'Ongoing Budget & Performance Optimisation',
   ],
   portfolio: [
+    {
+      title: TAX_SERVICES_META_ADS_CASE_STUDY.cardTitle,
+      image: serviceMetaPerformance,
+      category: 'Meta Ads · Campaign Execution',
+      route: TAX_SERVICES_META_ADS_CASE_STUDY.route,
+      overview: TAX_SERVICES_META_ADS_CASE_STUDY.cardSummary,
+      metaCard: {
+        client: TAX_SERVICES_META_ADS_CASE_STUDY.brandDisplayName,
+        yearLabel: '2025–2026',
+        primaryValue: TAX_SERVICES_META_ADS_CASE_STUDY.primaryMetric.value,
+        primaryLabel: TAX_SERVICES_META_ADS_CASE_STUDY.primaryMetric.label,
+        secondaryValue: TAX_SERVICES_META_ADS_CASE_STUDY.secondaryMetrics[0].value,
+        secondaryLabel: TAX_SERVICES_META_ADS_CASE_STUDY.secondaryMetrics[0].label,
+      },
+    },
+    {
+      title: ANURAG_MISHRA_META_ADS_CASE_STUDY.cardTitle,
+      image: serviceMetaPerformance,
+      category: 'Meta Ads · Messaging Campaign',
+      route: ANURAG_MISHRA_META_ADS_CASE_STUDY.route,
+      overview: ANURAG_MISHRA_META_ADS_CASE_STUDY.cardSummary,
+      metaCard: {
+        client: ANURAG_MISHRA_META_ADS_CASE_STUDY.client,
+        yearLabel: ANURAG_MISHRA_META_ADS_CASE_STUDY.year,
+        primaryValue: ANURAG_MISHRA_META_ADS_CASE_STUDY.primaryMetric.value,
+        primaryLabel: ANURAG_MISHRA_META_ADS_CASE_STUDY.primaryMetric.label,
+        secondaryValue: ANURAG_MISHRA_META_ADS_CASE_STUDY.cardSecondaryMetric.value,
+        secondaryLabel: ANURAG_MISHRA_META_ADS_CASE_STUDY.cardSecondaryMetric.label,
+      },
+    },
+    {
+      title: RESEARCH_DEVELOPERS_META_ADS_CASE_STUDY.cardTitle,
+      image: serviceMetaPerformance,
+      category: 'Meta Ads · Lead Generation',
+      route: RESEARCH_DEVELOPERS_META_ADS_CASE_STUDY.route,
+      overview: RESEARCH_DEVELOPERS_META_ADS_CASE_STUDY.cardSummary,
+      metaCard: {
+        client: RESEARCH_DEVELOPERS_META_ADS_CASE_STUDY.client,
+        yearLabel: RESEARCH_DEVELOPERS_META_ADS_CASE_STUDY.year,
+        periodBadge: RESEARCH_DEVELOPERS_META_ADS_CASE_STUDY.periodBadge,
+        primaryValue: RESEARCH_DEVELOPERS_META_ADS_CASE_STUDY.primaryMetric.value,
+        primaryLabel: RESEARCH_DEVELOPERS_META_ADS_CASE_STUDY.primaryMetric.label,
+        secondaryValue: RESEARCH_DEVELOPERS_META_ADS_CASE_STUDY.cardSecondaryMetric.value,
+        secondaryLabel: RESEARCH_DEVELOPERS_META_ADS_CASE_STUDY.cardSecondaryMetric.label,
+      },
+    },
     {
       title: 'Chronix Campaign Direction',
       image: serviceMetaPerformance,

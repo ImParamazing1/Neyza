@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
-import { ServiceData } from '../data/services';
+import { ServiceData, ServicePortfolioMetaCard } from '../data/services';
 import { MobileHorizontalScroller } from './MobileHorizontalScroller';
 import ContactModal from './ContactModal';
 import { useScrollLock } from '../providers/SmoothScrollProvider';
@@ -10,6 +11,8 @@ interface PortfolioItem {
   title: string;
   image: string;
   category: string;
+  route?: string;
+  metaCard?: ServicePortfolioMetaCard;
   overview?: string;
   challenge?: string;
   solution?: string;
@@ -20,16 +23,31 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [isContactOpen, setIsContactOpen] = useState(false);
   const portfolio = service.portfolio as PortfolioItem[];
+  const modalItems = portfolio.filter((item) => !item.route);
 
   const handleClose = () => setSelectedIndex(null);
 
   const handleNext = useCallback(() => {
-    setSelectedIndex((prev) => (prev === null ? null : (prev + 1) % portfolio.length));
-  }, [portfolio.length]);
+    setSelectedIndex((prev) => {
+      if (prev === null) return null;
+      for (let step = 1; step <= portfolio.length; step += 1) {
+        const idx = (prev + step) % portfolio.length;
+        if (!portfolio[idx].route) return idx;
+      }
+      return prev;
+    });
+  }, [portfolio]);
 
   const handlePrev = useCallback(() => {
-    setSelectedIndex((prev) => (prev === null ? null : (prev - 1 + portfolio.length) % portfolio.length));
-  }, [portfolio.length]);
+    setSelectedIndex((prev) => {
+      if (prev === null) return null;
+      for (let step = 1; step <= portfolio.length; step += 1) {
+        const idx = (prev - step + portfolio.length) % portfolio.length;
+        if (!portfolio[idx].route) return idx;
+      }
+      return prev;
+    });
+  }, [portfolio]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -72,48 +90,119 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
         </div>
 
         <MobileHorizontalScroller className="md:grid md:grid-cols-2 md:gap-8" mobileGap="gap-5" mobileItemWidth="w-[85vw] sm:w-[65vw]">
-          {portfolio.map((item, idx) => (
-            <button
-              type="button"
-              key={`${item.title}-${idx}`}
-              onClick={() => setSelectedIndex(idx)}
-              className="group w-full text-left relative rounded-[24px] overflow-hidden bg-white dark:bg-[#0A0A10] border border-zinc-200 dark:border-white/10 shadow-sm hover:border-zinc-300 dark:hover:border-white/25 transition-all cursor-pointer"
-            >
-              <div className="relative w-full aspect-[16/10] bg-zinc-900 overflow-hidden">
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-                <div className="absolute top-4 left-4">
-                  <span
-                    className="inline-flex px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase border border-white/15 bg-black/55 backdrop-blur-md text-white"
-                    style={{ color: service.color }}
-                  >
-                    {item.category}
-                  </span>
-                </div>
-              </div>
+          {portfolio.map((item, idx) => {
+            if (item.route && item.metaCard) {
+              const card = item.metaCard;
+              return (
+                <Link
+                  key={`${item.title}-${idx}`}
+                  to={item.route}
+                  className="group w-full h-full flex flex-col text-left relative rounded-[24px] overflow-hidden bg-white dark:bg-[#0A0A10] border border-zinc-200 dark:border-white/10 shadow-sm hover:border-[#3047FF]/60 dark:hover:border-[#3047FF]/70 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF]"
+                >
+                  <div className="relative w-full aspect-[16/10] bg-[#0D0D12] p-6 sm:p-7 flex flex-col justify-between">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-sans text-xs font-medium text-[#3047FF]">
+                        {card.client}
+                      </span>
+                      <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-[#F7F7FA]/80">
+                        {card.periodBadge && (
+                          <span className="text-[10px] tracking-[0.12em] uppercase text-[#B2B2C0]">
+                            {card.periodBadge}
+                          </span>
+                        )}
+                        <span>{card.yearLabel}</span>
+                      </span>
+                    </div>
 
-              <div className="p-6 flex items-center justify-between gap-4">
-                <div>
-                  <h3 className="font-display font-bold text-xl text-zinc-950 dark:text-white">
-                    {item.title}
-                  </h3>
-                  {item.overview && (
-                    <p className="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2">
-                      {item.overview}
-                    </p>
-                  )}
+                    <div className="my-auto py-2">
+                      <div className="font-display font-bold tracking-[-0.04em] leading-[0.95] text-[#F7F7FA] tabular-nums text-[clamp(2.5rem,5vw,3.5rem)]">
+                        {card.primaryValue}
+                      </div>
+                      <div className="mt-2 font-sans text-xs sm:text-sm text-[#B2B2C0]">
+                        {card.primaryLabel}
+                      </div>
+                    </div>
+
+                    <div className="flex items-end justify-between gap-4 border-t border-white/10 pt-3.5">
+                      <div className="min-w-0">
+                        <span className="block font-display text-sm sm:text-base font-semibold tabular-nums text-[#F7F7FA]">
+                          {card.secondaryValue}
+                        </span>
+                        <span className="block font-sans text-[11px] text-[#B2B2C0] truncate">
+                          {card.secondaryLabel}
+                        </span>
+                      </div>
+                      <span className="inline-flex px-3 py-1 rounded-full border border-white/15 bg-black/50 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F7F7FA]/90 shrink-0">
+                        Case Study
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="p-6 flex items-center justify-between gap-4 mt-auto">
+                    <div className="min-w-0">
+                      <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#3047FF] mb-1">
+                        {item.category}
+                      </span>
+                      <h3 className="font-display font-bold text-xl text-zinc-950 dark:text-white">
+                        {item.title}
+                      </h3>
+                      {item.overview && (
+                        <p className="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2">
+                          {item.overview}
+                        </p>
+                      )}
+                    </div>
+                    <div className="w-10 h-10 rounded-full border border-zinc-200 dark:border-white/15 flex items-center justify-center shrink-0 text-zinc-700 dark:text-white group-hover:bg-[#3047FF] group-hover:border-[#3047FF] group-hover:text-white transition-colors">
+                      <ArrowUpRight className="w-4 h-4" />
+                    </div>
+                  </div>
+                </Link>
+              );
+            }
+
+            return (
+              <button
+                type="button"
+                key={`${item.title}-${idx}`}
+                onClick={() => setSelectedIndex(idx)}
+                className="group w-full h-full flex flex-col text-left relative rounded-[24px] overflow-hidden bg-white dark:bg-[#0A0A10] border border-zinc-200 dark:border-white/10 shadow-sm hover:border-zinc-300 dark:hover:border-white/25 transition-all cursor-pointer"
+              >
+                <div className="relative w-full aspect-[16/10] bg-zinc-900 overflow-hidden">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+                  <div className="absolute top-4 left-4">
+                    <span
+                      className="inline-flex px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase border border-white/15 bg-black/55 backdrop-blur-md text-white"
+                      style={{ color: service.color }}
+                    >
+                      {item.category}
+                    </span>
+                  </div>
                 </div>
-                <div className="w-10 h-10 rounded-full border border-zinc-200 dark:border-white/15 flex items-center justify-center shrink-0 text-zinc-700 dark:text-white group-hover:bg-zinc-950 group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-black transition-colors">
-                  <ArrowUpRight className="w-4 h-4" />
+
+                <div className="p-6 flex items-center justify-between gap-4 mt-auto">
+                  <div>
+                    <h3 className="font-display font-bold text-xl text-zinc-950 dark:text-white">
+                      {item.title}
+                    </h3>
+                    {item.overview && (
+                      <p className="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2">
+                        {item.overview}
+                      </p>
+                    )}
+                  </div>
+                  <div className="w-10 h-10 rounded-full border border-zinc-200 dark:border-white/15 flex items-center justify-center shrink-0 text-zinc-700 dark:text-white group-hover:bg-zinc-950 group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-black transition-colors">
+                    <ArrowUpRight className="w-4 h-4" />
+                  </div>
                 </div>
-              </div>
-            </button>
-          ))}
+              </button>
+            );
+          })}
         </MobileHorizontalScroller>
       </div>
 
@@ -212,7 +301,7 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
                 )}
 
                 <div className="pt-4 border-t border-zinc-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-4">
-                  {portfolio.length > 1 && (
+                  {modalItems.length > 1 && (
                     <div className="flex items-center gap-2">
                       <button
                         type="button"

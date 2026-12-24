@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { BarChart2, ChevronRight, Eye, Film, SlidersHorizontal } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BarChart2, ChevronRight, Eye, Film, SlidersHorizontal } from 'lucide-react';
 import Header from '../components/Header';
 import FooterSection from '../components/FooterSection';
 import MetaAdsProofLightbox from '../components/MetaAdsProofLightbox';
@@ -313,6 +313,48 @@ export default function MetaAdsCaseStudyPage() {
             </div>
 
             <DailyConversationsChart points={dailySeries} />
+          </div>
+        </section>
+
+        {/* 04 / PREVIOUS & NEXT PROJECT NAVIGATION */}
+        <section
+          aria-label="Project navigation"
+          className="max-w-[1340px] mx-auto px-5 sm:px-8 lg:px-12 mt-12 sm:mt-16"
+        >
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-white/10 pt-8">
+            <Link
+              to="/work/chronix"
+              className="group flex items-center gap-4 rounded-xl border border-white/10 bg-[#0D0D12] p-5 sm:p-6 hover:border-[#3047FF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF]"
+            >
+              <div className="w-10 h-10 shrink-0 rounded-full border border-white/15 bg-[#14141D] flex items-center justify-center text-[#F7F7FA] group-hover:bg-[#3047FF] group-hover:border-[#3047FF] transition-colors">
+                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+              </div>
+              <div className="min-w-0">
+                <span className="block font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#B2B2C0] mb-1">
+                  Previous Project
+                </span>
+                <span className="block font-display text-base sm:text-lg font-semibold text-[#F7F7FA] truncate">
+                  CHRONIX — Performance Ad System
+                </span>
+              </div>
+            </Link>
+
+            <Link
+              to="/work/anurag-mishra-meta-ads"
+              className="group flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#0D0D12] p-5 sm:p-6 hover:border-[#3047FF] transition-colors sm:text-right focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF]"
+            >
+              <div className="min-w-0 flex-1">
+                <span className="block font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#B2B2C0] mb-1">
+                  Next Project
+                </span>
+                <span className="block font-display text-base sm:text-lg font-semibold text-[#F7F7FA] truncate">
+                  Anurag Mishra — Meta Ads Campaign
+                </span>
+              </div>
+              <div className="w-10 h-10 shrink-0 rounded-full border border-white/15 bg-[#14141D] flex items-center justify-center text-[#F7F7FA] group-hover:bg-[#3047FF] group-hover:border-[#3047FF] transition-colors">
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </div>
+            </Link>
           </div>
         </section>
       </main>

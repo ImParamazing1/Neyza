@@ -128,6 +128,14 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  padding-top: 0.04em;
+  padding-left: 0.08em;
+  margin-left: -0.08em;
+  padding-bottom: 0.24em;
+  padding-right: 0.14em;
+  margin-right: -0.14em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 /* Subtle architectural noise texture overlay (CSP-safe data-free SVG pattern fallback via repeating gradient) */

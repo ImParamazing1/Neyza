@@ -87,7 +87,7 @@ export default function ServicesSection() {
             <h2 className="font-display text-[40px] sm:text-[56px] lg:text-[68px] font-bold tracking-[-0.03em] leading-[1.03] text-[#0B0B11] dark:text-[#F7F7FA]">
               Create brands.
               <br />
-              Drive <span className="neyza-accent-serif font-normal">growth.</span>
+              Drive <span className="neyza-accent-serif inline-block font-normal leading-[1.2] -mb-[0.24em]">growth.</span>
             </h2>
           </motion.div>
 

@@ -4,8 +4,10 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { projects } from '../data/projects';
 import {
+  ADDITIONAL_META_ADS_CASE_STUDIES,
   isMetaAdsCaseStudyVisibleInCurrentEnv,
   TAX_SERVICES_META_ADS_CASE_STUDY,
+  type MetaAdsCampaignRecord,
 } from '../data/metaAdsCaseStudy';
 
 function wrapOffset(val: number, halfWidth: number): number {
@@ -231,11 +233,16 @@ export default function ProjectsSection() {
   const showMetaAdsCard = isMetaAdsCaseStudyVisibleInCurrentEnv();
   type CarouselCardItem =
     | { kind: 'standard'; project: (typeof projects)[number] }
-    | { kind: 'meta-ads' };
+    | { kind: 'meta-ads' }
+    | { kind: 'meta-ads-campaign'; campaign: MetaAdsCampaignRecord };
 
   const baseItems: CarouselCardItem[] = [
     ...projects.map((project) => ({ kind: 'standard' as const, project })),
     ...(showMetaAdsCard ? [{ kind: 'meta-ads' as const }] : []),
+    ...ADDITIONAL_META_ADS_CASE_STUDIES.map((campaign) => ({
+      kind: 'meta-ads-campaign' as const,
+      campaign,
+    })),
   ];
   const repeatedItems = [...baseItems, ...baseItems];
 
@@ -396,6 +403,102 @@ export default function ProjectsSection() {
 
                       <Link
                         to={study.route}
+                        onClick={(e) => {
+                          if (wasDraggedRef.current) e.preventDefault();
+                        }}
+                        draggable={false}
+                        className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#0B0B11] dark:text-[#F7F7FA] hover:text-[#3047FF] dark:hover:text-[#3047FF] transition-colors"
+                      >
+                        <span>VIEW PROJECT</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              );
+            }
+
+            if (item.kind === 'meta-ads-campaign') {
+              const { campaign } = item;
+              return (
+                <div
+                  key={`${campaign.slug}-${rawIdx}`}
+                  ref={rawIdx === 0 ? firstCardRef : undefined}
+                  className={`shrink-0 w-[80vw] sm:w-[56vw] md:w-[42vw] lg:w-[34vw] xl:w-[31vw] transition-transform duration-500 ease-out ${
+                    isOffset ? 'mt-3 sm:mt-6' : ''
+                  }`}
+                >
+                  <div className="group flex flex-col">
+                    {/* Restrained Typographic Metric Card (matches GSTXpress template) */}
+                    <div className="relative aspect-[16/11] w-full rounded-2xl overflow-hidden border border-zinc-200 dark:border-white/[0.1] bg-[#0D0D12] shadow-[0_24px_70px_rgba(0,0,0,0.2)] dark:shadow-[0_28px_80px_rgba(0,0,0,0.65)]">
+                      <Link
+                        to={campaign.route}
+                        onClick={(e) => {
+                          if (wasDraggedRef.current) e.preventDefault();
+                        }}
+                        draggable={false}
+                        className="flex h-full w-full flex-col justify-between p-6 sm:p-7 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#3047FF]"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-sans text-xs font-medium text-[#3047FF]">
+                            {campaign.client}
+                          </span>
+                          <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] text-[#F7F7FA]/80">
+                            {campaign.periodBadge && (
+                              <span className="text-[10px] tracking-[0.12em] uppercase text-[#B2B2C0]">
+                                {campaign.periodBadge}
+                              </span>
+                            )}
+                            <span>
+                              {indexLabel} / {campaign.year}
+                            </span>
+                          </span>
+                        </div>
+
+                        <div className="my-auto py-2">
+                          <div className="font-display font-bold tracking-[-0.04em] leading-[0.95] text-[#F7F7FA] tabular-nums text-[clamp(2.5rem,5vw,3.5rem)]">
+                            {campaign.primaryMetric.value}
+                          </div>
+                          <div className="mt-2 font-sans text-xs sm:text-sm text-[#B2B2C0]">
+                            {campaign.primaryMetric.label}
+                          </div>
+                        </div>
+
+                        <div className="flex items-end justify-between gap-4 border-t border-white/10 pt-3.5">
+                          <div className="min-w-0">
+                            <span className="block font-display text-sm sm:text-base font-semibold tabular-nums text-[#F7F7FA]">
+                              {campaign.cardSecondaryMetric.value}
+                            </span>
+                            <span className="block font-sans text-[11px] text-[#B2B2C0] truncate">
+                              {campaign.cardSecondaryMetric.label}
+                            </span>
+                          </div>
+                          <div className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-full border border-white/25 bg-[#14141D] flex items-center justify-center text-white group-hover:bg-[#3047FF] group-hover:border-[#3047FF] transition-all duration-300">
+                            <ArrowUpRight className="w-4 h-4" />
+                          </div>
+                        </div>
+                      </Link>
+                    </div>
+
+                    {/* Clean Metadata Below Card */}
+                    <div className="pt-5 text-left">
+                      <div
+                        className="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.18em] font-medium mb-2"
+                        style={{ color: campaign.accentColor }}
+                      >
+                        {campaign.eyebrow}
+                      </div>
+
+                      <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#0B0B11] dark:text-[#F7F7FA] leading-snug mb-2">
+                        {campaign.cardTitle}
+                      </h3>
+
+                      <p className="text-[13.5px] sm:text-[14.5px] leading-relaxed text-[#4E4E5E] dark:text-[#B2B2C0] line-clamp-2 mb-4">
+                        {campaign.cardSummary}
+                      </p>
+
+                      <Link
+                        to={campaign.route}
                         onClick={(e) => {
                           if (wasDraggedRef.current) e.preventDefault();
                         }}

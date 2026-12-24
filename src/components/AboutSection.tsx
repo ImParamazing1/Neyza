@@ -49,6 +49,10 @@ export default function AboutSection() {
               <span className="neyza-accent-serif font-normal">an agency.</span>
             </h2>
 
+            <p className="sm:hidden text-[16px] leading-[1.65] text-[#0B0B11] dark:text-[#F7F7FA] max-w-xl mb-4">
+              Websites, Meta Ads and Google profiles, built as one system that gets you found, remembered and chosen.
+            </p>
+
             <p className="text-[17px] sm:text-[19px] leading-[1.68] text-[#4E4E5E] dark:text-[#B2B2C0] max-w-xl">
               Great businesses deserve more than visibility. They deserve to be understood, trusted and chosen. Neyza brings creativity, technology and marketing together to make that happen.
             </p>
@@ -64,8 +68,8 @@ export default function AboutSection() {
           >
             <div className="group relative rounded-2xl sm:rounded-3xl overflow-hidden border border-zinc-200 dark:border-white/10 bg-[#070709] shadow-[0_28px_80px_rgba(0,0,0,0.22)] dark:shadow-[0_32px_90px_rgba(0,0,0,0.65)] aspect-[16/10]">
               <img
-                src="/assets/neyza-about-stage.png"
-                alt="Neyza creative growth studio direction"
+                src="/assets/aistudio/image_adf6e10e.png"
+                alt="Neyza creative growth studio stage visual"
                 loading="lazy"
                 className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               />

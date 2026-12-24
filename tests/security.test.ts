@@ -588,7 +588,15 @@ test('Cloudflare Worker serves SPA index fallback for /work/* routes without bre
     },
   };
 
-  for (const slug of ['propify', 'blymo', 'urbanspace', 'chronix', 'tax-services-meta-ads']) {
+  for (const slug of [
+    'propify',
+    'blymo',
+    'urbanspace',
+    'chronix',
+    'tax-services-meta-ads',
+    'anurag-mishra-meta-ads',
+    'research-developers-meta-ads',
+  ]) {
     const res = await worker.fetch(
       new Request(`https://neyza.xyz/work/${slug}`, {
         headers: {
@@ -688,6 +696,20 @@ test('GSTXpress Meta Ads case study is publicly published with redacted proof sc
     true
   );
   assert.equal(isMetaAdsCaseStudyVisibleInCurrentEnv({ hostname: 'localhost', isDev: true }), true);
+});
+
+test('Anurag Mishra and Research Developers Meta Ads proof assets exist locally', () => {
+  const expectedAssets = [
+    'public/images/projects/anurag-mishra/meta-ads-performance.webp',
+    'public/images/projects/research-developers/meta-ads-performance.webp',
+  ];
+  for (const relPath of expectedAssets) {
+    assert.equal(
+      fs.existsSync(path.join(process.cwd(), relPath)),
+      true,
+      `Expected local Meta Ads proof asset: ${relPath}`
+    );
+  }
 });
 
 

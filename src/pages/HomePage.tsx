@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'motion/react';
 import Header from '../components/Header';
@@ -111,11 +112,9 @@ export default function HomePage() {
               transition={{ duration: 0.75, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
               className="font-display font-bold tracking-[-0.035em] leading-[1.01] text-[#F7F7FA] text-[clamp(2.75rem,6.5vw,6.25rem)] mb-7"
             >
-              We build brands
+              Everyone is online.
               <br />
-              that grow &amp;
-              <br />
-              <span className="neyza-accent-serif font-normal text-[1.06em]">create impact.</span>
+              <span className="neyza-accent-serif font-normal text-[1.06em]">Few get noticed.</span>
             </motion.h1>
 
             <motion.p
@@ -124,7 +123,15 @@ export default function HomePage() {
               transition={{ duration: 0.7, delay: 0.16 }}
               className="text-[16.5px] sm:text-[18.5px] leading-[1.65] text-[#B2B2C0] max-w-[560px] mb-9"
             >
-              We connect creativity, technology and performance to build digital experiences that turn attention into opportunity.
+              <span className="hidden sm:inline">
+                Websites, Meta Ads and Google profiles, built as one system that gets you found, remembered and chosen.{' '}
+              </span>
+              <Link
+                to="/work/tax-services-meta-ads"
+                className="text-[#B2B2C0] underline decoration-white/25 underline-offset-4 hover:text-[#F7F7FA] hover:decoration-[#73B3FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#73B3FF] rounded-sm transition-colors tabular-nums"
+              >
+                One ad started 17,079 messaging conversations at ₹10.62 each.
+              </Link>
             </motion.p>
 
             <motion.div

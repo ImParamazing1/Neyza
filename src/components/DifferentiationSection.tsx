@@ -52,7 +52,7 @@ export default function DifferentiationSection() {
             </span>
             <br className="hidden sm:block" />{' '}
             We help them become better positioned for{' '}
-            <span className="neyza-accent-serif font-normal text-[1.08em]">growth.</span>
+            <span className="neyza-accent-serif inline-block font-normal text-[1.08em] leading-[1.2] -mb-[0.24em]">growth.</span>
           </h2>
         </motion.div>
 
