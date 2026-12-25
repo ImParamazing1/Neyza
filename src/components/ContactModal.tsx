@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Send } from 'lucide-react';
@@ -8,12 +8,22 @@ import { useScrollLock } from '../providers/SmoothScrollProvider';
 interface ContactModalProps {
   isOpen: boolean;
   onClose: () => void;
+  initialServices?: string[];
+  initialMessage?: string;
+  initialSubject?: string;
 }
 
 const servicesList = [...CONTACT_ALLOWED_SERVICES];
 
-export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
+export default function ContactModal({
+  isOpen,
+  onClose,
+  initialServices,
+  initialMessage,
+  initialSubject,
+}: ContactModalProps) {
   useScrollLock(isOpen);
+  const wasOpenRef = useRef(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -24,6 +34,28 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
   });
   const [loading, setLoading] = useState(false);
   const [statusFeedback, setStatusFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+
+  useEffect(() => {
+    const wasOpen = wasOpenRef.current;
+    wasOpenRef.current = isOpen;
+    if (!isOpen || wasOpen) return;
+    if (
+      initialServices === undefined &&
+      initialMessage === undefined &&
+      initialSubject === undefined
+    ) {
+      return;
+    }
+    const validServices = (initialServices ?? []).filter((s) =>
+      (CONTACT_ALLOWED_SERVICES as readonly string[]).includes(s)
+    );
+    setFormData((prev) => ({
+      ...prev,
+      subject: initialSubject ?? prev.subject,
+      message: initialMessage ?? prev.message,
+      services: validServices.length > 0 ? validServices : prev.services,
+    }));
+  }, [isOpen, initialServices, initialMessage, initialSubject]);
 
   const handleServiceToggle = (service: string) => {
     setFormData(prev => {

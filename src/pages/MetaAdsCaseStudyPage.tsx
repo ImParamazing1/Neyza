@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ArrowLeft, ArrowRight, BarChart2, ChevronRight, Eye, Film, SlidersHorizontal } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BarChart2, ChevronRight, Eye, Film, Maximize2, SlidersHorizontal } from 'lucide-react';
 import Header from '../components/Header';
 import FooterSection from '../components/FooterSection';
 import MetaAdsProofLightbox from '../components/MetaAdsProofLightbox';
@@ -73,6 +73,7 @@ const STEP_ICONS = [Film, SlidersHorizontal, BarChart2] as const;
 
 export default function MetaAdsCaseStudyPage() {
   const [isProofOpen, setIsProofOpen] = useState(false);
+  const [activeProofIndex, setActiveProofIndex] = useState(0);
   const proofButtonRef = useRef<HTMLButtonElement | null>(null);
 
   if (!isMetaAdsCaseStudyVisibleInCurrentEnv()) {
@@ -86,6 +87,7 @@ export default function MetaAdsCaseStudyPage() {
   const clientLabel = getMetaAdsClientName(approvedBrandName);
   const creativeAsset = approvedCreativeMedia ? study.creativeAsset : null;
   const proofScreenshots = approvedProofScreenshot ? study.proofScreenshots : [];
+  const activeProof = proofScreenshots[activeProofIndex] ?? proofScreenshots[0] ?? null;
   const dailySeries = approvedDailyExport ? study.dailyConversationsSeries : [];
   const hasCreative = creativeAsset !== null;
 
@@ -306,11 +308,77 @@ export default function MetaAdsCaseStudyPage() {
                     className="inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-lg border border-white/15 bg-[#14141D] px-5 py-2.5 font-sans text-sm font-medium text-[#F7F7FA] hover:border-[#3047FF] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF] transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <Eye className="h-4 w-4 text-[#3047FF]" strokeWidth={1.75} aria-hidden="true" />
-                    <span>View Ads Manager proof</span>
+                    <span>Enlarge Ads Manager proof</span>
                   </button>
                 </div>
               </div>
             </div>
+
+            {activeProof && (
+              <div className="mt-8 border-t border-white/10 pt-8 space-y-5">
+                <div className="flex flex-wrap items-end justify-between gap-4">
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#3047FF] mb-1.5">
+                      Ads Manager proof
+                    </p>
+                    <h3 className="font-display text-lg sm:text-xl font-bold tracking-tight text-[#F7F7FA]">
+                      {activeProof.title}
+                    </h3>
+                  </div>
+
+                  {proofScreenshots.length > 1 && (
+                    <div
+                      role="tablist"
+                      aria-label="Ads Manager proof views"
+                      className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-white/10 bg-[#070709] p-1"
+                    >
+                      {proofScreenshots.map((shot, idx) => {
+                        const selected = idx === activeProofIndex;
+                        return (
+                          <button
+                            key={shot.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={selected}
+                            onClick={() => setActiveProofIndex(idx)}
+                            className={`min-h-[38px] rounded-md px-3.5 py-1.5 font-sans text-xs font-medium transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF] ${
+                              selected
+                                ? 'bg-[#3047FF] text-white'
+                                : 'text-[#B2B2C0] hover:text-[#F7F7FA]'
+                            }`}
+                          >
+                            {shot.tabLabel}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setIsProofOpen(true)}
+                  aria-label={`Enlarge ${activeProof.title}`}
+                  className="group relative block w-full overflow-hidden rounded-xl border border-white/10 bg-[#070709] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF] cursor-zoom-in"
+                >
+                  <img
+                    src={activeProof.src}
+                    alt={activeProof.alt}
+                    loading="eager"
+                    referrerPolicy="no-referrer"
+                    className="block w-full h-auto object-contain transition-transform duration-500 ease-out group-hover:scale-[1.01]"
+                  />
+                  <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#070709]/80 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F7F7FA] backdrop-blur-md">
+                    <Maximize2 className="h-3 w-3 text-[#3047FF]" aria-hidden="true" />
+                    <span>View full size</span>
+                  </span>
+                </button>
+
+                <p className="font-sans text-xs leading-relaxed text-[#B2B2C0]">
+                  {activeProof.caption}
+                </p>
+              </div>
+            )}
 
             <DailyConversationsChart points={dailySeries} />
           </div>
@@ -367,6 +435,7 @@ export default function MetaAdsCaseStudyPage() {
         sourceLine={study.sourceLine}
         primaryMetricValue={study.primaryMetric.value}
         secondaryMetrics={study.secondaryMetrics}
+        initialIndex={activeProofIndex}
       />
 
       <FooterSection />

@@ -13,6 +13,7 @@ interface MetaAdsProofLightboxProps {
   primaryMetricValue: string;
   primaryMetricLabel?: string;
   secondaryMetrics: ReadonlyArray<{ value: string; label: string }>;
+  initialIndex?: number;
 }
 
 export default function MetaAdsProofLightbox({
@@ -24,6 +25,7 @@ export default function MetaAdsProofLightbox({
   primaryMetricValue,
   primaryMetricLabel = 'Conversations started',
   secondaryMetrics,
+  initialIndex = 0,
 }: MetaAdsProofLightboxProps) {
   useScrollLock(isOpen);
   const titleId = useId();
@@ -31,15 +33,15 @@ export default function MetaAdsProofLightbox({
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const wasOpenRef = useRef(false);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(initialIndex);
   const [isZoomed, setIsZoomed] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
-      setActiveIndex(0);
+      setActiveIndex(initialIndex);
       setIsZoomed(false);
     }
-  }, [isOpen]);
+  }, [isOpen, initialIndex]);
 
   // Move focus into the dialog on open and return focus to trigger button on close
   useEffect(() => {

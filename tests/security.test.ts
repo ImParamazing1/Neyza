@@ -590,6 +590,8 @@ test('Cloudflare Worker serves SPA index fallback for /work/* routes without bre
 
   for (const slug of [
     'propify',
+    'pro-fitness-gym',
+    'happify',
     'blymo',
     'urbanspace',
     'chronix',

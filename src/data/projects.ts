@@ -23,6 +23,7 @@ export interface ProjectItem {
   desc: string;
   image: string;
   coverImage?: string;
+  coverPosition?: string;
   overview: string;
   challenge: string;
   solution: string;
@@ -172,6 +173,70 @@ export const projects: ProjectItem[] = [
     accentColor: '#3047FF',
     labelBadge: 'Featured Work',
     gallery: [workPropifyShowcase, serviceWebExperience],
+  },
+  {
+    id: 'pro-fitness-gym',
+    year: '2026',
+    services: [
+      'UI/UX Design',
+      'Website Development',
+      'Interaction Design',
+      'Motion Design',
+      'Responsive Development',
+    ],
+    category: 'Interactive Web Experience',
+    eyebrowTag: 'WEB DEVELOPMENT · FITNESS',
+    name: 'Pro Fitness Gym',
+    title: 'Pro Fitness Gym — Interactive Fitness Experience',
+    headline: 'PRO FITNESS — Interactive Gym Experience',
+    desc: 'An immersive fitness website combining cinematic club exploration, personalised training discovery and membership enquiries through an interactive digital experience.',
+    image: '/images/projects/pro-fitness-gym/cover.webp',
+    coverImage: '/images/projects/pro-fitness-gym/cover.webp',
+    overview:
+      'Bringing the gym experience beyond its walls through cinematic storytelling, interactive exploration and a membership journey designed around the visitor.',
+    challenge:
+      'Choosing a gym often begins with questions about the space, equipment, coaching and membership experience.',
+    solution:
+      'The experience combines warm architectural imagery, bold athletic typography and an interactive club walkthrough. Visitors can explore training spaces, discover suitable programmes, compare memberships and request their first visit through one connected digital journey.',
+    results: [
+      { label: 'Industry', value: 'Fitness' },
+      { label: 'Experience', value: 'Immersive' },
+      { label: 'Web Development', value: 'Interactive' },
+    ],
+    technologies: ['React', 'TypeScript', 'Motion Design', 'Interactive UI'],
+    accentColor: '#3047FF',
+    isConcept: true,
+    labelBadge: 'Studio Concept',
+    gallery: ['/images/projects/pro-fitness-gym/cover.webp'],
+  },
+  {
+    id: 'happify',
+    year: '',
+    services: ['Website Design', 'Visual Storytelling', 'Registration Flow'],
+    category: 'Digital Experience',
+    eyebrowTag: 'DIGITAL EXPERIENCE · WELLNESS',
+    name: 'Happify.me',
+    title: 'Happify.me — Wellness Webinar Experience',
+    headline: 'Happify.me — Wellness Webinar Experience',
+    desc: 'A purpose-driven wellness landing page combining mindful visual storytelling, structured content and a clear webinar registration journey.',
+    image: '/images/projects/happify/happify-01-hero.webp',
+    coverImage: '/images/projects/happify/happify-01-hero.webp',
+    coverPosition: 'object-top',
+    overview:
+      'Designing a welcoming digital experience that brings ancient wisdom into a modern interface, guiding visitors from curiosity to webinar registration.',
+    challenge:
+      'Happify.me needed a digital experience that could communicate the value of its wellness webinar while keeping registration simple and approachable.',
+    solution:
+      'The design combines expressive typography, warm yellow accents, immersive photography and a structured content hierarchy. Visitors can explore the webinar, meet the instructor, discover participant experiences and reach the registration form through one continuous journey.',
+    results: [
+      { label: 'Industry', value: 'Wellness' },
+      { label: 'Experience', value: 'Landing Page' },
+      { label: 'Design Focus', value: 'Registration' },
+    ],
+    technologies: ['Web Design', 'UI Hierarchy', 'Responsive Layout'],
+    accentColor: '#3047FF',
+    labelBadge: 'Featured Work',
+    gallery: ['/images/projects/happify/happify-01-hero.webp'],
   },
   {
     id: 'urbanspace',

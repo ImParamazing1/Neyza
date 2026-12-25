@@ -540,7 +540,7 @@ export default function ProjectsSection() {
                         alt={project.headline}
                         loading="lazy"
                         draggable={false}
-                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        className={`w-full h-full object-cover ${project.coverPosition ?? ''} transition-transform duration-700 ease-out group-hover:scale-105`}
                       />
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070709]/80 via-transparent to-[#070709]/35" />
 
@@ -554,7 +554,7 @@ export default function ProjectsSection() {
                           <span />
                         )}
                         <span className="font-mono text-[11px] tracking-[0.18em] text-[#F7F7FA]/85">
-                          {indexLabel} / {project.year}
+                          {project.year ? `${indexLabel} / ${project.year}` : indexLabel}
                         </span>
                       </div>
 

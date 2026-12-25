@@ -256,6 +256,7 @@ export function buildCspHeader(options: { isDev?: boolean; includeFrameAncestors
     isDev
       ? "connect-src 'self' ws: wss: https://neyza-contact.imparamazing1.workers.dev"
       : "connect-src 'self' https://neyza-contact.imparamazing1.workers.dev",
+    "frame-src 'self' https://pro-fitness-gym-neyza.ai.studio",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
