@@ -198,7 +198,7 @@ export default function ViCaseStudyPage() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Open VI by neyza. live website in a new tab"
-              className="group relative block w-full mt-12 rounded-[8px] overflow-hidden border border-[#DEDEDE] aspect-[16/9] bg-[#DCDAD4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244BFF]"
+              className="group relative block w-full mt-12 rounded-[8px] overflow-hidden border border-[#DEDEDE] aspect-[16/9] bg-[#F4F3EE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244BFF]"
             >
               <div className="w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.018]">
                 {coverNode}

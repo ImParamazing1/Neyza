@@ -17,17 +17,8 @@ interface ReelSlideConfig {
 
 const SLIDE_CONFIGS: ReelSlideConfig[] = [
   {
-    id: 'pro-fitness-gym',
-    index: '01',
-    shortName: 'Pro Fitness',
-    title: 'Pro Fitness Gym',
-    category: 'Interactive Website Concept',
-    status: 'Studio Concept',
-    to: '/work/pro-fitness-gym',
-  },
-  {
     id: 'vi',
-    index: '02',
+    index: '01',
     shortName: 'VI',
     title: 'VI by neyza.',
     category: 'Editorial Website',
@@ -36,11 +27,20 @@ const SLIDE_CONFIGS: ReelSlideConfig[] = [
   },
   {
     id: 'propify',
-    index: '03',
+    index: '02',
     shortName: 'Propify',
     title: 'Propify',
     category: 'Real Estate SaaS Platform',
     to: '/work/propify',
+  },
+  {
+    id: 'pro-fitness-gym',
+    index: '03',
+    shortName: 'Pro Fitness',
+    title: 'Pro Fitness Gym',
+    category: 'Interactive Website Concept',
+    status: 'Studio Concept',
+    to: '/work/pro-fitness-gym',
   },
   {
     id: 'blymo',
@@ -49,14 +49,6 @@ const SLIDE_CONFIGS: ReelSlideConfig[] = [
     title: 'BLYMO',
     category: 'Web3 Consultancy Pitch Deck',
     to: '/work/blymo',
-  },
-  {
-    id: 'happify',
-    index: '05',
-    shortName: 'Happify.me',
-    title: 'Happify.me',
-    category: 'Wellness Webinar Experience',
-    to: '/work/happify',
   },
 ];
 
@@ -355,18 +347,18 @@ export default function HeroProjectReel() {
     switch (slide.id) {
       case 'pro-fitness-gym':
         return (
-          <div className="relative w-full h-full bg-[#101010]">
+          <div className="relative w-full h-full bg-[#F4F3EE]">
             <picture className="block w-full h-full">
               {slide.mobileCover && (
                 <source media="(max-width: 639px)" srcSet={slide.mobileCover} />
               )}
               <img
                 src={slide.heroCover}
-                alt="Pro Fitness Gym — architectural club interior and interactive website concept"
+                alt="Pro Fitness Gym — floorplan and website concept cover artwork"
                 referrerPolicy="no-referrer"
                 draggable={false}
                 {...eagerProps}
-                className="w-full h-full object-cover object-center select-none pointer-events-none"
+                className="block w-full h-full object-cover object-center select-none pointer-events-none"
               />
             </picture>
           </div>
@@ -421,18 +413,18 @@ export default function HeroProjectReel() {
 
       case 'blymo':
         return slide.customHeroCover ? (
-          <div className="relative w-full h-full bg-[#101010]">
+          <div className="relative w-full h-full bg-[#F4F3EE]">
             <picture className="block w-full h-full">
               {slide.mobileCover && (
                 <source media="(max-width: 639px)" srcSet={slide.mobileCover} />
               )}
               <img
                 src={slide.customHeroCover}
-                alt="BLYMO executive presentation cover slide"
+                alt="BLYMO — Web3 consultancy pitch deck cover artwork"
                 referrerPolicy="no-referrer"
                 draggable={false}
                 {...eagerProps}
-                className="w-full h-full object-cover object-center select-none pointer-events-none"
+                className="block w-full h-full object-cover object-center select-none pointer-events-none"
               />
             </picture>
           </div>
@@ -680,7 +672,7 @@ export default function HeroProjectReel() {
         <div
           role="tablist"
           aria-label="Select featured project"
-          className="mt-5 grid grid-cols-5 gap-2 sm:gap-5"
+          className="mt-5 grid grid-cols-4 gap-2 sm:gap-5"
         >
           {slides.map((slide, idx) => {
             const isActive = idx === activeIndex;

@@ -1,6 +1,7 @@
 import workPropifyShowcase from '../assets/images/work_propify_showcase_1796984218429.jpg';
 import workBlymoShowcase from '../assets/images/regenerated_image_1798235558566.png';
 import serviceWebExperience from '../assets/images/service_web_experience_1796984216787.jpg';
+import proFitnessHeroCover from '../assets/images/regenerated_image_1798316713807.jpg';
 
 export interface ProjectSlide {
   src: string;
@@ -139,10 +140,10 @@ export const BLYMO_DECK_SLIDES: ProjectSlide[] = [
 ];
 
 export const VI_LIVE_URL = 'https://vi-by-neyza.ai.studio/';
-export const VI_COVER_PATH = '/images/projects/vi/cover.webp';
-export const VI_MOBILE_COVER_PATH = '/images/projects/vi/mobile.webp';
-/** Set true once real VI screenshots are saved under /public/images/projects/vi/ */
-export const VI_ASSETS_SUPPLIED = false;
+export const VI_COVER_PATH = '/assets/aistudio/VI_4ab332d4.jpg';
+export const VI_MOBILE_COVER_PATH = '';
+/** Set true once real VI cover artwork is configured */
+export const VI_ASSETS_SUPPLIED = true;
 
 export const projects: ProjectItem[] = [
   {
@@ -157,6 +158,9 @@ export const projects: ProjectItem[] = [
     desc: 'Structured executive presentation deck crafted for a Web3 consultancy scaling across Asian markets.',
     image: workBlymoShowcase,
     coverImage: workBlymoShowcase,
+    heroCover: '/assets/aistudio/Blymo_0a42bdd7.webp',
+    portfolioCover: '/assets/aistudio/Blymo_0a42bdd7.webp',
+    caseStudyCover: '/assets/aistudio/Blymo_0a42bdd7.webp',
     overview:
       'Blymo needed a unified presentation language to articulate its advisory services, ecosystem capabilities, and partner value clearly during executive discussions.',
     challenge:
@@ -186,9 +190,8 @@ export const projects: ProjectItem[] = [
     desc: 'Modern SaaS landing architecture and interactive product showcase built for clarity, credibility, and demo enquiries.',
     image: workPropifyShowcase,
     coverImage: workPropifyShowcase,
-    heroCover: '/images/projects/propify/Propify-hero.webp',
+    heroCover: '/assets/aistudio/Propify_54dc05c1.webp',
     portfolioCover: '/images/projects/propify/Propify-grid.webp',
-    mobileCover: '/images/projects/propify/Propify-mobile.webp',
     caseStudyCover: '/images/projects/propify/Propify-grid.webp',
     overview:
       'Propify required a focused SaaS marketing presence capable of translating complex property CRM tools into a calm, immediately understandable product story.',
@@ -224,6 +227,7 @@ export const projects: ProjectItem[] = [
     desc: 'An immersive fitness website combining cinematic club exploration, personalised training discovery and membership enquiries through an interactive digital experience.',
     image: '/images/projects/pro-fitness-gym/cover.webp',
     coverImage: '/images/projects/pro-fitness-gym/cover.webp',
+    heroCover: proFitnessHeroCover,
     overview:
       'Bringing the gym experience beyond its walls through cinematic storytelling, interactive exploration and a membership journey designed around the visitor.',
     challenge:
@@ -260,7 +264,7 @@ export const projects: ProjectItem[] = [
     desc: 'An editorial website for an independent design studio, bringing tactile imagery, expressive typography and interactive project discovery into one cohesive digital experience.',
     image: VI_ASSETS_SUPPLIED ? VI_COVER_PATH : '',
     coverImage: VI_ASSETS_SUPPLIED ? VI_COVER_PATH : undefined,
-    mobileCover: VI_ASSETS_SUPPLIED ? VI_MOBILE_COVER_PATH : undefined,
+    mobileCover: VI_MOBILE_COVER_PATH || undefined,
     overview:
       'An independent design studio concept exploring how typography, material and movement can shape the way people experience creative work online.',
     challenge:

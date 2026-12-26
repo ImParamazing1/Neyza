@@ -37,7 +37,7 @@ export default function ViEditorialCover({
 
   if (resolvedSrc && !hasError) {
     return (
-      <div className={`relative w-full h-full bg-[#DCDAD4] overflow-hidden ${className}`}>
+      <div className={`relative w-full h-full bg-[#F4F3EE] overflow-hidden ${className}`}>
         <picture className="block w-full h-full">
           {resolvedMobile && (
             <source media="(max-width: 639px)" srcSet={resolvedMobile} />
