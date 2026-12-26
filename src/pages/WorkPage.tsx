@@ -10,6 +10,7 @@ import PageTransition from '../components/PageTransition';
 import SectionEnquiryCTA from '../components/SectionEnquiryCTA';
 import BluePeriod from '../components/BluePeriod';
 import PropifyArtboard from '../components/PropifyArtboard';
+import ViEditorialCover from '../components/ViEditorialCover';
 import { getProjectPortfolioCover, projects } from '../data/projects';
 import {
   ANURAG_MISHRA_META_ADS_CASE_STUDY,
@@ -36,7 +37,7 @@ interface PortfolioEntry {
   filterGroup: Exclude<FilterKey, 'all'>;
   year?: string;
   status?: string;
-  kind: 'propify-artboard' | 'image' | 'meta-poster';
+  kind: 'propify-artboard' | 'vi-cover' | 'image' | 'meta-poster';
   image?: string;
   mobileImage?: string;
   imageAlt?: string;
@@ -113,6 +114,24 @@ function buildPortfolioEntries(): PortfolioEntry[] {
       mobileImage: proFitness.mobileCover,
       imageAlt: 'Pro Fitness Gym — architectural club photography',
       imagePosition: 'object-center',
+    });
+  }
+
+  const vi = byId.get('vi');
+  if (vi) {
+    entries.push({
+      id: vi.id,
+      to: '/work/vi',
+      title: 'VI by neyza.',
+      subtitle: 'Editorial Website Experience',
+      categoryLabel: 'Website Development',
+      filterGroup: 'websites',
+      year: vi.year,
+      status: vi.isConcept ? 'Studio Concept' : undefined,
+      kind: 'vi-cover',
+      image: vi.portfolioCover || vi.coverImage || undefined,
+      mobileImage: vi.mobileCover,
+      imageAlt: 'VI by neyza. — Editorial website design studio concept',
     });
   }
 
@@ -269,6 +288,19 @@ function ProjectTile({
       >
         {entry.kind === 'propify-artboard' ? (
           <PropifyArtboard variant="ice" className="flex-1" />
+        ) : entry.kind === 'vi-cover' ? (
+          <div
+            className={`relative flex-1 min-h-[280px] w-full overflow-hidden rounded-[8px] border border-[#DEDEDE] ${imageAspect}`}
+          >
+            <div className="w-full h-full transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]">
+              <ViEditorialCover
+                compact={false}
+                imageSrc={entry.image}
+                mobileImageSrc={entry.mobileImage}
+                alt={entry.imageAlt || entry.title}
+              />
+            </div>
+          </div>
         ) : entry.kind === 'meta-poster' ? (
           <CampaignPoster entry={entry} />
         ) : (
@@ -337,6 +369,7 @@ export default function WorkPage() {
   const propify = allEntries.find((e) => e.id === 'propify');
   const gstxpress = allEntries.find((e) => e.id === TAX_SERVICES_META_ADS_CASE_STUDY.slug);
   const proFitness = allEntries.find((e) => e.id === 'pro-fitness-gym');
+  const vi = allEntries.find((e) => e.id === 'vi');
   const blymo = allEntries.find((e) => e.id === 'blymo');
   const happify = allEntries.find((e) => e.id === 'happify');
   const anurag = allEntries.find((e) => e.id === ANURAG_MISHRA_META_ADS_CASE_STUDY.slug);
@@ -431,12 +464,24 @@ export default function WorkPage() {
                   </div>
                 )}
 
-                {/* Row 2: Full-width cinematic concept */}
-                {proFitness && (
-                  <ProjectTile
-                    entry={proFitness}
-                    imageAspect="aspect-[16/10] sm:aspect-[16/9] lg:aspect-[21/9]"
-                  />
+                {/* Row 2: 5-col Pro Fitness Gym + 7-col VI by neyza. */}
+                {(proFitness || vi) && (
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-stretch">
+                    {proFitness && (
+                      <ProjectTile
+                        entry={proFitness}
+                        imageAspect="flex-1 min-h-[280px] aspect-[16/10] lg:aspect-auto"
+                        className="lg:col-span-5"
+                      />
+                    )}
+                    {vi && (
+                      <ProjectTile
+                        entry={vi}
+                        imageAspect="aspect-[16/10]"
+                        className="lg:col-span-7"
+                      />
+                    )}
+                  </div>
                 )}
 
                 {/* Row 3: Two balanced presentations — BLYMO & Happify */}

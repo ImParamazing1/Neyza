@@ -6,6 +6,7 @@ import { ServiceData, ServicePortfolioMetaCard } from '../data/services';
 import { MobileHorizontalScroller } from './MobileHorizontalScroller';
 import ContactModal from './ContactModal';
 import BluePeriod from './BluePeriod';
+import ViEditorialCover from './ViEditorialCover';
 import { useScrollLock } from '../providers/SmoothScrollProvider';
 
 interface PortfolioItem {
@@ -13,6 +14,7 @@ interface PortfolioItem {
   image: string;
   category: string;
   route?: string;
+  customCover?: 'vi';
   metaCard?: ServicePortfolioMetaCard;
   overview?: string;
   challenge?: string;
@@ -132,6 +134,50 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
                         Case Study
                       </span>
                     </div>
+                  </div>
+
+                  <div className="p-6 flex items-center justify-between gap-4 mt-auto">
+                    <div className="min-w-0">
+                      <span className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#244BFF] mb-1">
+                        {item.category}
+                      </span>
+                      <h3 className="font-display font-bold text-xl text-[#101010]">
+                        {item.title}
+                      </h3>
+                      {item.overview && (
+                        <p className="mt-1.5 text-sm text-[#626262] line-clamp-2">
+                          {item.overview}
+                        </p>
+                      )}
+                    </div>
+                    <div className="w-10 h-10 rounded-[6px] border border-[#DEDEDE] flex items-center justify-center shrink-0 text-[#101010] group-hover:bg-[#244BFF] group-hover:border-[#244BFF] group-hover:text-[#FFFFFF] transition-colors">
+                      <ArrowUpRight className="w-4 h-4" />
+                    </div>
+                  </div>
+                </Link>
+              );
+            }
+
+            if (item.route && !item.metaCard) {
+              return (
+                <Link
+                  key={`${item.title}-${idx}`}
+                  to={item.route}
+                  className="group w-full h-full flex flex-col text-left relative rounded-[8px] overflow-hidden bg-[#FFFFFF] border border-[#DEDEDE] hover:border-[#101010] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244BFF]"
+                >
+                  <div className="relative w-full aspect-[16/10] bg-[#DCDAD4] overflow-hidden">
+                    {item.customCover === 'vi' ? (
+                      <div className="w-full h-full transition-transform duration-700 group-hover:scale-[1.02]">
+                        <ViEditorialCover compact />
+                      </div>
+                    ) : (
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                      />
+                    )}
                   </div>
 
                   <div className="p-6 flex items-center justify-between gap-4 mt-auto">

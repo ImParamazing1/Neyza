@@ -23,6 +23,7 @@ const CaseStudyPage = React.lazy(() => import('./pages/CaseStudyPage'));
 const PropifyCaseStudyPage = React.lazy(() => import('./pages/PropifyCaseStudyPage'));
 const HappifyCaseStudyPage = React.lazy(() => import('./pages/HappifyCaseStudyPage'));
 const ProFitnessGymCaseStudyPage = React.lazy(() => import('./pages/ProFitnessGymCaseStudyPage'));
+const ViCaseStudyPage = React.lazy(() => import('./pages/ViCaseStudyPage'));
 const MetaAdsCaseStudyPage = React.lazy(() => import('./pages/MetaAdsCaseStudyPage'));
 const MetaAdsCampaignPage = React.lazy(() => import('./pages/MetaAdsCampaignPage'));
 const PrivacyPolicyPage = React.lazy(() => import('./pages/PrivacyPolicyPage'));
@@ -59,6 +60,7 @@ export default function App() {
                 <Route path="/work/propify" element={<PropifyCaseStudyPage />} />
                 <Route path="/work/happify" element={<HappifyCaseStudyPage />} />
                 <Route path="/work/pro-fitness-gym" element={<ProFitnessGymCaseStudyPage />} />
+                <Route path="/work/vi" element={<ViCaseStudyPage />} />
                 <Route path="/work/tax-services-meta-ads" element={<MetaAdsCaseStudyPage />} />
                 <Route
                   path="/work/anurag-mishra-meta-ads"

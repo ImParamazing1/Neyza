@@ -41,6 +41,7 @@ export interface ServiceData {
     image: string;
     category: string;
     route?: string;
+    customCover?: 'vi';
     metaCard?: ServicePortfolioMetaCard;
     overview?: string;
     challenge?: string;
@@ -87,6 +88,7 @@ const websiteDevelopment: ServiceData = {
       title: 'Propify — Real Estate SaaS',
       image: workPropifyShowcase,
       category: 'Digital Experience',
+      route: '/work/propify',
       overview:
         'SaaS marketing platform and interactive UI architecture crafted to communicate complex workflows with clarity.',
       challenge:
@@ -94,6 +96,16 @@ const websiteDevelopment: ServiceData = {
       solution:
         'Structured modular product storytelling paired with crisp visual hierarchy and low-friction enquiry routing.',
       technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Motion'],
+    },
+    {
+      title: 'VI by neyza.',
+      image: '',
+      customCover: 'vi',
+      category: 'Editorial Website · Studio Concept',
+      route: '/work/vi',
+      overview:
+        'An editorial website for an independent design studio, bringing tactile imagery, expressive typography and interactive project discovery into one cohesive digital experience.',
+      technologies: ['Creative Direction', 'Editorial UI', 'Interactive Development'],
     },
   ],
   process: [

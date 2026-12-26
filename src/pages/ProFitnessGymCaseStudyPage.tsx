@@ -298,7 +298,7 @@ export default function ProFitnessGymCaseStudyPage() {
 
         {/* Next Project */}
         <Link
-          to="/work/happify"
+          to="/work/vi"
           className="relative block w-full py-24 sm:py-32 group bg-[#080808] text-[#FFFFFF] border-t border-[#292929]"
         >
           <div className="neyza-container flex flex-col sm:flex-row sm:items-end justify-between gap-8">
@@ -307,7 +307,7 @@ export default function ProFitnessGymCaseStudyPage() {
                 Next Project
               </span>
               <h2 className="font-display text-[clamp(36px,5vw,68px)] font-bold tracking-[-0.04em] leading-none text-[#FFFFFF] group-hover:text-[#244BFF] transition-colors">
-                Happify.me — Wellness Webinar Experience
+                VI by neyza. — Editorial Website Experience
               </h2>
             </div>
             <div className="w-12 h-12 rounded-[6px] border border-[#292929] flex items-center justify-center text-[#FFFFFF] group-hover:bg-[#244BFF] group-hover:border-[#244BFF] transition-colors shrink-0">

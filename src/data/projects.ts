@@ -138,6 +138,12 @@ export const BLYMO_DECK_SLIDES: ProjectSlide[] = [
   },
 ];
 
+export const VI_LIVE_URL = 'https://vi-by-neyza.ai.studio/';
+export const VI_COVER_PATH = '/images/projects/vi/cover.webp';
+export const VI_MOBILE_COVER_PATH = '/images/projects/vi/mobile.webp';
+/** Set true once real VI screenshots are saved under /public/images/projects/vi/ */
+export const VI_ASSETS_SUPPLIED = false;
+
 export const projects: ProjectItem[] = [
   {
     id: 'blymo',
@@ -180,6 +186,10 @@ export const projects: ProjectItem[] = [
     desc: 'Modern SaaS landing architecture and interactive product showcase built for clarity, credibility, and demo enquiries.',
     image: workPropifyShowcase,
     coverImage: workPropifyShowcase,
+    heroCover: '/images/projects/propify/Propify-hero.webp',
+    portfolioCover: '/images/projects/propify/Propify-grid.webp',
+    mobileCover: '/images/projects/propify/Propify-mobile.webp',
+    caseStudyCover: '/images/projects/propify/Propify-grid.webp',
     overview:
       'Propify required a focused SaaS marketing presence capable of translating complex property CRM tools into a calm, immediately understandable product story.',
     challenge:
@@ -230,6 +240,43 @@ export const projects: ProjectItem[] = [
     isConcept: true,
     labelBadge: 'Studio Concept',
     gallery: ['/images/projects/pro-fitness-gym/cover.webp'],
+  },
+  {
+    id: 'vi',
+    year: '2026',
+    services: [
+      'Creative Direction',
+      'Website Design',
+      'UI/UX Design',
+      'Interactive Development',
+      'Motion Design',
+      'Responsive Development',
+    ],
+    category: 'Editorial Website Experience',
+    eyebrowTag: 'STUDIO CONCEPT · EDITORIAL EXPERIENCE',
+    name: 'VI by neyza.',
+    title: 'VI — Independent Design Studio',
+    headline: 'VI by neyza. — Editorial Website Experience',
+    desc: 'An editorial website for an independent design studio, bringing tactile imagery, expressive typography and interactive project discovery into one cohesive digital experience.',
+    image: VI_ASSETS_SUPPLIED ? VI_COVER_PATH : '',
+    coverImage: VI_ASSETS_SUPPLIED ? VI_COVER_PATH : undefined,
+    mobileCover: VI_ASSETS_SUPPLIED ? VI_MOBILE_COVER_PATH : undefined,
+    overview:
+      'An independent design studio concept exploring how typography, material and movement can shape the way people experience creative work online.',
+    challenge:
+      'A creative studio website must communicate taste, perspective and attention to detail before a visitor even opens a single project.',
+    solution:
+      'We paired expressive typography with sculptural imagery and a restrained architectural palette. Visitors can switch between visual gallery and structured archive views, explore individual brand concepts and follow the five-stage creative process.',
+    results: [
+      { label: 'Industry', value: 'Design Studio' },
+      { label: 'Experience', value: 'Editorial' },
+      { label: 'Status', value: 'Studio Concept' },
+    ],
+    technologies: ['React', 'TypeScript', 'Editorial UI', 'Interactive Motion'],
+    accentColor: '#244BFF',
+    isConcept: true,
+    labelBadge: 'Studio Concept',
+    gallery: VI_ASSETS_SUPPLIED ? [VI_COVER_PATH] : [],
   },
   {
     id: 'happify',

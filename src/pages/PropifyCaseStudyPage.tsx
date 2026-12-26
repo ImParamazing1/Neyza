@@ -13,6 +13,7 @@ import { getProjectCaseStudyCover, projects } from '../data/projects';
 export default function PropifyCaseStudyPage() {
   const propifyProject = projects.find((p) => p.id === 'propify');
   const heroSrc = propifyProject ? getProjectCaseStudyCover(propifyProject) : propifyShowcase;
+  const mobileSrc = propifyProject?.mobileCover;
 
   const details = [
     { label: 'Services', value: 'SaaS UI · Web Architecture' },
@@ -74,12 +75,17 @@ export default function PropifyCaseStudyPage() {
               </dl>
             </div>
 
-            <div className="w-full mt-12 rounded-[8px] overflow-hidden border border-[#DEDEDE] aspect-[16/9] bg-[#101010]">
-              <img
-                src={heroSrc}
-                alt="Propify SaaS Digital Experience Showcase"
-                className="w-full h-full object-cover"
-              />
+            <div className="w-full mt-12 rounded-[8px] overflow-hidden border border-[#DEDEDE] aspect-[16/10] sm:aspect-[16/9] bg-[#F4F3EE]">
+              <picture className="block w-full h-full">
+                {mobileSrc && (
+                  <source media="(max-width: 639px)" srcSet={mobileSrc} />
+                )}
+                <img
+                  src={heroSrc}
+                  alt="Propify — real estate SaaS platform cover artwork"
+                  className="block w-full h-full object-cover object-center"
+                />
+              </picture>
             </div>
           </div>
         </section>

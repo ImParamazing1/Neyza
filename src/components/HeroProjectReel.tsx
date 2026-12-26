@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { getProjectHeroCover, projects, type ProjectItem } from '../data/projects';
+import ViEditorialCover from './ViEditorialCover';
 
 interface ReelSlideConfig {
   id: string;
@@ -25,8 +26,17 @@ const SLIDE_CONFIGS: ReelSlideConfig[] = [
     to: '/work/pro-fitness-gym',
   },
   {
-    id: 'propify',
+    id: 'vi',
     index: '02',
+    shortName: 'VI',
+    title: 'VI by neyza.',
+    category: 'Editorial Website',
+    status: 'Studio Concept',
+    to: '/work/vi',
+  },
+  {
+    id: 'propify',
+    index: '03',
     shortName: 'Propify',
     title: 'Propify',
     category: 'Real Estate SaaS Platform',
@@ -34,7 +44,7 @@ const SLIDE_CONFIGS: ReelSlideConfig[] = [
   },
   {
     id: 'blymo',
-    index: '03',
+    index: '04',
     shortName: 'BLYMO',
     title: 'BLYMO',
     category: 'Web3 Consultancy Pitch Deck',
@@ -42,7 +52,7 @@ const SLIDE_CONFIGS: ReelSlideConfig[] = [
   },
   {
     id: 'happify',
-    index: '04',
+    index: '05',
     shortName: 'Happify.me',
     title: 'Happify.me',
     category: 'Wellness Webinar Experience',
@@ -64,7 +74,17 @@ const SWIPE_SNAP_THRESHOLD_PX = 48;
 
 function getPreloadUrlsForSlide(slide: ResolvedReelSlide): string[] {
   if (slide.customHeroCover) {
+    if (
+      slide.mobileCover &&
+      typeof window !== 'undefined' &&
+      window.matchMedia('(max-width: 639px)').matches
+    ) {
+      return [slide.mobileCover];
+    }
     return [slide.customHeroCover];
+  }
+  if (slide.id === 'vi') {
+    return slide.heroCover ? [slide.heroCover] : [];
   }
   if (slide.id === 'blymo') {
     return [
@@ -76,7 +96,7 @@ function getPreloadUrlsForSlide(slide: ResolvedReelSlide): string[] {
   if (slide.id === 'propify') {
     return ['/images/projects/propify/propify-01-hero.webp'];
   }
-  return [slide.heroCover];
+  return slide.heroCover ? [slide.heroCover] : [];
 }
 
 export default function HeroProjectReel() {
@@ -87,6 +107,8 @@ export default function HeroProjectReel() {
       const fallback =
         cfg.id === 'pro-fitness-gym'
           ? '/images/projects/pro-fitness-gym/cover.webp'
+          : cfg.id === 'vi'
+          ? ''
           : cfg.id === 'propify'
           ? '/images/projects/propify/propify-01-hero.webp'
           : cfg.id === 'happify'
@@ -350,20 +372,30 @@ export default function HeroProjectReel() {
           </div>
         );
 
+      case 'vi':
+        return (
+          <ViEditorialCover
+            imageSrc={slide.customHeroCover || slide.heroCover || undefined}
+            mobileImageSrc={slide.mobileCover}
+            alt="VI by neyza. — Editorial website design studio concept"
+            priority={isFirstSlide}
+          />
+        );
+
       case 'propify':
         return slide.customHeroCover ? (
-          <div className="relative w-full h-full bg-[#EDF1FF]">
+          <div className="relative w-full h-full bg-[#F4F3EE]">
             <picture className="block w-full h-full">
               {slide.mobileCover && (
                 <source media="(max-width: 639px)" srcSet={slide.mobileCover} />
               )}
               <img
                 src={slide.customHeroCover}
-                alt="Propify — real estate SaaS platform hero interface"
+                alt="Propify — real estate SaaS platform cover artwork"
                 referrerPolicy="no-referrer"
                 draggable={false}
                 {...eagerProps}
-                className="w-full h-full object-cover object-top select-none pointer-events-none"
+                className="block w-full h-full object-cover object-center select-none pointer-events-none"
               />
             </picture>
           </div>
@@ -644,11 +676,11 @@ export default function HeroProjectReel() {
           </div>
         </div>
 
-        {/* Four Interactive Project Selectors with Horizontal Progress Lines */}
+        {/* Interactive Project Selectors with Horizontal Progress Lines */}
         <div
           role="tablist"
           aria-label="Select featured project"
-          className="mt-5 grid grid-cols-4 gap-2.5 sm:gap-5"
+          className="mt-5 grid grid-cols-5 gap-2 sm:gap-5"
         >
           {slides.map((slide, idx) => {
             const isActive = idx === activeIndex;
