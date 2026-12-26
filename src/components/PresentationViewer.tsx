@@ -22,7 +22,7 @@ export default function PresentationViewer({
   images,
   slides,
   projectTitle,
-  accentColor = '#8247FF',
+  accentColor = '#244BFF',
 }: PresentationViewerProps) {
   const resolvedSlides: ProjectSlide[] =
     slides && slides.length > 0
@@ -176,7 +176,7 @@ export default function PresentationViewer({
             type="button"
             onClick={handlePrev}
             aria-label="Previous slide"
-            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-xl border border-zinc-300 dark:border-white/15 bg-white dark:bg-[#1C1C28] text-[#0B0B11] dark:text-[#F7F7FA] hover:bg-zinc-100 dark:hover:bg-[#242434] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF] dark:focus-visible:ring-[#8247FF]"
+            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-[6px] border border-zinc-300 dark:border-white/15 bg-white dark:bg-[#1C1C28] text-[#0B0B11] dark:text-[#F7F7FA] hover:bg-zinc-100 dark:hover:bg-[#242434] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244BFF]"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -184,7 +184,7 @@ export default function PresentationViewer({
             type="button"
             onClick={handleNext}
             aria-label="Next slide"
-            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-xl border border-zinc-300 dark:border-white/15 bg-white dark:bg-[#1C1C28] text-[#0B0B11] dark:text-[#F7F7FA] hover:bg-zinc-100 dark:hover:bg-[#242434] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF] dark:focus-visible:ring-[#8247FF]"
+            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-[6px] border border-zinc-300 dark:border-white/15 bg-white dark:bg-[#1C1C28] text-[#0B0B11] dark:text-[#F7F7FA] hover:bg-zinc-100 dark:hover:bg-[#242434] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244BFF]"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -193,9 +193,9 @@ export default function PresentationViewer({
             type="button"
             onClick={() => setIsZoomed((z) => !z)}
             aria-label={isZoomed ? 'Zoom out slide' : 'Zoom in slide'}
-            className={`min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-xl border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF] dark:focus-visible:ring-[#8247FF] ${
+            className={`min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-[6px] border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244BFF] ${
               isZoomed
-                ? 'border-[#8247FF] bg-[#8247FF]/15 text-[#0B0B11] dark:text-white'
+                ? 'border-[#244BFF] bg-[#244BFF] text-white'
                 : 'border-zinc-300 dark:border-white/15 bg-white dark:bg-[#1C1C28] text-[#0B0B11] dark:text-[#F7F7FA] hover:bg-zinc-100 dark:hover:bg-[#242434]'
             }`}
           >
@@ -210,7 +210,7 @@ export default function PresentationViewer({
             type="button"
             onClick={() => setIsFullscreen((fs) => !fs)}
             aria-label={isFullscreen ? 'Exit fullscreen' : 'Open fullscreen'}
-            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-xl border border-zinc-300 dark:border-white/15 bg-white dark:bg-[#1C1C28] text-[#0B0B11] dark:text-[#F7F7FA] hover:bg-zinc-100 dark:hover:bg-[#242434] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF] dark:focus-visible:ring-[#8247FF]"
+            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-[6px] border border-zinc-300 dark:border-white/15 bg-white dark:bg-[#1C1C28] text-[#0B0B11] dark:text-[#F7F7FA] hover:bg-zinc-100 dark:hover:bg-[#242434] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244BFF]"
           >
             {isFullscreen ? (
               <Minimize2 className="w-4 h-4" />
@@ -313,7 +313,7 @@ export default function PresentationViewer({
                 onClick={() => goToSlide(idx)}
                 aria-current={isActive ? 'true' : undefined}
                 aria-label={`View slide ${orderLabel}: ${slide.title}`}
-                className={`group/thumb shrink-0 w-36 sm:w-44 flex flex-col rounded-xl overflow-hidden text-left border transition-all duration-150 snap-start cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF] dark:focus-visible:ring-[#8247FF] ${
+                className={`group/thumb shrink-0 w-36 sm:w-44 flex flex-col rounded-[6px] overflow-hidden text-left border transition-all duration-150 snap-start cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244BFF] ${
                   isActive
                     ? 'bg-white dark:bg-[#1C1C28] shadow-sm'
                     : 'bg-white/70 dark:bg-[#0D0D12]/80 border-zinc-200 dark:border-white/10 opacity-75 hover:opacity-100 hover:border-zinc-300 dark:hover:border-white/25'

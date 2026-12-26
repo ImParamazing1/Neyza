@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Send } from 'lucide-react';
+import BluePeriod from './BluePeriod';
 import { CONTACT_ALLOWED_SERVICES, validateContactInput } from '../lib/security';
 import { useScrollLock } from '../providers/SmoothScrollProvider';
 
@@ -30,7 +31,7 @@ export default function ContactModal({
     phone: '',
     subject: '',
     message: '',
-    services: [] as string[]
+    services: [] as string[],
   });
   const [loading, setLoading] = useState(false);
   const [statusFeedback, setStatusFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
@@ -58,12 +59,11 @@ export default function ContactModal({
   }, [isOpen, initialServices, initialMessage, initialSubject]);
 
   const handleServiceToggle = (service: string) => {
-    setFormData(prev => {
+    setFormData((prev) => {
       if (prev.services.includes(service)) {
-        return { ...prev, services: prev.services.filter(s => s !== service) };
-      } else {
-        return { ...prev, services: [...prev.services, service] };
+        return { ...prev, services: prev.services.filter((s) => s !== service) };
       }
+      return { ...prev, services: [...prev.services, service] };
     });
   };
 
@@ -142,147 +142,152 @@ export default function ContactModal({
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Overlay */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm"
-            onClick={onClose} aria-label="Close modal"
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-[100] bg-[#080808]/75 backdrop-blur-[2px]"
+            onClick={onClose}
+            aria-label="Close modal"
           />
 
-          {/* Modal Container */}
           <div
             data-lenis-prevent
             className="fixed inset-0 z-[101] flex items-center justify-center p-4 sm:p-6 overflow-y-auto pointer-events-none"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              initial={{ opacity: 0, scale: 0.97, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, scale: 0.97, y: 12 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               data-lenis-prevent
-              className="w-full max-w-4xl bg-white/95 dark:bg-[#0B0B14]/90 backdrop-blur-xl border border-zinc-200 dark:border-white/10 rounded-[28px] shadow-[0_30px_100px_rgba(15,23,42,0.22)] dark:shadow-[0_30px_100px_rgba(0,0,0,0.8)] relative pointer-events-auto my-auto max-h-full overflow-y-auto custom-scrollbar"
+              className="w-full max-w-3xl bg-[#FFFFFF] border border-[#DEDEDE] rounded-[10px] shadow-[0_24px_70px_rgba(0,0,0,0.32)] relative pointer-events-auto my-auto max-h-full overflow-y-auto"
             >
-              {/* Decorative Background Elements */}
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#0048ff] via-[#9e3dff] to-[#c479ff]" />
-              <div className="absolute top-0 right-0 w-64 h-64 bg-[#c479ff]/10 rounded-full blur-[80px] pointer-events-none" />
-              <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#0048ff]/10 rounded-full blur-[80px] pointer-events-none" />
+              <div className="h-[3px] w-full bg-[#244BFF]" />
 
-              {/* Close Button */}
               <button
                 type="button"
-                onClick={onClose} aria-label="Close modal"
-                className="absolute top-4 right-4 sm:top-6 sm:right-6 p-2.5 rounded-full bg-zinc-100 hover:bg-zinc-200 data-[active=true]:bg-zinc-200 dark:bg-white/10 dark:hover:bg-white/20 dark:data-[active=true]:bg-white/20 border border-zinc-200 dark:border-white/20 transition-all duration-200 z-[60]"
+                onClick={onClose}
+                aria-label="Close modal"
+                className="absolute top-5 right-5 p-2 rounded-[6px] bg-[#F5F5F3] hover:bg-[#101010] text-[#101010] hover:text-[#FFFFFF] transition-colors cursor-pointer z-[60]"
               >
-                <X className="w-5 h-5 text-zinc-700 dark:text-white" />
+                <X className="w-5 h-5" />
               </button>
 
-              <div className="p-8 sm:p-10 lg:p-12 relative z-10">
-                <div className="mb-10 text-center">
-                  <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-zinc-950 dark:text-white tracking-tight">
-                    Let's <span className="bg-gradient-to-r from-[#0048ff] to-[#c479ff] bg-clip-text animate-aurora-text bg-[length:250%_250%] text-transparent">Connect</span>
+              <div className="p-7 sm:p-10">
+                <div className="mb-8 pr-10">
+                  <span className="block font-mono text-[12px] uppercase tracking-[0.18em] text-[#244BFF] mb-2">
+                    Project Enquiry
+                  </span>
+                  <h2 className="text-3xl sm:text-4xl font-display font-bold text-[#101010] tracking-[-0.035em]">
+                    Let&apos;s{' '}
+                    <span className="whitespace-nowrap inline-block">
+                      connect
+                      <BluePeriod />
+                    </span>
                   </h2>
-                  <p className="mt-3 text-zinc-600 dark:text-zinc-400 text-sm sm:text-base">
-                    Fill out the information below and we'll get back to you shortly.
+                  <p className="mt-2.5 text-[#626262] text-[15px]">
+                    Fill out the details below and we&apos;ll reply with a practical next step.
                   </p>
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  {/* Grid for basic inputs */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div className="space-y-1.5">
-                      <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300 ml-1">Your Name*</label>
+                      <label className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#626262]">Your Name*</label>
                       <input
                         required
                         type="text"
                         maxLength={100}
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 rounded-xl px-4 py-3.5 text-zinc-950 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-[#c479ff]/60 focus:bg-white dark:focus:bg-white/[0.05] transition-all duration-300"
-                        placeholder="John Doe"
+                        className="w-full bg-[#F5F5F3] border border-[#DEDEDE] rounded-[6px] px-4 py-3 text-[15px] text-[#101010] placeholder-[#8A8A8A] focus:outline-none focus:bg-[#FFFFFF] focus:border-[#244BFF] transition-colors"
+                        placeholder="Your name"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300 ml-1">Your Email*</label>
+                      <label className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#626262]">Your Email*</label>
                       <input
                         required
                         type="email"
                         maxLength={254}
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 rounded-xl px-4 py-3.5 text-zinc-950 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-[#c479ff]/60 focus:bg-white dark:focus:bg-white/[0.05] transition-all duration-300"
-                        placeholder="john@example.com"
+                        className="w-full bg-[#F5F5F3] border border-[#DEDEDE] rounded-[6px] px-4 py-3 text-[15px] text-[#101010] placeholder-[#8A8A8A] focus:outline-none focus:bg-[#FFFFFF] focus:border-[#244BFF] transition-colors"
+                        placeholder="you@company.com"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300 ml-1">Your Phone*</label>
+                      <label className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#626262]">Your Phone*</label>
                       <input
                         required
                         type="tel"
                         maxLength={24}
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 rounded-xl px-4 py-3.5 text-zinc-950 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-[#c479ff]/60 focus:bg-white dark:focus:bg-white/[0.05] transition-all duration-300"
-                        placeholder="+1 (555) 000-0000"
+                        className="w-full bg-[#F5F5F3] border border-[#DEDEDE] rounded-[6px] px-4 py-3 text-[15px] text-[#101010] placeholder-[#8A8A8A] focus:outline-none focus:bg-[#FFFFFF] focus:border-[#244BFF] transition-colors"
+                        placeholder="+91 98765 43210"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300 ml-1">Your Subject*</label>
+                      <label className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#626262]">Your Subject*</label>
                       <input
                         required
                         type="text"
                         maxLength={150}
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        className="w-full bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 rounded-xl px-4 py-3.5 text-zinc-950 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-[#c479ff]/60 focus:bg-white dark:focus:bg-white/[0.05] transition-all duration-300"
+                        className="w-full bg-[#F5F5F3] border border-[#DEDEDE] rounded-[6px] px-4 py-3 text-[15px] text-[#101010] placeholder-[#8A8A8A] focus:outline-none focus:bg-[#FFFFFF] focus:border-[#244BFF] transition-colors"
                         placeholder="How can we help?"
                       />
                     </div>
                   </div>
 
-                  {/* Services Checkboxes */}
-                  <div className="pt-4 pb-2">
-                    <label className="text-sm font-semibold text-zinc-800 dark:text-zinc-200 mb-4 block">Select Services*</label>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                      {servicesList.map((service) => (
-                        <button
-                          key={service}
-                          type="button"
-                          onClick={() => handleServiceToggle(service)}
-                          className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all duration-300 select-none text-left ${
-                            formData.services.includes(service)
-                              ? 'bg-[#c479ff]/10 border-[#c479ff]/50 text-zinc-950 dark:text-white'
-                              : 'bg-zinc-50 dark:bg-white/[0.02] border-zinc-200 dark:border-white/5 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-white/[0.04] data-[active=true]:bg-zinc-100 dark:data-[active=true]:bg-white/[0.04] hover:border-zinc-300 dark:hover:border-white/10 data-[active=true]:border-zinc-300 dark:data-[active=true]:border-white/10'
-                          }`}
-                        >
-                          <div className={`w-4 h-4 rounded-sm flex items-center justify-center border transition-colors shrink-0 ${
-                            formData.services.includes(service)
-                              ? 'bg-[#c479ff] border-[#c479ff]'
-                              : 'bg-transparent border-zinc-400 dark:border-zinc-600'
-                          }`}>
-                            {formData.services.includes(service) && (
-                              <svg className="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                                <polyline points="20 6 9 17 4 12" />
-                              </svg>
-                            )}
-                          </div>
-                          <span className="text-sm font-medium leading-tight">{service}</span>
-                        </button>
-                      ))}
+                  <div className="pt-2">
+                    <label className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#626262] mb-3 block">Select Services*</label>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                      {servicesList.map((service) => {
+                        const selected = formData.services.includes(service);
+                        return (
+                          <button
+                            key={service}
+                            type="button"
+                            onClick={() => handleServiceToggle(service)}
+                            className={`flex items-center gap-2.5 p-3 rounded-[6px] border cursor-pointer transition-colors select-none text-left ${
+                              selected
+                                ? 'bg-[#EDF1FF] border-[#244BFF] text-[#101010]'
+                                : 'bg-[#FFFFFF] border-[#DEDEDE] text-[#626262] hover:border-[#101010] hover:text-[#101010]'
+                            }`}
+                          >
+                            <div
+                              className={`w-4 h-4 rounded-[3px] flex items-center justify-center border shrink-0 transition-colors ${
+                                selected
+                                  ? 'bg-[#244BFF] border-[#244BFF]'
+                                  : 'bg-transparent border-[#B8B8B8]'
+                              }`}
+                            >
+                              {selected && (
+                                <svg className="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                                  <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                              )}
+                            </div>
+                            <span className="text-sm font-medium leading-tight">{service}</span>
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
 
-                  {/* Message */}
                   <div className="space-y-1.5">
-                    <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300 ml-1">Your Message</label>
+                    <label className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#626262]">Your Message</label>
                     <textarea
                       rows={4}
                       maxLength={3000}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/10 rounded-xl px-4 py-3.5 text-zinc-950 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-[#c479ff]/60 focus:bg-white dark:focus:bg-white/[0.05] transition-all duration-300 resize-none"
+                      className="w-full bg-[#F5F5F3] border border-[#DEDEDE] rounded-[6px] px-4 py-3 text-[15px] text-[#101010] placeholder-[#8A8A8A] focus:outline-none focus:bg-[#FFFFFF] focus:border-[#244BFF] transition-colors resize-none"
                       placeholder="Tell us more about your project..."
                     />
                   </div>
@@ -291,24 +296,23 @@ export default function ContactModal({
                     <div
                       role="status"
                       aria-live="polite"
-                      className={`rounded-xl border px-4 py-3 text-sm font-medium ${
+                      className={`rounded-[6px] border px-4 py-3 text-sm font-medium ${
                         statusFeedback.type === 'success'
-                          ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
-                          : 'bg-rose-500/10 border-rose-500/30 text-rose-700 dark:text-rose-300'
+                          ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                          : 'bg-rose-50 border-rose-200 text-rose-800'
                       }`}
                     >
                       {statusFeedback.message}
                     </div>
                   )}
 
-                  {/* Submit Button */}
-                  <div className="pt-4 flex justify-end">
+                  <div className="pt-2 flex justify-end">
                     <button
                       type="submit"
                       disabled={loading}
-                      className="flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#0048ff] to-[#c479ff] rounded-xl text-white font-bold tracking-wide shadow-[0_0_20px_rgba(158,61,255,0.4)] hover:shadow-[0_0_30px_rgba(158,61,255,0.6)] data-[active=true]:shadow-[0_0_30px_rgba(158,61,255,0.6)] hover:scale-[1.02] data-[active=true]:scale-[1.02] transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="inline-flex items-center gap-2 h-12 px-7 bg-[#101010] hover:bg-[#244BFF] rounded-[6px] text-[#FFFFFF] text-sm font-semibold transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                     >
-                      {loading ? "Sending..." : "Send Message"}
+                      <span>{loading ? 'Sending...' : 'Send Message'}</span>
                       <Send className="w-4 h-4" />
                     </button>
                   </div>

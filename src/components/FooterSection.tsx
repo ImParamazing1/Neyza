@@ -1,7 +1,6 @@
-import React, { useCallback, useMemo } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import React, { useMemo } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import LineSidebar, { LineSidebarItem } from './LineSidebar';
-import { useSmoothScroll } from '../providers/SmoothScrollProvider';
 
 const FOOTER_BRAND_VIDEO_URL =
   'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260503_104800_bc43ae09-f494-43e3-97d7-2f8c1692cfd7.mp4';
@@ -47,30 +46,16 @@ const FOOTER_SOCIAL_LINKS = [
 
 export default function FooterSection() {
   const location = useLocation();
-  const navigate = useNavigate();
-  const { scrollToTarget } = useSmoothScroll();
-  const isHome = location.pathname === '/';
-
-  const handleSectionLink = useCallback(
-    (sectionId: string) => {
-      if (!isHome) {
-        navigate(`/#${sectionId}`);
-        return;
-      }
-      scrollToTarget(`#${sectionId}`);
-    },
-    [isHome, navigate, scrollToTarget]
-  );
 
   const navigationItems: LineSidebarItem[] = useMemo(
     () => [
-      { label: 'About', onClick: () => handleSectionLink('about-section') },
-      { label: 'Services', onClick: () => handleSectionLink('services-section') },
-      { label: 'Selected Work', onClick: () => handleSectionLink('projects-section') },
-      { label: 'Insights', onClick: () => handleSectionLink('blog-section') },
+      { label: 'Work', to: '/work' },
+      { label: 'Services', to: '/services' },
+      { label: 'About', to: '/about' },
+      { label: 'Insights', to: '/insights' },
       { label: 'Privacy Policy', to: '/privacy-policy' },
     ],
-    [handleSectionLink]
+    []
   );
 
   const capabilityItems: LineSidebarItem[] = useMemo(
@@ -83,18 +68,27 @@ export default function FooterSection() {
     []
   );
 
-  const activeNavIndex = location.pathname === '/privacy-policy' ? 4 : null;
+  const activeNavIndex = useMemo(() => {
+    const p = location.pathname;
+    if (p === '/work' || p.startsWith('/work/')) return 0;
+    if (p === '/services' || p.startsWith('/services/')) return 1;
+    if (p === '/about') return 2;
+    if (p === '/insights' || p.startsWith('/blog/')) return 3;
+    if (p === '/privacy-policy') return 4;
+    return null;
+  }, [location.pathname]);
+
   const activeCapabilityIndex = useMemo(() => {
     const idx = capabilityItems.findIndex((item) => item.to === location.pathname);
     return idx >= 0 ? idx : null;
   }, [capabilityItems, location.pathname]);
 
   return (
-    <footer className="relative w-full bg-[#070709] text-[#F7F7FA] border-t border-white/[0.08] overflow-hidden pt-20 sm:pt-24">
-      <div className="max-w-[1340px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-16 border-b border-white/10">
-          {/* Column 1: Brand Introduction with animated video background card */}
-          <div className="md:col-span-3 relative overflow-hidden rounded-[22px] p-6 sm:p-7 bg-[#061233] flex flex-col justify-between gap-8">
+    <footer className="relative w-full bg-[#080808] text-[#FFFFFF] border-t border-[#292929] overflow-hidden pt-20 sm:pt-24">
+      <div className="neyza-container relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-16 border-b border-[#292929]">
+          {/* Column 1: Brand Introduction with preserved video background card */}
+          <div className="md:col-span-3 relative overflow-hidden rounded-[12px] p-6 sm:p-7 bg-[#061233] border border-[#292929] flex flex-col justify-between gap-8">
             <video
               autoPlay
               muted
@@ -110,12 +104,12 @@ export default function FooterSection() {
             <div className="relative z-[1]">
               <Link
                 to="/"
-                className="inline-block font-display text-2xl font-bold tracking-[-0.04em] text-white"
+                className="inline-block font-display text-2xl font-bold tracking-[-0.04em] text-[#FFFFFF]"
               >
                 neyza
                 <span
                   aria-hidden="true"
-                  className="inline-block w-[0.18em] h-[0.18em] ml-[0.045em] rounded-full bg-[#3047FF] align-baseline"
+                  className="inline-block w-[0.18em] h-[0.18em] ml-[0.045em] rounded-full bg-[#244BFF] align-baseline"
                 />
                 <span className="sr-only">.</span>
               </Link>
@@ -134,7 +128,7 @@ export default function FooterSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={item.label}
-                    className="inline-flex h-9 w-9 xl:h-10 xl:w-10 items-center justify-center rounded-[10px] bg-[#090B10] border border-white/[0.08] text-white shadow-[0_6px_18px_rgba(0,0,0,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#141720] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+                    className="inline-flex h-9 w-9 xl:h-10 xl:w-10 items-center justify-center rounded-[6px] bg-[#080808] border border-white/15 text-[#FFFFFF] transition-colors duration-200 hover:bg-[#244BFF] hover:border-[#244BFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244BFF]"
                   >
                     {item.icon}
                   </a>
@@ -144,18 +138,18 @@ export default function FooterSection() {
           </div>
 
           {/* Column 2: Navigation */}
-          <div className="md:col-span-3 pl-5 sm:pl-6 md:pl-6 lg:pl-12 xl:pl-14 space-y-3.5">
-            <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B2B2C0]">
+          <div className="md:col-span-3 pl-5 sm:pl-6 md:pl-6 lg:pl-12 xl:pl-14 space-y-4">
+            <h3 className="font-mono text-[12px] uppercase tracking-[0.18em] text-[#8F8F8F]">
               Navigation
             </h3>
             <LineSidebar
               asListOnly
               items={navigationItems}
               controlledActiveIndex={activeNavIndex}
-              accentColor="#3047FF"
-              accentGlow="#5E87FF"
-              textColor="#B2B2C0"
-              markerColor="#5B5D6D"
+              accentColor="#244BFF"
+              accentGlow="#244BFF"
+              textColor="#B8B8B8"
+              markerColor="#505050"
               markerLength={20}
               markerGap={9}
               maxShift={10}
@@ -166,18 +160,18 @@ export default function FooterSection() {
           </div>
 
           {/* Column 3: Capabilities */}
-          <div className="md:col-span-3 pl-5 sm:pl-6 md:pl-4 lg:pl-8 xl:pl-10 space-y-3.5">
-            <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B2B2C0]">
+          <div className="md:col-span-3 pl-5 sm:pl-6 md:pl-4 lg:pl-8 xl:pl-10 space-y-4">
+            <h3 className="font-mono text-[12px] uppercase tracking-[0.18em] text-[#8F8F8F]">
               Capabilities
             </h3>
             <LineSidebar
               asListOnly
               items={capabilityItems}
               controlledActiveIndex={activeCapabilityIndex}
-              accentColor="#3047FF"
-              accentGlow="#5E87FF"
-              textColor="#B2B2C0"
-              markerColor="#5B5D6D"
+              accentColor="#244BFF"
+              accentGlow="#244BFF"
+              textColor="#B8B8B8"
+              markerColor="#505050"
               markerLength={20}
               markerGap={9}
               maxShift={10}
@@ -188,16 +182,16 @@ export default function FooterSection() {
           </div>
 
           {/* Column 4: Studio Contact */}
-          <div className="md:col-span-3 space-y-3.5">
-            <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B2B2C0]">
+          <div className="md:col-span-3 space-y-4">
+            <h3 className="font-mono text-[12px] uppercase tracking-[0.18em] text-[#8F8F8F]">
               Studio Contact
             </h3>
-            <ul className="space-y-2.5 text-sm text-[#B2B2C0]">
+            <ul className="space-y-3 text-[15px] text-[#B8B8B8]">
               <li>Hauz Khas, New Delhi</li>
               <li>
                 <a
                   href="mailto:contact@neyza.xyz"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-[#FFFFFF] transition-colors"
                 >
                   contact@neyza.xyz
                 </a>
@@ -205,7 +199,7 @@ export default function FooterSection() {
               <li>
                 <a
                   href="tel:+917857990713"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-[#FFFFFF] transition-colors"
                 >
                   +91 78579 90713
                 </a>
@@ -215,44 +209,33 @@ export default function FooterSection() {
         </div>
 
         {/* Legal Row */}
-        <div className="py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#B2B2C0]">
+        <div className="py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9E9E9E]">
           <p>© 2026 neyza. Creative Growth Agency. All rights reserved.</p>
           <div className="flex items-center gap-6">
-            <Link to="/privacy-policy" className="hover:text-white transition-colors">
+            <Link to="/privacy-policy" className="hover:text-[#FFFFFF] transition-colors">
               Privacy Policy
             </Link>
-            <a href="mailto:contact@neyza.xyz" className="hover:text-white transition-colors">
+            <a href="mailto:contact@neyza.xyz" className="hover:text-[#FFFFFF] transition-colors">
               contact@neyza.xyz
             </a>
           </div>
         </div>
       </div>
 
-      {/* Giant Atmospheric Closing Wordmark */}
+      {/* Giant Swiss Editorial Closing Wordmark */}
       <div
         aria-hidden="true"
-        className="relative w-full overflow-hidden select-none pt-10 sm:pt-14 pb-12 sm:pb-16 text-center"
+        className="relative w-full overflow-hidden select-none pt-10 sm:pt-14 pb-10 sm:pb-14 text-center border-t border-[#181818]"
       >
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[120%] opacity-75"
-          style={{
-            background:
-              'radial-gradient(ellipse 68% 60% at 50% 88%, rgba(130, 71, 255, 0.24) 0%, rgba(48, 71, 255, 0.14) 42%, transparent 72%)',
-          }}
-        />
-        <div className="pointer-events-none absolute inset-x-0 top-[27%] h-px bg-gradient-to-r from-transparent via-[#8247FF]/25 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 top-[49%] h-px bg-gradient-to-r from-transparent via-[#5E87FF]/25 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 top-[67%] h-px bg-gradient-to-r from-transparent via-[#B99CFF]/20 to-transparent" />
-
-        <span className="relative z-10 inline-block font-display font-bold tracking-[-0.06em] leading-[0.82] text-[22vw] sm:text-[19vw] lg:text-[17vw] text-transparent bg-clip-text bg-gradient-to-b from-white/25 via-white/[0.11] to-white/[0.02]">
+        <span className="relative z-10 inline-block font-display font-bold tracking-[-0.06em] leading-[0.82] text-[22vw] sm:text-[19vw] lg:text-[17vw] text-[#FFFFFF]/[0.09]">
           neyza
           <span
             aria-hidden="true"
-            className="inline-block w-[0.18em] h-[0.18em] ml-[0.04em] rounded-full bg-[#3047FF]/60 align-baseline"
+            className="inline-block w-[0.17em] h-[0.17em] ml-[0.04em] rounded-full bg-[#244BFF] align-baseline"
           />
         </span>
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#3047FF]/55 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-[#244BFF]" />
       </div>
     </footer>
   );

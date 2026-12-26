@@ -5,6 +5,7 @@ import { X, ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
 import { ServiceData, ServicePortfolioMetaCard } from '../data/services';
 import { MobileHorizontalScroller } from './MobileHorizontalScroller';
 import ContactModal from './ContactModal';
+import BluePeriod from './BluePeriod';
 import { useScrollLock } from '../providers/SmoothScrollProvider';
 
 interface PortfolioItem {
@@ -67,29 +68,26 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
   return (
     <section
       id="portfolio-section"
-      className="py-24 bg-[#FAFAFC] dark:bg-[#030303] border-t border-zinc-200/80 dark:border-white/5 relative z-20 overflow-hidden transition-colors duration-300"
+      className="py-20 sm:py-24 bg-[#FFFFFF] border-t border-[#DEDEDE] relative z-20"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="neyza-container">
         <div className="flex flex-col items-start mb-12 max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-200 dark:border-white/10 bg-white/80 dark:bg-white/[0.03] mb-5">
-            <span className="text-xs font-semibold tracking-wider text-[#0048ff]">✦</span>
-            <span className="text-[11px] font-bold tracking-[0.2em] text-zinc-700 dark:text-zinc-300 uppercase">
-              FEATURED WORK
-            </span>
-          </div>
-
-          <h2 className="text-3xl sm:text-5xl font-display font-extrabold text-zinc-950 dark:text-white tracking-tight">
+          <span className="block font-mono text-[12px] tracking-[0.2em] text-[#244BFF] uppercase mb-3">
+            Featured Work
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-display font-bold text-[#101010] tracking-[-0.035em]">
             {service.title}{' '}
-            <span className="font-serif italic font-normal bg-gradient-to-r from-[#0048ff] to-[#c479ff] bg-clip-text text-transparent">
-              Showcase
+            <span className="whitespace-nowrap inline-block">
+              showcase
+              <BluePeriod />
             </span>
           </h2>
-          <p className="mt-3 text-zinc-600 dark:text-zinc-400 text-base sm:text-lg">
+          <p className="mt-3 text-[#626262] text-[17px]">
             Explore selected deliverables, strategies, and visual executions from our team.
           </p>
         </div>
 
-        <MobileHorizontalScroller className="md:grid md:grid-cols-2 md:gap-8" mobileGap="gap-5" mobileItemWidth="w-[85vw] sm:w-[65vw]">
+        <MobileHorizontalScroller className="md:grid md:grid-cols-2 md:gap-7" mobileGap="gap-5" mobileItemWidth="w-[85vw] sm:w-[65vw]">
           {portfolio.map((item, idx) => {
             if (item.route && item.metaCard) {
               const card = item.metaCard;
@@ -97,42 +95,40 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
                 <Link
                   key={`${item.title}-${idx}`}
                   to={item.route}
-                  className="group w-full h-full flex flex-col text-left relative rounded-[24px] overflow-hidden bg-white dark:bg-[#0A0A10] border border-zinc-200 dark:border-white/10 shadow-sm hover:border-[#3047FF]/60 dark:hover:border-[#3047FF]/70 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF]"
+                  className="group w-full h-full flex flex-col text-left relative rounded-[8px] overflow-hidden bg-[#FFFFFF] border border-[#DEDEDE] hover:border-[#101010] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244BFF]"
                 >
-                  <div className="relative w-full aspect-[16/10] bg-[#0D0D12] p-6 sm:p-7 flex flex-col justify-between">
+                  <div className="relative w-full min-h-[260px] bg-[#101010] p-6 sm:p-8 flex flex-col justify-between">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-sans text-xs font-medium text-[#3047FF]">
+                      <span className="font-sans text-xs font-semibold text-[#8FA8FF]">
                         {card.client}
                       </span>
-                      <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-[#F7F7FA]/80">
+                      <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-[#A6A6A6]">
                         {card.periodBadge && (
-                          <span className="text-[10px] tracking-[0.12em] uppercase text-[#B2B2C0]">
-                            {card.periodBadge}
-                          </span>
+                          <span className="uppercase">{card.periodBadge}</span>
                         )}
                         <span>{card.yearLabel}</span>
                       </span>
                     </div>
 
-                    <div className="my-auto py-2">
-                      <div className="font-display font-bold tracking-[-0.04em] leading-[0.95] text-[#F7F7FA] tabular-nums text-[clamp(2.5rem,5vw,3.5rem)]">
+                    <div className="my-6">
+                      <div className="font-display font-bold tracking-[-0.04em] leading-[0.95] text-[#FFFFFF] tabular-nums text-[clamp(2.5rem,4.5vw,3.5rem)]">
                         {card.primaryValue}
                       </div>
-                      <div className="mt-2 font-sans text-xs sm:text-sm text-[#B2B2C0]">
+                      <div className="mt-2 font-sans text-sm text-[#C4C4C4]">
                         {card.primaryLabel}
                       </div>
                     </div>
 
-                    <div className="flex items-end justify-between gap-4 border-t border-white/10 pt-3.5">
+                    <div className="flex items-end justify-between gap-4 border-t border-[#292929] pt-4">
                       <div className="min-w-0">
-                        <span className="block font-display text-sm sm:text-base font-semibold tabular-nums text-[#F7F7FA]">
+                        <span className="block font-display text-base font-semibold tabular-nums text-[#FFFFFF]">
                           {card.secondaryValue}
                         </span>
-                        <span className="block font-sans text-[11px] text-[#B2B2C0] truncate">
+                        <span className="block font-sans text-xs text-[#A6A6A6]">
                           {card.secondaryLabel}
                         </span>
                       </div>
-                      <span className="inline-flex px-3 py-1 rounded-full border border-white/15 bg-black/50 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F7F7FA]/90 shrink-0">
+                      <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#244BFF] shrink-0">
                         Case Study
                       </span>
                     </div>
@@ -140,19 +136,19 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
 
                   <div className="p-6 flex items-center justify-between gap-4 mt-auto">
                     <div className="min-w-0">
-                      <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#3047FF] mb-1">
+                      <span className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#244BFF] mb-1">
                         {item.category}
                       </span>
-                      <h3 className="font-display font-bold text-xl text-zinc-950 dark:text-white">
+                      <h3 className="font-display font-bold text-xl text-[#101010]">
                         {item.title}
                       </h3>
                       {item.overview && (
-                        <p className="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2">
+                        <p className="mt-1.5 text-sm text-[#626262] line-clamp-2">
                           {item.overview}
                         </p>
                       )}
                     </div>
-                    <div className="w-10 h-10 rounded-full border border-zinc-200 dark:border-white/15 flex items-center justify-center shrink-0 text-zinc-700 dark:text-white group-hover:bg-[#3047FF] group-hover:border-[#3047FF] group-hover:text-white transition-colors">
+                    <div className="w-10 h-10 rounded-[6px] border border-[#DEDEDE] flex items-center justify-center shrink-0 text-[#101010] group-hover:bg-[#244BFF] group-hover:border-[#244BFF] group-hover:text-[#FFFFFF] transition-colors">
                       <ArrowUpRight className="w-4 h-4" />
                     </div>
                   </div>
@@ -165,38 +161,32 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
                 type="button"
                 key={`${item.title}-${idx}`}
                 onClick={() => setSelectedIndex(idx)}
-                className="group w-full h-full flex flex-col text-left relative rounded-[24px] overflow-hidden bg-white dark:bg-[#0A0A10] border border-zinc-200 dark:border-white/10 shadow-sm hover:border-zinc-300 dark:hover:border-white/25 transition-all cursor-pointer"
+                className="group w-full h-full flex flex-col text-left relative rounded-[8px] overflow-hidden bg-[#FFFFFF] border border-[#DEDEDE] hover:border-[#101010] transition-colors cursor-pointer"
               >
-                <div className="relative w-full aspect-[16/10] bg-zinc-900 overflow-hidden">
+                <div className="relative w-full aspect-[16/10] bg-[#101010] overflow-hidden">
                   <img
                     src={item.image}
                     alt={item.title}
                     loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-                  <div className="absolute top-4 left-4">
-                    <span
-                      className="inline-flex px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase border border-white/15 bg-black/55 backdrop-blur-md text-white"
-                      style={{ color: service.color }}
-                    >
-                      {item.category}
-                    </span>
-                  </div>
                 </div>
 
                 <div className="p-6 flex items-center justify-between gap-4 mt-auto">
                   <div>
-                    <h3 className="font-display font-bold text-xl text-zinc-950 dark:text-white">
+                    <span className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#244BFF] mb-1">
+                      {item.category}
+                    </span>
+                    <h3 className="font-display font-bold text-xl text-[#101010]">
                       {item.title}
                     </h3>
                     {item.overview && (
-                      <p className="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2">
+                      <p className="mt-1.5 text-sm text-[#626262] line-clamp-2">
                         {item.overview}
                       </p>
                     )}
                   </div>
-                  <div className="w-10 h-10 rounded-full border border-zinc-200 dark:border-white/15 flex items-center justify-center shrink-0 text-zinc-700 dark:text-white group-hover:bg-zinc-950 group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-black transition-colors">
+                  <div className="w-10 h-10 rounded-[6px] border border-[#DEDEDE] flex items-center justify-center shrink-0 text-[#101010] group-hover:bg-[#101010] group-hover:border-[#101010] group-hover:text-[#FFFFFF] transition-colors">
                     <ArrowUpRight className="w-4 h-4" />
                   </div>
                 </div>
@@ -216,30 +206,30 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: 0.2 }}
             onClick={handleClose}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-zinc-950/75 dark:bg-[#030303]/90 backdrop-blur-md p-4 sm:p-6"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#080808]/80 backdrop-blur-[2px] p-4 sm:p-6"
           >
             <motion.div
               key={selectedIndex}
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              initial={{ opacity: 0, scale: 0.97, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              exit={{ opacity: 0, scale: 0.97, y: 10 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
               data-lenis-prevent
-              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-white dark:bg-[#0A0A0F] border border-zinc-200 dark:border-white/10 rounded-3xl shadow-2xl flex flex-col"
+              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-[#FFFFFF] border border-[#DEDEDE] rounded-[10px] shadow-2xl flex flex-col"
             >
               <button
                 type="button"
                 onClick={handleClose}
                 aria-label="Close sample modal"
-                className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/70 text-white border border-white/20 flex items-center justify-center hover:bg-black transition-colors cursor-pointer"
+                className="absolute top-4 right-4 z-20 w-10 h-10 rounded-[6px] bg-[#101010] text-[#FFFFFF] flex items-center justify-center hover:bg-[#244BFF] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="relative w-full h-[240px] sm:h-[360px] shrink-0 overflow-hidden bg-zinc-900">
+              <div className="relative w-full h-[240px] sm:h-[360px] shrink-0 overflow-hidden bg-[#101010]">
                 <img
                   src={portfolio[selectedIndex].image}
                   alt={portfolio[selectedIndex].title}
@@ -247,7 +237,7 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                 <div className="absolute bottom-6 left-6 right-6 text-white">
-                  <span className="text-xs font-bold tracking-[0.18em] uppercase block mb-1" style={{ color: service.color }}>
+                  <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#8FA8FF] block mb-1">
                     {portfolio[selectedIndex].category}
                   </span>
                   <h3 className="text-2xl sm:text-4xl font-display font-bold">
@@ -259,10 +249,10 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
               <div className="p-6 sm:p-8 space-y-6">
                 {portfolio[selectedIndex].overview && (
                   <div>
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-2">
+                    <h4 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#626262] mb-2">
                       Overview
                     </h4>
-                    <p className="text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                    <p className="text-base text-[#2A2A2A] leading-relaxed">
                       {portfolio[selectedIndex].overview}
                     </p>
                   </div>
@@ -270,17 +260,17 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
 
                 <div className="grid sm:grid-cols-2 gap-4">
                   {portfolio[selectedIndex].challenge && (
-                    <div className="bg-zinc-50 dark:bg-white/5 border border-zinc-200 dark:border-white/10 p-5 rounded-2xl">
-                      <h4 className="text-sm font-bold text-zinc-950 dark:text-white mb-2">Challenge</h4>
-                      <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    <div className="bg-[#F5F5F3] border border-[#DEDEDE] p-5 rounded-[8px]">
+                      <h4 className="text-sm font-bold text-[#101010] mb-2">Challenge</h4>
+                      <p className="text-sm text-[#626262] leading-relaxed">
                         {portfolio[selectedIndex].challenge}
                       </p>
                     </div>
                   )}
                   {portfolio[selectedIndex].solution && (
-                    <div className="bg-zinc-50 dark:bg-white/5 border border-zinc-200 dark:border-white/10 p-5 rounded-2xl">
-                      <h4 className="text-sm font-bold text-zinc-950 dark:text-white mb-2">Approach</h4>
-                      <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    <div className="bg-[#F5F5F3] border border-[#DEDEDE] p-5 rounded-[8px]">
+                      <h4 className="text-sm font-bold text-[#101010] mb-2">Approach</h4>
+                      <p className="text-sm text-[#626262] leading-relaxed">
                         {portfolio[selectedIndex].solution}
                       </p>
                     </div>
@@ -288,26 +278,19 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
                 </div>
 
                 {portfolio[selectedIndex].technologies && portfolio[selectedIndex].technologies.length > 0 && (
-                  <div className="flex flex-wrap gap-2">
-                    {portfolio[selectedIndex].technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-3 py-1 rounded-full bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 text-xs font-medium text-zinc-700 dark:text-zinc-300"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+                  <p className="text-sm text-[#626262]">
+                    {portfolio[selectedIndex].technologies.join(' · ')}
+                  </p>
                 )}
 
-                <div className="pt-4 border-t border-zinc-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-4">
+                <div className="pt-4 border-t border-[#DEDEDE] flex flex-wrap items-center justify-between gap-4">
                   {modalItems.length > 1 && (
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={handlePrev}
                         aria-label="Previous sample"
-                        className="w-10 h-10 rounded-full border border-zinc-200 dark:border-white/15 flex items-center justify-center text-zinc-700 dark:text-white hover:bg-zinc-100 dark:hover:bg-white/10 cursor-pointer"
+                        className="w-10 h-10 rounded-[6px] border border-[#DEDEDE] flex items-center justify-center text-[#101010] hover:border-[#244BFF] hover:text-[#244BFF] cursor-pointer"
                       >
                         <ChevronLeft className="w-4 h-4" />
                       </button>
@@ -315,7 +298,7 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
                         type="button"
                         onClick={handleNext}
                         aria-label="Next sample"
-                        className="w-10 h-10 rounded-full border border-zinc-200 dark:border-white/15 flex items-center justify-center text-zinc-700 dark:text-white hover:bg-zinc-100 dark:hover:bg-white/10 cursor-pointer"
+                        className="w-10 h-10 rounded-[6px] border border-[#DEDEDE] flex items-center justify-center text-[#101010] hover:border-[#244BFF] hover:text-[#244BFF] cursor-pointer"
                       >
                         <ChevronRight className="w-4 h-4" />
                       </button>
@@ -328,7 +311,7 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
                       handleClose();
                       setIsContactOpen(true);
                     }}
-                    className="ml-auto px-6 py-3 rounded-full bg-gradient-to-r from-[#0048ff] to-[#9e3dff] text-white text-sm font-bold cursor-pointer"
+                    className="ml-auto px-6 py-3 rounded-[6px] bg-[#101010] hover:bg-[#244BFF] text-[#FFFFFF] text-sm font-semibold transition-colors cursor-pointer"
                   >
                     Start a Similar Project
                   </button>

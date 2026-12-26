@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ChevronDown } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { ServiceData } from '../data/services';
+import BluePeriod from './BluePeriod';
 
 export default function ServiceFAQSection({ service }: { service: ServiceData }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -9,41 +10,60 @@ export default function ServiceFAQSection({ service }: { service: ServiceData })
   if (!service.faq.length) return null;
 
   return (
-    <section className="py-24 bg-[#FAFAFC] dark:bg-[#0A0A0A] border-t border-zinc-200/80 dark:border-white/5 transition-colors duration-300">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-display font-bold text-zinc-950 dark:text-white">
-            Frequently Asked Questions
+    <section className="py-20 sm:py-24 bg-[#FFFFFF] border-t border-[#DEDEDE]">
+      <div className="neyza-container grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        <div className="lg:col-span-5">
+          <span className="block font-mono text-[12px] uppercase tracking-[0.2em] text-[#244BFF] mb-4">
+            FAQ
+          </span>
+          <h2 className="font-display text-[clamp(38px,4.5vw,60px)] font-bold tracking-[-0.04em] leading-[0.98] text-[#101010]">
+            Frequently asked{' '}
+            <span className="whitespace-nowrap inline-block">
+              questions
+              <BluePeriod />
+            </span>
           </h2>
         </div>
-        <div className="space-y-4">
+
+        <div className="lg:col-span-7 border-t border-[#DEDEDE]">
           {service.faq.map((faq, idx) => {
             const isOpen = openIndex === idx;
             const panelId = `service-faq-panel-${idx}`;
             return (
-              <div key={idx} className="bg-white/95 dark:bg-white/5 border border-zinc-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm dark:shadow-none">
+              <div key={idx} className="border-b border-[#DEDEDE]">
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={panelId}
-                  className="w-full px-6 py-5 text-left flex items-center justify-between focus:outline-none cursor-pointer"
+                  className="w-full py-6 text-left flex items-center justify-between gap-6 group cursor-pointer focus-visible:outline-none"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                 >
-                  <span className="text-lg font-semibold text-zinc-950 dark:text-white">{faq.question}</span>
-                  <ChevronDown className={`w-5 h-5 text-zinc-500 dark:text-zinc-400 transition-transform duration-300 shrink-0 ${isOpen ? 'rotate-180' : ''}`} />
+                  <span className="font-display text-lg sm:text-[21px] font-semibold tracking-[-0.02em] text-[#101010] group-hover:text-[#244BFF] transition-colors">
+                    {faq.question}
+                  </span>
+                  <span
+                    className={`w-8 h-8 rounded-[4px] border flex items-center justify-center shrink-0 transition-all duration-200 ${
+                      isOpen
+                        ? 'rotate-45 border-[#244BFF] bg-[#244BFF] text-[#FFFFFF]'
+                        : 'border-[#DEDEDE] text-[#626262] group-hover:border-[#101010] group-hover:text-[#101010]'
+                    }`}
+                  >
+                    <Plus className="w-4 h-4" />
+                  </span>
                 </button>
-                <AnimatePresence>
+                <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div
                       id={panelId}
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3 }}
+                      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
                     >
-                      <div className="px-6 pb-5 text-zinc-600 dark:text-zinc-400">
+                      <p className="pb-6 pr-8 text-[16px] text-[#626262] leading-[1.65]">
                         {faq.answer}
-                      </div>
+                      </p>
                     </motion.div>
                   )}
                 </AnimatePresence>

@@ -593,8 +593,6 @@ test('Cloudflare Worker serves SPA index fallback for /work/* routes without bre
     'pro-fitness-gym',
     'happify',
     'blymo',
-    'urbanspace',
-    'chronix',
     'tax-services-meta-ads',
     'anurag-mishra-meta-ads',
     'research-developers-meta-ads',

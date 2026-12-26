@@ -27,7 +27,7 @@ export default function ServicePage() {
   const service = servicesData[slug];
 
   return (
-    <div className="relative min-h-screen bg-[#FAFAFC] dark:bg-black text-zinc-950 dark:text-white flex flex-col font-sans overflow-x-hidden transition-colors duration-300">
+    <div className="relative min-h-screen bg-[#FFFFFF] text-[#101010] flex flex-col font-sans overflow-x-hidden">
       <Helmet>
         <title>{service.seo.title}</title>
         <meta name="description" content={service.seo.description} />

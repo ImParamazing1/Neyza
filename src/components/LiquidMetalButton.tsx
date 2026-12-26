@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { useSmoothScroll } from '../providers/SmoothScrollProvider';
@@ -1494,6 +1495,7 @@ export function HeroCtaGroup({
   className = '',
 }: HeroCtaGroupProps) {
   const { scrollToTarget } = useSmoothScroll();
+  const navigate = useNavigate();
 
   const handleStart = () => {
     if (onStartProject) {
@@ -1507,7 +1509,7 @@ export function HeroCtaGroup({
     if (onExploreWork) {
       onExploreWork();
     } else {
-      scrollToTarget('#projects-section');
+      navigate('/work');
     }
   };
 
@@ -1527,9 +1529,10 @@ export function HeroCtaGroup({
       <button
         type="button"
         onClick={handleExplore}
-        className="neyza-hero-secondary-btn focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070709]"
+        className="neyza-hero-secondary-btn group focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070709]"
       >
-        See our work
+        <span>See our work</span>
+        <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </button>
     </div>
   );

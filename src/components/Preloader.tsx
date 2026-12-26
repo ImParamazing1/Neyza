@@ -49,34 +49,26 @@ export default function Preloader({ onComplete }: { onComplete: () => void; key?
           className="relative text-5xl md:text-7xl font-bold tracking-tighter"
           animate={
             phase === 'revealing'
-              ? { scale: 1.1 }
+              ? { scale: 1.06 }
               : { scale: 1 }
           }
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
         >
           {/* Base Word */}
-          <span className={phase === 'revealing' ? "bg-gradient-to-r from-[#0048ff] to-[#c479ff] text-transparent bg-clip-text" : "text-zinc-900 dark:text-white"}>
+          <span className="text-[#101010]">
             neyza
           </span>
+          {phase === 'revealing' && (
+            <span className="inline-block w-[0.18em] h-[0.18em] ml-[0.045em] rounded-full bg-[#244BFF] align-baseline" />
+          )}
 
           {/* Animated Periods */}
           {phase === 'cycling' && (
-            <span className="absolute left-full top-0 text-zinc-900 dark:text-white w-16 text-left">
+            <span className="absolute left-full top-0 text-[#244BFF] w-16 text-left">
               {periods[index]}
             </span>
           )}
         </motion.div>
-        
-        {/* Glow effect during reveal */}
-        {phase === 'revealing' && (
-          <motion.div
-            className="absolute inset-0 bg-gradient-to-r from-[#0048ff] to-[#c479ff] blur-[60px]"
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={{ opacity: 0.3, scale: 1.3 }}
-            transition={{ duration: 1, ease: "easeOut" }}
-            style={{ zIndex: -1 }}
-          />
-        )}
       </motion.div>
     </motion.div>
   );

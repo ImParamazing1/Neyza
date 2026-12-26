@@ -29,18 +29,18 @@ export default function Breadcrumbs({ items, className = "" }: BreadcrumbsProps)
             {item.href && !isLast ? (
               <Link 
                 to={item.href} 
-                className="text-zinc-600 hover:text-zinc-950 dark:text-zinc-500 dark:hover:text-white transition-colors duration-300"
+                className="text-[#626262] hover:text-[#244BFF] transition-colors duration-200"
               >
                 {item.label}
               </Link>
             ) : (
-              <span className="text-zinc-950 dark:text-zinc-200" aria-current={isLast ? "page" : undefined}>
+              <span className="text-[#101010]" aria-current={isLast ? "page" : undefined}>
                 {item.label}
               </span>
             )}
             
             {!isLast && (
-              <ChevronRight className="w-3.5 h-3.5 text-zinc-400 dark:text-zinc-700 shrink-0" />
+              <ChevronRight className="w-3.5 h-3.5 text-[#A6A6A6] shrink-0" />
             )}
           </React.Fragment>
         );

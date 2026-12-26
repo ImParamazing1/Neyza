@@ -1,18 +1,18 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'motion/react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 import Header from '../components/Header';
 import FooterSection from '../components/FooterSection';
-import CursorGlow from '../components/CursorGlow';
 import Breadcrumbs from '../components/Breadcrumbs';
+import BluePeriod from '../components/BluePeriod';
 import ContactModal from '../components/ContactModal';
 import ProFitnessWebsitePreview, {
   PRO_FITNESS_COVER_IMAGE,
   PRO_FITNESS_LIVE_URL,
 } from '../components/ProFitnessWebsitePreview';
 import { useSmoothScroll } from '../providers/SmoothScrollProvider';
+import { getProjectCaseStudyCover, projects } from '../data/projects';
 
 const EXPERIENCE_FEATURES = [
   {
@@ -61,11 +61,15 @@ export default function ProFitnessGymCaseStudyPage() {
   const { scrollToTarget } = useSmoothScroll();
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [modalMessage, setModalMessage] = useState<string>(GYM_ENQUIRY_MESSAGE);
+  const gymProject = projects.find((p) => p.id === 'pro-fitness-gym');
+  const heroCoverSrc = gymProject
+    ? getProjectCaseStudyCover(gymProject)
+    : PRO_FITNESS_COVER_IMAGE;
 
-  const highlights = [
-    { label: 'Industry', value: 'Fitness' },
-    { label: 'Experience', value: 'Immersive' },
-    { label: 'Web Development', value: 'Interactive' },
+  const details = [
+    { label: 'Services', value: 'Web Design · Interactive Dev' },
+    { label: 'Year', value: '2026' },
+    { label: 'Status', value: 'Studio Concept' },
   ];
 
   const openGymEnquiry = (prefillMessage: string) => {
@@ -74,7 +78,7 @@ export default function ProFitnessGymCaseStudyPage() {
   };
 
   return (
-    <div className="bg-[#FAFAFC] dark:bg-[#070709] min-h-screen text-[#0B0B11] dark:text-[#F7F7FA] overflow-hidden font-sans transition-colors duration-300">
+    <div className="bg-[#FFFFFF] min-h-screen text-[#101010] overflow-hidden font-sans">
       <Helmet>
         <title>Pro Fitness Gym — Interactive Gym Website | neyza.</title>
         <meta
@@ -106,62 +110,69 @@ export default function ProFitnessGymCaseStudyPage() {
         />
       </Helmet>
 
-      <CursorGlow />
       <Header />
 
-      <main className="relative z-10 pt-28 lg:pt-36">
-        {/* Hero Header */}
-        <section className="relative w-full pb-16 lg:pb-24 px-6 lg:px-12">
-          <div className="max-w-5xl mx-auto flex flex-col items-start text-left">
+      <main className="relative z-10 pt-28 sm:pt-36">
+        {/* Two-column editorial intro */}
+        <section className="relative w-full pb-16 lg:pb-24">
+          <div className="neyza-container">
             <Breadcrumbs
               items={[
                 { label: 'Home', href: '/' },
-                { label: 'Work', href: '/#projects-section' },
+                { label: 'Work', href: '/work' },
                 { label: 'Pro Fitness Gym' },
               ]}
-              className="mb-8"
+              className="mb-10"
             />
 
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="flex flex-wrap items-center gap-3 mb-5"
-            >
-              <span className="px-3.5 py-1.5 rounded-full border border-[#3047FF]/30 bg-[#3047FF]/10 text-xs font-semibold tracking-wider uppercase text-[#3047FF] dark:text-[#B99CFF]">
-                STUDIO CONCEPT · DIGITAL EXPERIENCE
-              </span>
-              <span className="font-mono text-sm text-zinc-500">2026</span>
-            </motion.div>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-end pb-12 border-b border-[#DEDEDE]">
+              <div className="lg:col-span-8">
+                <span className="block font-mono text-[12px] uppercase tracking-[0.2em] text-[#244BFF] mb-4">
+                  Studio Concept · Digital Experience
+                </span>
+                <h1 className="font-display text-[clamp(44px,5.8vw,84px)] font-bold tracking-[-0.045em] leading-[0.94] text-[#101010]">
+                  Pro Fitness{' '}
+                  <span className="whitespace-nowrap inline-block">
+                    Gym
+                    <BluePeriod />
+                  </span>
+                </h1>
+                <p className="mt-6 text-[18px] sm:text-[20px] text-[#626262] max-w-2xl leading-[1.55]">
+                  Bringing the gym experience beyond its walls through cinematic storytelling, interactive exploration and a membership journey designed around the visitor.
+                </p>
 
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold tracking-tight leading-[1.03] text-[#0B0B11] dark:text-[#F7F7FA]">
-              Pro Fitness Gym —
-              <br />
-              Interactive Fitness Experience
-            </h1>
-            <p className="mt-5 text-lg sm:text-xl text-[#4E4E5E] dark:text-[#B2B2C0] max-w-3xl leading-relaxed">
-              Bringing the gym experience beyond its walls through cinematic storytelling, interactive exploration and a membership journey designed around the visitor.
-            </p>
+                <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                  <a
+                    href={PRO_FITNESS_LIVE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-12 items-center justify-center gap-2 rounded-[6px] bg-[#101010] hover:bg-[#244BFF] px-6 text-sm font-semibold text-[#FFFFFF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244BFF]"
+                  >
+                    <span>Experience Live Website</span>
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <a
-                href={PRO_FITNESS_LIVE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#3047FF] hover:bg-[#1914CC] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_32px_rgba(48,71,255,0.3)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF] focus-visible:ring-offset-2"
-              >
-                <span>Experience Live Website</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </a>
+                  <button
+                    type="button"
+                    onClick={() => scrollToTarget('#project-details')}
+                    className="inline-flex h-12 items-center justify-center gap-2 rounded-[6px] border border-[#DEDEDE] hover:border-[#101010] px-6 text-sm font-semibold text-[#101010] transition-colors cursor-pointer"
+                  >
+                    <span>Explore Project</span>
+                    <ArrowDown className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
 
-              <button
-                type="button"
-                onClick={() => scrollToTarget('#project-details')}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-zinc-300 dark:border-white/15 bg-white dark:bg-[#14141D] hover:border-[#3047FF] dark:hover:border-[#B99CFF] px-6 py-3 text-sm font-semibold text-[#0B0B11] dark:text-[#F7F7FA] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF]"
-              >
-                <span>Explore Project</span>
-                <ArrowDown className="w-4 h-4" aria-hidden="true" />
-              </button>
+              <dl className="lg:col-span-4 grid grid-cols-1 gap-5 lg:pl-8 lg:border-l border-[#DEDEDE]">
+                {details.map((item) => (
+                  <div key={item.label}>
+                    <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#626262] mb-1">
+                      {item.label}
+                    </dt>
+                    <dd className="text-[15.5px] font-semibold text-[#101010]">{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
 
             {/* Featured Project Visual */}
@@ -170,19 +181,19 @@ export default function ProFitnessGymCaseStudyPage() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Open Pro Fitness Gym live website in a new tab"
-              className="group relative block w-full mt-12 rounded-3xl overflow-hidden border border-zinc-200 dark:border-white/10 shadow-xl aspect-[16/9] bg-[#090908] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF]"
+              className="group relative block w-full mt-12 rounded-[8px] overflow-hidden border border-[#DEDEDE] aspect-[16/9] bg-[#090908] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244BFF]"
             >
               <img
-                src={PRO_FITNESS_COVER_IMAGE}
+                src={heroCoverSrc}
                 alt="Pro Fitness Gym architectural interior hero visual"
                 width={2688}
                 height={1520}
                 loading="eager"
                 fetchPriority="high"
-                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
               />
-              <div className="pointer-events-none absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-500" />
-              <div className="pointer-events-none absolute bottom-5 right-5 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/65 backdrop-blur-md px-4 py-2 text-xs font-semibold text-white opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+              <div className="pointer-events-none absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors duration-500" />
+              <div className="pointer-events-none absolute bottom-5 right-5 inline-flex items-center gap-1.5 rounded-[4px] bg-[#101010]/90 px-4 py-2 text-xs font-semibold text-[#FFFFFF] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
                 <span>View Live Website</span>
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               </div>
@@ -193,74 +204,45 @@ export default function ProFitnessGymCaseStudyPage() {
         {/* Project Highlights & Design Focus */}
         <section
           id="project-details"
-          className="relative w-full py-16 lg:py-24 border-t border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D0D12]"
+          className="relative w-full py-16 lg:py-24 border-t border-[#DEDEDE] bg-[#F5F5F3]"
         >
-          <div className="max-w-5xl mx-auto px-6 lg:px-12">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
-              {highlights.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="bg-zinc-50 dark:bg-[#14141D] border border-zinc-200 dark:border-white/10 rounded-3xl p-8 text-center"
-                >
-                  <div className="text-3xl sm:text-3xl lg:text-4xl font-display font-extrabold text-[#3047FF] dark:text-[#B99CFF] mb-2">
-                    {stat.value}
-                  </div>
-                  <div className="text-xs font-bold tracking-widest uppercase text-zinc-500 dark:text-[#B2B2C0]">
-                    {stat.label}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="bg-zinc-50 dark:bg-[#14141D] border border-zinc-200 dark:border-white/10 rounded-3xl p-8 sm:p-12">
-              <h2 className="text-2xl font-display font-bold mb-4 text-[#0B0B11] dark:text-[#F7F7FA]">
-                Design Focus
-              </h2>
-              <p className="text-base sm:text-lg text-[#4E4E5E] dark:text-[#B2B2C0] leading-relaxed">
-                Choosing a gym often begins with questions about the space, equipment, coaching and membership experience.
-              </p>
-              <p className="mt-4 text-base sm:text-lg text-[#4E4E5E] dark:text-[#B2B2C0] leading-relaxed">
-                For Pro Fitness, we explored how a website could answer those questions before someone walks through the door.
-              </p>
-              <p className="mt-4 text-base sm:text-lg text-[#4E4E5E] dark:text-[#B2B2C0] leading-relaxed">
-                The experience combines warm architectural imagery, bold athletic typography and an interactive club walkthrough. Visitors can explore training spaces, discover suitable programmes, compare memberships and request their first visit through one connected digital journey.
-              </p>
-            </div>
-
-            {/* Interactive Experience Features — clean editorial list with subtle dividers */}
-            <div className="mt-16 lg:mt-20">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-6 border-b border-zinc-200 dark:border-white/10">
-                <div>
-                  <span className="block font-mono text-[11px] uppercase tracking-[0.2em] text-[#3047FF] dark:text-[#B99CFF] mb-2">
-                    Interactive Experience Features
-                  </span>
-                  <h2 className="text-2xl sm:text-3xl font-display font-bold tracking-tight text-[#0B0B11] dark:text-[#F7F7FA]">
-                    Built around how members explore a gym
-                  </h2>
-                </div>
-                <p className="text-xs font-mono uppercase tracking-[0.14em] text-zinc-500 dark:text-[#B2B2C0] shrink-0">
-                  Studio Concept Demo
+          <div className="neyza-container">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start pb-16 border-b border-[#DEDEDE]">
+              <div className="lg:col-span-4">
+                <span className="block font-mono text-[12px] uppercase tracking-[0.2em] text-[#244BFF] mb-3">
+                  Design Focus
+                </span>
+                <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#101010]">
+                  Built around how members explore a gym.
+                </h2>
+              </div>
+              <div className="lg:col-span-8 max-w-[700px] space-y-5 text-[17.5px] sm:text-[19px] text-[#2A2A2A] leading-[1.7]">
+                <p>
+                  Choosing a gym often begins with questions about the space, equipment, coaching and membership experience. For Pro Fitness, we explored how a website could answer those questions before someone walks through the door.
+                </p>
+                <p>
+                  The experience combines warm architectural imagery, bold athletic typography and an interactive club walkthrough. Visitors can explore training spaces, discover suitable programmes, compare memberships and request their first visit through one connected digital journey.
                 </p>
               </div>
+            </div>
 
-              <div className="divide-y divide-zinc-200 dark:divide-white/10 border-b border-zinc-200 dark:border-white/10">
-                {EXPERIENCE_FEATURES.map((feature) => (
-                  <div
-                    key={feature.number}
-                    className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 py-6 sm:py-7 items-baseline"
-                  >
-                    <span className="md:col-span-1 font-mono text-xs font-semibold tracking-[0.18em] text-[#3047FF] dark:text-[#B99CFF]">
-                      {feature.number}
-                    </span>
-                    <h3 className="md:col-span-4 font-display text-lg sm:text-xl font-bold tracking-tight text-[#0B0B11] dark:text-[#F7F7FA]">
-                      {feature.title}
-                    </h3>
-                    <p className="md:col-span-7 text-sm sm:text-base text-[#4E4E5E] dark:text-[#B2B2C0] leading-relaxed">
-                      {feature.description}
-                    </p>
-                  </div>
-                ))}
-              </div>
+            <div className="divide-y divide-[#DEDEDE] border-b border-[#DEDEDE] mt-4">
+              {EXPERIENCE_FEATURES.map((feature) => (
+                <div
+                  key={feature.number}
+                  className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 py-6 sm:py-7 items-baseline"
+                >
+                  <span className="md:col-span-1 font-mono text-xs font-semibold tracking-[0.18em] text-[#244BFF]">
+                    {feature.number}
+                  </span>
+                  <h3 className="md:col-span-4 font-display text-lg sm:text-xl font-bold tracking-tight text-[#101010]">
+                    {feature.title}
+                  </h3>
+                  <p className="md:col-span-7 text-[15.5px] sm:text-base text-[#626262] leading-relaxed">
+                    {feature.description}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -271,47 +253,45 @@ export default function ProFitnessGymCaseStudyPage() {
         {/* Project-Specific Conversion Section */}
         <section
           aria-labelledby="fitness-cta-heading"
-          className="relative w-full py-16 lg:py-24 border-t border-zinc-200 dark:border-white/5 bg-white dark:bg-[#0D0D12]"
+          className="relative w-full py-20 lg:py-28 border-t border-[#DEDEDE] bg-[#101010] text-[#FFFFFF]"
         >
-          <div className="max-w-5xl mx-auto px-6 lg:px-12">
-            <div className="rounded-3xl border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-[#14141D] p-8 sm:p-12 lg:p-14">
-              <span className="block font-mono text-[11px] uppercase tracking-[0.22em] text-[#3047FF] dark:text-[#B99CFF] mb-4">
-                FOR FITNESS BUSINESSES
+          <div className="neyza-container">
+            <span className="block font-mono text-[12px] uppercase tracking-[0.2em] text-[#A6A6A6] mb-4">
+              For Fitness Businesses
+            </span>
+
+            <h2
+              id="fitness-cta-heading"
+              className="font-display text-[clamp(36px,4.8vw,68px)] font-bold tracking-[-0.04em] leading-[0.98] text-[#FFFFFF] max-w-3xl"
+            >
+              Your gym deserves a digital experience that moves{' '}
+              <span className="whitespace-nowrap inline-block">
+                people
+                <BluePeriod />
               </span>
+            </h2>
 
-              <h2
-                id="fitness-cta-heading"
-                className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.08] text-[#0B0B11] dark:text-[#F7F7FA] max-w-2xl"
+            <p className="mt-6 text-[17px] sm:text-[18px] text-[#C4C4C4] max-w-2xl leading-[1.6]">
+              From showcasing your training space to helping potential members arrange their first visit, we design websites around the way your business grows.
+            </p>
+
+            <div className="mt-9 flex flex-wrap items-center gap-3.5">
+              <button
+                type="button"
+                onClick={() => openGymEnquiry(GYM_ENQUIRY_MESSAGE)}
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-[6px] bg-[#244BFF] hover:bg-[#173ADC] px-6 text-sm font-semibold text-[#FFFFFF] transition-colors cursor-pointer"
               >
-                Your gym deserves
-                <br />
-                a digital experience
-                <br />
-                that moves people.
-              </h2>
+                <span>Build My Gym Website</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              </button>
 
-              <p className="mt-5 text-base sm:text-lg text-[#4E4E5E] dark:text-[#B2B2C0] max-w-2xl leading-relaxed">
-                From showcasing your training space to helping potential members arrange their first visit, we design websites around the way your business grows.
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                <button
-                  type="button"
-                  onClick={() => openGymEnquiry(GYM_ENQUIRY_MESSAGE)}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#3047FF] hover:bg-[#1914CC] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_32px_rgba(48,71,255,0.28)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF] focus-visible:ring-offset-2"
-                >
-                  <span>Build My Gym Website</span>
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => openGymEnquiry(GYM_ENQUIRY_MESSAGE)}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-zinc-300 dark:border-white/15 bg-white dark:bg-[#1C1C28] hover:border-[#3047FF] dark:hover:border-[#B99CFF] px-6 py-3 text-sm font-semibold text-[#0B0B11] dark:text-[#F7F7FA] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF]"
-                >
-                  <span>Discuss a Project</span>
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => openGymEnquiry(GYM_ENQUIRY_MESSAGE)}
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-[6px] border border-[#292929] hover:border-[#FFFFFF] px-6 text-sm font-semibold text-[#FFFFFF] transition-colors cursor-pointer"
+              >
+                <span>Discuss a Project</span>
+              </button>
             </div>
           </div>
         </section>
@@ -319,17 +299,19 @@ export default function ProFitnessGymCaseStudyPage() {
         {/* Next Project */}
         <Link
           to="/work/happify"
-          className="relative block w-full h-[42vh] min-h-[300px] overflow-hidden group bg-[#070709] text-white"
+          className="relative block w-full py-24 sm:py-32 group bg-[#080808] text-[#FFFFFF] border-t border-[#292929]"
         >
-          <div className="relative z-10 w-full h-full flex flex-col items-center justify-center text-center p-6">
-            <span className="text-xs font-bold tracking-[0.25em] uppercase text-[#B2B2C0] mb-3">
-              Next Project
-            </span>
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-extrabold text-white mb-6">
-              Happify.me — Wellness Webinar Experience
-            </h2>
-            <div className="w-12 h-12 rounded-full border border-white/25 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all duration-300">
-              <ArrowUpRight className="w-6 h-6" />
+          <div className="neyza-container flex flex-col sm:flex-row sm:items-end justify-between gap-8">
+            <div>
+              <span className="block font-mono text-[12px] tracking-[0.2em] uppercase text-[#A6A6A6] mb-3">
+                Next Project
+              </span>
+              <h2 className="font-display text-[clamp(36px,5vw,68px)] font-bold tracking-[-0.04em] leading-none text-[#FFFFFF] group-hover:text-[#244BFF] transition-colors">
+                Happify.me — Wellness Webinar Experience
+              </h2>
+            </div>
+            <div className="w-12 h-12 rounded-[6px] border border-[#292929] flex items-center justify-center text-[#FFFFFF] group-hover:bg-[#244BFF] group-hover:border-[#244BFF] transition-colors shrink-0">
+              <ArrowUpRight className="w-5 h-5" />
             </div>
           </div>
         </Link>

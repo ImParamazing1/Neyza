@@ -4,7 +4,7 @@ import serviceMetaPerformance from '../assets/images/service_meta_performance_17
 import serviceCreativeStudio from '../assets/images/service_creative_studio_1796984222227.jpg';
 import serviceLocalGrowth from '../assets/images/service_local_growth_1796984216791.jpg';
 import workPropifyShowcase from '../assets/images/work_propify_showcase_1796984218429.jpg';
-import workBlymoShowcase from '../assets/images/work_blymo_showcase_1796984218254.jpg';
+import workBlymoShowcase from '../assets/images/regenerated_image_1798235558566.png';
 import {
   ANURAG_MISHRA_META_ADS_CASE_STUDY,
   RESEARCH_DEVELOPERS_META_ADS_CASE_STUDY,
@@ -64,7 +64,7 @@ const websiteDevelopment: ServiceData = {
     'Custom brand websites, conversion-focused landing pages, responsive layouts, performance optimisation, and clear enquiry journeys.',
   category: 'Digital Experience',
   icon: Monitor,
-  color: '#3047FF',
+  color: '#244BFF',
   heroImage: serviceWebExperience,
   overviewImage: workPropifyShowcase,
   overview:
@@ -148,7 +148,7 @@ const performanceMarketing: ServiceData = {
     'Audience strategy, campaign setup, lead generation campaigns, conversion focus, ad creative testing, and optimisation.',
   category: 'Performance Marketing',
   icon: Target,
-  color: '#8247FF',
+  color: '#244BFF',
   heroImage: serviceMetaPerformance,
   overviewImage: serviceMetaPerformance,
   overview:
@@ -213,18 +213,6 @@ const performanceMarketing: ServiceData = {
         secondaryLabel: RESEARCH_DEVELOPERS_META_ADS_CASE_STUDY.cardSecondaryMetric.label,
       },
     },
-    {
-      title: 'Chronix Campaign Direction',
-      image: serviceMetaPerformance,
-      category: 'Concept Project',
-      overview:
-        'Studio performance advertising exploration pairing high-contrast creative framing with direct conversion pathways.',
-      challenge:
-        'Maintaining elevated aesthetic perception in paid social feeds while inviting high-intent enquiries.',
-      solution:
-        'Structured multi-variant visual hooks synchronized with distraction-free landing messaging.',
-      technologies: ['Meta Ads Manager', 'Creative Testing', 'Conversion API'],
-    },
   ],
   process: [
     {
@@ -278,7 +266,7 @@ const creativeContent: ServiceData = {
     'Reels & short-form video, social media creatives, ad visuals, brand storytelling, and motion design.',
   category: 'Creative Studio',
   icon: Video,
-  color: '#B99CFF',
+  color: '#101010',
   heroImage: serviceCreativeStudio,
   overviewImage: workBlymoShowcase,
   overview:
@@ -362,7 +350,7 @@ const googleBusinessProfile: ServiceData = {
     'Profile optimisation, local search visibility, category & keyword alignment, photo & update management, and review strategy.',
   category: 'Local Growth',
   icon: Store,
-  color: '#38D9FF',
+  color: '#244BFF',
   heroImage: serviceLocalGrowth,
   overviewImage: serviceLocalGrowth,
   overview:

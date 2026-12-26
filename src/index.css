@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 @import "tw-animate-css";
@@ -7,75 +7,66 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --font-sans: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Manrope", "Space Grotesk", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-mono: "JetBrains Mono", monospace;
 
-  --color-neyza-bg: #070709;
-  --color-neyza-bg-secondary: #0D0D12;
-  --color-neyza-surface: #14141D;
-  --color-neyza-text: #F7F7FA;
-  --color-neyza-text-secondary: #B2B2C0;
+  /* Neyza Editorial Design System Tokens */
+  --color-neyza-white: #FFFFFF;
+  --color-neyza-paper: #F5F5F3;
+  --color-neyza-black: #101010;
+  --color-neyza-deep-black: #080808;
+  --color-neyza-blue: #244BFF;
+  --color-neyza-blue-hover: #173ADC;
+  --color-neyza-ice: #EDF1FF;
+  --color-neyza-secondary: #626262;
+  --color-neyza-divider-light: #DEDEDE;
+  --color-neyza-divider-dark: #292929;
 
-  --color-brand-blue: #3047FF;
-  --color-brand-royal: #1914CC;
-  --color-brand-purple: #8247FF;
-  --color-brand-lavender: #B99CFF;
-  --color-brand-cyan: #38D9FF;
-
-  --animate-aurora-text: aurora-text 5s ease infinite;
-  @keyframes aurora-text {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-  }
+  /* Legacy alias mappings kept strictly within the black/white/blue palette */
+  --color-neyza-bg: #080808;
+  --color-neyza-bg-secondary: #101010;
+  --color-neyza-surface: #161616;
+  --color-neyza-text: #FFFFFF;
+  --color-neyza-text-secondary: #A6A6A6;
+  --color-brand-blue: #244BFF;
+  --color-brand-royal: #173ADC;
 }
 
 :root {
-  --background: #FAFAFC;
-  --background-secondary: #F1F2F6;
-  --foreground: #0B0B11;
-  --foreground-secondary: #4E4E5E;
-  --card: #FFFFFF;
-  --card-foreground: #0B0B11;
-  --popover: #FFFFFF;
-  --popover-foreground: #0B0B11;
-  --primary: #3047FF;
-  --primary-foreground: #FFFFFF;
-  --secondary: #F1F2F6;
-  --secondary-foreground: #0B0B11;
-  --muted: #F1F2F6;
-  --muted-foreground: #5C5C6E;
-  --accent: #F1F2F6;
-  --accent-foreground: #0B0B11;
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: rgba(11, 11, 17, 0.1);
-  --input: rgba(11, 11, 17, 0.14);
-  --ring: #3047FF;
-  --radius: 0.75rem;
-}
+  --neyza-white: #FFFFFF;
+  --neyza-paper: #F5F5F3;
+  --neyza-black: #101010;
+  --neyza-deep-black: #080808;
+  --neyza-blue: #244BFF;
+  --neyza-blue-hover: #173ADC;
+  --neyza-ice: #EDF1FF;
+  --neyza-secondary: #626262;
+  --neyza-divider-light: #DEDEDE;
+  --neyza-divider-dark: #292929;
 
-.dark {
-  --background: #070709;
-  --background-secondary: #0D0D12;
-  --foreground: #F7F7FA;
-  --foreground-secondary: #B2B2C0;
-  --card: #14141D;
-  --card-foreground: #F7F7FA;
-  --popover: #14141D;
-  --popover-foreground: #F7F7FA;
-  --primary: #3047FF;
-  --primary-foreground: #F7F7FA;
-  --secondary: #0D0D12;
-  --secondary-foreground: #F7F7FA;
-  --muted: #14141D;
-  --muted-foreground: #B2B2C0;
-  --accent: #14141D;
-  --accent-foreground: #F7F7FA;
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: rgba(247, 247, 250, 0.1);
-  --input: rgba(247, 247, 250, 0.14);
-  --ring: #8247FF;
+  --background: #FFFFFF;
+  --background-secondary: #F5F5F3;
+  --foreground: #101010;
+  --foreground-secondary: #626262;
+  --card: #FFFFFF;
+  --card-foreground: #101010;
+  --popover: #FFFFFF;
+  --popover-foreground: #101010;
+  --primary: #244BFF;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F5F5F3;
+  --secondary-foreground: #101010;
+  --muted: #F5F5F3;
+  --muted-foreground: #626262;
+  --accent: #EDF1FF;
+  --accent-foreground: #101010;
+  --destructive: #D92D20;
+  --border: #DEDEDE;
+  --input: #DEDEDE;
+  --ring: #244BFF;
+  --radius: 0.5rem;
 }
 
 @theme inline {
@@ -97,12 +88,10 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-xl: calc(var(--radius) * 1.5);
 }
 
 @layer base {
@@ -111,37 +100,60 @@
   }
   html {
     font-family: var(--font-sans);
+    background-color: var(--neyza-white);
+    color: var(--neyza-black);
   }
   body {
     @apply bg-background text-foreground antialiased;
     overflow-x: hidden;
-    transition: background-color 0.28s ease, color 0.28s ease;
   }
 }
 
-/* Editorial gradient text highlight reserved exclusively for hero & key italic words */
+/* Signature editorial container matching 12-col Swiss grid */
+.neyza-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+@media (min-width: 768px) {
+  .neyza-container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .neyza-container {
+    padding-left: clamp(40px, 5vw, 88px);
+    padding-right: clamp(40px, 5vw, 88px);
+  }
+}
+
+/* Clean restrained italic serif — solid color, zero gradient fill */
 .neyza-accent-serif {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  background-image: linear-gradient(125deg, #3047FF 0%, #8247FF 52%, #B99CFF 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-top: 0.04em;
-  padding-left: 0.08em;
-  margin-left: -0.08em;
-  padding-bottom: 0.24em;
-  padding-right: 0.14em;
-  margin-right: -0.14em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  color: inherit;
+  padding-right: 0.04em;
 }
 
-/* Subtle architectural noise texture overlay (CSP-safe data-free SVG pattern fallback via repeating gradient) */
+/* Subtle architectural grain (no purple tint) */
 .neyza-grain {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
   background-size: 3px 3px;
+}
+
+/* Masked typographic line reveal utility with descender clearance */
+.neyza-line-mask {
+  overflow: hidden;
+  display: block;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.12em;
 }
 
 @keyframes marquee {
@@ -160,22 +172,7 @@
 }
 
 .animate-spin-slow {
-  animation: spinSlow 42s linear infinite;
-}
-
-@keyframes pulseGlow {
-  0%, 100% {
-    opacity: 0.28;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.45;
-    transform: scale(1.06);
-  }
-}
-
-.animate-pulse-glow {
-  animation: pulseGlow 10s ease-in-out infinite;
+  animation: spinSlow 48s linear infinite;
 }
 
 .hide-scrollbar::-webkit-scrollbar {
@@ -187,36 +184,14 @@
   scrollbar-width: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .animate-marquee,
-  .animate-spin-slow,
-  .animate-pulse-glow {
-    animation: none !important;
-  }
-  .neyza-magic-card,
-  .neyza-spotlight,
-  .neyza-magic-border {
-    transition: none !important;
-  }
-}
-
-/* Magic UI-style cursor-following spotlight & dynamic border for #cta-section enquiry card */
+/* Subtle contact enquiry spotlight effect in Neyza electric blue */
 .neyza-magic-card {
   position: relative;
   isolation: isolate;
   --mouse-x: 50%;
   --mouse-y: 50%;
   --spotlight-opacity: 0;
-  transition: box-shadow 400ms ease;
-}
-
-.neyza-magic-card[data-spotlight-active="true"] {
-  box-shadow:
-    0 24px 80px rgba(0, 0, 0, 0.6),
-    0 0 35px rgba(37, 99, 255, 0.12);
+  transition: border-color 280ms ease;
 }
 
 .neyza-spotlight {
@@ -226,41 +201,26 @@
   pointer-events: none;
   z-index: 1;
   background: radial-gradient(
-    400px circle at var(--mouse-x) var(--mouse-y),
-    rgba(30, 100, 255, 0.30) 0%,
-    rgba(30, 100, 255, 0.18) 25%,
-    rgba(30, 100, 255, 0.08) 50%,
-    rgba(30, 100, 255, 0.025) 75%,
+    420px circle at var(--mouse-x) var(--mouse-y),
+    rgba(36, 75, 255, 0.14) 0%,
+    rgba(36, 75, 255, 0.05) 45%,
     transparent 100%
   );
   opacity: var(--spotlight-opacity);
-  transition: opacity 350ms ease;
-}
-
-.dark .neyza-spotlight {
-  background: radial-gradient(
-    400px circle at var(--mouse-x) var(--mouse-y),
-    rgba(30, 100, 255, 0.36) 0%,
-    rgba(30, 100, 255, 0.22) 25%,
-    rgba(30, 100, 255, 0.10) 50%,
-    rgba(30, 100, 255, 0.035) 75%,
-    transparent 100%
-  );
+  transition: opacity 320ms ease;
 }
 
 .neyza-magic-border {
   position: absolute;
   inset: -1px;
   border-radius: inherit;
-  padding: 2px;
+  padding: 1px;
   pointer-events: none;
   z-index: 3;
   background: radial-gradient(
-    280px circle at var(--mouse-x) var(--mouse-y),
-    #D4E8FF 0%,
-    #73B3FF 18%,
-    #296BFF 42%,
-    rgba(37, 99, 255, 0.45) 65%,
+    300px circle at var(--mouse-x) var(--mouse-y),
+    rgba(36, 75, 255, 0.75) 0%,
+    rgba(36, 75, 255, 0.25) 45%,
     transparent 100%
   );
   -webkit-mask:
@@ -272,7 +232,7 @@
     linear-gradient(#fff 0 0);
   mask-composite: exclude;
   opacity: var(--spotlight-opacity);
-  transition: opacity 300ms ease;
+  transition: opacity 280ms ease;
 }
 
 .neyza-form-content {
@@ -293,239 +253,79 @@
   z-index: 0;
 }
 
-/* Orbiting electric-blue border glow for the hero CTA buttons */
-@keyframes neyza-orbit-halo {
-  from {
-    stroke-dashoffset: 8;
-  }
-  to {
-    stroke-dashoffset: -92;
-  }
-}
-
-@keyframes neyza-orbit-mid {
-  from {
-    stroke-dashoffset: 0;
-  }
-  to {
-    stroke-dashoffset: -100;
-  }
-}
-
-@keyframes neyza-orbit-core {
-  from {
-    stroke-dashoffset: -10;
-  }
-  to {
-    stroke-dashoffset: -110;
-  }
-}
-
-@keyframes neyza-orbit-tip {
-  from {
-    stroke-dashoffset: -19;
-  }
-  to {
-    stroke-dashoffset: -119;
-  }
-}
-
+/* Clean non-glowing editorial hero CTA buttons (replaces legacy liquid-metal glow) */
 .neyza-orbit-btn {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.625rem;
+  gap: 0.5rem;
   min-height: 52px;
   padding: 0 1.75rem;
   border-radius: 9999px;
   border: 0;
-  color: #F7F7FA;
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: -0.01em;
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
-  isolation: isolate;
-  overflow: visible;
-  transition:
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 300ms ease;
+  transition: background-color 220ms ease, color 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .neyza-orbit-btn--primary {
-  background: linear-gradient(
-    180deg,
-    rgba(22, 30, 58, 0.94) 0%,
-    rgba(10, 13, 25, 0.96) 100%
-  );
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow:
-    0 8px 28px rgba(37, 99, 255, 0.24),
-    0 2px 10px rgba(0, 0, 0, 0.48),
-    inset 0 1px 0 rgba(212, 232, 255, 0.14),
-    inset 0 -8px 20px rgba(37, 99, 255, 0.14);
-}
-
-.neyza-hero-secondary-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.625rem;
-  min-height: 52px;
-  padding: 0 1.75rem;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.06) 0%,
-    rgba(16, 17, 24, 0.72) 100%
-  );
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: rgba(247, 247, 250, 0.88);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  cursor: pointer;
-  user-select: none;
-  box-shadow:
-    0 6px 20px rgba(0, 0, 0, 0.36),
-    inset 0 1px 0 rgba(255, 255, 255, 0.09);
-  transition:
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 260ms ease,
-    border-color 260ms ease,
-    color 260ms ease,
-    box-shadow 260ms ease;
-}
-
-.neyza-hero-secondary-btn:hover,
-.neyza-hero-secondary-btn:focus-visible {
-  transform: translateY(-1px);
-  border-color: rgba(255, 255, 255, 0.30);
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.10) 0%,
-    rgba(24, 26, 36, 0.84) 100%
-  );
+  background-color: #101010;
   color: #FFFFFF;
-  box-shadow:
-    0 10px 26px rgba(0, 0, 0, 0.44),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15);
-}
-
-.neyza-hero-secondary-btn:active {
-  transform: translateY(0) scale(0.98);
-}
-
-.neyza-orbit-btn:hover,
-.neyza-orbit-btn:focus-visible {
-  transform: translateY(-1px);
 }
 
 .neyza-orbit-btn--primary:hover,
 .neyza-orbit-btn--primary:focus-visible {
-  box-shadow:
-    0 12px 40px rgba(37, 99, 255, 0.46),
-    0 0 28px rgba(115, 179, 255, 0.28),
-    0 4px 14px rgba(0, 0, 0, 0.54),
-    inset 0 1px 0 rgba(212, 232, 255, 0.24),
-    inset 0 -8px 24px rgba(37, 99, 255, 0.20);
+  background-color: #244BFF;
+  color: #FFFFFF;
 }
 
-.neyza-orbit-btn:active {
-  transform: translateY(0) scale(0.98);
+.neyza-hero-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 52px;
+  padding: 0 0.25rem;
+  border: 0;
+  border-bottom: 1.5px solid #101010;
+  background: transparent;
+  color: #101010;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: color 220ms ease, border-color 220ms ease;
+}
+
+.neyza-hero-secondary-btn:hover,
+.neyza-hero-secondary-btn:focus-visible {
+  color: #244BFF;
+  border-bottom-color: #244BFF;
 }
 
 .neyza-orbit-svg {
-  position: absolute;
-  inset: -6px;
-  width: calc(100% + 12px);
-  height: calc(100% + 12px);
-  pointer-events: none;
-  overflow: visible;
-  z-index: 1;
-}
-
-.neyza-orbit-track {
-  fill: none;
-  stroke: rgba(115, 179, 255, 0.22);
-  stroke-width: 1.25;
-  transition: stroke 300ms ease;
-}
-
-.neyza-orbit-btn:hover .neyza-orbit-track,
-.neyza-orbit-btn:focus-visible .neyza-orbit-track {
-  stroke: rgba(115, 179, 255, 0.42);
-}
-
-.neyza-orbit-stroke {
-  fill: none;
-  stroke-linecap: round;
-  transition: opacity 300ms ease, filter 300ms ease;
-}
-
-.neyza-orbit-stroke--halo {
-  stroke: #296BFF;
-  stroke-width: 6;
-  stroke-dasharray: 32 68;
-  filter: blur(5px);
-  opacity: 0.62;
-  animation: neyza-orbit-halo 4s linear infinite;
-  animation-delay: var(--orbit-delay, 0s);
-}
-
-.neyza-orbit-stroke--mid {
-  stroke: #296BFF;
-  stroke-width: 2.2;
-  stroke-dasharray: 24 76;
-  opacity: 0.95;
-  animation: neyza-orbit-mid 4s linear infinite;
-  animation-delay: var(--orbit-delay, 0s);
-}
-
-.neyza-orbit-stroke--core {
-  stroke: #73B3FF;
-  stroke-width: 1.8;
-  stroke-dasharray: 14 86;
-  opacity: 0.95;
-  animation: neyza-orbit-core 4s linear infinite;
-  animation-delay: var(--orbit-delay, 0s);
-}
-
-.neyza-orbit-stroke--tip {
-  stroke: #D4E8FF;
-  stroke-width: 2;
-  stroke-dasharray: 5 95;
-  opacity: 1;
-  animation: neyza-orbit-tip 4s linear infinite;
-  animation-delay: var(--orbit-delay, 0s);
-}
-
-.neyza-orbit-btn:hover .neyza-orbit-stroke--halo,
-.neyza-orbit-btn:focus-visible .neyza-orbit-stroke--halo {
-  opacity: 1;
-  filter: blur(6px);
-}
-
-.neyza-orbit-btn:hover .neyza-orbit-stroke--mid,
-.neyza-orbit-btn:hover .neyza-orbit-stroke--core,
-.neyza-orbit-btn:hover .neyza-orbit-stroke--tip,
-.neyza-orbit-btn:focus-visible .neyza-orbit-stroke--mid,
-.neyza-orbit-btn:focus-visible .neyza-orbit-stroke--core,
-.neyza-orbit-btn:focus-visible .neyza-orbit-stroke--tip {
-  filter: brightness(1.2);
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .neyza-orbit-stroke {
-    animation-duration: 9s;
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+  .neyza-magic-card,
+  .neyza-spotlight,
+  .neyza-magic-border {
+    transition: none !important;
   }
 }

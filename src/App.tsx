@@ -13,6 +13,10 @@ import {
   RESEARCH_DEVELOPERS_META_ADS_CASE_STUDY,
 } from './data/metaAdsCaseStudy';
 
+const WorkPage = React.lazy(() => import('./pages/WorkPage'));
+const ServicesPage = React.lazy(() => import('./pages/ServicesPage'));
+const AboutPage = React.lazy(() => import('./pages/AboutPage'));
+const InsightsPage = React.lazy(() => import('./pages/InsightsPage'));
 const ServicePage = React.lazy(() => import('./pages/ServicePage'));
 const BlogDetailPage = React.lazy(() => import('./pages/BlogDetailPage'));
 const CaseStudyPage = React.lazy(() => import('./pages/CaseStudyPage'));
@@ -37,13 +41,19 @@ export default function App() {
           <SmoothScrollProvider>
             <Suspense
               fallback={
-                <div className="min-h-screen bg-[#FAFAFC] dark:bg-black flex items-center justify-center text-zinc-900 dark:text-white text-sm">
-                  Loading...
+                <div className="min-h-screen bg-[#FFFFFF] flex items-center justify-center text-[#626262] text-sm font-mono uppercase tracking-[0.18em]">
+                  Loading…
                 </div>
               }
             >
               <Routes>
                 <Route path="/" element={<HomePage />} />
+                <Route path="/work" element={<WorkPage />} />
+                <Route path="/projects" element={<Navigate to="/work" replace />} />
+                <Route path="/services" element={<ServicesPage />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/insights" element={<InsightsPage />} />
+                <Route path="/blog" element={<Navigate to="/insights" replace />} />
                 <Route path="/services/:slug" element={<ServicePage />} />
                 <Route path="/blog/:slug" element={<BlogDetailPage />} />
                 <Route path="/work/propify" element={<PropifyCaseStudyPage />} />

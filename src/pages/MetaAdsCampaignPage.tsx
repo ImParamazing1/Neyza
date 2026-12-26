@@ -113,7 +113,7 @@ export default function MetaAdsCampaignPage({ campaign }: MetaAdsCampaignPagePro
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-white/30 shrink-0" aria-hidden="true" />
             <Link
-              to="/#projects-section"
+              to="/work"
               className="hover:text-[#F7F7FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF] rounded-sm transition-colors"
             >
               Work

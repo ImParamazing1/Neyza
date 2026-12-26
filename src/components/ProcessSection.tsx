@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, animate } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
+import BluePeriod from './BluePeriod';
 
 const STAGES = [
   {
@@ -10,8 +11,6 @@ const STAGES = [
     title: 'Be discovered',
     capability: 'Google Business Profile',
     slug: '/services/google-business-profile',
-    accent: '#38D9FF',
-    image: '/images/process/Electric_Cobalt_Location_Pin_9fb267d7.webp',
     summary:
       'Capture nearby and high-intent searchers the moment they look for what you offer on Google Search and Maps.',
     outcome:
@@ -23,8 +22,6 @@ const STAGES = [
     title: 'Be noticed',
     capability: 'Creative Content',
     slug: '/services/creative-content',
-    accent: '#B99CFF',
-    image: '/images/process/Cobalt_play_button_on_floating_acrylic_cards_fffab97a.webp',
     summary:
       'Earn attention across feeds with intentional reels, short-form storytelling, and high-contrast visual direction.',
     outcome:
@@ -36,8 +33,6 @@ const STAGES = [
     title: 'Create demand',
     capability: 'Meta Advertising',
     slug: '/services/performance-marketing',
-    accent: '#8247FF',
-    image: '/images/process/Sculptural_cobalt_target_with_cyan_arrow_0d8e57ef.webp',
     summary:
       'Put your strongest creative angles and clear offers directly in front of qualified audiences ready to enquire.',
     outcome:
@@ -49,8 +44,6 @@ const STAGES = [
     title: 'Build trust & convert',
     capability: 'Websites & Landing Pages',
     slug: '/services/website-development',
-    accent: '#3047FF',
-    image: '/images/process/Cobalt_cursor_over_a_translucent_browser_window_6463d699.webp',
     summary:
       'Turn interested visitors into serious enquiries through fast, focused web architecture and clear pathways.',
     outcome:
@@ -62,17 +55,12 @@ const STAGES = [
     title: 'Measure & improve',
     capability: 'Performance Optimisation',
     slug: '/services/performance-marketing',
-    accent: '#B99CFF',
-    image: '/images/process/Cobalt_Growth_Bars_with_Cyan_Sweep_8044bb49.webp',
     summary:
       'Review real enquiry quality, creative engagement, and conversion feedback to sharpen every part of the system.',
     outcome:
       'Continuous iteration keeps campaigns resilient and compounds returns as your market positioning strengthens.',
   },
 ] as const;
-
-const STAGE_ARTWORK_MASK_CLASSES =
-  'w-full h-full object-contain scale-110 mix-blend-multiply dark:mix-blend-normal [mask-image:radial-gradient(circle_at_center,black_32%,rgba(0,0,0,0.75)_48%,transparent_72%)] [-webkit-mask-image:radial-gradient(circle_at_center,black_32%,rgba(0,0,0,0.75)_48%,transparent_72%)]';
 
 const AUTO_HOLD_MS = 10000;
 const SLIDE_DURATION_SEC = 0.75;
@@ -86,7 +74,19 @@ function wrapOffset(val: number, halfWidth: number): number {
   return next;
 }
 
-export default function ProcessSection() {
+export interface ProcessSectionProps {
+  eyebrow?: string;
+  heading?: string;
+  accentWord?: string;
+  subcopy?: string;
+}
+
+export default function ProcessSection({
+  eyebrow = 'Our Approach',
+  heading = 'From strategy to',
+  accentWord = 'growth',
+  subcopy = 'Every capability strengthens the next—creating a connected system rather than isolated marketing tasks.',
+}: ProcessSectionProps = {}) {
   const x = useMotionValue(0);
   const trackPercent = useMotionValue(0);
 
@@ -101,7 +101,6 @@ export default function ProcessSection() {
   const [hoveredCardId, setHoveredCardId] = useState<number | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [hasKeyboardFocus, setHasKeyboardFocus] = useState(false);
-  const [failedImages, setFailedImages] = useState<Record<number, boolean>>({});
 
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -120,10 +119,6 @@ export default function ProcessSection() {
   const nudgeControlsRef = useRef<{ stop: () => void } | null>(null);
   const dragResetRafRef = useRef<number | null>(null);
   const lastWheelStepAtRef = useRef(0);
-
-  const markImageFailed = (stageId: number) => {
-    setFailedImages((prev) => (prev[stageId] ? prev : { ...prev, [stageId]: true }));
-  };
 
   const getMetrics = useCallback(() => {
     const first = firstCardRef.current;
@@ -160,7 +155,6 @@ export default function ProcessSection() {
       const wrappedU = wrapOffset(currentX - centerBase, cycleWidth);
       const progress = Math.min(1, Math.max(0, -wrappedU / cycleWidth));
 
-      // Continuous periodic path progress (0..0.8 maps 0%..100%; 0.8..1.0 smoothly wraps back to 0%)
       const barPct =
         progress <= 0.8
           ? (progress / 0.8) * 100
@@ -293,7 +287,6 @@ export default function ProcessSection() {
     [stepToStage]
   );
 
-  // Latest next handler stored in ref so the autoplay timeout never depends on callback identity
   const nextHandlerRef = useRef(handleAutoNext);
   nextHandlerRef.current = handleAutoNext;
 
@@ -308,7 +301,6 @@ export default function ProcessSection() {
     isHoveringActiveCard ||
     hasKeyboardFocus;
 
-  // Single cleaned-up autoplay timer keyed strictly by active slide, pause state, and manual restart
   useEffect(() => {
     if (isPaused) return;
     const timeoutId = window.setTimeout(() => {
@@ -317,7 +309,6 @@ export default function ProcessSection() {
     return () => window.clearTimeout(timeoutId);
   }, [activeStage, isPaused, restartToken]);
 
-  // Observe visible card viewport (low threshold), hidden tab, reduced motion, and responsive resize
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
@@ -356,7 +347,6 @@ export default function ProcessSection() {
       }
     };
 
-    // Center initial active stage immediately on mount
     snapToCurrentCenter();
 
     const viewportEl = viewportRef.current;
@@ -407,7 +397,6 @@ export default function ProcessSection() {
     };
   }, [getMetrics, syncProgressFromX, x]);
 
-  // Horizontal trackpad / wheel step (never intercepts vertical page scroll)
   useEffect(() => {
     const viewport = viewportRef.current;
     if (!viewport) return;
@@ -589,6 +578,7 @@ export default function ProcessSection() {
   };
 
   const repeatedStages = [...STAGES, ...STAGES, ...STAGES];
+  const cleanAccent = accentWord.replace(/\.$/, '');
 
   return (
     <section
@@ -597,41 +587,45 @@ export default function ProcessSection() {
       onBlurCapture={handleSectionBlurCapture}
       onPointerDownCapture={handleSectionPointerDownCapture}
       onKeyDown={handleSectionKeyDown}
-      className="relative w-full py-24 sm:py-32 lg:py-40 bg-[#FAFAFC] dark:bg-[#070709] text-[#0B0B11] dark:text-[#F7F7FA] overflow-hidden border-t border-zinc-200 dark:border-white/[0.06] transition-colors duration-300"
+      className="relative w-full py-24 sm:py-32 lg:py-36 bg-[#FFFFFF] text-[#101010] overflow-hidden border-t border-[#DEDEDE]"
     >
       {/* Top Heading + Step Controls */}
-      <div className="max-w-[1340px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+      <div className="neyza-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 sm:mb-16">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7"
           >
-            <span className="block text-[11px] font-mono font-medium uppercase tracking-[0.22em] text-[#3047FF] dark:text-[#B99CFF] mb-4">
-              OUR APPROACH
+            <span className="block font-mono text-[12px] font-medium uppercase tracking-[0.2em] text-[#244BFF] mb-4">
+              {eyebrow}
             </span>
-            <h2 className="font-display text-[40px] sm:text-[56px] lg:text-[68px] font-bold tracking-[-0.03em] leading-[1.03] text-[#0B0B11] dark:text-[#F7F7FA]">
-              From strategy
-              <br />
-              to <span className="neyza-accent-serif inline-block font-normal leading-[1.2] -mb-[0.24em]">growth.</span>
+            <h2 className="font-display text-[clamp(44px,5.2vw,80px)] font-bold tracking-[-0.045em] leading-[0.95] text-[#101010] [text-wrap:balance]">
+              {heading}{' '}
+              <span className="whitespace-nowrap inline-block">
+                <span className="neyza-accent-serif font-normal text-[#101010]">
+                  {cleanAccent}
+                </span>
+                <BluePeriod />
+              </span>
             </h2>
           </motion.div>
 
           <div className="lg:col-span-5 flex flex-col sm:flex-row sm:items-end justify-between gap-6 lg:pb-1">
-            <p className="text-[15.5px] sm:text-[17px] leading-[1.65] text-[#4E4E5E] dark:text-[#B2B2C0] max-w-sm">
-              Every capability strengthens the next—creating a connected system rather than isolated marketing tasks.
+            <p className="text-[16px] sm:text-[17px] leading-[1.6] text-[#626262] max-w-sm">
+              {subcopy}
             </p>
 
-            <div className="flex items-center gap-2.5 shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={handleToggleAutoplay}
                 aria-label={isAutoplayEnabled ? 'Pause stage autoplay' : 'Play stage autoplay'}
                 aria-pressed={!isAutoplayEnabled}
                 title={isAutoplayEnabled ? 'Pause autoplay' : 'Play autoplay'}
-                className="w-11 h-11 rounded-full border border-zinc-300 dark:border-white/15 bg-white dark:bg-[#0D0D12] flex items-center justify-center text-[#0B0B11] dark:text-[#F7F7FA] hover:border-[#3047FF] dark:hover:border-[#B99CFF] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF] dark:focus-visible:ring-[#8247FF]"
+                className="w-10 h-10 rounded-[6px] border border-[#DEDEDE] bg-[#FFFFFF] flex items-center justify-center text-[#101010] hover:border-[#244BFF] hover:text-[#244BFF] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244BFF]"
               >
                 {isAutoplayEnabled ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
               </button>
@@ -639,7 +633,7 @@ export default function ProcessSection() {
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous stage"
-                className="w-11 h-11 rounded-full border border-zinc-300 dark:border-white/15 bg-white dark:bg-[#0D0D12] flex items-center justify-center text-[#0B0B11] dark:text-[#F7F7FA] hover:border-[#3047FF] dark:hover:border-[#B99CFF] transition-colors cursor-pointer"
+                className="w-10 h-10 rounded-[6px] border border-[#DEDEDE] bg-[#FFFFFF] flex items-center justify-center text-[#101010] hover:border-[#244BFF] hover:text-[#244BFF] transition-colors cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
@@ -647,7 +641,7 @@ export default function ProcessSection() {
                 type="button"
                 onClick={handleNext}
                 aria-label="Next stage"
-                className="w-11 h-11 rounded-full border border-zinc-300 dark:border-white/15 bg-white dark:bg-[#0D0D12] flex items-center justify-center text-[#0B0B11] dark:text-[#F7F7FA] hover:border-[#3047FF] dark:hover:border-[#B99CFF] transition-colors cursor-pointer"
+                className="w-10 h-10 rounded-[6px] border border-[#DEDEDE] bg-[#FFFFFF] flex items-center justify-center text-[#101010] hover:border-[#244BFF] hover:text-[#244BFF] transition-colors cursor-pointer"
               >
                 <ArrowRight className="w-4 h-4" />
               </button>
@@ -655,12 +649,11 @@ export default function ProcessSection() {
           </div>
         </div>
 
-        {/* Synchronized 5-Stage Luminous Path Indicator */}
+        {/* Synchronized 5-Stage Progress Indicator */}
         <div className="hidden md:block">
           <div className="relative pt-4 pb-10">
-            {/* Path bounds aligned to exact center of Stage 01 circle (12px) through Stage 05 circle */}
             <div className="pointer-events-none absolute top-[28px] -translate-y-1/2 left-[12px] right-[calc(20%-28px)] h-px">
-              <div className="w-full h-px bg-zinc-200 dark:bg-white/10" />
+              <div className="w-full h-px bg-[#DEDEDE]" />
               <TrackProgressBar percent={trackPercent} />
             </div>
 
@@ -673,41 +666,41 @@ export default function ProcessSection() {
                     key={stage.id}
                     type="button"
                     onClick={() => jumpToStage(idx)}
-                    className="group text-left flex flex-col items-start cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF] dark:focus-visible:ring-[#8247FF] rounded"
+                    className="group text-left flex flex-col items-start cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244BFF] rounded"
                   >
                     <div
-                      className={`w-6 h-6 rounded-full flex items-center justify-center border transition-all duration-300 mb-4 ${
+                      className={`w-6 h-6 rounded-full flex items-center justify-center border transition-all duration-200 mb-4 ${
                         isSelected
-                          ? 'bg-[#3047FF] border-[#3047FF] scale-115 shadow-[0_0_20px_rgba(48,71,255,0.55)]'
+                          ? 'bg-[#244BFF] border-[#244BFF] scale-110'
                           : isReached
-                          ? 'bg-white dark:bg-[#0D0D12] border-[#3047FF] dark:border-[#8247FF]'
-                          : 'bg-white dark:bg-[#0D0D12] border-zinc-300 dark:border-white/20 group-hover:border-[#3047FF]/60'
+                          ? 'bg-[#FFFFFF] border-[#244BFF]'
+                          : 'bg-[#FFFFFF] border-[#DEDEDE] group-hover:border-[#101010]'
                       }`}
                     >
                       <span
                         className={`w-2 h-2 rounded-full transition-colors ${
                           isSelected
-                            ? 'bg-white'
+                            ? 'bg-[#FFFFFF]'
                             : isReached
-                            ? 'bg-[#3047FF] dark:bg-[#8247FF]'
-                            : 'bg-zinc-400 dark:bg-white/30'
+                            ? 'bg-[#244BFF]'
+                            : 'bg-[#C4C4C4]'
                         }`}
                       />
                     </div>
 
-                    <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500 dark:text-[#B2B2C0] mb-1">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#626262] mb-1">
                       {stage.stage}
                     </span>
                     <span
                       className={`font-display text-base lg:text-lg font-semibold tracking-tight transition-colors ${
                         isSelected
-                          ? 'text-[#0B0B11] dark:text-[#F7F7FA]'
-                          : 'text-[#4E4E5E] dark:text-[#B2B2C0] group-hover:text-[#0B0B11] dark:group-hover:text-white'
+                          ? 'text-[#101010]'
+                          : 'text-[#626262] group-hover:text-[#101010]'
                       }`}
                     >
                       {stage.title}
                     </span>
-                    <span className="text-xs mt-0.5 text-zinc-500 dark:text-[#B2B2C0]/75">
+                    <span className="text-xs mt-0.5 text-[#7A7A7A]">
                       {stage.capability}
                     </span>
                   </button>
@@ -731,9 +724,8 @@ export default function ProcessSection() {
         onDragStart={(e) => e.preventDefault()}
         className="relative w-full overflow-hidden select-none touch-pan-y cursor-grab active:cursor-grabbing mt-2"
       >
-        {/* Subtle Edge Masks */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-20 bg-gradient-to-r from-[#FAFAFC] dark:from-[#070709] to-transparent z-20" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-20 bg-gradient-to-l from-[#FAFAFC] dark:from-[#070709] to-transparent z-20" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-20 bg-gradient-to-r from-[#FFFFFF] to-transparent z-20" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-20 bg-gradient-to-l from-[#FFFFFF] to-transparent z-20" />
 
         <motion.div
           ref={trackRef}
@@ -756,45 +748,40 @@ export default function ProcessSection() {
                 onMouseLeave={() =>
                   setHoveredCardId((prev) => (prev === stage.id ? null : prev))
                 }
-                className={`relative overflow-hidden shrink-0 w-[88vw] sm:w-[76vw] md:w-[68vw] lg:w-[58vw] xl:w-[52vw] max-w-[760px] rounded-[12px] border p-6 sm:p-8 lg:p-9 flex flex-col transition-colors duration-300 ${
+                className={`relative overflow-hidden shrink-0 w-[88vw] sm:w-[76vw] md:w-[68vw] lg:w-[58vw] xl:w-[52vw] max-w-[760px] rounded-[8px] border p-7 sm:p-9 lg:p-10 flex flex-col transition-colors duration-200 ${
                   isCurrent
-                    ? 'bg-white dark:bg-[#0D0D12] border-[#3047FF]/45 dark:border-[#8247FF]/50 shadow-[0_18px_50px_rgba(48,71,255,0.08)] dark:shadow-[0_22px_60px_rgba(0,0,0,0.55)]'
-                    : 'bg-white dark:bg-[#0D0D12] border-zinc-200 dark:border-white/[0.09] shadow-sm dark:shadow-none'
+                    ? 'bg-[#101010] border-[#101010] text-[#FFFFFF]'
+                    : 'bg-[#F5F5F3] border-[#DEDEDE] text-[#101010]'
                 }`}
               >
-                {/* Right-aligned subtle cobalt 3D stage artwork */}
-                {!failedImages[stage.id] && (
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none select-none absolute right-0 top-1/2 -translate-y-1/2 translate-x-[28%] w-48 h-48 sm:w-56 sm:h-56 lg:w-64 lg:h-64 opacity-15 z-0"
-                  >
-                    <img
-                      src={stage.image}
-                      alt=""
-                      referrerPolicy="no-referrer"
-                      draggable={false}
-                      onError={() => markImageFailed(stage.id)}
-                      className={STAGE_ARTWORK_MASK_CLASSES}
-                    />
-                  </div>
-                )}
-
-                <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-0 h-full items-stretch">
-                  {/* Left Column: Stage Summary + Explore Capability Link */}
-                  <div className="md:col-span-7 md:pr-8 flex flex-col justify-between gap-5">
+                <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-0 h-full items-stretch">
+                  {/* Left Column */}
+                  <div className="md:col-span-7 md:pr-8 flex flex-col justify-between gap-6">
                     <div>
-                      <div className="flex items-center gap-2.5 mb-3 text-[13px] font-medium text-[#4E4E5E] dark:text-[#B2B2C0]">
-                        <span className="tabular-nums text-zinc-400 dark:text-white/40">
+                      <div
+                        className={`flex items-center gap-2.5 mb-3 font-mono text-[12px] uppercase tracking-[0.14em] ${
+                          isCurrent ? 'text-[#A6A6A6]' : 'text-[#626262]'
+                        }`}
+                      >
+                        <span className={isCurrent ? 'text-[#244BFF] font-semibold' : 'text-[#101010] font-semibold'}>
                           {String(stage.id + 1).padStart(2, '0')}
                         </span>
                         <span>{stage.capability}</span>
                       </div>
 
-                      <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0B0B11] dark:text-[#F7F7FA] mb-2.5">
+                      <h3
+                        className={`font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] mb-3 ${
+                          isCurrent ? 'text-[#FFFFFF]' : 'text-[#101010]'
+                        }`}
+                      >
                         {stage.title}
                       </h3>
 
-                      <p className="text-[15px] leading-relaxed text-[#4E4E5E] dark:text-[#B2B2C0]">
+                      <p
+                        className={`text-[15.5px] leading-[1.6] ${
+                          isCurrent ? 'text-[#C4C4C4]' : 'text-[#626262]'
+                        }`}
+                      >
                         {stage.summary}
                       </p>
                     </div>
@@ -805,19 +792,33 @@ export default function ProcessSection() {
                         if (wasDraggedRef.current) e.preventDefault();
                       }}
                       draggable={false}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#3047FF] dark:text-[#B99CFF] hover:underline underline-offset-4 w-fit mt-auto"
+                      className={`inline-flex items-center gap-2 text-sm font-semibold hover:underline underline-offset-4 w-fit mt-auto ${
+                        isCurrent ? 'text-[#FFFFFF]' : 'text-[#244BFF]'
+                      }`}
                     >
                       <span>Explore {stage.capability}</span>
-                      <ArrowUpRight className="w-4 h-4" />
+                      <ArrowUpRight className="w-4 h-4 text-[#244BFF]" />
                     </Link>
                   </div>
 
-                  {/* Right Column: How it connects */}
-                  <div className="md:col-span-5 md:pl-8 pt-5 md:pt-0 border-t md:border-t-0 md:border-l border-zinc-200/80 dark:border-white/10 flex flex-col justify-start">
-                    <span className="block font-mono text-[10.5px] uppercase tracking-[0.18em] text-zinc-500 dark:text-[#B2B2C0] mb-2">
+                  {/* Right Column */}
+                  <div
+                    className={`md:col-span-5 md:pl-8 pt-6 md:pt-0 border-t md:border-t-0 md:border-l flex flex-col justify-start ${
+                      isCurrent ? 'border-[#292929]' : 'border-[#DEDEDE]'
+                    }`}
+                  >
+                    <span
+                      className={`block font-mono text-[11px] uppercase tracking-[0.18em] mb-2.5 ${
+                        isCurrent ? 'text-[#8F8F8F]' : 'text-[#626262]'
+                      }`}
+                    >
                       How it connects
                     </span>
-                    <p className="text-sm sm:text-[14.5px] leading-relaxed text-[#0B0B11] dark:text-[#F7F7FA]/90">
+                    <p
+                      className={`text-[15px] leading-[1.65] ${
+                        isCurrent ? 'text-[#E5E5E5]' : 'text-[#2B2B2B]'
+                      }`}
+                    >
                       {stage.outcome}
                     </p>
                   </div>
@@ -847,7 +848,7 @@ function TrackProgressBar({ percent }: { percent: ReturnType<typeof useMotionVal
   return (
     <div
       ref={barRef}
-      className="absolute top-1/2 -translate-y-1/2 left-0 h-[2px] bg-gradient-to-r from-[#38D9FF] via-[#3047FF] to-[#8247FF] shadow-[0_0_16px_rgba(48,71,255,0.45)]"
+      className="absolute top-1/2 -translate-y-1/2 left-0 h-[2px] bg-[#244BFF]"
     />
   );
 }

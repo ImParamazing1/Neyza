@@ -1,21 +1,18 @@
-import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'motion/react';
 import Header from '../components/Header';
-import TrustedBanner from '../components/TrustedBanner';
-import AboutSection from '../components/AboutSection';
-import ServicesSection from '../components/ServicesSection';
-import ProjectsSection from '../components/ProjectsSection';
-import ProcessSection from '../components/ProcessSection';
-import DifferentiationSection from '../components/DifferentiationSection';
-import PricingSection from '../components/PricingSection';
-import BlogSection from '../components/BlogSection';
-import FAQSection from '../components/FAQSection';
+import HeroProjectReel from '../components/HeroProjectReel';
+import HomeAgencyIntro from '../components/HomeAgencyIntro';
+import HomeSelectedWork from '../components/HomeSelectedWork';
+import HomeServicesOverview from '../components/HomeServicesOverview';
+import BrandStatementSection from '../components/BrandStatementSection';
 import CtaSection from '../components/CtaSection';
 import FooterSection from '../components/FooterSection';
 import CursorGlow from '../components/CursorGlow';
 import PremiumHeroButtons from '../components/PremiumHeroButtons';
+import PageTransition from '../components/PageTransition';
 
 const SCHEMA_JSON_LD = {
   '@context': 'https://schema.org',
@@ -26,7 +23,7 @@ const SCHEMA_JSON_LD = {
   email: 'contact@neyza.xyz',
   telephone: '+91-78579-90713',
   description:
-    'Creative Growth Agency uniting Website Development, Meta Ads, Creative Content, and Google Business Profile management.',
+    'Independent creative growth agency in New Delhi uniting Website Development, Meta Ads, Creative Content, and Google Business Profile management.',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Hauz Khas, New Delhi',
@@ -39,34 +36,44 @@ const SCHEMA_JSON_LD = {
   ],
 };
 
+const LEGACY_HASH_REDIRECTS: Record<string, string> = {
+  '#projects-section': '/work',
+  '#services-section': '/services',
+  '#about-section': '/about',
+  '#blog-section': '/insights',
+  '#pricing-section': '/services#pricing-section',
+  '#faq-section': '/services#faq-section',
+};
+
+const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 export default function HomePage() {
-  const [pointerOffset, setPointerOffset] = useState({ x: 0, y: 0 });
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setPrefersReducedMotion(mq.matches);
-    const handler = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
-    mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
-  }, []);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (prefersReducedMotion || window.innerWidth < 1024) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setPointerOffset({ x: nx * 18, y: ny * 14 });
-  };
+    const target = LEGACY_HASH_REDIRECTS[location.hash];
+    if (target) {
+      navigate(target, { replace: true });
+    }
+  }, [location.hash, navigate]);
 
   return (
-    <div className="min-h-screen bg-[#FAFAFC] dark:bg-[#070709] text-[#0B0B11] dark:text-[#F7F7FA] selection:bg-[#3047FF]/25 relative transition-colors duration-300">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#101010] selection:bg-[#244BFF]/15 selection:text-[#101010] relative">
       <Helmet>
-        <title>neyza. | Creative Growth Agency — Creativity × Technology × Marketing</title>
+        <title>neyza. | Creative Growth Agency — New Delhi</title>
         <meta
           name="description"
-          content="Be discovered. Be remembered. Be chosen. We connect creativity, technology and performance to build digital experiences that turn attention into opportunity."
+          content="We design websites, create content and run campaigns that help businesses get discovered and chosen."
         />
+        <link rel="canonical" href="https://neyza.xyz/" />
+        <meta property="og:title" content="neyza. | Creative Growth Agency" />
+        <meta
+          property="og:description"
+          content="We design websites, create content and run campaigns that help businesses get discovered and chosen."
+        />
+        <meta property="og:url" content="https://neyza.xyz/" />
+        <meta property="og:type" content="website" />
         <script type="application/ld+json">
           {JSON.stringify(SCHEMA_JSON_LD).replace(/</g, '\\u003c')}
         </script>
@@ -75,87 +82,97 @@ export default function HomePage() {
       <CursorGlow />
       <Header />
 
-      {/* Cinematic Permanent-Dark Hero */}
-      <main
-        id="home-hero"
-        onMouseMove={handleMouseMove}
-        className="relative min-h-[100svh] w-full flex flex-col justify-center overflow-hidden bg-[#070709] text-[#F7F7FA]"
-      >
-        {/* Atmospheric Hero Portrait + 3D Orbit Artwork */}
-        <div
-          className="absolute inset-0 z-0 pointer-events-none transition-transform duration-500 ease-out"
-          style={{
-            transform: prefersReducedMotion
-              ? undefined
-              : `translate3d(${-pointerOffset.x * 0.45}px, ${-pointerOffset.y * 0.45}px, 0) scale(1.03)`,
-          }}
+      <PageTransition>
+        {/* 1. Predominantly White Swiss Editorial Hero */}
+        <main
+          id="home-hero"
+          className="relative w-full bg-[#FFFFFF] text-[#101010] pt-[92px] sm:pt-[114px] lg:pt-[124px] pb-12 sm:pb-18 lg:pb-24"
         >
-          <img
-            src="/assets/neyza-hero-bg.png"
-            alt="Neyza creative studio art direction"
-            className="w-full h-full object-cover object-[72%_center] lg:object-right opacity-90"
-          />
-          {/* Scrim + directional atmospheric depth so editorial typography stays razor crisp */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#070709] via-[#070709]/85 to-[#070709]/25 lg:to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#070709] via-transparent to-[#070709]/55" />
-          <div className="absolute -bottom-24 left-12 w-[520px] h-[520px] rounded-full bg-[#3047FF]/16 blur-[140px]" />
-          <div className="absolute top-16 right-[22%] w-[360px] h-[360px] rounded-full bg-[#8247FF]/14 blur-[120px]" />
-          <div className="absolute inset-0 neyza-grain opacity-45" />
-        </div>
-
-        {/* Hero Typography & Actions */}
-        <div className="relative z-10 w-full max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 pt-28 pb-20 sm:pt-32 sm:pb-24">
-          <div className="max-w-[740px] flex flex-col items-start text-left">
-            <motion.h1
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display font-bold tracking-[-0.035em] leading-[1.01] text-[#F7F7FA] text-[clamp(2.75rem,6.5vw,6.25rem)] mb-7"
-            >
-              Everyone is online.
-              <br />
-              <span className="neyza-accent-serif font-normal text-[1.06em]">Few get noticed.</span>
-            </motion.h1>
-
-            <motion.p
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.16 }}
-              className="text-[16.5px] sm:text-[18.5px] leading-[1.65] text-[#B2B2C0] max-w-[560px] mb-9"
-            >
-              <span className="hidden sm:inline">
-                Websites, Meta Ads and Google profiles, built as one system that gets you found, remembered and chosen.{' '}
+          <div className="neyza-container">
+            {/* Restrained Top Editorial Metadata */}
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pb-5 sm:pb-8 border-b border-[#DEDEDE] text-[13px] text-[#626262]">
+              <div className="flex items-center gap-2.5">
+                <span
+                  aria-hidden="true"
+                  className="inline-block w-2 h-2 rounded-full bg-[#244BFF] shrink-0"
+                />
+                <span className="font-medium text-[#101010]">
+                  Independent creative growth agency
+                </span>
+              </div>
+              <span className="font-mono text-[12px] tracking-[0.04em] text-[#626262]">
+                New Delhi, India
               </span>
-              <Link
-                to="/work/tax-services-meta-ads"
-                className="text-[#B2B2C0] underline decoration-white/25 underline-offset-4 hover:text-[#F7F7FA] hover:decoration-[#73B3FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#73B3FF] rounded-sm transition-colors tabular-nums"
-              >
-                One ad started 17,079 messaging conversations at ₹10.62 each.
-              </Link>
-            </motion.p>
+            </div>
 
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.24 }}
-            >
-              <PremiumHeroButtons />
-            </motion.div>
+            {/* Oversized Display Headline */}
+            <h1 className="mt-6 sm:mt-9 font-display font-semibold tracking-[-0.055em] leading-[0.98] sm:leading-[0.96] text-[#101010] text-[clamp(2.85rem,8.4vw,8.6rem)]">
+              <span className="neyza-line-mask">
+                <motion.span
+                  initial={{ y: '100%', opacity: 0.25 }}
+                  animate={{ y: '0%', opacity: 1 }}
+                  transition={{ duration: 0.72, ease: EASE }}
+                  className="block"
+                >
+                  Everyone is online.
+                </motion.span>
+              </span>
+              <span className="neyza-line-mask">
+                <motion.span
+                  initial={{ y: '100%', opacity: 0.25 }}
+                  animate={{ y: '0%', opacity: 1 }}
+                  transition={{ duration: 0.78, delay: 0.08, ease: EASE }}
+                  className="block"
+                >
+                  Few get{' '}
+                  <span className="whitespace-nowrap inline-block">
+                    noticed
+                    {'\u2060'}
+                    <span
+                      aria-hidden="true"
+                      className="inline-block w-[0.17em] h-[0.17em] ml-[0.04em] rounded-full bg-[#244BFF] align-baseline"
+                    />
+                    <span className="sr-only">.</span>
+                  </span>
+                </motion.span>
+              </span>
+            </h1>
+
+            {/* Structured Two-Column Supporting Row */}
+            <div className="mt-6 sm:mt-9 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-end">
+              <p className="lg:col-span-6 text-[16px] sm:text-[19px] leading-[1.55] text-[#626262] max-w-[540px]">
+                We design websites, create content and run campaigns that help businesses get
+                discovered and chosen.
+              </p>
+
+              <div className="lg:col-span-6 flex lg:justify-end">
+                <PremiumHeroButtons />
+              </div>
+            </div>
           </div>
-        </div>
-      </main>
 
-      <TrustedBanner />
-      <AboutSection />
-      <ServicesSection />
-      <ProjectsSection />
-      <ProcessSection />
-      <DifferentiationSection />
-      <PricingSection />
-      <BlogSection />
-      <FAQSection />
-      <CtaSection />
-      <FooterSection />
+          {/* Cinematic Project Showreel (partially visible at 1440×900) */}
+          <HeroProjectReel />
+        </main>
+
+        {/* 2. Spacious White Editorial Agency Statement */}
+        <HomeAgencyIntro />
+
+        {/* 3. Selected Work Gallery (Paper White + Electric Blue Campaign Poster) */}
+        <HomeSelectedWork />
+
+        {/* 4. Dramatic Black Services Overview */}
+        <HomeServicesOverview />
+
+        {/* 5. Signature Electric-Blue Brand Moment */}
+        <BrandStatementSection />
+
+        {/* 6. Deep Black Contact & Enquiry Section */}
+        <CtaSection />
+
+        {/* 7. Footer */}
+        <FooterSection />
+      </PageTransition>
     </div>
   );
 }

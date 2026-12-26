@@ -122,7 +122,7 @@ export default function MetaAdsCaseStudyPage() {
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-white/30 shrink-0" aria-hidden="true" />
             <Link
-              to="/#projects-section"
+              to="/work"
               className="hover:text-[#F7F7FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF] rounded-sm transition-colors"
             >
               Work
@@ -391,7 +391,7 @@ export default function MetaAdsCaseStudyPage() {
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-white/10 pt-8">
             <Link
-              to="/work/chronix"
+              to="/work/happify"
               className="group flex items-center gap-4 rounded-xl border border-white/10 bg-[#0D0D12] p-5 sm:p-6 hover:border-[#3047FF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF]"
             >
               <div className="w-10 h-10 shrink-0 rounded-full border border-white/15 bg-[#14141D] flex items-center justify-center text-[#F7F7FA] group-hover:bg-[#3047FF] group-hover:border-[#3047FF] transition-colors">
@@ -402,7 +402,7 @@ export default function MetaAdsCaseStudyPage() {
                   Previous Project
                 </span>
                 <span className="block font-display text-base sm:text-lg font-semibold text-[#F7F7FA] truncate">
-                  CHRONIX — Performance Ad System
+                  Happify.me — Wellness Webinar Experience
                 </span>
               </div>
             </Link>

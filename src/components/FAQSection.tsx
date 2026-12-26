@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Plus } from 'lucide-react';
+import BluePeriod from './BluePeriod';
 
 const FAQS = [
   {
@@ -46,50 +47,56 @@ export default function FAQSection() {
   return (
     <section
       id="faq-section"
-      className="relative w-full py-24 sm:py-32 lg:py-36 bg-[#FAFAFC] dark:bg-[#070709] text-[#0B0B11] dark:text-[#F7F7FA] border-t border-zinc-200 dark:border-white/[0.06] transition-colors duration-300"
+      className="relative w-full py-24 sm:py-32 lg:py-36 bg-[#FFFFFF] text-[#101010] border-t border-[#DEDEDE]"
     >
-      <div className="max-w-[1340px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-        {/* Left Sticky Heading */}
+      <div className="neyza-container grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        {/* Left Editorial Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-5"
         >
-          <span className="block text-[11px] font-mono font-medium uppercase tracking-[0.22em] text-[#3047FF] dark:text-[#B99CFF] mb-4">
+          <span className="block font-mono text-[12px] font-medium uppercase tracking-[0.2em] text-[#244BFF] mb-4">
             FAQ
           </span>
-          <h2 className="font-display text-[38px] sm:text-[50px] lg:text-[58px] font-bold tracking-[-0.03em] leading-[1.06] text-[#0B0B11] dark:text-[#F7F7FA] mb-5">
-            Frequently asked{' '}
-            <span className="neyza-accent-serif font-normal">questions.</span>
+          <h2 className="font-display text-[clamp(44px,5vw,76px)] font-bold tracking-[-0.045em] leading-[0.96] text-[#101010] mb-5">
+            Frequently asked
+            <br />
+            <span className="whitespace-nowrap inline-block">
+              questions
+              <BluePeriod />
+            </span>
           </h2>
-          <p className="text-[15.5px] leading-relaxed text-[#4E4E5E] dark:text-[#B2B2C0] max-w-md">
+          <p className="text-[17px] leading-[1.6] text-[#626262] max-w-md">
             Straightforward answers about how we structure engagements, timelines, and working together.
           </p>
         </motion.div>
 
         {/* Minimal Hairline Accordion */}
-        <div className="lg:col-span-7 border-t border-zinc-200 dark:border-white/10">
+        <div className="lg:col-span-7 border-t border-[#DEDEDE]">
           {FAQS.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
               <div
                 key={faq.question}
-                className="border-b border-zinc-200 dark:border-white/10"
+                className="border-b border-[#DEDEDE]"
               >
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="w-full py-6 flex items-center justify-between gap-6 text-left group cursor-pointer focus:outline-none"
+                  className="w-full py-6 flex items-center justify-between gap-6 text-left group cursor-pointer focus-visible:outline-none focus-visible:text-[#244BFF]"
                 >
-                  <span className="font-display text-lg sm:text-xl font-semibold tracking-tight text-[#0B0B11] dark:text-[#F7F7FA] group-hover:text-[#3047FF] dark:group-hover:text-[#B99CFF] transition-colors">
+                  <span className="font-display text-lg sm:text-[22px] font-semibold tracking-[-0.02em] text-[#101010] group-hover:text-[#244BFF] transition-colors">
                     {faq.question}
                   </span>
                   <span
-                    className={`w-8 h-8 rounded-full border border-zinc-300 dark:border-white/15 flex items-center justify-center shrink-0 transition-transform duration-300 ${
-                      isOpen ? 'rotate-45 border-[#3047FF] text-[#3047FF] dark:border-[#B99CFF] dark:text-[#B99CFF]' : 'text-zinc-500 dark:text-[#B2B2C0]'
+                    className={`w-8 h-8 rounded-[4px] border flex items-center justify-center shrink-0 transition-all duration-200 ${
+                      isOpen
+                        ? 'rotate-45 border-[#244BFF] bg-[#244BFF] text-[#FFFFFF]'
+                        : 'border-[#DEDEDE] text-[#626262] group-hover:border-[#101010] group-hover:text-[#101010]'
                     }`}
                   >
                     <Plus className="w-4 h-4" />
@@ -102,10 +109,10 @@ export default function FAQSection() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="pb-6 pr-10 text-[15px] sm:text-[16px] leading-relaxed text-[#4E4E5E] dark:text-[#B2B2C0]">
+                      <p className="pb-7 pr-8 text-[16px] sm:text-[17px] leading-[1.65] text-[#626262]">
                         {faq.answer}
                       </p>
                     </motion.div>

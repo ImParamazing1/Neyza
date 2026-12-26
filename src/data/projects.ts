@@ -1,8 +1,6 @@
 import workPropifyShowcase from '../assets/images/work_propify_showcase_1796984218429.jpg';
-import workBlymoShowcase from '../assets/images/work_blymo_showcase_1796984218254.jpg';
+import workBlymoShowcase from '../assets/images/regenerated_image_1798235558566.png';
 import serviceWebExperience from '../assets/images/service_web_experience_1796984216787.jpg';
-import serviceMetaPerformance from '../assets/images/service_meta_performance_1796984219488.jpg';
-import serviceCreativeStudio from '../assets/images/service_creative_studio_1796984222227.jpg';
 
 export interface ProjectSlide {
   src: string;
@@ -23,6 +21,11 @@ export interface ProjectItem {
   desc: string;
   image: string;
   coverImage?: string;
+  heroCover?: string;
+  portfolioCover?: string;
+  mobileCover?: string;
+  caseStudyCover?: string;
+  galleryImages?: string[];
   coverPosition?: string;
   overview: string;
   challenge: string;
@@ -35,6 +38,25 @@ export interface ProjectItem {
   labelBadge?: string;
   gallery: string[];
   slides?: ProjectSlide[];
+}
+
+export function getProjectHeroCover(project: ProjectItem): string {
+  return project.heroCover || project.coverImage || project.image;
+}
+
+export function getProjectPortfolioCover(project: ProjectItem): string {
+  return project.portfolioCover || project.coverImage || project.image;
+}
+
+export function getProjectCaseStudyCover(project: ProjectItem): string {
+  return project.caseStudyCover || project.coverImage || project.image;
+}
+
+export function getProjectGallery(project: ProjectItem): string[] {
+  if (project.galleryImages && project.galleryImages.length > 0) {
+    return project.galleryImages;
+  }
+  return project.gallery;
 }
 
 export const BLYMO_DECK_SLIDES: ProjectSlide[] = [
@@ -141,7 +163,7 @@ export const projects: ProjectItem[] = [
       { label: 'Turnaround', value: '14 Days' },
     ],
     technologies: ['Creative Direction', 'Presentation Design', 'Typography System'],
-    accentColor: '#8247FF',
+    accentColor: '#244BFF',
     labelBadge: 'Featured Work',
     gallery: BLYMO_DECK_SLIDES.map((slide) => slide.src),
     slides: BLYMO_DECK_SLIDES,
@@ -170,7 +192,7 @@ export const projects: ProjectItem[] = [
       { label: 'Device Support', value: 'Responsive' },
     ],
     technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Figma'],
-    accentColor: '#3047FF',
+    accentColor: '#244BFF',
     labelBadge: 'Featured Work',
     gallery: [workPropifyShowcase, serviceWebExperience],
   },
@@ -204,7 +226,7 @@ export const projects: ProjectItem[] = [
       { label: 'Web Development', value: 'Interactive' },
     ],
     technologies: ['React', 'TypeScript', 'Motion Design', 'Interactive UI'],
-    accentColor: '#3047FF',
+    accentColor: '#244BFF',
     isConcept: true,
     labelBadge: 'Studio Concept',
     gallery: ['/images/projects/pro-fitness-gym/cover.webp'],
@@ -234,66 +256,8 @@ export const projects: ProjectItem[] = [
       { label: 'Design Focus', value: 'Registration' },
     ],
     technologies: ['Web Design', 'UI Hierarchy', 'Responsive Layout'],
-    accentColor: '#3047FF',
+    accentColor: '#244BFF',
     labelBadge: 'Featured Work',
     gallery: ['/images/projects/happify/happify-01-hero.webp'],
-  },
-  {
-    id: 'urbanspace',
-    year: '2026',
-    services: ['Website Development', 'Editorial UI', 'Lead Capture'],
-    category: 'Website Development',
-    eyebrowTag: 'CONCEPT PROJECT · WEB',
-    name: 'URBANSPACE',
-    title: 'Architectural Real Estate Experience',
-    headline: 'URBANSPACE — Architectural Real Estate',
-    desc: 'Concept exploration of a fast, dark-mode real estate discovery journey paired with streamlined developer enquiry flows.',
-    image: serviceWebExperience,
-    coverImage: serviceWebExperience,
-    overview:
-      'An exploratory web architecture study demonstrating how contemporary property developments can balance atmospheric photography with effortless mobile enquiry.',
-    challenge:
-      'Preserving architectural mood and generous whitespace while keeping floor-plan and specification navigation fast on mobile.',
-    solution:
-      'Structured asymmetric section pacing, crisp typography scales, and a single-step enquiry pathway.',
-    results: [
-      { label: 'Exploration Type', value: 'Web UX' },
-      { label: 'Status', value: 'Concept' },
-      { label: 'Focus', value: 'Conversion' },
-    ],
-    technologies: ['React', 'Tailwind CSS', 'Editorial Grid'],
-    accentColor: '#3047FF',
-    isConcept: true,
-    labelBadge: 'Concept Project',
-    gallery: [serviceWebExperience, workPropifyShowcase],
-  },
-  {
-    id: 'chronix',
-    year: '2026',
-    services: ['Meta Ads', 'Ad Creative Direction', 'Landing Strategy'],
-    category: 'Performance Marketing',
-    eyebrowTag: 'STUDIO EXPERIMENT · META ADS',
-    name: 'CHRONIX',
-    title: 'Editorial Performance Ad System',
-    headline: 'CHRONIX — Performance Ad System',
-    desc: 'Studio experiment exploring high-contrast campaign framing alongside direct-response Meta advertising storytelling.',
-    image: serviceMetaPerformance,
-    coverImage: serviceMetaPerformance,
-    overview:
-      'A creative studio experiment examining how premium product positioning pairs with structured paid-social testing angles.',
-    challenge:
-      'Preventing high-end brand visuals from losing editorial composure when adapted for direct acquisition.',
-    solution:
-      'Paired studio-lit chiaroscuro compositions with tight value-driven copy hooks and calibrated landing routes.',
-    results: [
-      { label: 'Exploration Type', value: 'Meta Ads' },
-      { label: 'Status', value: 'Experiment' },
-      { label: 'Focus', value: 'Creative Hook' },
-    ],
-    technologies: ['Creative Strategy', 'Meta Ads Structure', 'Art Direction'],
-    accentColor: '#B99CFF',
-    isConcept: true,
-    labelBadge: 'Studio Experiment',
-    gallery: [serviceMetaPerformance, workBlymoShowcase],
   },
 ];
