@@ -37,17 +37,6 @@ export default function ServiceEditorialVisual({
               className="w-full h-full object-cover object-top"
             />
           </div>
-          {!compact && (
-            <div className="hidden sm:block absolute bottom-6 right-6 w-[38%] aspect-[16/10] overflow-hidden rounded-[4px] border border-black/20 bg-white shadow-[0_14px_32px_rgba(0,0,0,0.35)]">
-              <img
-                src="/images/projects/happify/happify-01-hero.webp"
-                alt="Secondary web interface crop — Happify.me"
-                referrerPolicy="no-referrer"
-                loading="lazy"
-                className="w-full h-full object-cover object-top"
-              />
-            </div>
-          )}
         </div>
       );
 

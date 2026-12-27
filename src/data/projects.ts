@@ -2,6 +2,7 @@ import workPropifyShowcase from '../assets/images/work_propify_showcase_17969842
 import workBlymoShowcase from '../assets/images/regenerated_image_1798235558566.png';
 import serviceWebExperience from '../assets/images/service_web_experience_1796984216787.jpg';
 import proFitnessHeroCover from '../assets/images/regenerated_image_1798316713807.jpg';
+import proFitnessCaseStudyCover from '../assets/images/regenerated_image_1798329616470.jpg';
 
 export interface ProjectSlide {
   src: string;
@@ -228,6 +229,7 @@ export const projects: ProjectItem[] = [
     image: '/images/projects/pro-fitness-gym/cover.webp',
     coverImage: '/images/projects/pro-fitness-gym/cover.webp',
     heroCover: proFitnessHeroCover,
+    caseStudyCover: proFitnessCaseStudyCover,
     overview:
       'Bringing the gym experience beyond its walls through cinematic storytelling, interactive exploration and a membership journey designed around the visitor.',
     challenge:
@@ -281,34 +283,5 @@ export const projects: ProjectItem[] = [
     isConcept: true,
     labelBadge: 'Studio Concept',
     gallery: VI_ASSETS_SUPPLIED ? [VI_COVER_PATH] : [],
-  },
-  {
-    id: 'happify',
-    year: '',
-    services: ['Website Design', 'Visual Storytelling', 'Registration Flow'],
-    category: 'Digital Experience',
-    eyebrowTag: 'DIGITAL EXPERIENCE · WELLNESS',
-    name: 'Happify.me',
-    title: 'Happify.me — Wellness Webinar Experience',
-    headline: 'Happify.me — Wellness Webinar Experience',
-    desc: 'A purpose-driven wellness landing page combining mindful visual storytelling, structured content and a clear webinar registration journey.',
-    image: '/images/projects/happify/happify-01-hero.webp',
-    coverImage: '/images/projects/happify/happify-01-hero.webp',
-    coverPosition: 'object-top',
-    overview:
-      'Designing a welcoming digital experience that brings ancient wisdom into a modern interface, guiding visitors from curiosity to webinar registration.',
-    challenge:
-      'Happify.me needed a digital experience that could communicate the value of its wellness webinar while keeping registration simple and approachable.',
-    solution:
-      'The design combines expressive typography, warm yellow accents, immersive photography and a structured content hierarchy. Visitors can explore the webinar, meet the instructor, discover participant experiences and reach the registration form through one continuous journey.',
-    results: [
-      { label: 'Industry', value: 'Wellness' },
-      { label: 'Experience', value: 'Landing Page' },
-      { label: 'Design Focus', value: 'Registration' },
-    ],
-    technologies: ['Web Design', 'UI Hierarchy', 'Responsive Layout'],
-    accentColor: '#244BFF',
-    labelBadge: 'Featured Work',
-    gallery: ['/images/projects/happify/happify-01-hero.webp'],
   },
 ];

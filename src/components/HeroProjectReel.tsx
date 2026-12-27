@@ -103,8 +103,6 @@ export default function HeroProjectReel() {
           ? ''
           : cfg.id === 'propify'
           ? '/images/projects/propify/propify-01-hero.webp'
-          : cfg.id === 'happify'
-          ? '/images/projects/happify/happify-01-hero.webp'
           : '/images/projects/blymo/Demo_3dcd9b01.webp';
 
       return {
@@ -465,27 +463,8 @@ export default function HeroProjectReel() {
           </div>
         );
 
-      case 'happify':
       default:
-        return (
-          <div className="relative w-full h-full bg-[#F5F5F3] flex items-end justify-center px-5 pt-7 sm:px-12 sm:pt-12 lg:px-20 lg:pt-14 overflow-hidden">
-            <div className="w-full max-w-[1040px] h-full overflow-hidden rounded-t-[8px] border border-b-0 border-[#101010]/10 bg-[#FFFFFF] shadow-[0_24px_60px_rgba(16,16,16,0.12)]">
-              <picture className="block w-full h-full">
-                {slide.mobileCover && (
-                  <source media="(max-width: 639px)" srcSet={slide.mobileCover} />
-                )}
-                <img
-                  src={slide.heroCover}
-                  alt="Happify.me — wellness webinar landing page interface"
-                  referrerPolicy="no-referrer"
-                  draggable={false}
-                  {...eagerProps}
-                  className="w-full h-full object-cover object-top select-none pointer-events-none"
-                />
-              </picture>
-            </div>
-          </div>
-        );
+        return null;
     }
   };
 

@@ -181,16 +181,16 @@ export default function ProFitnessGymCaseStudyPage() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Open Pro Fitness Gym live website in a new tab"
-              className="group relative block w-full mt-12 rounded-[8px] overflow-hidden border border-[#DEDEDE] aspect-[16/9] bg-[#090908] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244BFF]"
+              className="group relative block w-full mt-12 rounded-[8px] overflow-hidden border border-[#DEDEDE] aspect-[16/9] bg-[#F4F3EE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244BFF]"
             >
               <img
                 src={heroCoverSrc}
-                alt="Pro Fitness Gym architectural interior hero visual"
-                width={2688}
-                height={1520}
+                alt="Pro Fitness Gym — floorplan and website concept cover artwork"
+                width={4992}
+                height={3328}
                 loading="eager"
                 fetchPriority="high"
-                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
               />
               <div className="pointer-events-none absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors duration-500" />
               <div className="pointer-events-none absolute bottom-5 right-5 inline-flex items-center gap-1.5 rounded-[4px] bg-[#101010]/90 px-4 py-2 text-xs font-semibold text-[#FFFFFF] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">

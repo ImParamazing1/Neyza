@@ -22,7 +22,6 @@ const ServicePage = lazyWithRetry(() => import('./pages/ServicePage'), 'ServiceP
 const BlogDetailPage = lazyWithRetry(() => import('./pages/BlogDetailPage'), 'BlogDetailPage');
 const CaseStudyPage = lazyWithRetry(() => import('./pages/CaseStudyPage'), 'CaseStudyPage');
 const PropifyCaseStudyPage = lazyWithRetry(() => import('./pages/PropifyCaseStudyPage'), 'PropifyCaseStudyPage');
-const HappifyCaseStudyPage = lazyWithRetry(() => import('./pages/HappifyCaseStudyPage'), 'HappifyCaseStudyPage');
 const ProFitnessGymCaseStudyPage = lazyWithRetry(() => import('./pages/ProFitnessGymCaseStudyPage'), 'ProFitnessGymCaseStudyPage');
 const ViCaseStudyPage = lazyWithRetry(() => import('./pages/ViCaseStudyPage'), 'ViCaseStudyPage');
 const MetaAdsCaseStudyPage = lazyWithRetry(() => import('./pages/MetaAdsCaseStudyPage'), 'MetaAdsCaseStudyPage');
@@ -52,7 +51,6 @@ function AppRoutes() {
           <Route path="/services/:slug" element={<ServicePage />} />
           <Route path="/blog/:slug" element={<BlogDetailPage />} />
           <Route path="/work/propify" element={<PropifyCaseStudyPage />} />
-          <Route path="/work/happify" element={<HappifyCaseStudyPage />} />
           <Route path="/work/pro-fitness-gym" element={<ProFitnessGymCaseStudyPage />} />
           <Route path="/work/vi" element={<ViCaseStudyPage />} />
           <Route path="/work/tax-services-meta-ads" element={<MetaAdsCaseStudyPage />} />

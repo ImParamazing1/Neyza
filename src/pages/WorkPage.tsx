@@ -153,24 +153,6 @@ function buildPortfolioEntries(): PortfolioEntry[] {
     });
   }
 
-  const happify = byId.get('happify');
-  if (happify) {
-    entries.push({
-      id: happify.id,
-      to: `/work/${happify.id}`,
-      title: happify.name,
-      subtitle: 'Wellness Webinar Experience',
-      categoryLabel: 'Website Development',
-      filterGroup: 'websites',
-      year: happify.year || undefined,
-      kind: 'image',
-      image: happify.portfolioCover || '/images/projects/happify/happify-01-hero.webp',
-      mobileImage: happify.mobileCover,
-      imageAlt: 'Happify.me — wellness webinar landing page',
-      imagePosition: 'object-top',
-    });
-  }
-
   if (showMeta) {
     entries.push({
       id: ANURAG_MISHRA_META_ADS_CASE_STUDY.slug,
@@ -268,10 +250,12 @@ function CampaignPoster({ entry }: { entry: PortfolioEntry }) {
 function ProjectTile({
   entry,
   imageAspect = 'aspect-[16/10]',
+  imageContainerBg = 'bg-[#101010]',
   className = '',
 }: {
   entry: PortfolioEntry;
   imageAspect?: string;
+  imageContainerBg?: string;
   className?: string;
 }) {
   return (
@@ -305,7 +289,7 @@ function ProjectTile({
           <CampaignPoster entry={entry} />
         ) : (
           <div
-            className={`relative w-full overflow-hidden rounded-[8px] bg-[#101010] border border-[#DEDEDE] ${imageAspect}`}
+            className={`relative w-full overflow-hidden rounded-[8px] ${imageContainerBg} border border-[#DEDEDE] ${imageAspect}`}
           >
             <picture className="block w-full h-full">
               {entry.mobileImage && (
@@ -371,7 +355,6 @@ export default function WorkPage() {
   const proFitness = allEntries.find((e) => e.id === 'pro-fitness-gym');
   const vi = allEntries.find((e) => e.id === 'vi');
   const blymo = allEntries.find((e) => e.id === 'blymo');
-  const happify = allEntries.find((e) => e.id === 'happify');
   const anurag = allEntries.find((e) => e.id === ANURAG_MISHRA_META_ADS_CASE_STUDY.slug);
   const research = allEntries.find((e) => e.id === RESEARCH_DEVELOPERS_META_ADS_CASE_STUDY.slug);
 
@@ -469,8 +452,13 @@ export default function WorkPage() {
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-stretch">
                     {proFitness && (
                       <ProjectTile
-                        entry={proFitness}
+                        entry={{
+                          ...proFitness,
+                          image: '/assets/aistudio/Pro_Fitness_Gym_16e51f05.webp',
+                          imageAlt: 'Pro Fitness Gym — floorplan and website concept cover artwork',
+                        }}
                         imageAspect="flex-1 min-h-[280px] aspect-[16/10] lg:aspect-auto"
+                        imageContainerBg="bg-[#F4F3EE]"
                         className="lg:col-span-5"
                       />
                     )}
@@ -484,23 +472,14 @@ export default function WorkPage() {
                   </div>
                 )}
 
-                {/* Row 3: Two balanced presentations — BLYMO & Happify */}
-                {(blymo || happify) && (
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-stretch">
-                    {blymo && (
-                      <ProjectTile
-                        entry={blymo}
-                        imageAspect="aspect-[4/3]"
-                        className="lg:col-span-6"
-                      />
-                    )}
-                    {happify && (
-                      <ProjectTile
-                        entry={happify}
-                        imageAspect="aspect-[4/3]"
-                        className="lg:col-span-6"
-                      />
-                    )}
+                {/* Row 3: Featured presentation — BLYMO */}
+                {blymo && (
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
+                    <ProjectTile
+                      entry={blymo}
+                      imageAspect="aspect-[3/2] sm:aspect-[16/9]"
+                      className="lg:col-span-12"
+                    />
                   </div>
                 )}
 
