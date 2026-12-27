@@ -7,6 +7,7 @@ import { MobileHorizontalScroller } from './MobileHorizontalScroller';
 import ContactModal from './ContactModal';
 import BluePeriod from './BluePeriod';
 import ViEditorialCover from './ViEditorialCover';
+import YummyBroCover from './YummyBroCover';
 import { useScrollLock } from '../providers/SmoothScrollProvider';
 
 interface PortfolioItem {
@@ -14,7 +15,7 @@ interface PortfolioItem {
   image: string;
   category: string;
   route?: string;
-  customCover?: 'vi';
+  customCover?: 'vi' | 'yummy-bro';
   metaCard?: ServicePortfolioMetaCard;
   overview?: string;
   challenge?: string;
@@ -169,6 +170,10 @@ export default function PortfolioGallery({ service }: { service: ServiceData }) 
                     {item.customCover === 'vi' ? (
                       <div className="w-full h-full transition-transform duration-700 group-hover:scale-[1.02]">
                         <ViEditorialCover compact />
+                      </div>
+                    ) : item.customCover === 'yummy-bro' ? (
+                      <div className="w-full h-full transition-transform duration-700 group-hover:scale-[1.02]">
+                        <YummyBroCover compact />
                       </div>
                     ) : (
                       <img

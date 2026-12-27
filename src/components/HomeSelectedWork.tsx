@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
-import { projects } from '../data/projects';
+import { getProjectPortfolioCover, projects } from '../data/projects';
 import {
   isMetaAdsCaseStudyVisibleInCurrentEnv,
   TAX_SERVICES_META_ADS_CASE_STUDY,
@@ -143,23 +143,23 @@ export default function HomeSelectedWork() {
 
         {/* Row 2: Pro Fitness Gym (5 cols) + VI by neyza. (7 cols) */}
         {(proFitness || vi) && (
-          <div className="mt-16 sm:mt-24 lg:mt-28 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-stretch">
+          <div className="mt-16 sm:mt-24 lg:mt-28 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
             {proFitness && (
               <motion.article
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: 0.7, ease: EASE }}
-                className="lg:col-span-5 flex flex-col"
+                className="lg:col-span-5"
               >
                 <Link
                   to={`/work/${proFitness.id}`}
-                  className="group h-full flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244BFF] focus-visible:ring-offset-4 focus-visible:ring-offset-[#F5F5F3] rounded-[8px]"
+                  className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244BFF] focus-visible:ring-offset-4 focus-visible:ring-offset-[#F5F5F3] rounded-[8px]"
                 >
-                  <div className="relative flex-1 min-h-[280px] aspect-[16/10] lg:aspect-auto w-full overflow-hidden rounded-[8px] bg-[#F4F3EE] border border-[#DEDEDE]">
+                  <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[8px] bg-[#EDEAE4] border border-[#DEDEDE]">
                     <img
-                      src="/assets/aistudio/Pro_Fitness_Gym_16e51f05.webp"
-                      alt="Pro Fitness Gym — floorplan and website concept cover artwork"
+                      src={getProjectPortfolioCover(proFitness)}
+                      alt="Pro Fitness Gym — interactive fitness website displayed against a concrete wall with cable weight stacks"
                       loading="lazy"
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover object-center transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
@@ -188,16 +188,16 @@ export default function HomeSelectedWork() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: 0.7, delay: 0.08, ease: EASE }}
-                className="lg:col-span-7 flex flex-col"
+                className="lg:col-span-7"
               >
                 <Link
                   to="/work/vi"
-                  className="group h-full flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244BFF] focus-visible:ring-offset-4 focus-visible:ring-offset-[#F5F5F3] rounded-[8px]"
+                  className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244BFF] focus-visible:ring-offset-4 focus-visible:ring-offset-[#F5F5F3] rounded-[8px]"
                 >
-                  <div className="relative flex-1 min-h-[280px] aspect-[16/10] lg:aspect-[16/10] w-full overflow-hidden rounded-[8px] border border-[#DEDEDE]">
+                  <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[8px] bg-[#EDEAE4] border border-[#DEDEDE]">
                     <div className="w-full h-full transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]">
                       <ViEditorialCover
-                        imageSrc={vi.heroCover || vi.coverImage || undefined}
+                        imageSrc={getProjectPortfolioCover(vi)}
                         mobileImageSrc={vi.mobileCover}
                       />
                     </div>

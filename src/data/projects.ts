@@ -146,6 +146,12 @@ export const VI_MOBILE_COVER_PATH = '';
 /** Set true once real VI cover artwork is configured */
 export const VI_ASSETS_SUPPLIED = true;
 
+export const YUMMY_BRO_LIVE_URL = 'https://yummy-bro-by-neyza.ai.studio/';
+export const YUMMY_BRO_COVER_PATH = '/assets/aistudio/image_82e00c95.png';
+export const YUMMY_BRO_MOBILE_COVER_PATH = '';
+/** Set true once real Yummy Bro cover artwork is configured */
+export const YUMMY_BRO_ASSETS_SUPPLIED = true;
+
 export const projects: ProjectItem[] = [
   {
     id: 'blymo',
@@ -160,7 +166,7 @@ export const projects: ProjectItem[] = [
     image: workBlymoShowcase,
     coverImage: workBlymoShowcase,
     heroCover: '/assets/aistudio/Blymo_0a42bdd7.webp',
-    portfolioCover: '/assets/aistudio/Blymo_0a42bdd7.webp',
+    portfolioCover: '/assets/aistudio/Blymo_2_c724c089.jpg',
     caseStudyCover: '/assets/aistudio/Blymo_0a42bdd7.webp',
     overview:
       'Blymo needed a unified presentation language to articulate its advisory services, ecosystem capabilities, and partner value clearly during executive discussions.',
@@ -192,7 +198,7 @@ export const projects: ProjectItem[] = [
     image: workPropifyShowcase,
     coverImage: workPropifyShowcase,
     heroCover: '/assets/aistudio/Propify_54dc05c1.webp',
-    portfolioCover: '/images/projects/propify/Propify-grid.webp',
+    portfolioCover: '/assets/aistudio/Propify_2_52ca343d.jpg',
     caseStudyCover: '/images/projects/propify/Propify-grid.webp',
     overview:
       'Propify required a focused SaaS marketing presence capable of translating complex property CRM tools into a calm, immediately understandable product story.',
@@ -229,6 +235,7 @@ export const projects: ProjectItem[] = [
     image: '/images/projects/pro-fitness-gym/cover.webp',
     coverImage: '/images/projects/pro-fitness-gym/cover.webp',
     heroCover: proFitnessHeroCover,
+    portfolioCover: '/assets/aistudio/Gym_2_df9c959b.jpg',
     caseStudyCover: proFitnessCaseStudyCover,
     overview:
       'Bringing the gym experience beyond its walls through cinematic storytelling, interactive exploration and a membership journey designed around the visitor.',
@@ -266,6 +273,7 @@ export const projects: ProjectItem[] = [
     desc: 'An editorial website for an independent design studio, bringing tactile imagery, expressive typography and interactive project discovery into one cohesive digital experience.',
     image: VI_ASSETS_SUPPLIED ? VI_COVER_PATH : '',
     coverImage: VI_ASSETS_SUPPLIED ? VI_COVER_PATH : undefined,
+    portfolioCover: '/assets/aistudio/VI_2_1a57f9bb.jpg',
     mobileCover: VI_MOBILE_COVER_PATH || undefined,
     overview:
       'An independent design studio concept exploring how typography, material and movement can shape the way people experience creative work online.',
@@ -283,5 +291,41 @@ export const projects: ProjectItem[] = [
     isConcept: true,
     labelBadge: 'Studio Concept',
     gallery: VI_ASSETS_SUPPLIED ? [VI_COVER_PATH] : [],
+  },
+  {
+    id: 'yummy-bro',
+    year: '2026',
+    services: [
+      'Website Design',
+      'Website Development',
+      'UI/UX Design',
+      'Interactive Menu Experience',
+      'Responsive Development',
+    ],
+    category: 'Website Development',
+    eyebrowTag: 'STUDIO CONCEPT · DIGITAL EXPERIENCE',
+    name: 'Yummy Bro',
+    title: 'Yummy Bro — Restaurant Website Experience',
+    headline: 'Yummy Bro — Restaurant Website Experience',
+    desc: 'An interactive pizza ordering experience built around bold Indian flavours, playful branding and the simple joy of discovering your next favourite pizza.',
+    image: YUMMY_BRO_ASSETS_SUPPLIED ? YUMMY_BRO_COVER_PATH : '',
+    coverImage: YUMMY_BRO_ASSETS_SUPPLIED ? YUMMY_BRO_COVER_PATH : undefined,
+    mobileCover: YUMMY_BRO_MOBILE_COVER_PATH || undefined,
+    overview:
+      'Yummy Bro is a restaurant website concept exploring how a quick-service food brand can bring its personality into the digital ordering experience. From discovering signature pizzas to customising crusts and exploring group deals, the website brings menu discovery, product selection and brand storytelling together in one cohesive experience.',
+    challenge:
+      'Choosing a pizza can start with a favourite flavour, a group of friends or an irresistible deal—the digital experience needs to connect each starting point naturally.',
+    solution:
+      'We brought together a category-based menu, crust and size customisation, Veg Only filtering, combo deals, an interactive cart drawer and brand story sections inside one expressive, responsive interface.',
+    results: [
+      { label: 'Industry', value: 'Food & Beverage' },
+      { label: 'Experience', value: 'Ordering UI' },
+      { label: 'Status', value: 'Studio Concept' },
+    ],
+    technologies: ['React', 'TypeScript', 'Interactive Menu UI', 'Responsive Design'],
+    accentColor: '#244BFF',
+    isConcept: true,
+    labelBadge: 'Studio Concept',
+    gallery: YUMMY_BRO_ASSETS_SUPPLIED ? [YUMMY_BRO_COVER_PATH] : [],
   },
 ];

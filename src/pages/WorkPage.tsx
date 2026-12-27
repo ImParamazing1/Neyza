@@ -11,6 +11,7 @@ import SectionEnquiryCTA from '../components/SectionEnquiryCTA';
 import BluePeriod from '../components/BluePeriod';
 import PropifyArtboard from '../components/PropifyArtboard';
 import ViEditorialCover from '../components/ViEditorialCover';
+import YummyBroCover from '../components/YummyBroCover';
 import { getProjectPortfolioCover, projects } from '../data/projects';
 import {
   ANURAG_MISHRA_META_ADS_CASE_STUDY,
@@ -37,7 +38,7 @@ interface PortfolioEntry {
   filterGroup: Exclude<FilterKey, 'all'>;
   year?: string;
   status?: string;
-  kind: 'propify-artboard' | 'vi-cover' | 'image' | 'meta-poster';
+  kind: 'propify-artboard' | 'vi-cover' | 'yummy-bro-cover' | 'image' | 'meta-poster';
   image?: string;
   mobileImage?: string;
   imageAlt?: string;
@@ -112,7 +113,8 @@ function buildPortfolioEntries(): PortfolioEntry[] {
       kind: 'image',
       image: proFitness.portfolioCover || '/images/projects/pro-fitness-gym/cover.webp',
       mobileImage: proFitness.mobileCover,
-      imageAlt: 'Pro Fitness Gym — architectural club photography',
+      imageAlt:
+        'Pro Fitness Gym — interactive fitness website displayed against a concrete wall with cable weight stacks',
       imagePosition: 'object-center',
     });
   }
@@ -132,6 +134,25 @@ function buildPortfolioEntries(): PortfolioEntry[] {
       image: vi.portfolioCover || vi.coverImage || undefined,
       mobileImage: vi.mobileCover,
       imageAlt: 'VI by neyza. — Editorial website design studio concept',
+    });
+  }
+
+  const yummyBro = byId.get('yummy-bro');
+  if (yummyBro) {
+    entries.push({
+      id: yummyBro.id,
+      to: '/work/yummy-bro',
+      title: yummyBro.name,
+      subtitle: 'Restaurant Website Experience',
+      categoryLabel: 'Website Development',
+      filterGroup: 'websites',
+      year: yummyBro.year,
+      status: yummyBro.isConcept ? 'Studio Concept' : undefined,
+      kind: 'yummy-bro-cover',
+      image: yummyBro.portfolioCover || yummyBro.coverImage || undefined,
+      mobileImage: yummyBro.mobileCover,
+      imageAlt:
+        'Yummy Bro — Interactive pizza restaurant website displayed on a studio monitor surrounded by red pizza boxes and a freshly baked pizza',
     });
   }
 
@@ -271,13 +292,26 @@ function ProjectTile({
         className="group h-full flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244BFF] focus-visible:ring-offset-4 rounded-[8px]"
       >
         {entry.kind === 'propify-artboard' ? (
-          <PropifyArtboard variant="ice" className="flex-1" />
+          <PropifyArtboard variant="ice" />
         ) : entry.kind === 'vi-cover' ? (
           <div
-            className={`relative flex-1 min-h-[280px] w-full overflow-hidden rounded-[8px] border border-[#DEDEDE] ${imageAspect}`}
+            className={`relative w-full overflow-hidden rounded-[8px] border border-[#DEDEDE] bg-[#EDEAE4] ${imageAspect}`}
           >
             <div className="w-full h-full transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]">
               <ViEditorialCover
+                compact={false}
+                imageSrc={entry.image}
+                mobileImageSrc={entry.mobileImage}
+                alt={entry.imageAlt || entry.title}
+              />
+            </div>
+          </div>
+        ) : entry.kind === 'yummy-bro-cover' ? (
+          <div
+            className={`relative w-full overflow-hidden rounded-[8px] border border-[#DEDEDE] bg-[#161412] ${imageAspect}`}
+          >
+            <div className="w-full h-full transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]">
+              <YummyBroCover
                 compact={false}
                 imageSrc={entry.image}
                 mobileImageSrc={entry.mobileImage}
@@ -354,6 +388,7 @@ export default function WorkPage() {
   const gstxpress = allEntries.find((e) => e.id === TAX_SERVICES_META_ADS_CASE_STUDY.slug);
   const proFitness = allEntries.find((e) => e.id === 'pro-fitness-gym');
   const vi = allEntries.find((e) => e.id === 'vi');
+  const yummyBro = allEntries.find((e) => e.id === 'yummy-bro');
   const blymo = allEntries.find((e) => e.id === 'blymo');
   const anurag = allEntries.find((e) => e.id === ANURAG_MISHRA_META_ADS_CASE_STUDY.slug);
   const research = allEntries.find((e) => e.id === RESEARCH_DEVELOPERS_META_ADS_CASE_STUDY.slug);
@@ -441,7 +476,7 @@ export default function WorkPage() {
               <div className="space-y-16 sm:space-y-24">
                 {/* Row 1: 7-col Propify + 5-col GSTXpress */}
                 {(propify || gstxpress) && (
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-stretch">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
                     {propify && <ProjectTile entry={propify} className="lg:col-span-7" />}
                     {gstxpress && <ProjectTile entry={gstxpress} className="lg:col-span-5" />}
                   </div>
@@ -449,37 +484,45 @@ export default function WorkPage() {
 
                 {/* Row 2: 5-col Pro Fitness Gym + 7-col VI by neyza. */}
                 {(proFitness || vi) && (
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-stretch">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
                     {proFitness && (
                       <ProjectTile
-                        entry={{
-                          ...proFitness,
-                          image: '/assets/aistudio/Pro_Fitness_Gym_16e51f05.webp',
-                          imageAlt: 'Pro Fitness Gym — floorplan and website concept cover artwork',
-                        }}
-                        imageAspect="flex-1 min-h-[280px] aspect-[16/10] lg:aspect-auto"
-                        imageContainerBg="bg-[#F4F3EE]"
+                        entry={proFitness}
+                        imageAspect="aspect-[3/2]"
+                        imageContainerBg="bg-[#EDEAE4]"
                         className="lg:col-span-5"
                       />
                     )}
                     {vi && (
                       <ProjectTile
                         entry={vi}
-                        imageAspect="aspect-[16/10]"
+                        imageAspect="aspect-[3/2]"
+                        imageContainerBg="bg-[#EDEAE4]"
                         className="lg:col-span-7"
                       />
                     )}
                   </div>
                 )}
 
-                {/* Row 3: Featured presentation — BLYMO */}
-                {blymo && (
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
-                    <ProjectTile
-                      entry={blymo}
-                      imageAspect="aspect-[3/2] sm:aspect-[16/9]"
-                      className="lg:col-span-12"
-                    />
+                {/* Row 3: 6-col Yummy Bro + 6-col BLYMO */}
+                {(yummyBro || blymo) && (
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-stretch">
+                    {yummyBro && (
+                      <ProjectTile
+                        entry={yummyBro}
+                        imageAspect="aspect-[3/2]"
+                        imageContainerBg="bg-[#161412]"
+                        className="lg:col-span-6"
+                      />
+                    )}
+                    {blymo && (
+                      <ProjectTile
+                        entry={blymo}
+                        imageAspect="aspect-[3/2]"
+                        imageContainerBg="bg-[#EDEAE4]"
+                        className="lg:col-span-6"
+                      />
+                    )}
                   </div>
                 )}
 
@@ -503,7 +546,11 @@ export default function WorkPage() {
                         : ''
                     }`}
                   >
-                    <ProjectTile entry={entry} imageAspect="aspect-[16/10]" />
+                    <ProjectTile
+                      entry={entry}
+                      imageAspect="aspect-[3/2]"
+                      imageContainerBg="bg-[#EDEAE4]"
+                    />
                   </div>
                 ))}
               </div>

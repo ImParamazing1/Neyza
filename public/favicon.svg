@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="neyza.">
+  <rect width="64" height="64" rx="14" fill="#244BFF" />
+  <path
+    fill="#FFFFFF"
+    d="M11 19H18.4V23.2C20.2 20.1 23.3 18.2 27.4 18.2C33.8 18.2 38.6 22.5 38.6 30.2V47H31V31.4C31 27.2 28.7 24.8 25 24.8C21.2 24.8 18.6 27.5 18.6 31.8V47H11V19Z"
+  />
+  <circle cx="48.5" cy="42.4" r="4.6" fill="#FFFFFF" />
+</svg>

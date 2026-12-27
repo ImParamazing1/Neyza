@@ -41,7 +41,7 @@ export interface ServiceData {
     image: string;
     category: string;
     route?: string;
-    customCover?: 'vi';
+    customCover?: 'vi' | 'yummy-bro';
     metaCard?: ServicePortfolioMetaCard;
     overview?: string;
     challenge?: string;
@@ -106,6 +106,16 @@ const websiteDevelopment: ServiceData = {
       overview:
         'An editorial website for an independent design studio, bringing tactile imagery, expressive typography and interactive project discovery into one cohesive digital experience.',
       technologies: ['Creative Direction', 'Editorial UI', 'Interactive Development'],
+    },
+    {
+      title: 'Yummy Bro',
+      image: '',
+      customCover: 'yummy-bro',
+      category: 'Restaurant Website · Studio Concept',
+      route: '/work/yummy-bro',
+      overview:
+        'An interactive pizza ordering experience built around bold Indian flavours, customisable crusts, combo deals and responsive menu discovery.',
+      technologies: ['Website Design', 'Interactive Menu UI', 'Responsive Development'],
     },
   ],
   process: [
