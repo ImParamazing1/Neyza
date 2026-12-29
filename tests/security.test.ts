@@ -329,6 +329,11 @@ test('Production CSP omits unsafe-inline for scripts and blocks objects', () => 
   assert.equal(prodCsp.includes('unsafe-eval'), false);
   assert.equal(prodCsp.includes("object-src 'none'"), true);
   assert.equal(prodCsp.includes("frame-ancestors 'none'"), true);
+  assert.equal(
+    prodCsp.includes("media-src 'self' https://d8j0ntlcm91z4.cloudfront.net https://media.neyza.xyz;"),
+    true
+  );
+  assert.equal(prodCsp.includes('media-src *'), false);
 });
 
 test('Generated browser bundle contains no confidential secrets or API key patterns', () => {

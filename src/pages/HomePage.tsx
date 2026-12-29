@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'motion/react';
 import Header from '../components/Header';
-import HeroProjectReel from '../components/HeroProjectReel';
+import HeroBrandFilm from '../components/HeroBrandFilm';
 import HomeAgencyIntro from '../components/HomeAgencyIntro';
 import HomeSelectedWork from '../components/HomeSelectedWork';
 import HomeServicesOverview from '../components/HomeServicesOverview';
@@ -67,6 +67,14 @@ export default function HomePage() {
           content="We design websites, create content and run campaigns that help businesses get discovered and chosen."
         />
         <link rel="canonical" href="https://neyza.xyz/" />
+        <link
+          rel="preload"
+          as="image"
+          href="/assets/neyza-film-poster.webp"
+          fetchPriority="high"
+        />
+        <link rel="preconnect" href="https://media.neyza.xyz" />
+        <link rel="dns-prefetch" href="https://media.neyza.xyz" />
         <meta property="og:title" content="neyza. | Creative Growth Agency" />
         <meta
           property="og:description"
@@ -151,8 +159,8 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Cinematic Project Showreel (partially visible at 1440×900) */}
-          <HeroProjectReel />
+          {/* Original 46-second agency brand film ("Hide the logo.") */}
+          <HeroBrandFilm />
         </main>
 
         {/* 2. Spacious White Editorial Agency Statement */}
