@@ -4,10 +4,16 @@
   width: 100%;
 }
 
-.neyza-film-frame {
+.neyza-film-slot {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
+}
+
+.neyza-film-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   background: #f7f7fa;
   border: 1px solid rgba(7, 7, 9, 0.08);
@@ -18,6 +24,24 @@
 @media (max-width: 639px) {
   .neyza-film-frame {
     border-radius: 8px;
+  }
+}
+
+.neyza-film-frame.is-cinema-zoomed {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 95;
+  border: none;
+  border-radius: 0;
+  background: #f7f7fa;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .neyza-film-frame.is-cinema-zoomed.is-controls-hidden {
+    cursor: none;
   }
 }
 
@@ -37,6 +61,42 @@
   object-fit: contain;
   object-position: center;
   background: #f7f7fa;
+}
+
+/* Minimal bottom control strip rendered only inside full-viewport cinema zoom */
+.neyza-cinema-bar {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 10;
+  padding: 28px 20px 18px;
+  background: linear-gradient(
+    to top,
+    rgba(247, 247, 250, 0.96) 0%,
+    rgba(247, 247, 250, 0.78) 65%,
+    rgba(247, 247, 250, 0) 100%
+  );
+  transition:
+    opacity 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.neyza-cinema-bar.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.neyza-cinema-bar.is-hidden {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .neyza-cinema-bar {
+    padding: 36px 32px 24px;
+  }
 }
 
 /* Stage A: Immediate First-Frame Poster Overlay */

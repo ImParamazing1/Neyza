@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   Maximize2,
   Minimize2,
@@ -8,6 +8,7 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
+import { useScrollLock } from '../providers/SmoothScrollProvider';
 import './HeroBrandFilm.css';
 
 export const BRAND_FILM_URL = 'https://media.neyza.xyz/neyza-brand-film-v1.mp4';
@@ -19,6 +20,9 @@ const SLOW_TEXT_DELAY_MS = 2500;
 const LOADER_EXIT_MS = 150;
 const BUFFER_DEBOUNCE_MS = 280;
 const LOAD_TIMEOUT_MS = 16000;
+const CONTROLS_AUTO_HIDE_MS = 2500;
+const ZOOM_IN_DURATION_MS = 480;
+const ZOOM_OUT_DURATION_MS = 420;
 
 type PlayerState =
   | 'idle'
@@ -96,6 +100,9 @@ export default function HeroBrandFilm() {
   );
   const [hasSoundCompleted, setHasSoundCompleted] = useState(false);
   const [posterFailed, setPosterFailed] = useState(false);
+  const [isCinemaZoomed, setIsCinemaZoomed] = useState(false);
+  const [showCinemaControls, setShowCinemaControls] = useState(true);
+  const [isControlBarEngaged, setIsControlBarEngaged] = useState(false);
 
   const hasFirstFrameRef = useRef(false);
   const showLoaderRef = useRef(false);
@@ -107,6 +114,15 @@ export default function HeroBrandFilm() {
   const saveDataRef = useRef(getPrefersSaveData());
   const isScrubbingRef = useRef(false);
   const durationRef = useRef(BRAND_FILM_DURATION_FALLBACK_S);
+  const isCinemaZoomedRef = useRef(false);
+  const isControlBarEngagedRef = useRef(false);
+  const isPlayingRef = useRef(false);
+  const hasSoundCompletedRef = useRef(false);
+  const hideControlsTimerRef = useRef<number | null>(null);
+  const flipRectRef = useRef<DOMRect | null>(null);
+  const flipAnimationRef = useRef<Animation | null>(null);
+
+  useScrollLock(isCinemaZoomed);
 
   const stageBTimerRef = useRef<number | null>(null);
   const slowNoticeTimerRef = useRef<number | null>(null);
@@ -552,6 +568,203 @@ export default function HeroBrandFilm() {
     };
   }, []);
 
+  const scheduleHideControls = useCallback(() => {
+    clearTimer(hideControlsTimerRef);
+    if (
+      !isCinemaZoomedRef.current ||
+      !isPlayingRef.current ||
+      hasSoundCompletedRef.current ||
+      isControlBarEngagedRef.current ||
+      isScrubbingRef.current
+    ) {
+      return;
+    }
+    hideControlsTimerRef.current = window.setTimeout(() => {
+      hideControlsTimerRef.current = null;
+      if (
+        isCinemaZoomedRef.current &&
+        isPlayingRef.current &&
+        !hasSoundCompletedRef.current &&
+        !isControlBarEngagedRef.current &&
+        !isScrubbingRef.current
+      ) {
+        setShowCinemaControls(false);
+      }
+    }, CONTROLS_AUTO_HIDE_MS);
+  }, []);
+
+  const revealCinemaControls = useCallback(() => {
+    setShowCinemaControls(true);
+    scheduleHideControls();
+  }, [scheduleHideControls]);
+
+  const enterCinemaZoom = useCallback(() => {
+    const frame = frameRef.current;
+    if (isCinemaZoomedRef.current || !frame) return;
+    flipRectRef.current = frame.getBoundingClientRect();
+    isCinemaZoomedRef.current = true;
+    isControlBarEngagedRef.current = false;
+    setIsControlBarEngaged(false);
+    setShowCinemaControls(true);
+    setIsCinemaZoomed(true);
+  }, []);
+
+  const exitCinemaZoom = useCallback((e?: React.MouseEvent | Event) => {
+    e?.stopPropagation?.();
+    clearTimer(hideControlsTimerRef);
+    isControlBarEngagedRef.current = false;
+    setIsControlBarEngaged(false);
+    setShowCinemaControls(true);
+
+    // Exit native fullscreen if active so Exit always works regardless of how zoom was entered
+    const doc = document as DocumentWithWebkit;
+    if (doc.fullscreenElement || doc.webkitFullscreenElement) {
+      try {
+        if (doc.exitFullscreen) {
+          doc.exitFullscreen().catch(() => {});
+        } else if (doc.webkitExitFullscreen) {
+          doc.webkitExitFullscreen();
+        }
+      } catch {
+        // Ignore fullscreen exit rejection
+      }
+    }
+
+    const frame = frameRef.current;
+    if (frame && isCinemaZoomedRef.current) {
+      flipRectRef.current = frame.getBoundingClientRect();
+    } else {
+      flipRectRef.current = null;
+    }
+
+    flipAnimationRef.current?.cancel();
+    flipAnimationRef.current = null;
+    isCinemaZoomedRef.current = false;
+    setIsCinemaZoomed(false);
+  }, []);
+
+  // FLIP animation keeping the exact same <video> element playing seamlessly
+  useLayoutEffect(() => {
+    const frame = frameRef.current;
+    const before = flipRectRef.current;
+    if (!frame || !before) return;
+    flipRectRef.current = null;
+
+    if (reducedMotionRef.current || typeof frame.animate !== 'function') return;
+
+    const after = frame.getBoundingClientRect();
+    if (!after.width || !after.height) return;
+
+    const dx = before.left - after.left;
+    const dy = before.top - after.top;
+    const sx = before.width / after.width;
+    const sy = before.height / after.height;
+
+    if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < 0.01 && Math.abs(sy - 1) < 0.01) {
+      return;
+    }
+
+    flipAnimationRef.current?.cancel();
+    const isMobile = window.innerWidth < 640;
+    const inlineRadius = isMobile ? '8px' : '12px';
+
+    try {
+      const anim = frame.animate(
+        [
+          {
+            transformOrigin: 'top left',
+            transform: `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`,
+            borderRadius: isCinemaZoomed ? inlineRadius : '0px',
+          },
+          {
+            transformOrigin: 'top left',
+            transform: 'translate3d(0, 0, 0) scale(1, 1)',
+            borderRadius: isCinemaZoomed ? '0px' : inlineRadius,
+          },
+        ],
+        {
+          duration: isCinemaZoomed ? ZOOM_IN_DURATION_MS : ZOOM_OUT_DURATION_MS,
+          easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        }
+      );
+
+      flipAnimationRef.current = anim;
+      anim.onfinish = () => {
+        if (flipAnimationRef.current === anim) {
+          flipAnimationRef.current = null;
+        }
+      };
+      anim.oncancel = () => {
+        if (flipAnimationRef.current === anim) {
+          flipAnimationRef.current = null;
+        }
+      };
+    } catch {
+      flipAnimationRef.current = null;
+    }
+  }, [isCinemaZoomed]);
+
+  // Keep refs synchronized for auto-hide timer logic
+  const isPlayingNow = playerState === 'playing' || playerState === 'buffering';
+  isPlayingRef.current = isPlayingNow;
+  hasSoundCompletedRef.current = hasSoundCompleted;
+
+  // Manage 2.5s auto-hide based on playback state and control bar engagement
+  useEffect(() => {
+    if (!isCinemaZoomed) {
+      clearTimer(hideControlsTimerRef);
+      setShowCinemaControls(true);
+      return;
+    }
+
+    if (!isPlayingNow || hasSoundCompleted || isControlBarEngaged) {
+      clearTimer(hideControlsTimerRef);
+      setShowCinemaControls(true);
+      return;
+    }
+
+    scheduleHideControls();
+  }, [isCinemaZoomed, isPlayingNow, hasSoundCompleted, isControlBarEngaged, scheduleHideControls]);
+
+  // Any scroll, pointer move, touch, or key reveals controls; Escape closes zoom
+  useEffect(() => {
+    if (!isCinemaZoomed) return;
+
+    const handleActivity = () => {
+      revealCinemaControls();
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        exitCinemaZoom(e);
+        return;
+      }
+      revealCinemaControls();
+    };
+
+    window.addEventListener('wheel', handleActivity, { passive: true, capture: true });
+    window.addEventListener('touchstart', handleActivity, { passive: true, capture: true });
+    window.addEventListener('pointermove', handleActivity, { passive: true });
+    window.addEventListener('mousemove', handleActivity, { passive: true });
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('wheel', handleActivity, { capture: true });
+      window.removeEventListener('touchstart', handleActivity, { capture: true });
+      window.removeEventListener('pointermove', handleActivity);
+      window.removeEventListener('mousemove', handleActivity);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [exitCinemaZoom, isCinemaZoomed, revealCinemaControls]);
+
+  // Clean up any running FLIP animation and control timer on unmount
+  useEffect(() => {
+    return () => {
+      clearTimer(hideControlsTimerRef);
+      flipAnimationRef.current?.cancel();
+      flipAnimationRef.current = null;
+    };
+  }, []);
+
   const handleWatchWithSound = () => {
     const video = videoRef.current;
     if (!video) return;
@@ -573,6 +786,7 @@ export default function HeroBrandFilm() {
     setIsMuted(false);
     setCurrentTime(0);
 
+    enterCinemaZoom();
     attemptPlay({ fromUserGesture: true });
   };
 
@@ -596,10 +810,14 @@ export default function HeroBrandFilm() {
         video.currentTime = 0;
         setCurrentTime(0);
       }
+      enterCinemaZoom();
       attemptPlay({ fromUserGesture: true });
     } else {
       userPausedRef.current = true;
       video.pause();
+      if (isCinemaZoomedRef.current) {
+        setShowCinemaControls(true);
+      }
     }
   };
 
@@ -684,6 +902,8 @@ export default function HeroBrandFilm() {
 
   const handleProgressPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     isScrubbingRef.current = true;
+    clearTimer(hideControlsTimerRef);
+    setShowCinemaControls(true);
     e.currentTarget.setPointerCapture(e.pointerId);
     seekToClientX(e.clientX, e.currentTarget);
   };
@@ -701,6 +921,7 @@ export default function HeroBrandFilm() {
     } catch {
       // Ignore already released capture
     }
+    scheduleHideControls();
   };
 
   const handleProgressKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -753,110 +974,250 @@ export default function HeroBrandFilm() {
           BLYMO before returning to the final neyza. wordmark.
         </p>
 
-        {/* Reserved 16:9 film frame */}
-        <div
-          ref={frameRef}
-          className="neyza-film-frame dark:border-[#292929]"
-          aria-describedby="neyza-brand-film-description"
-        >
-          <video
-            ref={videoRef}
-            src={BRAND_FILM_URL}
-            poster={posterFailed ? undefined : BRAND_FILM_POSTER_URL}
-            muted
-            playsInline
-            preload={shouldPreload ? 'auto' : 'none'}
-            aria-label="neyza. brand film — Hide the logo."
-            className="neyza-film-video"
-            onClick={handleTogglePlayPause}
-          />
-
-          {/* Stage A: Exact first-frame poster overlay for zero-jump handoff */}
+        {/* Reserved 16:9 slot preventing layout shift while the video zooms */}
+        <div className="neyza-film-slot">
           <div
-            aria-hidden="true"
-            className={`neyza-film-poster-layer ${hasFirstFrame ? 'is-hidden' : ''}`}
+            ref={frameRef}
+            className={`neyza-film-frame dark:border-[#292929] ${
+              isCinemaZoomed ? 'is-cinema-zoomed' : ''
+            } ${isCinemaZoomed && !showCinemaControls ? 'is-controls-hidden' : ''}`}
+            aria-describedby="neyza-brand-film-description"
           >
-            {!posterFailed ? (
-              <img
-                src={BRAND_FILM_POSTER_URL}
-                alt=""
-                loading="eager"
-                fetchPriority="high"
-                decoding="sync"
-                draggable={false}
-                onError={() => setPosterFailed(true)}
-                className="neyza-film-poster-img"
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center bg-[#F7F7FA]">
-                <span className="font-display font-bold tracking-[-0.055em] text-[#070709] text-[clamp(2.5rem,7vw,5.5rem)] leading-none">
-                  neyza
-                  <span className="inline-block w-[0.16em] h-[0.16em] ml-[0.04em] rounded-full bg-[#3047FF] align-baseline" />
-                </span>
+            <video
+              ref={videoRef}
+              src={BRAND_FILM_URL}
+              poster={posterFailed ? undefined : BRAND_FILM_POSTER_URL}
+              muted
+              playsInline
+              preload={shouldPreload ? 'auto' : 'none'}
+              aria-label="neyza. brand film — Hide the logo."
+              className="neyza-film-video"
+              onClick={() => {
+                if (isCinemaZoomedRef.current && !showCinemaControls) {
+                  revealCinemaControls();
+                  return;
+                }
+                if (isCinemaZoomedRef.current) {
+                  revealCinemaControls();
+                }
+                handleTogglePlayPause();
+              }}
+            />
+
+            {/* Stage A: Exact first-frame poster overlay for zero-jump handoff */}
+            <div
+              aria-hidden="true"
+              className={`neyza-film-poster-layer ${hasFirstFrame ? 'is-hidden' : ''}`}
+            >
+              {!posterFailed ? (
+                <img
+                  src={BRAND_FILM_POSTER_URL}
+                  alt=""
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="sync"
+                  draggable={false}
+                  onError={() => setPosterFailed(true)}
+                  className="neyza-film-poster-img"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center bg-[#F7F7FA]">
+                  <span className="font-display font-bold tracking-[-0.055em] text-[#070709] text-[clamp(2.5rem,7vw,5.5rem)] leading-none">
+                    neyza
+                    <span className="inline-block w-[0.16em] h-[0.16em] ml-[0.04em] rounded-full bg-[#3047FF] align-baseline" />
+                  </span>
+                </div>
+              )}
+            </div>
+
+            {/* Stage B & C: "The Selection" vector rectangle + brushed-steel iris */}
+            {showLoader && (
+              <div
+                aria-hidden="true"
+                className={`neyza-film-loader ${isLoaderExiting ? 'is-exiting' : ''}`}
+              >
+                <div className="neyza-selection-box">
+                  <svg
+                    className="neyza-selection-svg"
+                    viewBox="0 0 100 100"
+                    preserveAspectRatio="none"
+                  >
+                    {/* Path starts at the right edge of the wordmark and traces leftwards */}
+                    <path
+                      d="M 100 0 L 0 0 L 0 100 L 100 100 Z"
+                      pathLength={100}
+                      className="neyza-selection-rect"
+                    />
+                  </svg>
+                  <span className="neyza-selection-handle neyza-selection-handle--tr" />
+                  <span className="neyza-selection-handle neyza-selection-handle--br" />
+                  <span className="neyza-selection-handle neyza-selection-handle--tl" />
+                  <span className="neyza-selection-handle neyza-selection-handle--bl" />
+                </div>
+
+                <div className="neyza-steel-iris-wrap">
+                  <div className="neyza-steel-iris" />
+                </div>
+              </div>
+            )}
+
+            {/* Mid-playback buffering indicator (subtle corner iris only) */}
+            {showBufferIris && hasFirstFrame && (
+              <div aria-hidden="true" className="neyza-buffer-iris">
+                <div className="neyza-steel-iris" />
+              </div>
+            )}
+
+            {/* Minimal unobtrusive bottom-anchored action only when playback requires gesture or retry */}
+            {showManualPlayOverlay && (
+              <div className="pointer-events-none absolute inset-x-0 bottom-3 sm:bottom-5 z-[5] flex justify-center px-3">
+                <button
+                  type="button"
+                  onClick={playerState === 'error' ? handleRetry : handleWatchWithSound}
+                  className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-[#070709] hover:bg-[#3047FF] text-[#FFFFFF] px-5 text-[13.5px] font-semibold transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF] focus-visible:ring-offset-2"
+                >
+                  {playerState === 'error' ? (
+                    <>
+                      <RotateCcw className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>Retry and play</span>
+                    </>
+                  ) : (
+                    <>
+                      <Play className="w-4 h-4 shrink-0 fill-current" aria-hidden="true" />
+                      <span>Play film</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
+
+            {/* Minimal floating control strip shown only during full-viewport cinema zoom */}
+            {isCinemaZoomed && (
+              <div
+                className={`neyza-cinema-bar ${
+                  showCinemaControls ? 'is-visible' : 'is-hidden'
+                }`}
+                onPointerEnter={() => {
+                  isControlBarEngagedRef.current = true;
+                  setIsControlBarEngaged(true);
+                }}
+                onPointerLeave={() => {
+                  isControlBarEngagedRef.current = false;
+                  setIsControlBarEngaged(false);
+                }}
+                onFocusCapture={() => {
+                  isControlBarEngagedRef.current = true;
+                  setIsControlBarEngaged(true);
+                }}
+                onBlurCapture={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                    isControlBarEngagedRef.current = false;
+                    setIsControlBarEngaged(false);
+                  }
+                }}
+              >
+                <div
+                  role="slider"
+                  tabIndex={showCinemaControls ? 0 : -1}
+                  aria-label="Film playback progress"
+                  aria-valuemin={0}
+                  aria-valuemax={Math.round(duration)}
+                  aria-valuenow={Math.round(currentTime)}
+                  aria-valuetext={`${formatTime(currentTime)} of ${formatTime(duration)}`}
+                  onPointerDown={handleProgressPointerDown}
+                  onPointerMove={handleProgressPointerMove}
+                  onPointerUp={handleProgressPointerUp}
+                  onPointerCancel={handleProgressPointerUp}
+                  onKeyDown={handleProgressKeyDown}
+                  className="neyza-film-progress-hit"
+                >
+                  <div className="neyza-film-progress-track">
+                    <div
+                      className="neyza-film-progress-fill"
+                      style={{ width: `${progressPct}%` }}
+                    />
+                  </div>
+                </div>
+
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 min-w-0">
+                    <span className="font-display text-[15px] sm:text-[16px] font-semibold tracking-[-0.025em] text-[#070709] whitespace-nowrap">
+                      Hide the logo
+                      <span
+                        aria-hidden="true"
+                        className="inline-block w-[0.22em] h-[0.22em] ml-[0.06em] rounded-full bg-[#244BFF] align-baseline"
+                      />
+                    </span>
+                    <span className="hidden sm:inline text-[12.5px] text-[#626262] whitespace-nowrap">
+                      Esc or Exit to close
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    {hasSoundCompleted ? (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleWatchWithSound();
+                        }}
+                        className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[6px] bg-[#070709] hover:bg-[#3047FF] text-[#FFFFFF] px-4 text-[13px] font-semibold transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF] whitespace-nowrap"
+                      >
+                        <RotateCcw className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <span>Replay</span>
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleTogglePlayPause();
+                        }}
+                        aria-label={isPlaying ? 'Pause brand film' : 'Play brand film'}
+                        aria-pressed={isPlaying}
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-[6px] border border-[#070709]/15 bg-[#FFFFFF] hover:border-[#070709] px-3 text-[13px] font-medium text-[#070709] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF]"
+                      >
+                        {isPlaying ? (
+                          <Pause className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        ) : (
+                          <Play className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        )}
+                        <span className="hidden sm:inline">{isPlaying ? 'Pause' : 'Play'}</span>
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleToggleMute();
+                      }}
+                      aria-label={isMuted ? 'Turn sound on' : 'Turn sound off'}
+                      aria-pressed={!isMuted}
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-[6px] border border-[#070709]/15 bg-[#FFFFFF] hover:border-[#070709] px-3 text-[13px] font-medium text-[#070709] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF]"
+                    >
+                      {isMuted ? (
+                        <VolumeX className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      ) : (
+                        <Volume2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      )}
+                      <span className="hidden sm:inline">{isMuted ? 'Sound off' : 'Sound on'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={exitCinemaZoom}
+                      aria-label="Exit full screen"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-[6px] bg-[#070709] hover:bg-[#3047FF] text-[#FFFFFF] px-3.5 text-[13px] font-semibold transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF]"
+                    >
+                      <Minimize2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>Exit</span>
+                    </button>
+                  </div>
+                </div>
               </div>
             )}
           </div>
-
-          {/* Stage B & C: "The Selection" vector rectangle + brushed-steel iris */}
-          {showLoader && (
-            <div
-              aria-hidden="true"
-              className={`neyza-film-loader ${isLoaderExiting ? 'is-exiting' : ''}`}
-            >
-              <div className="neyza-selection-box">
-                <svg
-                  className="neyza-selection-svg"
-                  viewBox="0 0 100 100"
-                  preserveAspectRatio="none"
-                >
-                  {/* Path starts at the right edge of the wordmark and traces leftwards */}
-                  <path
-                    d="M 100 0 L 0 0 L 0 100 L 100 100 Z"
-                    pathLength={100}
-                    className="neyza-selection-rect"
-                  />
-                </svg>
-                <span className="neyza-selection-handle neyza-selection-handle--tr" />
-                <span className="neyza-selection-handle neyza-selection-handle--br" />
-                <span className="neyza-selection-handle neyza-selection-handle--tl" />
-                <span className="neyza-selection-handle neyza-selection-handle--bl" />
-              </div>
-
-              <div className="neyza-steel-iris-wrap">
-                <div className="neyza-steel-iris" />
-              </div>
-            </div>
-          )}
-
-          {/* Mid-playback buffering indicator (subtle corner iris only) */}
-          {showBufferIris && hasFirstFrame && (
-            <div aria-hidden="true" className="neyza-buffer-iris">
-              <div className="neyza-steel-iris" />
-            </div>
-          )}
-
-          {/* Minimal unobtrusive bottom-anchored action only when playback requires gesture or retry */}
-          {showManualPlayOverlay && (
-            <div className="pointer-events-none absolute inset-x-0 bottom-3 sm:bottom-5 z-[5] flex justify-center px-3">
-              <button
-                type="button"
-                onClick={playerState === 'error' ? handleRetry : handleWatchWithSound}
-                className="pointer-events-auto inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-[#070709] hover:bg-[#3047FF] text-[#FFFFFF] px-5 text-[13.5px] font-semibold transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3047FF] focus-visible:ring-offset-2"
-              >
-                {playerState === 'error' ? (
-                  <>
-                    <RotateCcw className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>Retry and play</span>
-                  </>
-                ) : (
-                  <>
-                    <Play className="w-4 h-4 shrink-0 fill-current" aria-hidden="true" />
-                    <span>Play film</span>
-                  </>
-                )}
-              </button>
-            </div>
-          )}
         </div>
 
         {/* Thin 2px accessible playback progress line beneath the frame */}
