@@ -67,6 +67,7 @@
   --input: #DEDEDE;
   --ring: #244BFF;
   --radius: 0.5rem;
+  --neyza-banner-h: 0px;
 }
 
 @theme inline {
@@ -315,6 +316,13 @@
   display: none;
 }
 
+.neyza-banner-spacer {
+  width: 100%;
+  height: var(--neyza-banner-h, 0px);
+  background-color: #0047FF;
+  transition: height 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -325,7 +333,8 @@
   }
   .neyza-magic-card,
   .neyza-spotlight,
-  .neyza-magic-border {
+  .neyza-magic-border,
+  .neyza-banner-spacer {
     transition: none !important;
   }
 }

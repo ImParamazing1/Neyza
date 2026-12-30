@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Send } from 'lucide-react';
+import { X, Send, MessageCircle, ArrowUpRight } from 'lucide-react';
 import BluePeriod from './BluePeriod';
-import { CONTACT_ALLOWED_SERVICES, validateContactInput } from '../lib/security';
+import { CONTACT_ALLOWED_SERVICES, isSafeHref, validateContactInput } from '../lib/security';
 import { useScrollLock } from '../providers/SmoothScrollProvider';
 
 interface ContactModalProps {
@@ -12,6 +12,8 @@ interface ContactModalProps {
   initialServices?: string[];
   initialMessage?: string;
   initialSubject?: string;
+  initialPlanLabel?: string;
+  initialWhatsAppHref?: string;
 }
 
 const servicesList = [...CONTACT_ALLOWED_SERVICES];
@@ -22,6 +24,8 @@ export default function ContactModal({
   initialServices,
   initialMessage,
   initialSubject,
+  initialPlanLabel,
+  initialWhatsAppHref,
 }: ContactModalProps) {
   useScrollLock(isOpen);
   const wasOpenRef = useRef(false);
@@ -190,6 +194,15 @@ export default function ContactModal({
                   <p className="mt-2.5 text-[#626262] text-[15px]">
                     Fill out the details below and we&apos;ll reply with a practical next step.
                   </p>
+                  {initialPlanLabel && (
+                    <div
+                      role="note"
+                      className="mt-4 inline-flex items-center gap-2 rounded-[4px] border border-[#0047FF]/25 bg-[#EDF1FF] px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#0047FF]"
+                    >
+                      <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#0047FF]" aria-hidden="true" />
+                      <span>{initialPlanLabel}</span>
+                    </div>
+                  )}
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-5">
@@ -306,11 +319,26 @@ export default function ContactModal({
                     </div>
                   )}
 
-                  <div className="pt-2 flex justify-end">
+                  <div className="pt-2 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3">
+                    {initialWhatsAppHref && isSafeHref(initialWhatsAppHref) ? (
+                      <a
+                        href={initialWhatsAppHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-[6px] border border-[#DEDEDE] hover:border-[#101010] bg-[#FFFFFF] text-[#101010] text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244BFF]"
+                      >
+                        <MessageCircle className="w-4 h-4 text-[#1E9E52]" aria-hidden="true" />
+                        <span>Send via WhatsApp</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 opacity-70" aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <span className="hidden sm:block" aria-hidden="true" />
+                    )}
+
                     <button
                       type="submit"
                       disabled={loading}
-                      className="inline-flex items-center gap-2 h-12 px-7 bg-[#101010] hover:bg-[#244BFF] rounded-[6px] text-[#FFFFFF] text-sm font-semibold transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 h-12 px-7 bg-[#101010] hover:bg-[#244BFF] rounded-[6px] text-[#FFFFFF] text-sm font-semibold transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                     >
                       <span>{loading ? 'Sending...' : 'Send Message'}</span>
                       <Send className="w-4 h-4" />

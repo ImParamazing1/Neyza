@@ -8,6 +8,7 @@ import Preloader from './components/Preloader';
 import Chatbot from './components/Chatbot';
 import RouteErrorBoundary, { lazyWithRetry } from './components/RouteErrorBoundary';
 import { ThemeProvider } from './context/ThemeContext';
+import { CampaignProvider } from './context/CampaignContext';
 import { SmoothScrollProvider } from './providers/SmoothScrollProvider';
 import {
   ANURAG_MISHRA_META_ADS_CASE_STUDY,
@@ -84,10 +85,13 @@ export default function App() {
           {showPreloader && <Preloader onComplete={() => setShowPreloader(false)} />}
         </AnimatePresence>
         <Router>
-          <SmoothScrollProvider>
-            <AppRoutes />
-            <Chatbot />
-          </SmoothScrollProvider>
+          <CampaignProvider>
+            <SmoothScrollProvider>
+              <div aria-hidden="true" className="neyza-banner-spacer" />
+              <AppRoutes />
+              <Chatbot />
+            </SmoothScrollProvider>
+          </CampaignProvider>
         </Router>
       </HelmetProvider>
     </ThemeProvider>

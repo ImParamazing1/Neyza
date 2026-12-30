@@ -37,6 +37,14 @@ import {
   TAX_SERVICES_META_ADS_CASE_STUDY,
 } from '../src/data/metaAdsCaseStudy';
 import { isSpaNavigationRequest } from '../lib/spaFallback';
+import {
+  buildWhatsAppPlanUrl,
+  CAMPAIGN_END_EXCLUSIVE_MS,
+  CAMPAIGN_START_MS,
+  evaluateCampaignStatus,
+  formatINR,
+} from '../src/lib/newYearCampaign';
+import { buildPlanEnquiryPrefill, PRICING_TIERS } from '../src/data/pricing';
 import { createApp } from '../server';
 import worker from '../worker';
 
@@ -717,6 +725,101 @@ test('Anurag Mishra and Research Developers Meta Ads proof assets exist locally'
     );
   }
 });
+
+test('New Year 2027 campaign activates and expires strictly on IST boundaries and blocks preview mode in production', () => {
+  // Exact IST boundary assertions
+  assert.equal(evaluateCampaignStatus({ nowMs: CAMPAIGN_START_MS - 1, isDev: false }).phase, 'before');
+  assert.equal(evaluateCampaignStatus({ nowMs: CAMPAIGN_START_MS - 1, isDev: false }).isActive, false);
+
+  assert.equal(evaluateCampaignStatus({ nowMs: CAMPAIGN_START_MS, isDev: false }).phase, 'active');
+  assert.equal(evaluateCampaignStatus({ nowMs: CAMPAIGN_START_MS, isDev: false }).isActive, true);
+
+  assert.equal(evaluateCampaignStatus({ nowMs: CAMPAIGN_END_EXCLUSIVE_MS - 1, isDev: false }).phase, 'active');
+  assert.equal(evaluateCampaignStatus({ nowMs: CAMPAIGN_END_EXCLUSIVE_MS - 1, isDev: false }).isActive, true);
+
+  assert.equal(evaluateCampaignStatus({ nowMs: CAMPAIGN_END_EXCLUSIVE_MS, isDev: false }).phase, 'after');
+  assert.equal(evaluateCampaignStatus({ nowMs: CAMPAIGN_END_EXCLUSIVE_MS, isDev: false }).isActive, false);
+
+  // Preview mode is strictly blocked in production
+  const prodAttempt = evaluateCampaignStatus({
+    nowMs: CAMPAIGN_START_MS - 86_400_000,
+    isDev: false,
+    previewParam: 'newyear2027',
+    storedPreview: '1',
+    envPreview: 'true',
+  });
+  assert.equal(prodAttempt.isActive, false);
+  assert.equal(prodAttempt.isPreviewMode, false);
+
+  // Preview mode works in development
+  const devParam = evaluateCampaignStatus({
+    nowMs: CAMPAIGN_START_MS - 86_400_000,
+    isDev: true,
+    previewParam: 'newyear2027',
+  });
+  assert.equal(devParam.isActive, true);
+  assert.equal(devParam.isPreviewMode, true);
+
+  const devOff = evaluateCampaignStatus({
+    nowMs: CAMPAIGN_START_MS - 86_400_000,
+    isDev: true,
+    previewParam: 'off',
+    storedPreview: '1',
+  });
+  assert.equal(devOff.isActive, false);
+  assert.equal(devOff.isPreviewMode, false);
+});
+
+test('Revised pricing plans preserve fixed INR promo pricing, permanent Launch deliverables, and enquiry prefills', () => {
+  const launch = PRICING_TIERS.find((t) => t.id === 'launch')!;
+  const growth = PRICING_TIERS.find((t) => t.id === 'growth')!;
+  const scale = PRICING_TIERS.find((t) => t.id === 'scale')!;
+
+  assert.equal(formatINR(launch.regularMonthlyAmount), '₹4,999');
+  assert.equal(formatINR(launch.promoMonthlyAmount), '₹3,499');
+  assert.equal(formatINR(launch.promoSavingsAmount), '₹1,500');
+  assert.equal(launch.regularMonthlyAmount - launch.promoMonthlyAmount, launch.promoSavingsAmount);
+  assert.equal(launch.promoDiscountPercent, 30);
+  assert.equal(launch.annualMonthlyAmount, 3999);
+  assert.equal(launch.choiceNote?.options.length, 2);
+  assert.equal(launch.deliverables.length, 6);
+
+  assert.equal(formatINR(growth.regularMonthlyAmount), '₹9,999');
+  assert.equal(formatINR(growth.promoMonthlyAmount), '₹5,999');
+  assert.equal(formatINR(growth.promoSavingsAmount), '₹4,000');
+  assert.equal(growth.regularMonthlyAmount - growth.promoMonthlyAmount, growth.promoSavingsAmount);
+  assert.equal(growth.promoDiscountPercent, 40);
+  assert.equal(growth.annualMonthlyAmount, 7999);
+  assert.equal(growth.popular, true);
+
+  assert.equal(formatINR(scale.regularMonthlyAmount), '₹24,999');
+  assert.equal(formatINR(scale.promoMonthlyAmount), '₹12,499');
+  assert.equal(formatINR(scale.promoSavingsAmount), '₹12,500');
+  assert.equal(scale.regularMonthlyAmount - scale.promoMonthlyAmount, scale.promoSavingsAmount);
+  assert.equal(scale.promoDiscountPercent, 50);
+  assert.equal(scale.annualMonthlyAmount, 19999);
+
+  // Promo monthly prefill matches exact Growth copy
+  const growthPromo = buildPlanEnquiryPrefill(growth, { isPromoActive: true, isYearly: false });
+  assert.equal(
+    growthPromo.message,
+    "Hi neyza., I'm interested in the Neyza Growth plan at ₹5,999 for the first month under the New Year offer. I'd like to discuss the next steps."
+  );
+  assert.ok(buildWhatsAppPlanUrl(growthPromo.message).startsWith('https://wa.me/917857990713?text='));
+
+  // Post-campaign monthly prefill automatically uses regular pricing
+  const growthRegular = buildPlanEnquiryPrefill(growth, { isPromoActive: false, isYearly: false });
+  assert.equal(
+    growthRegular.message,
+    "Hi neyza., I'm interested in the Neyza Growth plan at ₹9,999/month. I'd like to discuss the next steps."
+  );
+
+  // Annual prefill uses existing annual price and never references the New Year offer
+  const scaleAnnual = buildPlanEnquiryPrefill(scale, { isPromoActive: true, isYearly: true });
+  assert.equal(scaleAnnual.message.includes('New Year'), false);
+  assert.equal(scaleAnnual.message.includes('₹19,999/month'), true);
+});
+
 
 
 

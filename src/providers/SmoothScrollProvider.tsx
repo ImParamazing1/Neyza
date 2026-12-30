@@ -69,9 +69,10 @@ function easeOutQuart(t: number): number {
 
 function getDynamicHeaderOffset(): number {
   if (typeof document === 'undefined') return 88;
-  const header = document.querySelector('header');
-  if (!header) return 88;
-  const rect = header.getBoundingClientRect();
+  const chrome =
+    document.querySelector('[data-neyza-top-chrome]') || document.querySelector('header');
+  if (!chrome) return 88;
+  const rect = chrome.getBoundingClientRect();
   const measured = Math.ceil(rect.height);
   if (!Number.isFinite(measured) || measured <= 0) return 88;
   return measured + 16;

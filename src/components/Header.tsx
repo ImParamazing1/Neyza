@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { useLocation, useNavigate, Link, NavLink } from 'react-router-dom';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { useSmoothScroll, useScrollLock } from '../providers/SmoothScrollProvider';
+import NewYearAnnouncementBar from './NewYearAnnouncementBar';
 
 const NAV_ITEMS = [
   { label: 'Work', to: '/work', matchPrefixes: ['/work'] },
@@ -120,12 +121,19 @@ export default function Header({ variant = 'light' }: HeaderProps) {
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 border-b transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${surfaceClass} ${
-          hasBorder ? 'border-b' : isDarkRoute ? 'border-[#292929]/70' : 'border-[#DEDEDE]/80'
-        } ${isHidden ? '-translate-y-full' : 'translate-y-0'}`}
+      <div
+        data-neyza-top-chrome
+        className={`fixed top-0 left-0 right-0 z-50 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          isHidden ? '-translate-y-full' : 'translate-y-0'
+        }`}
       >
-        <div className="neyza-container h-[72px] sm:h-[80px] flex items-center justify-between gap-6">
+        <NewYearAnnouncementBar />
+        <header
+          className={`relative w-full border-b ${surfaceClass} ${
+            hasBorder ? 'border-b' : isDarkRoute ? 'border-[#292929]/70' : 'border-[#DEDEDE]/80'
+          }`}
+        >
+          <div className="neyza-container h-[72px] sm:h-[80px] flex items-center justify-between gap-6">
           {/* Left: Wordmark */}
           <Link
             to="/"
@@ -215,8 +223,9 @@ export default function Header({ variant = 'light' }: HeaderProps) {
               <Menu className="w-4 h-4" />
             </button>
           </div>
-        </div>
-      </header>
+          </div>
+        </header>
+      </div>
 
       {/* Fullscreen Electric-Blue Editorial Mobile Menu */}
       <AnimatePresence>
